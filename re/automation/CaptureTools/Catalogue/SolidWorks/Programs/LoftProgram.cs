@@ -1034,8 +1034,7 @@ public sealed partial class SolidWorksCapture
         bool SameOwner=BoundarySketchMatches(Document,Owner,Profile,Sketch);
         Func<ISketchSegment,ISketchSegment,bool> Matches=(Member,Expected)=>SameOwner
             ?(BoundaryObjectMatches(Document,Member,Expected) || BoundarySegmentIDMatches(Member,Expected)):BoundarySegmentMatches(Document,Member,Expected,Profile,Sketch);
-        return Segments.All(Expected=>Members.Count(Member=>Matches(Member,Expected))==1)
-            && Members.All(Member=>Segments.Count(Expected=>Matches(Member,Expected))==1);
+        return UniqueBoundaryAssignment(Members.Select(Member=>Segments.Select(Expected=>Matches(Member,Expected)).ToArray()).ToArray())!=null;
     }
     bool BoundaryRegionMatches(IModelDoc2 Document,ISketchRegion Region,IFeature Profile,ISketch Sketch,ISketchSegment[] Segments)
     {
@@ -1190,8 +1189,7 @@ public sealed partial class SolidWorksCapture
             ?BoundarySegmentMatches(Document,(ISketchSegment)Source,Segment,Profile,Sketch)
             :BoundaryObjectMatches(Document,Source,Segment) || BoundaryObjectMatches(Document,Source,Segment.GetCurve());
         if(Sources.Length==Segments.Length
-            && Segments.All(Segment=>Sources.Count(Source=>SegmentMatches(Source,Segment))==1)
-            && Sources.All(Source=>Segments.Count(Segment=>SegmentMatches(Source,Segment))==1)) return true;
+            && UniqueBoundaryAssignment(Sources.Select(Source=>Segments.Select(Segment=>SegmentMatches(Source,Segment)).ToArray()).ToArray())!=null) return true;
         if(BoundarySelectionGroupMatches(Document,Sources,Segments)) return true;
         var Contours=Array(Sketch.GetSketchContours()).Cast<ISketchContour>().ToArray();
         foreach(var Edges in BoundaryProfileEdgeSets(Document,Profile,Sketch,Segments,Contours)) {
@@ -1200,8 +1198,7 @@ public sealed partial class SolidWorksCapture
             Func<object,ISketchSegment,bool> Matches=(Source,Segment)=>SegmentMatches(Source,Segment)
                 || Edges.Any(Edge=>BoundaryEdgeSourceMatches(Document,Source,Edge)
                         && BoundaryObjectMatches(Document,Edge.GetCurve(),Segment.GetCurve()));
-            if(Segments.All(Segment=>Sources.Count(Source=>Matches(Source,Segment))==1)
-                && Sources.All(Source=>Segments.Count(Segment=>Matches(Source,Segment))==1)) return true;
+            if(UniqueBoundaryAssignment(Sources.Select(Source=>Segments.Select(Segment=>Matches(Source,Segment)).ToArray()).ToArray())!=null) return true;
         }
         return false;
     }
@@ -1528,11 +1525,10 @@ public sealed partial class SolidWorksCapture
                 if(Lines.Length>Segments.Length || (!Representative && Lines.Length!=Segments.Length)) continue;
                 var Expected=Segments.Select(Segment=>BoundaryLineEndpoints(Segment,Sketch)).ToArray();
                 var Equalities=Lines.Select(Line=>Expected.Select(Target=>BoundaryLinesMatch(Line,Target)).ToArray()).ToArray();
-                Matches[Index]=Equalities.All(Row=>Row.Count(Value=>Value)==1)
-                    && Enumerable.Range(0,Expected.Length).All(Target=>Equalities.Count(Row=>Row[Target])<=1);
+                Matches[Index]=UniqueBoundaryAssignment(Equalities)!=null;
             }
         } catch(COMException) { return new bool[Sketches.Length]; }
-        return Matches.Count(Value=>Value)==1?Matches:new bool[Sketches.Length];
+        return Matches;
     }
     object BoundaryRepresentativeSource(IModelDoc2 Document,object Source)
     {
@@ -1550,8 +1546,7 @@ public sealed partial class SolidWorksCapture
                 var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().Where(Segment=>!Segment.ConstructionGeometry).ToArray();
                 var Equalities=Resolved.Cast<ISketchSegment>().Select(Member=>Segments.Select(Segment=>
                     BoundarySegmentMatches(Document,Member,Segment,Profile,Sketch)).ToArray()).ToArray();
-                return Equalities.All(Row=>Row.Count(Value=>Value)==1)
-                    && Enumerable.Range(0,Segments.Length).All(Target=>Equalities.Count(Row=>Row[Target])<=1);
+                return UniqueBoundaryAssignment(Equalities)!=null;
             } catch(COMException) { return false; }
         }).ToArray();
         return Matches.Any(Value=>Value)?Matches:BoundaryLineProfileMatches(Source,Sketches,true);
@@ -1633,7 +1628,7 @@ public sealed partial class SolidWorksCapture
             Matches=ReferenceEquals(Resolved,Source)?OriginalGeometry:BoundaryLineProfileMatches(Resolved,Sketches,false);
             if(OriginalGeometry!=null && OriginalGeometry.Any(Value=>Value)) {
                 if(!Matches.Any(Value=>Value)) Matches=OriginalGeometry;
-                else if(!Matches.SequenceEqual(OriginalGeometry)) Matches=new bool[Profiles.Length];
+                else Matches=Matches.Select((Value,Index)=>Value && OriginalGeometry[Index]).ToArray();
             }
         }
         return Matches;
