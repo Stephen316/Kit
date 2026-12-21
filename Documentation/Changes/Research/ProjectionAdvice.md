@@ -8,7 +8,7 @@ spend one authorized Terra 6.1 low-effort call. It cannot dispatch capture.
 python -IB re/automation/Investigator/ProjectionAdvice.py config.json decision.json --config-sha256 $approvedDigest
 ```
 
-The configuration has exactly six keys. Supply `schema` equal to 1,
+The configuration has six required keys. Supply `schema` equal to 1,
 `controller_revision` equal to the full clean commit, the absolute
 `report` path to a [training comparison](ParentContrasts.md), its raw
 `report_sha256`, the absolute existing campaign `shared_ledger` path and
@@ -17,7 +17,9 @@ approved_at. Pass the operator-approved SHA-256 of the raw configuration.
 Preserve the same ledger and inputs on restart. Never create a fresh ledger
 to evade a prior charge.
 
-Only two to sixteen eligible pairs can trigger advice. The runner rebuilds
+Optionally supply [prior_reports](ProjectionAdviceReuse.md) to exclude
+previous measurements. Only two to sixteen eligible pairs can trigger
+a model request. The runner rebuilds
 the proposals and checks registration against the current planner. The
 provider receives opaque pair IDs and categorical and numeric summaries.
 It can select one whole pair or hold. Other actions and inconsistent
