@@ -836,6 +836,11 @@ public sealed partial class SolidWorksCapture
     {
         var Members=Contours.SelectMany(Contour=>Array(Contour.GetSketchSegments())).ToArray();
         if(!BoundaryMembersMatch(Document,Sketch,Members,Profile,Sketch,Segments)) yield break;
+        foreach(var Edges in BoundaryContourEdgeSets(Sketch,Contours)) yield return Edges;
+    }
+    static IEnumerable<IEdge[]> BoundaryContourEdgeSets(ISketch Sketch,ISketchContour[] Contours)
+    {
+        if(Contours.Length==0) yield break;
         int Count=Contours.Sum(Contour=>Contour.GetEdgesCount());
         IEdge[] ContourEdges=null;
         try { ContourEdges=Contours.SelectMany(Contour=>Array(Contour.GetEdges())).Cast<IEdge>().ToArray(); }
@@ -1039,7 +1044,7 @@ public sealed partial class SolidWorksCapture
             return Tuple.Create(Item.Source,Matches.Any(Value=>Value)?Matches:Item.Specification);
         }).ToArray();
     }
-    static object[] BoundaryCurveGroupMembers(object Source,bool Edges)
+    object[] BoundaryCurveGroupMembers(object Source,bool Edges)
     {
         if(Source==null) return new object[0];
         try {
@@ -1058,12 +1063,20 @@ public sealed partial class SolidWorksCapture
                 var Members=Array(Face.GetEdges());
                 return Members.Length==Face.GetEdgeCount()?Members:new object[0];
             }
-            if(!Edges) {
-                var Sketch=Source as ISketch;
-                var Feature=Source as IFeature;
-                if(Sketch==null && Feature!=null) Sketch=Feature.GetSpecificFeature2() as ISketch;
-                if(Sketch!=null) return Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()
-                    .Where(Segment=>!Segment.ConstructionGeometry).Cast<object>().ToArray();
+            var Sketch=Source as ISketch;
+            var Feature=Source as IFeature;
+            if(Sketch==null && Feature!=null) Sketch=Feature.GetSpecificFeature2() as ISketch;
+            if(Sketch!=null) {
+                var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()
+                    .Where(Segment=>!Segment.ConstructionGeometry).ToArray();
+                if(!Edges) return Segments.Cast<object>().ToArray();
+                var Contours=Array(Sketch.GetSketchContours()).Cast<ISketchContour>().ToArray();
+                var Members=Contours.SelectMany(Item=>Array(Item.GetSketchSegments())).Cast<ISketchSegment>().ToArray();
+                if(Segments.Length==0 || Members.Length!=Segments.Length
+                    || !Segments.All(Segment=>Members.Count(Member=>BoundarySegmentIDMatches(Member,Segment))==1)
+                    || !Members.All(Member=>Segments.Count(Segment=>BoundarySegmentIDMatches(Member,Segment))==1)) return new object[0];
+                var SketchEdges=BoundaryContourEdgeSets(Sketch,Contours).FirstOrDefault();
+                return SketchEdges==null?new object[0]:SketchEdges.Cast<object>().ToArray();
             }
             return new[]{Source};
         } catch(COMException) { return new object[0]; }
