@@ -54,9 +54,10 @@ public sealed partial class SolidWorksCapture
         Document.ClearSelection2(true); Check(NativeCast<IEntity>(Face).Select4(false,null),"Select exact face for deletion");
         int Mode=(int)(Method=="delete"?swFaceDeleteOption_e.swFaceDelete_Default:
             Method=="patch"?swFaceDeleteOption_e.swFaceDelete_Patch:swFaceDeleteOption_e.swFaceDelete_Fill);
-        bool Inserted=Document.Extension.InsertDeleteFace(Mode);
+        bool Refill=Mode==(int)swFaceDeleteOption_e.swFaceDelete_Fill;
+        bool Inserted=Refill?Document.InsertDeleteFace2(1):Document.Extension.InsertDeleteFace(Mode);
         var Created=Features(Document).Where(Feature=>!Before.Contains(Feature.Name) && Feature.GetTypeName2()=="DelFace").ToArray();
-        Check(Created.Length==1 && Created[0].GetDefinition() is IDeleteFaceFeatureData,"Create native delete face mode "+Mode+" returned "+Inserted+" created "+Created.Length);
+        Check(Created.Length==1 && Created[0].GetDefinition() is IDeleteFaceFeatureData,"Create native delete face mode "+Mode+" via "+(Refill?"InsertDeleteFace2":"InsertDeleteFace")+" returned "+Inserted+" created "+Created.Length);
         Created[0].Name="RecipeFeature"; Document.ClearSelection2(true);
         if(FaceDeleteOptions(Document,Created[0])==Mode) { Rebuild(Document); return; }
         EditDefinition<IDeleteFaceFeatureData>(Document,Created[0],"Modify delete face definition",
