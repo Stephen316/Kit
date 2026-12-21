@@ -1497,11 +1497,16 @@ public sealed partial class SolidWorksCapture
         bool Read=BoundaryReadSourceSelection(Document,Selection,Source,Current=> {
             int Count=Current.GetSelectedObjectCount2(-1);
             if(Count==0 || (!AllowGroup && Count!=1)) return false;
-            var Members=Enumerable.Range(1,Count).Select(Index=>Current.GetSelectedObject6(Index,-1)).ToArray();
-            if(Members.Any(Member=>Member==null)) return false;
-            Selected=Count==1?Members[0]:Members;
-            if(Members.SelectMany(BoundarySourceMembers).All(Member=>Member!=null && !BoundaryOpaqueSource(Member))) return true;
-            if(Fallback==null) Fallback=Selected;
+            var Members=Enumerable.Range(1,Count).Select(Index=> {
+                try { return Current.GetSelectedObject6(Index,-1); }
+                catch(COMException) { return null; }
+                catch(InvalidComObjectException) { return null; }
+            }).ToArray();
+            if(Members.SelectMany(BoundarySourceMembers).All(Member=>Member!=null)) {
+                Selected=Count==1?Members[0]:Members;
+                if(Members.SelectMany(BoundarySourceMembers).All(Member=>!BoundaryOpaqueSource(Member))) return true;
+                if(Fallback==null) Fallback=Selected;
+            }
             var Names=Enumerable.Range(1,Count).Select(Index=>BoundaryReselectionSpecification(Current,Index)).ToArray();
             if(Names.All(Name=>Name!=null) && Names.Distinct().Count()==Count) Specifications=Names;
             return false;
@@ -1590,6 +1595,7 @@ public sealed partial class SolidWorksCapture
         object Source;
         try { Source=Selection.GetSelectedObject6(Slot,-1); }
         catch(COMException) { return Tuple.Create(Name,Type,Kind); }
+        catch(InvalidComObjectException) { return Tuple.Create(Name,Type,Kind); }
         if(Segment) Name=BoundarySegmentSelectionName(Selection,Source as ISketchSegment,null)??Name;
         if((String.IsNullOrEmpty(Name) || String.IsNullOrEmpty(Type)) && Source!=null) {
             try {
