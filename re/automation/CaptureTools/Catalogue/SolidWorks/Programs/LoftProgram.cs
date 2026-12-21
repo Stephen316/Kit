@@ -1265,7 +1265,12 @@ public sealed partial class SolidWorksCapture
             } else {
                 var Edge=Source as IEdge;
                 var Curve=Edge==null?Source as ICurve:Edge.GetCurve() as ICurve;
-                if(Curve==null || !Curve.IsLine()) return null;
+                if(Curve==null) return null;
+                bool Trimmed=Curve.IsTrimmedCurve();
+                if(!Curve.IsLine()) {
+                    var BaseCurve=Trimmed?Curve.GetBaseCurve():null;
+                    if(BaseCurve==null || !BaseCurve.IsLine()) return null;
+                }
                 if(Edge!=null) {
                     var Parameters=Edge.GetCurveParams3();
                     if(Parameters==null) return null;
@@ -1274,7 +1279,7 @@ public sealed partial class SolidWorksCapture
                 } else {
                     double Lower,Upper;
                     bool Closed,Periodic;
-                    if(!Curve.IsTrimmedCurve() || !Curve.GetEndParams(out Lower,out Upper,out Closed,out Periodic)
+                    if(!Trimmed || !Curve.GetEndParams(out Lower,out Upper,out Closed,out Periodic)
                         || Closed || Periodic || !CurveFinite(Lower) || !CurveFinite(Upper) || Upper<=Lower) return null;
                     Start=CheckedCurveEvaluation(Curve.Evaluate2(Lower,0),0).Take(3).ToArray();
                     End=CheckedCurveEvaluation(Curve.Evaluate2(Upper,0),0).Take(3).ToArray();
