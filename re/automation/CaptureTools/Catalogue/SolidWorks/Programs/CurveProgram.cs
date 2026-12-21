@@ -180,6 +180,24 @@ public sealed partial class SolidWorksCapture
             var Param=Edge.GetCurveParams3();
             Check(Param!=null,"IEdge.GetCurveParams3 returned null");
             Start=Param.UMinValue; End=Param.UMaxValue;
+            var EdgeStart=Param.StartPoint as double[];
+            var EdgeEnd=Param.EndPoint as double[];
+            Check(EdgeStart!=null && EdgeStart.Length==3 && EdgeStart.All(CurveFinite)
+                && EdgeEnd!=null && EdgeEnd.Length==3 && EdgeEnd.All(CurveFinite),"Invalid edge endpoints");
+            Func<double,double,bool> Matches=(Lower,Upper)=> {
+                try {
+                    var First=CheckedCurveEvaluation(Curve.Evaluate2(Lower,0),0);
+                    var Last=CheckedCurveEvaluation(Curve.Evaluate2(Upper,0),0);
+                    Func<double[],double[],bool> Same=(A,B)=>Enumerable.Range(0,3).All(Index=>Math.Abs(A[Index]-B[Index])<=1e-8);
+                    return (Same(First,EdgeStart) && Same(Last,EdgeEnd)) || (Same(First,EdgeEnd) && Same(Last,EdgeStart));
+                } catch(InvalidOperationException) { return false; }
+            };
+            Check(CurveFinite(Start) && CurveFinite(End) && End>Start,"Invalid edge trim");
+            if(!Matches(Start,End)) {
+                double Lower=-End, Upper=-Start;
+                Check(Matches(Lower,Upper),"Edge parameters do not match curve endpoints");
+                Start=Lower; End=Upper;
+            }
             EdgeDiagnostic=()=>Row("sense",Param.Sense,"start",CurveEdgeEndpoint(Curve,Param.StartPoint),
                 "end",CurveEdgeEndpoint(Curve,Param.EndPoint));
         } else {
