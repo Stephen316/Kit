@@ -15,6 +15,7 @@ using SolidWorks.Interop.swconst;
 
 public sealed partial class SolidWorksCapture
 {
+    const short NetBlendGlobalInfluence=(short)swBoundaryBossCurveInfluenceType_e.swBoundaryBossCurve_GlobalInfluence;
     static bool IsLoftPairProgram(Dictionary<string,object> Program)
     {
         object Value; return Program.TryGetValue("operation",out Value) && (TextValue(MapValue(Value),"kind")=="loft_pair" || TextValue(MapValue(Value),"kind")=="boundary_pair");
@@ -130,7 +131,7 @@ public sealed partial class SolidWorksCapture
         for(short Direction=0;Direction<Directions.Length;Direction++) {
             for(short Curve=0;Curve<Directions[Direction].Length;Curve++)
                 Document.FeatureManager.SetNetBlendCurveData(Direction,Curve,(short)swTangencyType_e.swTangencyNone,0,1,true);
-            Document.FeatureManager.SetNetBlendDirectionData(Direction,0,0,false,false);
+            Document.FeatureManager.SetNetBlendDirectionData(Direction,NetBlendGlobalInfluence,0,false,false);
         }
     }
     bool BoundaryObjectMatches(IModelDoc2 Document,object Source,object Expected)
@@ -338,7 +339,7 @@ public sealed partial class SolidWorksCapture
     IFeature InsertSolidBoundary(IModelDoc2 Document,IFeature First,IFeature Second,bool Cut)
     {
         const int FirstMark=8193, SecondMark=16385;
-        const short GlobalInfluence=0, Direction1=0, Direction2=1;
+        const short Direction1=0, Direction2=1;
         const short NoTangency=(short)swTangencyType_e.swTangencyNone;
         const short ThinWallType=(short)swThinWallType_e.swThinWallOneDirection;
         const double TessellationFactor=1, InactiveLength=0;
@@ -347,7 +348,7 @@ public sealed partial class SolidWorksCapture
         string Call=ProgramCall("IFeatureManager.InsertNetBlend2",Cut?"cut; global influence":"base; global influence",
             Type,2,0,false,TessellationFactor,true,true,false,true,false,InactiveLength,InactiveLength,false,ThinWallType,false,false,InactiveLength,false,InactiveLength,ForceNonRational,false,
             First.Name,FirstMark,Second.Name,SecondMark,
-            new[]{Direction1,NoTangency,GlobalInfluence},new[]{Direction2,GlobalInfluence});
+            new[]{Direction1,NoTangency,NetBlendGlobalInfluence},new[]{Direction2,NetBlendGlobalInfluence});
         SelectNetBlendProfiles(Document,new[]{new[]{First,Second},new IFeature[0]},false);
         var ProfileIds=new[]{First.GetID(),Second.GetID()};
         var Feature=InsertBoundary(Document,Type,2,0,Call);
