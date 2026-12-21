@@ -25,17 +25,23 @@ def compare(doc, source, expected):
             raise ValueError("relationship identity differs from strict document")
         return row
 
-    def feature(identity, name, kind, bounds=None, *, record=None):
+    def feature(identity, name, kind, bounds=None, *, record=None, thin=None):
         step = bind(doc.feature_timeline, "feature", identity, name)
         spans = step.provenance.spans
-        span, = [s for s in spans if s.record_kind == "feature-record"]
+        if thin:
+            span, = spans
+            if (kind != "Extrusion" or span.record_kind != "typed-archive-object"
+                    or [span.offset, span.offset + span.length] != thin):
+                raise ValueError("thin extrusion object span differs")
+        else:
+            span, = [s for s in spans if s.record_kind == "feature-record"]
         if record and record != [span.offset, span.offset + span.length]:
             raise ValueError("terminal extrusion record differs from typed object")
         if any(s.stream != stream or not span.offset <= s.offset < s.offset + s.length <= span.offset + span.length
                for s in spans):
             raise ValueError("feature evidence outside strict span")
         if (step.suppressed or step.attributes.get("native_type") != kind
-                or span.record_kind != "feature-record" or span.stream != stream):
+                or span.stream != stream):
             raise ValueError("relationship owner differs from typed feature")
         if bounds:
             start, end = bounds
@@ -85,7 +91,8 @@ def compare(doc, source, expected):
         try:
             direct, expanded = origin_inputs(chain)
             steps = {chain[role]: feature(chain[role + "_id"], chain[role], kind,
-                                          record=chain.get(role + "_record"))
+                                          record=chain.get(role + "_record"),
+                                          thin=chain.get("thin_object") if role == "extrusion" else None)
                      for role, kind in (("origin", "Sketch"), ("plane", "Plane"),
                                         ("profile", "Sketch"), ("extrusion", "Extrusion"))}
             if "datum" in chain:

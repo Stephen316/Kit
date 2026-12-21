@@ -274,10 +274,18 @@ def archive_supports(archive, *, inventory=False, independent_origin=False):
         except (ImportError, ValueError, AttributeError, KeyError, TypeError) as exc:
             result["manager_hold"] = str(exc)[:240]
     for extrusion in roots:
-        if extrusion.ClassValue.NameValue != "moExtrusion_c":
+        kind = extrusion.ClassValue.NameValue
+        if kind != "moExtrusion_c" and not (kind == "moExtruThin_c" and stop is None):
             continue
         try:
+            if kind == "moExtruThin_c":
+                RequireNative(extrusion, kind)
+                RequireNative(extrusion.FieldsValue["f868"], "moThinSpec_c")
+                if bind(extrusion).class_name != kind:
+                    raise ValueError("thin extrusion class differs from the native record")
             chain = origin_chain(link, extrusion, planes, bind)
+            if kind == "moExtruThin_c":
+                chain["thin_object"] = [extrusion.StartOffset, extrusion.EndOffset]
             result.setdefault("origin_chains", []).append(chain)
         except (ValueError, KeyError, TypeError, IndexError, AttributeError) as exc:
             result.setdefault("origin_holds", []).append(dict(offset=extrusion.StartOffset, reason=str(exc)[:240]))

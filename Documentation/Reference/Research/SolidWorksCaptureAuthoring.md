@@ -286,6 +286,7 @@ Review [recovery evidence](../../Changes/Research/RecoveryEvidence.md) for [miss
 Use [parent contrasts](../../Changes/Research/ParentContrasts.md) to plan creation-order controls from exposed structural captures.
 Check the [curve source candidate](../../Changes/Research/CurveSource.md) separately from the remaining parent differences.
 Inspect [origin dependencies](../../Changes/Research/SketchOriginDependencies.md) separately from inherited extrusion parents.
+For [thin extrusions](../../Changes/Research/ThinOrigin.md), check the typed object extent and thin specification.
 For differing principal planes, inspect [the two datum frames](../../Changes/Research/DatumFrames.md).
 Check [deferred sketch supports](../../Changes/Research/OriginPrefix.md) before interpreting partial working-file evidence.
 Use the [inventory review](../../Changes/Research/ProjectionInventory.md) to separate empty manager records from unexplained graph differences.
