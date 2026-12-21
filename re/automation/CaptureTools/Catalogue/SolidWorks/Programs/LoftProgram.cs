@@ -985,12 +985,13 @@ public sealed partial class SolidWorksCapture
         catch(COMException) { return null; }
         catch(InvalidComObjectException) { return null; }
     }
-    bool NetBlendSelectionMatches(IModelDoc2 Document,ISelectionMgr Selection,int[] Marks,object[] Sources,Tuple<string,string,int>[] Specifications)
+    bool NetBlendSelectionMatches(IModelDoc2 Document,ISelectionMgr Selection,int[] Marks,int[] Types,object[] Sources,Tuple<string,string,int>[] Specifications,bool RequireMarks=true)
     {
         if(Selection.GetSelectedObjectCount2(-1)!=Marks.Length) return false;
         for(int Index=0;Index<Marks.Length;Index++) {
             int Slot=Index+1;
-            if(Selection.GetSelectedObjectMark(Slot)!=Marks[Index]) return false;
+            if(Selection.GetSelectedObjectType3(Slot,-1)!=Types[Index]
+                || (RequireMarks && Selection.GetSelectedObjectMark(Slot)!=Marks[Index])) return false;
             var Current=Selection.GetSelectedObject6(Slot,-1);
             if(Current!=null && Sources[Index]!=null && BoundaryObjectMatches(Document,Current,Sources[Index])) continue;
             var Specification=NetBlendSelectionSpecification(Selection,Slot);
@@ -1005,6 +1006,7 @@ public sealed partial class SolidWorksCapture
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         var Profiles=Directions.SelectMany(Items=>Items).ToArray();
         var Marks=Directions.SelectMany((Items,Direction)=>Items.Select((Profile,Curve)=>NetBlendMark(Direction,Curve,Surface))).ToArray();
+        int[] Types=null;
         object[] Sources=null;
         Tuple<string,string,int>[] Specifications=null;
         Action SelectProfiles=()=> {
@@ -1016,15 +1018,27 @@ public sealed partial class SolidWorksCapture
             }
             Check(Selection.GetSelectedObjectCount2(-1)==Marks.Length
                 && Enumerable.Range(0,Marks.Length).All(Index=>Selection.GetSelectedObjectMark(Index+1)==Marks[Index]),"Boundary direction selection differs");
+            Types=Enumerable.Range(1,Marks.Length).Select(Index=>Selection.GetSelectedObjectType3(Index,-1)).ToArray();
             Sources=Enumerable.Range(1,Marks.Length).Select(Index=>Selection.GetSelectedObject6(Index,-1)).ToArray();
             Specifications=Enumerable.Range(1,Marks.Length).Select(Index=>NetBlendSelectionSpecification(Selection,Index)).ToArray();
         };
         Action<string> EnsureProfiles=Context=> {
-            bool Matches=false;
-            try { Matches=NetBlendSelectionMatches(Document,Selection,Marks,Sources,Specifications); }
+            try {
+                if(NetBlendSelectionMatches(Document,Selection,Marks,Types,Sources,Specifications)) return;
+                if(NetBlendSelectionMatches(Document,Selection,Marks,Types,Sources,Specifications,RequireMarks:false)) {
+                    for(int Index=0;Index<Marks.Length;Index++) {
+                        int Slot=Index+1;
+                        if(Selection.GetSelectedObjectMark(Slot)==Marks[Index]) continue;
+                        if(!Selection.SetSelectedObjectMark(Slot,Marks[Index],(int)swSelectionMarkAction_e.swSelectionMarkSet)) break;
+                    }
+                    if(NetBlendSelectionMatches(Document,Selection,Marks,Types,Sources,Specifications)) {
+                        Attempts.Add(Context+": restored boundary profile marks in place");
+                        return;
+                    }
+                }
+            }
             catch(COMException Error) { Attempts.Add(Context+": cannot read boundary selection: "+Error.Message); }
             catch(InvalidComObjectException Error) { Attempts.Add(Context+": cannot read boundary selection: "+Error.Message); }
-            if(Matches) return;
             Attempts.Add(Context+": restoring marked boundary profiles after setup changed the selection");
             SelectProfiles();
         };
