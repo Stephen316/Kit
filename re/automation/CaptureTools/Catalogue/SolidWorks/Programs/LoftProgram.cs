@@ -365,7 +365,14 @@ public sealed partial class SolidWorksCapture
             Matches=Profiles.Select((Profile,Target)=>BoundaryGroupMatches(Document,Members,Profile,Sketches[Target])).ToArray();
             return Matches.Any(Value=>Value);
         });
-        return Read?Matches:new bool[Profiles.Length];
+        if(Read) return Matches;
+        if(Source is System.Array) {
+            var Group=Array(Source);
+            var Resolved=Group.Select(Member=>BoundarySelectedObject(Document,Member)).ToArray();
+            if(Resolved.Length>0 && Resolved.All(Member=>Member!=null))
+                return Profiles.Select((Profile,Target)=>BoundaryGroupMatches(Document,Resolved,Profile,Sketches[Target])).ToArray();
+        }
+        return new bool[Profiles.Length];
     }
     bool[] BoundarySelectionSpecification(ISelectionMgr Selection,int Slot,IFeature[] Profiles)
     {
@@ -509,8 +516,14 @@ public sealed partial class SolidWorksCapture
         for(int Curve=0;Curve<Count;Curve++) {
             var Selected=Groups[Curve].Select(Slot=>Selection.GetSelectedObject6(Slot,-1)).ToArray();
             var Actual=Members.Skip(Offset).Take(Selected.Length).ToArray();
-            Check(Selected.All(Item=>Actual.Count(Source=>BoundaryObjectMatches(Document,Source,Item))==1)
-                && Actual.All(Source=>Selected.Count(Item=>BoundaryObjectMatches(Document,Source,Item))==1),
+            var Equalities=Actual.Select(Source=>Selected.Select(Item=>BoundaryObjectMatches(Document,Source,Item)).ToArray()).ToArray();
+            for(int Index=0;Index<Actual.Length;Index++) {
+                if(Equalities[Index].Any(Value=>Value)) continue;
+                var Resolved=BoundarySelectedObject(Document,Actual[Index]);
+                Equalities[Index]=Selected.Select(Item=>BoundaryObjectMatches(Document,Resolved,Item)).ToArray();
+            }
+            Check(Equalities.All(Row=>Row.Count(Value=>Value)==1)
+                && Enumerable.Range(0,Selected.Length).All(Index=>Equalities.Count(Row=>Row[Index])==1),
                 "Boundary curve array members differ from native selection group: curve="+Curve+" "+Context);
             Result[Curve]=Actual.Length==1?Actual[0]:Actual;
             Offset+=Actual.Length;
@@ -552,9 +565,7 @@ public sealed partial class SolidWorksCapture
         for(int Index=0;Index<Sources.Length;Index++) {
             var Source=Sources[Index];
             var Matches=Profiles.Select((Profile,Target)=>BoundaryProfileMatches(Document,Source,Profile,Sketches[Target])).ToArray();
-            if(Source!=null && !Matches.Any(Value=>Value)
-                && !(Source is ISketchContour) && !(Source is ISketchRegion) && !(Source is ISketchSegment)
-                && !(Source is ISketchPath) && !(Source is IEdge))
+            if(Source!=null && !Matches.Any(Value=>Value))
                 Matches=BoundaryReselectedProfileMatches(Document,Source,Profiles,Sketches);
             Equalities.Add(Matches);
         }
