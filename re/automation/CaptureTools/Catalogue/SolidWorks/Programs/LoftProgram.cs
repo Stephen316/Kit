@@ -316,7 +316,9 @@ public sealed partial class SolidWorksCapture
         IFeature Returned;
         BoundaryFeatureObservation[] Added;
         try {
-            SelectNetBlendProfiles(Document,Directions,!Solid);
+            var SetupBoundaries=SelectNetBlendProfiles(Document,Directions,!Solid)
+                .Select(Feature=>ObserveBoundaryFeature(Document,Feature,InventoryAttempts,false))
+                .Where(Item=>Item!=null && IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
             var Arguments=new object[]{Type,PrimaryCount,SecondaryCount,false,1,Solid,Solid,FeatureScope,FeatureScope,false,
                 NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendInactiveThinType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,false};
             Context=ProgramCall(Solid?"IFeatureManager.InsertNetBlend2":"IFeatureManager.InsertNetBlend",Context,
@@ -353,6 +355,7 @@ public sealed partial class SolidWorksCapture
                 +"; selection_attempts="+Json.Serialize(SelectionAttempts)
                 +"; inventory_attempts="+Json.Serialize(InventoryAttempts)
                 +"; selected_ids="+Json.Serialize(SelectedIDs)
+                +"; setup_features="+Json.Serialize(BoundaryFeatureInventory(SetupBoundaries))
                 +"; added_features="+Json.Serialize(BoundaryFeatureInventory(Added));
             Check(AddedIDs.Length<=1 && Boundaries.All(Item=>Item.Type==ExpectedType),"Boundary insertion created unexpected boundaries: "+State);
             Check(!ReturnedID.HasValue || (ReturnObservation.Type==ExpectedType && !Before.Contains(ReturnedID.Value)
@@ -361,7 +364,8 @@ public sealed partial class SolidWorksCapture
             Check(SelectedIDs.Length<=1 && SelectedBoundaries.All(Item=>Item.Type==ExpectedType)
                 && (SelectedIDs.Length==0 || AddedIDs.All(AddedID=>AddedID==SelectedIDs[0])),
                 "Boundary insertion selected a different feature: "+State);
-            var Candidates=SelectedBoundaries.Concat(Boundaries).Concat(ReturnObservation==null?new BoundaryFeatureObservation[0]:new[]{ReturnObservation}).ToArray();
+            var Candidates=SelectedBoundaries.Concat(Boundaries)
+                .Concat(ReturnObservation==null?new BoundaryFeatureObservation[0]:new[]{ReturnObservation}).ToArray();
             var InsertionIDs=Candidates.Select(Item=>Item.ID).Distinct().ToArray();
             Check(InsertionIDs.Length<=1,"Boundary insertion reported conflicting new feature identities: "+State);
             var Observed=Candidates.Select(Item=>new { Item.ID, Item.Name, Reference=Item.Reference??BoundaryPersistentReference(Document,Item.Handle) }).ToArray();
@@ -374,8 +378,7 @@ public sealed partial class SolidWorksCapture
             var RebuiltIDs=Rebuilt.Select(Item=>Item.ID).Distinct().ToArray();
             State+="; rebuilt_added_features="+Json.Serialize(BoundaryFeatureInventory(RebuiltAdded));
             State+="; rebuilt_inventory_attempts="+Json.Serialize(InventoryAttempts);
-            var ObservedIDs=AddedIDs.Concat(RebuiltIDs).Concat(SelectedIDs).Concat(new[]{ReturnedID}
-                .Where(Value=>Value.HasValue).Select(Value=>Value.Value)).Distinct().ToArray();
+            var ObservedIDs=InsertionIDs.Concat(RebuiltIDs).Distinct().ToArray();
             Check(ObservedIDs.Length==1 && Rebuilt.All(Item=>Item.Type==ExpectedType),
                 "Boundary insertion and rebuild require exactly one new boundary identity of the requested type: "+State);
             int ID=ObservedIDs[0];
@@ -398,6 +401,10 @@ public sealed partial class SolidWorksCapture
                         return null;
                     } finally { Document.ClearSelection2(true); }
                 }));
+            }
+            if(RebuiltIDs.Contains(ID)) {
+                foreach(var Candidate in Candidates.Concat(SetupBoundaries).Where(Item=>Item.ID==ID && Item.Type==ExpectedType))
+                    Lookups.Add(new KeyValuePair<string,Func<object>>("Insertion-time boundary handle",()=>Candidate.Handle));
             }
             foreach(var Lookup in Lookups) {
                 try {
@@ -485,7 +492,7 @@ public sealed partial class SolidWorksCapture
         if(Curve is ISketchContour) Selection.EnableContourSelection=true;
         return Selection.AddSelectionListObject(Curve,Data);
     }
-    void SelectNetBlendProfiles(IModelDoc2 Document,IFeature[][] Directions,bool Surface)
+    IFeature[] SelectNetBlendProfiles(IModelDoc2 Document,IFeature[][] Directions,bool Surface)
     {
         Check(Directions.Length==2,"Boundary requires two direction sets");
         Document.ClearSelection2(true);
@@ -501,11 +508,13 @@ public sealed partial class SolidWorksCapture
         }
         Check(Selection.GetSelectedObjectCount2(-1)==Marks.Count
             && Enumerable.Range(0,Marks.Count).All(Index=>Selection.GetSelectedObjectMark(Index+1)==Marks[Index]),"Boundary direction selection differs");
+        var SetupFeatures=new List<IFeature>();
         for(short Direction=0;Direction<Directions.Length;Direction++) {
             for(short Curve=0;Curve<Directions[Direction].Length;Curve++)
-                Document.FeatureManager.SetNetBlendCurveData(Direction,Curve,(short)swTangencyType_e.swTangencyNone,0,1,true);
-            Document.FeatureManager.SetNetBlendDirectionData(Direction,NetBlendGlobalInfluence,0,false,false);
+                SetupFeatures.Add(Document.FeatureManager.SetNetBlendCurveData(Direction,Curve,(short)swTangencyType_e.swTangencyNone,0,1,true));
+            SetupFeatures.Add(Document.FeatureManager.SetNetBlendDirectionData(Direction,NetBlendGlobalInfluence,0,false,false));
         }
+        return SetupFeatures.Where(Feature=>Feature!=null).ToArray();
     }
     bool BoundaryObjectMatches(IModelDoc2 Document,object Source,object Expected)
     {
