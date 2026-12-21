@@ -98,6 +98,75 @@ def batch_cases(controller, directory, samples, records, artifacts):
     return items
 
 
+def interrupted(controller, completion, plan, store, identities):
+    job = plan["job"]
+    receipt = json.loads(Object(controller, completion["receipt"]))
+    path = controller / "ledger.sqlite3"
+    Require(path.resolve(strict=True) == path, "redirected controller")
+    with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=1)) as db:
+        db.row_factory = sqlite3.Row
+        row, = db.execute("SELECT * FROM jobs")
+        attempt, = db.execute("SELECT * FROM attempts")
+    Require(row["state"] in ("failed", "rejected") and row["active_attempt"] is None
+            and all(row[k] == completion[k] for k in ("id", "state", "attempts", "receipt", "result", "fingerprint", "generation"))
+            and receipt["receipt_version"] == 1 and receipt["snapshot"]["definition_hash"] == digest(job)
+            and row["id"] == job["id"] == receipt["job_id"] == attempt["job_id"]
+            and row["generation"] == receipt["generation"] == attempt["generation"]
+            and row["attempts"] == receipt["attempt"] == attempt["number"] == 1
+            and row["receipt"] == attempt["receipt"] and receipt["execution_id"] == attempt["id"]
+            and attempt["ended"] is not None and receipt["outcome"] == attempt["outcome"]
+            and receipt["outcome"] in ("expired", "retry", "rejected") and receipt["result_sha256"] == row["result"]
+            and digest(json.loads(row["definition"])) == row["definition_hash"] == digest(job)
+            and digest(json.loads(row["snapshot"])) == digest(receipt["snapshot"]) == row["fingerprint"]
+            == attempt["fingerprint"] == receipt["fingerprint"], "unverified terminal projection attempt")
+    attempts = controller.parent / "NativeAttempts"
+    Require(attempts.resolve(strict=True) == attempts, "redirected attempt archive")
+    folder, = attempts.iterdir()
+    binding = folder / "Attempt.json"
+    expected = dict(session=folder.name, fingerprint=row["fingerprint"], generation=row["generation"],
+                    attempt=1, job_sha256=digest(job), cases_sha256=digest(plan["payload"]))
+    Require(binding.resolve(strict=True) == binding and digest(Load(binding)) == digest(expected),
+            "interrupted projection session differs")
+    directory = folder / "Capture"
+    paths, saves = [], []
+    for sample in plan["payload"]["samples"]:
+        case = sample["case"]
+        pin = sha256((json.dumps(case, sort_keys=True, allow_nan=False) + "\n").encode()).hexdigest()
+        root = directory / ("Case" + pin[:16])
+        config = root / "ConfiguredCase.json"
+        Require(config.resolve(strict=True) == config and Load(config, pin) == case, "interrupted case differs")
+        paths.append(dict(configuration=str(config), output=str(root)))
+        name = case["recipe"]
+        saves.extend(root / name / f"{name}-solidworks-baseline-{suffix}.SLDPRT" for suffix in ("a", "b"))
+    manifest = directory / "BatchManifest.json"
+    pin = sha256((json.dumps(dict(schema=1, cases=paths), sort_keys=True) + "\n").encode()).hexdigest()
+    Require(manifest.resolve(strict=True) == manifest, "redirected interrupted manifest")
+    Load(manifest, pin)
+    from NativeAcceptance.Records import ReadBytes
+    tokens, issues = set(), []
+    for file in saves:
+        try:
+            if not file.exists() and not file.is_symlink():
+                continue
+            Require(file.resolve(strict=True) == file, "redirected interrupted save")
+            exclude_save(ReadBytes(file, 64 * 1024 * 1024), tokens, identities)
+        except Exception as error:
+            issues.append(file.name + ": " + str(error))
+    retire(store, tokens, issues, "interrupted projection, unverified saves only")
+
+
+def exclude_save(data, tokens, identities):
+    tokens.add("archive:" + sha256(data).hexdigest())
+    tokens.update(identities([data], set()))
+
+
+def retire(store, tokens, issues, reason):
+    Require(not store.Reserve("projection-retired", sorted(tokens), "training", all_or_none=True),
+            "private exclusion owner differs")
+    detail = " | ".join(issues) if issues else f"{len(tokens)} exclusion identities retained"
+    raise ValueError(reason + ": " + detail)
+
+
 def retire_rejected(controller, samples, records, artifacts, store, identities):
     tokens, issues = set(), []
     for i, sample in enumerate(samples):
@@ -115,15 +184,11 @@ def retire_rejected(controller, samples, records, artifacts, store, identities):
             issues.append(role + ": " + str(error))
             continue
         for data in saves.values():
-            tokens.add("archive:" + sha256(data).hexdigest())
             try:
-                tokens.update(identities([data], set()))
+                exclude_save(data, tokens, identities)
             except Exception as error:
                 issues.append(role + ": " + str(error))
-    Require(not store.Reserve("projection-retired", sorted(tokens), "training", all_or_none=True),
-            "private exclusion owner differs")
-    detail = " | ".join(issues) if issues else "available bundles excluded"
-    raise ValueError("rejected private capture, retain original evidence: " + detail)
+    retire(store, tokens, issues, "rejected private capture, retain original evidence")
 
 
 def read_cohort(owner, capture, record, recipes, store, verify, identities):
@@ -136,6 +201,9 @@ def read_cohort(owner, capture, record, recipes, store, verify, identities):
     payload = json.loads(Object(controller, snapshot["inputs"]["cases"]["sha256"]))
     plan = schedule(admission, record, recipes, [s["case"] for s in payload["samples"]], Load(run / "SolidWorksHost.json"))
     store.CheckOwner("projection-job", [admission["baseline"]], digest(plan["job"]))
+    if completion.get("state") in ("failed", "rejected"):
+        projection_sources(capture, admission["capture_revision"], record)
+        interrupted(controller, completion, plan, store, identities)
     session, records, artifacts = transport(controller, completion, plan)
     if any("native_rejection" in proof for proof in records["cases"].values()):
         Require(records["source_pins"] == projection_sources(capture, admission["capture_revision"], record),

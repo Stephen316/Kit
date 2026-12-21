@@ -74,6 +74,12 @@ def RunBatchJob(SessionPath, HostPath):
         raise ValueError("document capture requires a host pin")
     Sources = RestoreParents(SessionPath, PacketValue, Samples, SourcePins)
     OutputPath = MakeNativePath(SessionPath, HostPath)
+    if CaseRecord["schema_version"] == 2 and JobValue["max_attempts"] == 1:
+        write_private(OutputPath.parent / "Attempt.json", {
+            "session": SessionPath.name, "fingerprint": Execution["fingerprint"],
+            "generation": PacketValue.get("generation"), "attempt": PacketValue.get("attempt"),
+            "job_sha256": Execution["definition_sha256"], "cases_sha256": digest(CaseRecord),
+        })
     Checkpoints = (
         CatalogueCheckpoints(HostPath.parent, Execution, HostValue, SourcePins)
         if "desktop_workers" in HostValue
