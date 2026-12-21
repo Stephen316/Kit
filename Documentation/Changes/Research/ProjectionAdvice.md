@@ -17,6 +17,8 @@ approved_at. Pass the operator-approved SHA-256 of the raw configuration.
 Preserve the same ledger and inputs on restart. Never create a fresh ledger
 to evade a prior charge.
 
+For multiple eligible pairs also supply a [pinned provider](SupervisedProjectionAdvice.md).
+Without a provider, zero or one eligible pair still takes the deterministic path.
 Optionally supply [prior_reports](ProjectionAdviceReuse.md) to exclude
 previous measurements. Only two to sixteen eligible pairs can trigger
 a model request. The runner rebuilds
