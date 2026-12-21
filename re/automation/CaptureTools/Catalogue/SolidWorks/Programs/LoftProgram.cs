@@ -1770,7 +1770,7 @@ public sealed partial class SolidWorksCapture
         for(int Length=1;Length<=Members.Length-Offset-Remaining+1 && Results.Count<2;Length++) {
             if(Remaining==1 && Offset+Length!=Members.Length) continue;
             var Group=Members.Skip(Offset).Take(Length).ToArray();
-            if(!BoundarySelectionGroupMatches(Document,Group,SelectionGroup)) continue;
+            if(!BoundaryReadbackGroupMatches(Document,Group,SelectionGroup)) continue;
             Current.Add(Length==1?Group[0]:Group);
             BoundarySelectedSourcePartitions(Document,Members,Selected,Offset+Length,Current,Results);
             Current.RemoveAt(Current.Count-1);
@@ -1816,18 +1816,7 @@ public sealed partial class SolidWorksCapture
         for(int Curve=0;Curve<Count;Curve++) {
             var Selected=SelectedGroups[Curve];
             var Actual=Members.Skip(Offset).Take(Selected.Length).ToArray();
-            var Equalities=Actual.Select(Source=>Selected.Select(Item=>BoundaryCurveMemberMatches(Document,Source,Item)).ToArray()).ToArray();
-            for(int Index=0;Index<Actual.Length;Index++) {
-                if(Equalities[Index].Any(Value=>Value)) continue;
-                var Reselected=BoundarySelectedObject(Document,Actual[Index]);
-                Equalities[Index]=Selected.Select(Item=>BoundaryCurveMemberMatches(Document,Reselected,Item)).ToArray();
-                if(Equalities[Index].Any(Value=>Value)) continue;
-                var Resolved=BoundaryPersistentSource(Document,Actual[Index]);
-                Equalities[Index]=Selected.Select(Item=>BoundaryCurveMemberMatches(Document,Resolved,BoundaryPersistentSource(Document,Item))).ToArray();
-            }
-            if((!Equalities.All(Row=>Row.Count(Value=>Value)==1)
-                || !Enumerable.Range(0,Selected.Length).All(Index=>Equalities.Count(Row=>Row[Index])==1))
-                && !BoundarySelectionGroupMatches(Document,Actual,Selected))
+            if(!BoundaryReadbackGroupMatches(Document,Actual,Selected))
                 return BoundarySelectedSourcePartition(Document,Members,SelectedGroups)
                     ??BoundaryPartitionSources(Document,Members,Count,ProfileIds,Direction,
                     "selection member identity unresolved at curve="+Curve+" "+Context);
@@ -1990,6 +1979,37 @@ public sealed partial class SolidWorksCapture
             if(ActualSets.Any(ActualSet=>MemberSets.Any(MemberSet=>BoundaryMemberSetsMatch(Document,ActualSet,MemberSet)))) return true;
         }
         return false;
+    }
+    bool BoundaryReadbackGroupMatches(IModelDoc2 Document,object Source,object Selected)
+    {
+        var Actual=BoundarySourceMembers(Source);
+        var Expected=BoundarySourceMembers(Selected);
+        if(Actual.Any(Member=>Member==null) || Expected.Any(Member=>Member==null)) return false;
+        if(BoundarySelectionGroupMatches(Document,Source,Selected)) return true;
+        var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
+        var ResolvedSelection=Expected
+            .Select(Member=>BoundarySelectedObject(Document,Member,AllowGroup:true)??Member).ToArray();
+        if(BoundarySelectionGroupMatches(Document,Source,ResolvedSelection)) return true;
+        if(BoundaryReadSourceSelection(Document,Selection,Source,Current=> {
+            var Members=Enumerable.Range(1,Current.GetSelectedObjectCount2(-1))
+                .Select(Index=>Current.GetSelectedObject6(Index,-1)).ToArray();
+            return BoundarySelectionGroupMatches(Document,Members,Selected)
+                || BoundarySelectionGroupMatches(Document,Members,ResolvedSelection);
+        })) return true;
+        var ResolvedSource=Actual
+            .Select(Member=>BoundarySelectedObject(Document,Member,AllowGroup:true)??Member).ToArray();
+        if(BoundarySelectionGroupMatches(Document,ResolvedSource,ResolvedSelection)
+            || BoundarySelectionGroupMatches(Document,ResolvedSource,Selected)) return true;
+        var PersistentSource=Actual.Select(Member=>BoundaryPersistentSource(Document,Member)).ToArray();
+        var PersistentSelection=Expected.Select(Member=>BoundaryPersistentSource(Document,Member)).ToArray();
+        if(BoundarySelectionGroupMatches(Document,PersistentSource,PersistentSelection)) return true;
+        if(Actual.Length!=Expected.Length) return false;
+        var Equalities=Actual.Select((Member,Index)=>Expected.Select((Item,Target)=>
+            BoundaryCurveMemberMatches(Document,Member,Item)
+            || BoundarySelectionGroupMatches(Document,ResolvedSource[Index],Item)
+            || BoundarySelectionGroupMatches(Document,ResolvedSource[Index],ResolvedSelection[Target])
+            || BoundaryCurveMemberMatches(Document,PersistentSource[Index],PersistentSelection[Target])).ToArray()).ToArray();
+        return UniqueBoundaryAssignment(Equalities)!=null;
     }
     bool BoundarySelectionRepresentativeMatches(IModelDoc2 Document,object Source,object Selected)
     {
@@ -2196,7 +2216,7 @@ public sealed partial class SolidWorksCapture
     {
         var Selected=Index<Selections.Length?Selections[Index]:null;
         if(Matches.Count(Value=>Value)>1 && Selected!=null && Selected.Item2.Count(Value=>Value)==1) {
-            var Groups=Selections.Select(Item=>BoundarySelectionGroupMatches(Document,Source,Item.Item1)
+            var Groups=Selections.Select(Item=>BoundaryReadbackGroupMatches(Document,Source,Item.Item1)
                 || BoundarySelectionRepresentativeMatches(Document,Source,Item.Item1)).ToArray();
             if(Groups[Index] && Groups.Count(Value=>Value)==1)
                 return Matches.Select((Value,Target)=>Value && Selected.Item2[Target]).ToArray();
@@ -2204,7 +2224,7 @@ public sealed partial class SolidWorksCapture
         if(!Matches.Any(Value=>Value)) {
             var Representative=BoundaryRepresentativeSource(Document,Source);
             if(Selected!=null) {
-                var Groups=Selections.Select(Item=>BoundarySelectionGroupMatches(Document,Representative,Item.Item1)
+                var Groups=Selections.Select(Item=>BoundaryReadbackGroupMatches(Document,Representative,Item.Item1)
                     || BoundarySelectionRepresentativeMatches(Document,Representative,Item.Item1)).ToArray();
                 if(Groups.Any(Value=>Value)) {
                     if(!Groups[Index] || Groups.Count(Value=>Value)!=1)
