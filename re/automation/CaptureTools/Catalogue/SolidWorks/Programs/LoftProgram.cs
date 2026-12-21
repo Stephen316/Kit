@@ -246,6 +246,7 @@ public sealed partial class SolidWorksCapture
         short PrimaryCount=checked((short)Directions[0].Length), SecondaryCount=checked((short)Directions[1].Length);
         string ExpectedType=Type==3?"NetBlendCut":"NetBlend";
         bool Solid=Type!=2;
+        bool FeatureScope=Type==1 || Type==3;
         var Manager=Document.FeatureManager;
         var RequestedIDs=Directions.SelectMany(Profiles=>Profiles).Select(Profile=>Profile.GetID()).ToArray();
         var Before=new HashSet<int>(BoundaryFeatureSnapshot(Document).Select(Item=>Item.GetID()));
@@ -257,10 +258,14 @@ public sealed partial class SolidWorksCapture
         IFeature[] Added;
         try {
             SelectNetBlendProfiles(Document,Directions,!Solid);
+            var Arguments=new object[]{Type,PrimaryCount,SecondaryCount,false,1,Solid,Solid,FeatureScope,FeatureScope,false,
+                NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendInactiveThinType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,false};
+            Context=ProgramCall(Solid?"IFeatureManager.InsertNetBlend2":"IFeatureManager.InsertNetBlend",Context,
+                Solid?Arguments.Concat(new object[]{false}).ToArray():Arguments);
             Returned=Solid
-                ?Manager.InsertNetBlend2(Type,PrimaryCount,SecondaryCount,false,1,true,true,false,true,false,
+                ?Manager.InsertNetBlend2(Type,PrimaryCount,SecondaryCount,false,1,true,true,FeatureScope,FeatureScope,false,
                     NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendInactiveThinType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,false,false)
-                :Manager.InsertNetBlend(Type,PrimaryCount,SecondaryCount,false,1,false,false,false,true,false,
+                :Manager.InsertNetBlend(Type,PrimaryCount,SecondaryCount,false,1,false,false,FeatureScope,FeatureScope,false,
                     NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendInactiveThinType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,false);
             var SelectionIndices=Enumerable.Range(1,Selection.GetSelectedObjectCount2(-1)).ToArray();
             SelectionState=SelectionIndices.Select(Index=>Row("mark",Selection.GetSelectedObjectMark(Index),
@@ -991,16 +996,9 @@ public sealed partial class SolidWorksCapture
     }
     IFeature InsertSolidBoundary(IModelDoc2 Document,IFeature First,IFeature Second,bool Cut)
     {
-        const int FirstMark=8193, SecondMark=16385;
-        const short Direction1=0, Direction2=1;
-        const short NoTangency=(short)swTangencyType_e.swTangencyNone;
-        const double TessellationFactor=1;
-        const bool ForceNonRational=false;
+        const short Direction1=0;
         short Type=(short)(Cut?3:0);
-        string Call=ProgramCall("IFeatureManager.InsertNetBlend2",Cut?"cut; global influence":"base; global influence",
-            Type,2,0,false,TessellationFactor,true,true,false,true,false,NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendInactiveThinType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,ForceNonRational,false,
-            First.Name,FirstMark,Second.Name,SecondMark,
-            new[]{Direction1,NoTangency,NetBlendGlobalInfluence},new[]{Direction2,NetBlendGlobalInfluence});
+        string Call=(Cut?"cut; global influence":"base; global influence")+"; profiles="+First.Name+", "+Second.Name;
         var ProfileIds=new[]{First.GetID(),Second.GetID()};
         IBoundaryBossFeatureData Data;
         var Feature=InsertBoundary(Document,Type,new[]{new[]{First,Second},new IFeature[0]},Call,out Data);
