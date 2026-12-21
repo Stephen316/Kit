@@ -300,6 +300,7 @@ Inspect [reader candidates and version scope](../../Changes/Research/ProjectionR
 Check [unresolved curve operations and face contrasts](../../Changes/Research/CurveGapDiscovery.md) even when document copies validate.
 Require [sketch and target face measurements](../../Changes/Research/ProjectionOperands.md) when scoring reserved projections.
 Compare [curve face array candidates](../../Changes/Research/CurveFaceProbe.md) separately from the provisional source-sketch prefix.
+Examine [curve wire identity](../../Changes/Research/CurveWireProbe.md) before attributing additional dependencies.
 Inspect [document replay](../../Changes/Research/ProjectionDocumentReplay.md) for each save before attributing a recovered link.
 Compare the [working curve replay](../../Changes/Research/WorkingCurveReplay.md) separately from the original strict document.
 [Freeze the projection training history](../../Changes/Research/ProjectionHistory.md) before reserving independent designs. Keep the [training checkpoint](../../Changes/Research/ProjectionCheckpoint.md) unchanged through scoring.
