@@ -126,11 +126,18 @@ def compare_graph(doc, archive, trace):
                                           thin=chain.get("thin_object") if role == "extrusion" else None)
                      for role, kind in (("origin", "Sketch"), ("plane", "Plane"),
                                         ("profile", "Sketch"), ("extrusion", "Extrusion"))}
+            support = bind(doc.support_planes, "plane", chain["plane_id"], chain["plane"])
+            datum = support
             if "datum" in chain:
                 steps[chain["datum"]] = feature(chain["datum_id"], chain["datum"], "Plane")
-                bind(doc.support_planes, "plane", chain["datum_id"], chain["datum"])
+                datum = bind(doc.support_planes, "plane", chain["datum_id"], chain["datum"])
+            origin = steps[chain["origin"]]
+            if origin.sketch_id is not None or any(
+                    s.attributes.get("native_object_id") == chain["origin_id"] for s in doc.sketches):
+                sketch = bind(doc.sketches, "sketch", chain["origin_id"], chain["origin"])
+                if origin.sketch_id != sketch.id or sketch.suppressed or sketch.support_plane_id != datum.id:
+                    raise ValueError("origin sketch or datum binding differs")
             profile = bind(doc.sketches, "sketch", chain["profile_id"], chain["profile"])
-            support = bind(doc.support_planes, "plane", chain["plane_id"], chain["plane"])
             if (profile.suppressed or profile.support_plane_id != support.id
                     or steps[chain["profile"]].sketch_id != profile.id
                     or steps[chain["extrusion"]].sketch_id != profile.id):
