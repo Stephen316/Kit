@@ -3,6 +3,8 @@ import argparse
 from contextlib import closing
 from hashlib import sha256
 import json
+import os
+from tempfile import TemporaryDirectory
 from pathlib import Path
 import sqlite3
 import subprocess
@@ -85,6 +87,37 @@ def identities(sources, seen):
     return sorted(tokens)
 
 
+def check_conflicts(store, tokens, baseline):
+    for token in tokens:
+        Require(not store.db.execute("SELECT 1 FROM exposure WHERE token=? AND owner<>?",
+                                     (token, baseline)).fetchone(), "archive or resolved stream already used")
+
+
+def claim_cohort(store, baseline, owner, tokens):
+    with store.db:
+        store.db.execute("BEGIN IMMEDIATE")
+        check_conflicts(store, tokens, baseline)
+        store.db.execute("INSERT OR IGNORE INTO exposure VALUES ('projection-cohort', ?, ?)", (baseline, owner))
+        Require(store.db.execute("SELECT owner FROM exposure WHERE worker='projection-cohort' AND token=?",
+                                 (baseline,)).fetchone() == (owner,),
+                "different owner evidence already bound to this reservation")
+        store.db.executemany("INSERT OR IGNORE INTO exposure VALUES ('projection', ?, ?)",
+                             [(token, baseline) for token in tokens])
+        store.CheckOwner("projection", tokens, baseline)
+
+
+def publish_score(path, report, store, tokens, verify):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=path.parent, prefix=".projection-") as folder:
+        staged = Path(folder) / "score.json"
+        WriteNew(staged, report)
+        with store.db:
+            store.db.execute("BEGIN IMMEDIATE")
+            check_conflicts(store, tokens, report["baseline"])
+            verify()
+            os.link(staged, path)
+
+
 def score(args, store):
     owner = Load(args.owner, args.owner_sha256)
     Require(set(owner) == {"admission", "completion"}, "expected the pinned admission and controller completion")
@@ -114,15 +147,7 @@ def score(args, store):
     Require(all(report["measurements"]["written_recipe_sha256"] == recipe_pins[name]
                 for name, (report, _) in cohort.items()), "written recipe differs from reserved design")
     tokens = identities((raw for _, saves in cohort.values() for raw in saves.values()), seen)
-    def check_conflicts():
-        for token in tokens:
-            Require(not store.db.execute("SELECT 1 FROM exposure WHERE token=? AND owner<>?", (token, baseline)).fetchone(),
-                    "archive or resolved stream already used")
-
-    check_conflicts()
-    Require(not store.Reserve("projection-cohort", [baseline], args.owner_sha256),
-            "different owner evidence already bound to this reservation")
-    Require(not store.Reserve("projection", tokens, baseline, all_or_none=True), "archive conflict")
+    claim_cohort(store, baseline, args.owner_sha256, tokens)
     cases = {}
     for name, (report, saves) in cohort.items():
         cases[name] = dict(inputs=report["case"], archives={k: sha256(v).hexdigest() for k, v in saves.items()},
@@ -130,18 +155,22 @@ def score(args, store):
     results = score_pairs(cases, record["pairs"])
     Clean(reader, record["reader_revision"])
     Clean(capture, admission["capture_revision"])
-    Require(all(record[k] == v for k, v in rule_pins().items()) and exclusions(args.catalogue, args.catalogue_sha256, record["training"]) == seen,
-            "support rule or training history changed")
-    check_conflicts()
-    check_training(store, record)
-    store.CheckOwner("projection-cohort", [baseline], args.owner_sha256)
-    store.CheckOwner("projection", designs + tokens, baseline)
-    completed(Path(admission["run"]) / "Store", owner["completion"], job)
-    store.CheckOwner("projection-job", [baseline], digest(job))
-    WriteNew(args.output, dict(completion=owner["completion"], scope="reserved_comparison", publication=False, native_acceptance="not_established",
-                               owner_sha256=args.owner_sha256, catalogue_sha256=args.catalogue_sha256,
-                               baseline=baseline, frozen=frozen, cases=cases, pair_scores=results,
-                               projection_review=projection_review(cases, results)))
+    Require(exclusions(args.catalogue, args.catalogue_sha256, record["training"]) == seen,
+            "training history changed")
+
+    def verify_publication():
+        Require(all(record[k] == v for k, v in rule_pins().items()), "scoring sources changed")
+        check_training(store, record)
+        store.CheckOwner("projection-cohort", [baseline], args.owner_sha256)
+        store.CheckOwner("projection", designs + tokens, baseline)
+        completed(Path(admission["run"]) / "Store", owner["completion"], job)
+        store.CheckOwner("projection-job", [baseline], digest(job))
+
+    report = dict(completion=owner["completion"], scope="reserved_comparison", publication=False,
+                  native_acceptance="not_established", owner_sha256=args.owner_sha256,
+                  catalogue_sha256=args.catalogue_sha256, baseline=baseline, frozen=frozen,
+                  cases=cases, pair_scores=results, projection_review=projection_review(cases, results))
+    publish_score(args.output, report, store, tokens, verify_publication)
 
 
 def main():

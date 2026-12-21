@@ -13,6 +13,16 @@ def rule_pins():
                               ("overlay_sha256", "WorkingRelationships.py"),
                               ("registry_sha256", "RegistryQualification.py"),
                               ("parent_check_sha256", "../../../CaptureTools/Catalogue/SolidWorks/CheckFeatureInsert.py"),
+                              ("custody_sha256", "ProjectionCustody.py"),
+                              ("stage_sha256", "StageProjection.py"),
+                              ("exposure_store_sha256", "ExposureStore.py"),
+                              ("scalar_exposure_sha256", "ScalarExposure.py"),
+                              ("transport_sha256", "../ReplayRetained.py"),
+                              ("bundle_sha256", "../ReadNative.py"),
+                              ("batch_job_sha256", "../SubmitSolidBatch.py"),
+                              ("sources_sha256", "../SolidSources.py"),
+                              ("session_sha256", "../../../InferenceSession.py"),
+                              ("records_sha256", "../../../Records.py"),
                               ("scoring_sha256", "ScoreProjection.py"))}
 
 
