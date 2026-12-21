@@ -502,9 +502,19 @@ def ComponentCheck(settings, workers, output):
                 summary=f"{matched}/{total} component links match {len(seen)} standalone parts")
 
 
+def DrainAdvice(children):
+    child = children.get("projection_advice")
+    if child is not None and child.poll() is None:
+        child.advice_stop.touch(exist_ok=True)
+        child.wait()
+
+
 def ProjectionAdvice(config, settings, approved, output, children, attempts):
     name = "projection_advice"
     child = children.get(name)
+    if (config.parent / "Pause.json").exists():
+        DrainAdvice(children)
+        raise ValueError("projection advice paused")
     if child is not None and child.poll() is None:
         return dict(state="running", pid=child.pid, summary="checking training experiments")
     Require(approved and sha256(ReadBytes(config)).hexdigest() == approved and Load(config) == settings,
@@ -512,13 +522,16 @@ def ProjectionAdvice(config, settings, approved, output, children, attempts):
     source = config.parent / "ProjectionAdvice.json"
     pin = settings["projection_advice_sha256"]
     Require(sha256(ReadBytes(source)).hexdigest() == pin, "projection advice configuration changed")
-    Require(not (config.parent / "Pause.json").exists(), "projection advice paused")
     path = output / f"ProjectionAdvice-{pin}.json"
     key = name + "-" + pin
-    if child is None and key not in attempts:
+    if key not in attempts:
         Require(not path.exists() and not path.is_symlink(), "unowned advice output")
         attempts[key] = dict(settings=approved)
         Publish(output / "Attempts.json", attempts)
+    attempt = attempts[key]
+    Require(attempt["settings"] == approved and "failure" not in attempt
+            and not path.with_suffix(".stop").exists(), "inspect projection advice attempt")
+    if child is None and "result" not in attempt:
         script = ROOT / "re/automation/Investigator/ProjectionAdvice.py"
         with (output / "ProjectionAdvice.log").open("ab") as log:
             children[name] = subprocess.Popen(
@@ -526,10 +539,12 @@ def ProjectionAdvice(config, settings, approved, output, children, attempts):
                  "--supervisor", config, "--supervisor-sha256", approved],
                 cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        children[name].advice_stop = path.with_suffix(".stop")
         return dict(state="starting", summary="checking registered projection pairs")
-    attempt = attempts[key]
-    Require(attempt["settings"] == approved and (child is None or child.returncode == 0),
-            "inspect projection advice attempt")
+    if child is not None and child.returncode != 0:
+        attempt["failure"] = child.returncode
+        Publish(output / "Attempts.json", attempts)
+        raise ValueError("inspect projection advice attempt")
     raw = ReadBytes(path)
     report = json.loads(raw)
     Require(report["config_sha256"] == pin and report["controller_revision"] == settings["revision"]
@@ -556,15 +571,18 @@ def Supervise(config, approved=None):
     if (prior.get("status") not in ("settled","failed") or prior.get("pending_capture_batches") != 0
             or prior.get("reason") != "no eligible progress-qualified successor cohort"):
         return
+    Require("projection_advice" not in settings["workers"], "reserved projection advice worker name")
     if Busy(output/"Supervisor.sqlite3"):
         live=Load(output/"Supervisor.json")
         Require(live["config"]==digest(settings) and live["snapshot"]==snapshot, "different active supervisor")
         return
-    with closing(sqlite3.connect(output / "Supervisor.sqlite3", timeout=0)) as owner:
+    from contextlib import ExitStack
+    with closing(sqlite3.connect(output / "Supervisor.sqlite3", timeout=0)) as owner, ExitStack() as cleanup:
         owner.execute("BEGIN EXCLUSIVE")
         saved = output / "Attempts.json"
         attempts = Load(saved) if saved.exists() else {}
         children = {}
+        cleanup.callback(DrainAdvice, children)
         finished = {}
         observed = set()
         prior_run = output / "Supervisor.json"
@@ -580,6 +598,7 @@ def Supervise(config, approved=None):
         while True:
             if ((guard / "Stop.json").exists() or ReadBytes(guard / "Status.json") != raw
                     or Load(config) != settings):
+                DrainAdvice(children)
                 state["status"] = "stopped"
                 Publish(prior_run, state)
                 return

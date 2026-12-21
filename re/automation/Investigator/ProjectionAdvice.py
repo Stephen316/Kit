@@ -78,12 +78,20 @@ def run(args):
     shared = Path(config["shared_ledger"])
     Require(shared.is_absolute() and Path(config["report"]).is_absolute(), "absolute evidence paths required")
     shared = shared.resolve()
-    Require(not args.output.resolve().is_relative_to(shared) and not args.output.exists()
+    Require(not args.output.resolve().is_relative_to(shared) and (args.supervisor or not args.output.exists())
             and not args.output.is_symlink(), "use an unused output outside the ledger")
+
+    def publish(value):
+        if args.supervisor and args.output.exists():
+            Require(read(args.output) == value, "recovered recommendation differs")
+        else:
+            WriteNew(args.output, value)
 
     def stopped():
         roots = [shared]
         if args.supervisor:
+            if args.output.with_suffix(".stop").exists():
+                return True
             guard = args.supervisor.parent
             settings = pinned(args.supervisor, args.supervisor_sha256)
             Require(settings["projection_advice_sha256"] == args.config_sha256
@@ -104,7 +112,7 @@ def run(args):
     context, plans = check()
     if len(plans) < 2:
         Require(check() == (context, plans), "advice context changed")
-        WriteNew(args.output, dict(status="recommended" if plans else "held", dispatch=False,
+        publish(dict(status="recommended" if plans else "held", dispatch=False,
                                    response=None, plans=next(iter(plans.values()), []), charge=None,
                                    reason="single_eligible_pair" if plans else "no_eligible_pairs",
                                    config_sha256=args.config_sha256, report_sha256=config["report_sha256"],
@@ -122,7 +130,7 @@ def run(args):
         binding = dict(report_sha256=config["report_sha256"], controller_revision=config["controller_revision"],
                        config_sha256=args.config_sha256)
         if not (folder / "Request.json").exists():
-            Require(not folder.exists(), "incomplete advice ledger")
+            Require(not folder.exists() and not args.output.exists(), "incomplete advice ledger")
             provider_path(provider)
             reserve(shared, folder, authorization, stopped)
             record(folder / "Binding.json", binding)
@@ -145,7 +153,7 @@ def run(args):
                 {"separate_creation_order", "isolate_" + context["choices"][choice]["edge"]}),
                 "advisor reason conflicts with selection")
         Require(check() == (context, plans), "advice context changed")
-        WriteNew(args.output, dict(status="held" if choice == "hold" else "recommended",
+        publish(dict(status="held" if choice == "hold" else "recommended",
                                    response=response, plans=plans.get(choice, []), charge=charge["charge"],
                                    config_sha256=args.config_sha256, report_sha256=config["report_sha256"],
                                    controller_revision=config["controller_revision"], dispatch=False,
@@ -161,4 +169,12 @@ if __name__ == "__main__":
     parser.add_argument("--config-sha256", required=True)
     parser.add_argument("--supervisor", type=Path)
     parser.add_argument("--supervisor-sha256")
-    run(parser.parse_args())
+    args = parser.parse_args()
+    if args.supervisor:
+        owner = lock(args.output.with_suffix(".lock"))
+        try:
+            run(args)
+        finally:
+            os.close(owner)
+    else:
+        run(args)
