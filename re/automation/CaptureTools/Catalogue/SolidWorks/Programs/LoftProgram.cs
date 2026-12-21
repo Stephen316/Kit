@@ -76,6 +76,18 @@ public sealed partial class SolidWorksCapture
             new KeyValuePair<string,Func<object>>("IFeatureByName",()=>Part.IFeatureByName(Name)),
             new KeyValuePair<string,Func<object>>("FeatureByName",()=>Part.FeatureByName(Name))};
     }
+    static IFeature SelectedBoundaryFeature(ISelectionMgr Selection,int Index)
+    {
+        var Selected=Selection.GetSelectedObject6(Index,-1);
+        var Feature=Selected as IFeature;
+        if(Feature!=null) return Feature;
+        var Face=Selected as IFace2;
+        if(Face==null) return null;
+        try {
+            Feature=Face.GetFeature() as IFeature;
+            return Feature!=null && IsBoundaryFeature(Feature)?Feature:null;
+        } catch(COMException) { return null; }
+    }
     IBoundaryBossFeatureData BoundaryDefinition(IModelDoc2 Document,ref IFeature Feature,string Context)
     {
         if(Feature==null) {
@@ -142,9 +154,9 @@ public sealed partial class SolidWorksCapture
                     Attempts.Add("Boundary reselection did not produce one selected object");
                     continue;
                 }
-                var Selected=Manager.GetSelectedObject6(1,-1) as IFeature;
+                var Selected=SelectedBoundaryFeature(Manager,1);
                 if(Selected==null) {
-                    Attempts.Add("Boundary reselection returned no IFeature");
+                    Attempts.Add("Boundary reselection returned no boundary feature or face owner");
                     continue;
                 }
                 Check(Selected.GetID()==ID && Selected.GetTypeName2()==FeatureType,
@@ -192,14 +204,17 @@ public sealed partial class SolidWorksCapture
                 NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendInactiveThinType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,false);
         int? ReturnedID=Returned==null?(int?)null:Returned.GetID();
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
-        var SelectedBoundaries=Enumerable.Range(1,Selection.GetSelectedObjectCount2(-1))
-            .Select(Index=>Selection.GetSelectedObject6(Index,-1) as IFeature)
+        var SelectionIndices=Enumerable.Range(1,Selection.GetSelectedObjectCount2(-1)).ToArray();
+        var SelectionState=SelectionIndices.Select(Index=>Row("mark",Selection.GetSelectedObjectMark(Index),
+            "type",Selection.GetSelectedObjectType3(Index,-1))).ToArray();
+        var SelectedBoundaries=SelectionIndices.Select(Index=>SelectedBoundaryFeature(Selection,Index))
             .Where(Item=>Item!=null && IsBoundaryFeature(Item) && !Before.Contains(Item.GetID())).ToArray();
         var SelectedIDs=SelectedBoundaries.Select(Item=>Item.GetID()).Distinct().ToArray();
         var Added=BoundaryFeatureSnapshot(Document).Where(Item=>!Before.Contains(Item.GetID())).ToArray();
         var Boundaries=Added.Where(IsBoundaryFeature).ToArray();
         var AddedIDs=Boundaries.Select(Item=>Item.GetID()).Distinct().ToArray();
         string State=Context+"; expected_type="+ExpectedType+"; returned_id="+(ReturnedID.HasValue?ReturnedID.Value.ToString():"null")
+            +"; selections="+Json.Serialize(SelectionState)
             +"; selected_ids="+Json.Serialize(SelectedIDs)
             +"; added_features="+Json.Serialize(Added.Select(Item=>Row("id",Item.GetID(),"name",Item.Name,"type",Item.GetTypeName2())).ToArray());
         Check(AddedIDs.Length<=1 && Boundaries.All(Item=>Item.GetTypeName2()==ExpectedType),"Boundary insertion created unexpected boundaries: "+State);
@@ -257,8 +272,8 @@ public sealed partial class SolidWorksCapture
             try {
                 if(Document.Extension.SelectByID2(ObservedName,"BODYFEATURE",0,0,0,false,0,null,0)
                     && Selection.GetSelectedObjectCount2(-1)==1)
-                    Feature=Selection.GetSelectedObject6(1,-1) as IFeature;
-                if(Feature==null) LookupAttempts.Add("BODYFEATURE reselection: null or non-feature return");
+                    Feature=SelectedBoundaryFeature(Selection,1);
+                if(Feature==null) LookupAttempts.Add("BODYFEATURE reselection: no boundary feature or face owner");
             } catch(COMException Error) {
                 LookupAttempts.Add("BODYFEATURE reselection: "+Error.Message+" (HRESULT="+Error.ErrorCode+")");
             } finally { Document.ClearSelection2(true); }
