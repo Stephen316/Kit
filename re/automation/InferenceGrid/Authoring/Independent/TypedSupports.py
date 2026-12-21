@@ -44,10 +44,13 @@ def curve_source(reader, node, model, nodes, supports):
                 prefix_span=[node.StartOffset, end], suffix="unread")
 
 
-def support_plane(profile, planes):
+def support_plane(link, profile, planes):
     ref = RequireNative(profile.FieldsValue.get("pd_f78"), "moCompRefPlane_c")
     if not (profile.StartOffset < ref.StartOffset < ref.EndOffset <= profile.EndOffset):
         raise ValueError("support reference outside its profile")
+    local = RequireNative(ref.FieldsValue.get("f58"), "moUnitComponent_c").FieldsValue
+    if local.get("owner") is not link.ConfigValue.RootValue or local.get("has_ext") != 0:
+        raise ValueError("plane reference outside the local part")
     identity = NativeRecord(ref.FieldsValue.get("ff0")).get("f00")
     if type(identity) is not int or identity < 0:
         raise ValueError("invalid plane identity")
@@ -88,12 +91,15 @@ def origin_chain(link, extrusion, planes, bind):
             or any(type(p["f0c"]) is not int or p["f0c"] <= 0 for p in (vertex, peer))
             or vertex["f0c"] == peer["f0c"] or ReadPointValue(peer) != centre):
         raise ValueError("expected coincident local point and active external peer")
+    point_ids = [NativeRecord(row["point"])["f0c"] for row in points]
+    if any(point_ids.count(i) != 1 for i in (vertex["f0c"], peer["f0c"])):
+        raise ValueError("ambiguous coincidence point identity")
     component = ReadOriginComp(link, peer)
     origin, identity, slot = ReadOriginPoint(link, component, centre)
     if origin.EndOffset > profile.StartOffset or ReadParents(origin):
         raise ValueError("expected a preceding datum without concept parents")
-    _, datum = support_plane(origin, planes)
-    _, support = support_plane(profile, planes)
+    _, datum = support_plane(link, origin, planes)
+    _, support = support_plane(link, profile, planes)
     if support is not datum:
         raise ValueError("off-plane origin reference requires a separate transform check")
     if not all(profile.StartOffset < n.StartOffset < n.EndOffset <= profile.EndOffset
@@ -186,7 +192,7 @@ def archive_supports(archive):
         sketch, = [s for s in model.sketches if s.object_id == owner.object_id]
         if sketch.support_source != "stream-order":
             continue
-        ref, plane = support_plane(profile, planes)
+        ref, plane = support_plane(link, profile, planes)
         identity = NativeNodeId(plane)
         target = bind(plane)
         if plane.EndOffset > profile.StartOffset or owner.name in rows:

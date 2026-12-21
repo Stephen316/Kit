@@ -96,6 +96,10 @@ for source, item in data["documents"].items():
             rows.append(f"  research relationships {comparison['changed']} proposed changes, document unchanged")
             if comparison["curve_hold"]:
                 rows.append("  curve source held " + comparison["curve_hold"]["reason"])
+            if comparison.get("stop", {}) and comparison["stop"]["reason"] == "completed extrusion":
+                rows.append("  typed comparison stops after the first extrusion")
+            for hold in comparison.get("origin_holds", []):
+                rows.append("  origin comparison held " + hold["reason"])
             for edge in comparison["edges"]:
                 if edge["changed"]:
                     rows.append(f"    {edge['owner']} {edge['field']} {edge['before']} -> {edge['candidate']}")
