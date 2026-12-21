@@ -316,6 +316,7 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
     target.write_text(doc.to_json(indent=None),encoding="utf-8")
     typed = []
     scalar_hold = None
+    relationships = {}
     if strict and source.suffix.lower() == ".sldprt":
         try:
             sys.path.insert(0, str(Path(__file__).parent / "Independent"))
@@ -323,7 +324,11 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
             typed = TypedScalars(doc)
         except (ImportError, ValueError, TypeError, AttributeError) as exc:
             scalar_hold = str(exc)[:240]
-    print(json.dumps({"typed_scalars":typed,"scalar_hold":scalar_hold,"fillet_radii":fillet_radii,"midplane_extents":midplane_extents,"plane_extents":plane_extents,"thin_extents":thin_extents,"directed_depths":directed_depths,"recovered_diagnostics":recovered,"bound_holes":bound_holes,"offset_switches":offset_switches,"tangent_switches":tangent_switches,"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps,"hole_owners":holes,"hole_ends":hole_ends,"hole_supports":hole_supports,"hole_placements":hole_placements,"hole_diameters":hole_diameters}))
+        from WorkingRelationships import report as RelationshipReport
+        relationships = RelationshipReport(doc, source, expected)
+        if relationships and Hash(source) != expected:
+            raise ValueError("working source changed during relationship comparison")
+    print(json.dumps({**({"relationships":relationships} if relationships else {}),"typed_scalars":typed,"scalar_hold":scalar_hold,"fillet_radii":fillet_radii,"midplane_extents":midplane_extents,"plane_extents":plane_extents,"thin_extents":thin_extents,"directed_depths":directed_depths,"recovered_diagnostics":recovered,"bound_holes":bound_holes,"offset_switches":offset_switches,"tangent_switches":tangent_switches,"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps,"hole_owners":holes,"hole_ends":hole_ends,"hole_supports":hole_supports,"hole_placements":hole_placements,"hole_diameters":hole_diameters}))
 
 
 def Save(path, value):

@@ -1,0 +1,81 @@
+# SPDX-License-Identifier: MIT
+"""Compare typed dependencies with a strict part timeline without modifying its document."""
+from hashlib import sha256
+from pathlib import Path
+
+
+def compare(doc, source, expected):
+    from TypedSupports import ReadTag, SldprtArchive, archive_supports
+
+    raw = source.read_bytes()
+    if sha256(raw).hexdigest() != expected or doc.source.sha256 != expected:
+        raise ValueError("relationship source changed")
+    configuration, = doc.configurations
+    if not configuration.active or configuration.attributes.get("native_configuration_id") != 0:
+        raise ValueError("relationship comparison requires active Config-0")
+    archive = SldprtArchive.from_bytes(raw)
+    stream = "Contents/Config-0-ResolvedFeatures"
+    data = archive.require(stream)
+    trace = archive_supports(archive)
+
+    def bind(rows, kind, identity, name):
+        row, = [v for v in rows if v.attributes.get("native_object_id") == identity]
+        if (row.id != f"sldprt:{kind}:{identity}" or row.name != name or not row.provenance
+                or row.provenance.native_id != str(identity) or row.provenance.adapter != "solidworks.sldprt"):
+            raise ValueError("relationship identity differs from strict document")
+        return row
+
+    def feature(identity, name, kind, bounds=None):
+        step = bind(doc.feature_timeline, "feature", identity, name)
+        span, = step.provenance.spans
+        if (step.suppressed or step.attributes.get("native_type") != kind
+                or span.record_kind != "feature-record" or span.stream != stream):
+            raise ValueError("relationship owner differs from typed feature")
+        if bounds:
+            start, end = bounds
+            if not (start + ReadTag(data, start).size == span.offset < end <= span.offset + span.length):
+                raise ValueError("typed relationship outside timeline span")
+        return step
+
+    edges = []
+    for name, row in trace["supports"].items():
+        owner = feature(row["profile_id"], name, "Sketch", row["profile_span"])
+        sketch = bind(doc.sketches, "sketch", row["profile_id"], name)
+        previous = feature(row["prior_id"], row["prior_plane"], "Plane")
+        plane = feature(row["plane_id"], row["plane"], "Plane", row["plane_span"])
+        prior = bind(doc.support_planes, "plane", row["prior_id"], row["prior_plane"])
+        support = bind(doc.support_planes, "plane", row["plane_id"], row["plane"])
+        if (sketch.suppressed or owner.sketch_id != sketch.id or sketch.support_plane_id != prior.id
+                or sketch.attributes.get("support_plane_source") != "stream-order"
+                or sketch.attributes.get("support_plane_native_id") != row["prior_id"]
+                or owner.input_feature_ids != (previous.id,) or plane.order >= owner.order):
+            raise ValueError("strict sketch support is inconsistent")
+        edges.append(dict(field="support_plane_id", owner=sketch.id, before=prior.id, candidate=support.id,
+                          changed=prior.id != support.id, evidence=row))
+    curve = trace.get("curve_source")
+    if curve:
+        step = feature(curve["owner_id"], curve["owner"], "Curve", curve["prefix_span"])
+        parent = feature(curve["source_id"], curve["source"], "Sketch")
+        if parent.order >= step.order or step.sketch_id not in (None, parent.sketch_id):
+            raise ValueError("curve source conflicts with timeline")
+        before = list(step.input_feature_ids)
+        if any(f.id in before and f.id != parent.id and f.sketch_id for f in doc.feature_timeline):
+            raise ValueError("another sketch already supplies the curve")
+        after = before if parent.id in before else [*before, parent.id]
+        edges.append(dict(field="input_feature_ids", owner=step.id, before=before, candidate=after,
+                          changed=before != after, evidence=curve))
+    if not edges:
+        raise ValueError("no completed typed relationships")
+    return dict(status="research_candidates", edges=edges, stop=trace["stop"],
+                curve_hold=trace.get("curve_source_hold"), changed=sum(e["changed"] for e in edges))
+
+
+def report(doc, source, expected):
+    if not any(s.attributes.get("support_plane_source") == "stream-order" for s in doc.sketches):
+        return {}
+    try:
+        result = compare(doc, source, expected)
+    except (ImportError, OSError, ValueError, TypeError, KeyError, IndexError, AttributeError, RuntimeError) as exc:
+        result = dict(status="held", reason=str(exc)[:240])
+    return dict(**result, rule_sha256=sha256(Path(__file__).with_name("TypedSupports.py").read_bytes()).hexdigest(),
+                source_sha256=expected, document_changed=False, native_acceptance="not_established")

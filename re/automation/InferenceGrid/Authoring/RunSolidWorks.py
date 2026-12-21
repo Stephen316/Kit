@@ -88,6 +88,15 @@ if data.get("tangent_challenge"):
     rows.append("  tangent challenge " + json.dumps(data["tangent_challenge"]))
 for source, item in data["documents"].items():
     rows.append(f"{source} -> {dest / item['directory'] / 'document.json'}")
+    if item.get("relationships"):
+        comparison = item["relationships"]
+        if comparison["status"] == "held":
+            rows.append("  relationship comparison held " + comparison["reason"])
+        else:
+            rows.append(f"  research relationships {comparison['changed']} proposed changes, document unchanged")
+            for edge in comparison["edges"]:
+                if edge["changed"]:
+                    rows.append(f"    {edge['owner']} {edge['field']} {edge['before']} -> {edge['candidate']}")
     if item.get("mate_placements"):
         rows.append("  mate endpoint placements "+json.dumps(item["mate_placements"]))
     if item.get("mate_classes"):
