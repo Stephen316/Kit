@@ -117,10 +117,31 @@ def read_case(folder, pin, exposed):
                 native=native, decoded=decoded, saves=saves, report_sha256=pin)
 
 
+def registered_plan(proposal, compiled):
+    from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
+    from RegistryQualification import Digest, Plan, Recipes, Require
+
+    name = proposal["id"]
+    builders = dict(Recipes({name}, scope_structure=True))
+    if name not in builders:
+        return {}
+    builder = builders[name]
+    Require(Digest(builder.get("insert")) == Digest(proposal), f"{name}: registered setup differs")
+    plan = Plan(name, builder)
+    Require(plan.get("kind") == "structure", f"{name}: expected a structural plan")
+    case = ValidateSolid(plan["cases"]["structure"])
+    Require(Digest(case["options"]["program"]) == Digest(dict(compiled, edits=[], variants=[])),
+            f"{name}: registry program differs")
+    return dict(status="registered_training", registry_plan=plan)
+
+
 def challenges(cases, switches):
     from CaptureTools.Catalogue.Recipes.FeatureInsertRecipes import INSERT_BUILDERS, descriptor, insert_program
     from RegistryQualification import Digest, Require
 
+    measured = {}
+    for recipe, case in sorted(cases.items()):
+        measured.setdefault(Digest([case["context"], case["inputs"]]), []).append(recipe)
     plans = {}
     skipped = []
     seen = set()
@@ -161,10 +182,17 @@ def challenges(cases, switches):
             setup[i], setup[j] = setup[j], setup[i]
             proposal = dict(builder["insert"], id=f"{name}-reverse-order-{key[:16]}", setup=setup)
             compiled = insert_program(inputs, descriptor(proposal))
+            reversed_program = dict(program, operation=compiled["operation"])
+            reversed_inputs = dict(inputs, options=dict(inputs["options"], program=reversed_program))
+            prior = measured.get(Digest([cases[name]["context"], reversed_inputs]))
+            if prior:
+                skipped.append(dict(source, reason="setup_already_measured", recipes=prior))
+                continue
             Require(proposal["id"] not in plans, "challenge recipe identity collision")
             plans[proposal["id"]] = dict(source, recipe=proposal, program=compiled,
                                          expected_parents=cases[name]["native"][switch["owner"]],
                                          status="proposed_only")
+            plans[proposal["id"]].update(registered_plan(proposal, compiled))
     return plans, skipped
 
 

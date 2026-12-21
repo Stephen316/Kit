@@ -25,7 +25,7 @@ timeline inputs. A matching switch alone cannot qualify the entire graph.
 When the alternatives differ only in name, the SOLIDWORKS adapter swaps
 their setup order and compiles proposal programs through the existing
 feature insert descriptor. This tests whether creation order explains
-the result. The programs are unregistered and cannot authorize capture.
+the result. The report cannot authorize capture.
 A change also present on a common parent remains visible but does not
 generate a second experiment. See [parent attribution](../../Gotchas/Research/ParentSwitch.md).
 
@@ -56,7 +56,7 @@ possible inherited links. Challenge keys are now generated recipe IDs
 with a digest suffix over the pair, owner, input path and source recipe.
 Use `source_recipe` to look up the original. Inspect `skipped_challenges`
 for inherited changes, duplicates and other ineligible cases. Regenerate
-old offline proposals before using their IDs. Proposals remain unregistered.
+old offline proposals before using their IDs. Check the registration status on each fresh run.
 
 The five retained reports passed the full read checker. Across 25 states
 it accepted 25 reordered inventories and rejected 150 invalid mutations.
@@ -66,3 +66,28 @@ four proposals and two inherited skips. A synthetic switch retaining only
 the changed names still reported the missing seed and plane. A second
 input path retained four proposals across two recipes, with two exact
 duplicates skipped. These checks cover exposed training data only.
+
+## Registration and repeat prevention
+
+Four reversed setup controls are registered for structural training. Run
+the same offline command above. A challenge reports `registered_training`
+and its `registry_plan` only after the written definition, structural
+plan and recompiled program agree. An unknown ID stays `proposed_only`.
+A conflicting registration stops the report. When the same inputs already
+appear in the supplied training cases under the same capture context,
+`setup_already_measured` identifies the earlier cases. This check covers
+only that manifest. The registry still owns durable scheduling and retries.
+
+For an authorized structural registry run, use `structure: true` and select
+the four registered challenge IDs in `recipes` if restricting the roster.
+An unrestricted structural run also includes them. These are training
+controls. They neither reserve blind cases nor establish native acceptance.
+The count grows from 198 to 202 recipes with no increase in feature types.
+This registration concerns the structural registry, not feature-key routing.
+
+Two offline replays with the original five reports produced identical
+output. A disposable ledger selected all four plans, reused them on restart
+and respected structural opt-in, holds and budget limits with zero charges.
+Eight altered definitions or programs were rejected. Adding synthetic
+reverse-order observations to the comparison suppressed all eight repeat
+directions. No new SOLIDWORKS measurements were taken.

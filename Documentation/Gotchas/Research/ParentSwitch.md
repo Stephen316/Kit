@@ -16,3 +16,8 @@ curve inputs can conceal which object owns a reference. Check the named
 projection links alongside geometry. A correct switch between alternatives
 can still omit common parents, so inspect the complete parent differences
 before interpreting a switch as evidence.
+
+Reversing the setup of a reverse-order control recreates the original
+experiment under another recipe ID. Include both orders in the training
+manifest. Compare the compiled inputs without the recipe identity or its
+digest and require matching capture context before skipping a repeat.

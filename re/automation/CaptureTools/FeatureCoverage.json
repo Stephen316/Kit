@@ -2,7 +2,7 @@
   "after": {
     "covered": 80,
     "not-applicable": 81,
-    "recipes": 198,
+    "recipes": 202,
     "uncovered": 109
   },
   "before": {
@@ -2118,9 +2118,13 @@
       "recipes": [
         "curve-project-face",
         "curve-project-plane-a",
+        "curve-project-plane-a-reverse-order-cc76c984b16a1f2f",
         "curve-project-plane-b",
+        "curve-project-plane-b-reverse-order-fa6924bb877c55fa",
         "curve-project-source-a",
-        "curve-project-source-b"
+        "curve-project-source-a-reverse-order-e34f1285832fbe27",
+        "curve-project-source-b",
+        "curve-project-source-b-reverse-order-c00d91b4e2ef692c"
       ],
       "type_candidates": [
         "RefCurve"
@@ -5504,9 +5508,13 @@
       "recipes": [
         "curve-project-face",
         "curve-project-plane-a",
+        "curve-project-plane-a-reverse-order-cc76c984b16a1f2f",
         "curve-project-plane-b",
+        "curve-project-plane-b-reverse-order-fa6924bb877c55fa",
         "curve-project-source-a",
-        "curve-project-source-b"
+        "curve-project-source-a-reverse-order-e34f1285832fbe27",
+        "curve-project-source-b",
+        "curve-project-source-b-reverse-order-c00d91b4e2ef692c"
       ],
       "status": "covered"
     },
