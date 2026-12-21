@@ -344,13 +344,21 @@ class CatalogueDesktop:
                 raise failure
             primary = life.get("primary_case_failure")
             log = ""
+            worker_detail = ""
             if (folder/"Worker.log").is_file():
                 with (folder/"Worker.log").open("rb") as stream:
                     log = stream.read(1024 * 1024).decode("utf-8", errors="replace")
+            detail = folder/"WorkerFailure.txt"
+            if detail.is_file() and not detail.is_symlink() and not detail.is_junction():
+                try:
+                    with detail.open("rb") as stream:
+                        worker_detail = stream.read(1024 * 1024).decode("utf-8", errors="replace")
+                except OSError as diagnostic:
+                    life["worker_failure_read_error"] = str(diagnostic)[:2048]
             if "primary_timing_error" in life:
                 raise SolidRecovery(CAPTURE_CONTRACT_FAILURE,
                     f"invalid catalogue primary failure evidence; inspect {folder}") from failure
-            retry_evidence = primary["primary"] if primary is not None else log
+            retry_evidence = primary["primary"] if primary is not None else log + "\n" + worker_detail
             kind=(life['resource_stop']['reason'] if life.get('resource_stop') is not None and life.get('exit_observed') is True
                 else DesktopRetryKind(life,retry_evidence))
             if kind is not None:
@@ -366,8 +374,9 @@ class CatalogueDesktop:
             write_private(folder/"Lifetime.json",life)
             if primary is not None and life.get("exit_observed") is True:
                 raise DesktopCaseFailure(folder, primary) from failure
+            diagnostic = (worker_detail or log).strip()[:4096]
             raise SolidRecovery(CAPTURE_CONTRACT_FAILURE,
-                f"unclassified catalogue native failure; inspect {folder}") from failure
+                f"unclassified catalogue native failure; inspect {folder}\n{diagnostic}") from failure
         if not life.get("forced_stop") or life.get("exit_observed") is not True:
             raise ValueError("retained catalogue phase lacks confirmed owned force-stop")
         for item in result["retained_documents"]:

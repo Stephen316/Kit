@@ -10,11 +10,9 @@ public sealed partial class SolidWorksCapture
     readonly List<object> StageTimings=new List<object>();
     readonly Stopwatch StageClock=new Stopwatch();
     string StageName;
-    int StageProcessId;
 
     void MarkStage(string name)
     {
-        if(StageProcessId==0) StageProcessId=app.GetProcessID();
         if(StageName!=null) StageTimings.Add(Row("stage",StageName,"seconds",StageClock.Elapsed.TotalSeconds));
         StageName=name;
         StageClock.Restart();
@@ -25,7 +23,7 @@ public sealed partial class SolidWorksCapture
         string failedStage=completed?null:StageName;
         MarkStage(null);
         var Receipt=Row("phase",phase,"completed",completed,
-            "pid",StageProcessId,"stages",StageTimings,"failed_stage",failedStage,
+            "pid",processId,"stages",StageTimings,"failed_stage",failedStage,
             "failure",failure==null?null:(failure.TargetSite!=null&&failure.TargetSite.Name=="Check"?"":"after step "+LastStep+": ")+failure.ToString(),
             "document_cleanup_failures",failure==null?null:failure.Data["document_cleanup_failures"],
             "revolution_probe",failure==null?null:failure.Data["revolution_probe"]);

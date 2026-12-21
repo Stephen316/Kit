@@ -15,6 +15,7 @@ public sealed partial class SolidWorksCapture
     static readonly CaptureJson Json = new CaptureJson();
     static readonly UTF8Encoding Utf8 = new UTF8Encoding(false);
     readonly ISldWorks app;
+    readonly int processId;
     readonly IMathUtility math;
     readonly string repo, output, template;
     readonly Dictionary<string, object>[] recipes;
@@ -33,7 +34,8 @@ public sealed partial class SolidWorksCapture
         spec = Path.Combine(repo, "re", "automation", "PairSpecs.json");
         var root = Json.Deserialize<Dictionary<string, object>>(File.ReadAllText(spec));
         recipes = Array((object)root["recipes"]).Cast<Dictionary<string, object>>().ToArray();
-        Console.WriteLine("SOLIDWORKS " + app.RevisionNumber() + " PID " + app.GetProcessID());
+        processId = app.GetProcessID();
+        Console.WriteLine("SOLIDWORKS " + app.RevisionNumber() + " PID " + processId);
     }
 
     static Dictionary<string, object> Row(params object[] values)
@@ -548,7 +550,6 @@ public sealed partial class SolidWorksCapture
             } catch(Exception failure) {
                 operationFailure=failure;
                 record["opened"]=false;
-                record["failure"]=failure.ToString();
                 if(doc!=null) {
                     RunDocumentCleanup(()=>CloseFailedOpen(doc,path,initialDocuments),cleanup=> {
                         var combined=new AggregateException("Open attempt and document cleanup both failed",failure,cleanup);
@@ -556,16 +557,22 @@ public sealed partial class SolidWorksCapture
                         throw combined;
                     });
                 }
-                Check(Hash(path)==pin && app.GetDocumentCount()==initialDocuments,
-                    "Cannot safely retry open after document or saved bytes changed "+path);
+                try {
+                    Check(Hash(path)==pin && app.GetDocumentCount()==initialDocuments,
+                        "Cannot safely retry open after document or saved bytes changed "+path);
+                } catch(Exception verification) {
+                    operationFailure=new AggregateException("Open attempt and retry verification both failed",failure,verification);
+                    throw operationFailure;
+                }
                 if(attempt==3) throw;
             } finally {
+                if(operationFailure!=null) record["failure"]=operationFailure.ToString();
                 record["errors"]=errors;
                 record["warnings"]=warnings;
                 record["seconds"]=clock.Elapsed.TotalSeconds;
                 record["total_seconds"]=elapsed.Elapsed.TotalSeconds;
                 EmitOpenRecord(output,
-                    ()=>Json.Serialize(Row("file",Path.GetFullPath(path),"pid",app.GetProcessID(),"attempt",record))+"\n",operationFailure,()=>{
+                    ()=>Json.Serialize(Row("file",Path.GetFullPath(path),"pid",processId,"attempt",record))+"\n",operationFailure,()=>{
                         if(doc!=null) CloseFailedOpen(doc,path,initialDocuments);
                     });
             }
