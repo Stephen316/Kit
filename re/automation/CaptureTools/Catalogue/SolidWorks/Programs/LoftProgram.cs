@@ -394,17 +394,17 @@ public sealed partial class SolidWorksCapture
         return Face!=null && Array(Feature.GetFaces()).OfType<IFace2>()
             .Any(Owned=>BoundaryObjectMatches(Document,Face,Owned));
     }
-    IFeature ReselectBoundaryFeature(IModelDoc2 Document,ISelectionMgr Selection,string Name,string Type)
+    IFeature ReselectBoundaryFeature(IModelDoc2 Document,ISelectionMgr Selection,string Name,string Type,IFeature Expected,int ExpectedID)
     {
-        return ReselectBoundaryFeature(Document,Selection,()=>Document.Extension.SelectByID2(Name,Type,0,0,0,false,0,null,0));
+        return ReselectBoundaryFeature(Document,Selection,()=>Document.Extension.SelectByID2(Name,Type,0,0,0,false,0,null,0),Expected,ExpectedID);
     }
-    IFeature ReselectBoundaryFeature(IModelDoc2 Document,ISelectionMgr Selection,Func<bool> Select,IFeature Expected=null)
+    IFeature ReselectBoundaryFeature(IModelDoc2 Document,ISelectionMgr Selection,Func<bool> Select,IFeature Expected,int ExpectedID)
     {
         Document.ClearSelection2(true);
         try {
             if(Select() && Selection.GetSelectedObjectCount2(-1)==1) {
                 var Selected=SelectedBoundaryFeature(Selection,1);
-                if(Expected!=null && (Selected==null || Selected.GetID()!=Expected.GetID())
+                if(Expected!=null && (Selected==null || Selected.GetID()!=ExpectedID)
                     && BoundarySelectedFaceBelongsTo(Document,Selection,Expected)) return Expected;
                 return Selected;
             }
@@ -495,16 +495,17 @@ public sealed partial class SolidWorksCapture
                 var LiveLookups=BoundaryFeatureLookups(Part,Group.Key,Group.Select(Item=>Item.Name)).ToList();
                 foreach(var Observation in Observed.Where(Item=>Item.ID==Group.Key && Item.Reference!=null))
                     LiveLookups.Add(new KeyValuePair<string,Func<object>>("Persistent insertion reference",()=>ResolveBoundaryPersistentReference(Document,Observation.Reference)));
-                foreach(var Specification in Group.Where(Item=>!String.IsNullOrEmpty(Item.SelectionName) && !String.IsNullOrEmpty(Item.SelectionType))
-                    .Select(Item=>new { Item.SelectionName, Item.SelectionType }).Distinct())
+                foreach(var Specification in Group.Where(Item=>Item.Type==ExpectedType && !String.IsNullOrEmpty(Item.SelectionName) && !String.IsNullOrEmpty(Item.SelectionType))
+                    .Select(Item=>new { Item.SelectionName, Item.SelectionType, Item.Handle }).Distinct())
                     LiveLookups.Add(new KeyValuePair<string,Func<object>>("Qualified insertion reselection",()=>
-                        ReselectBoundaryFeature(Document,Selection,Specification.SelectionName,Specification.SelectionType)));
-                foreach(var Name in Group.Select(Item=>Item.Name).Where(Name=>!String.IsNullOrEmpty(Name)).Distinct())
-                    LiveLookups.Add(new KeyValuePair<string,Func<object>>("BODYFEATURE insertion reselection: "+Name,()=>
-                        ReselectBoundaryFeature(Document,Selection,Name,"BODYFEATURE")));
+                        ReselectBoundaryFeature(Document,Selection,Specification.SelectionName,Specification.SelectionType,Specification.Handle,Group.Key)));
+                foreach(var Candidate in Group.Where(Item=>Item.Type==ExpectedType && !String.IsNullOrEmpty(Item.Name))
+                    .Select(Item=>new { Item.Name, Item.Handle }).Distinct())
+                    LiveLookups.Add(new KeyValuePair<string,Func<object>>("BODYFEATURE insertion reselection: "+Candidate.Name,()=>
+                        ReselectBoundaryFeature(Document,Selection,Candidate.Name,"BODYFEATURE",Candidate.Handle,Group.Key)));
                 foreach(var Candidate in Group.Where(Item=>Item.Type==ExpectedType))
                     LiveLookups.Add(new KeyValuePair<string,Func<object>>("Observed insertion handle reselection",()=>
-                        ReselectBoundaryFeature(Document,Selection,()=>Candidate.Handle.Select2(false,0),Candidate.Handle)));
+                        ReselectBoundaryFeature(Document,Selection,()=>Candidate.Handle.Select2(false,0),Candidate.Handle,Group.Key)));
                 foreach(var Lookup in LiveLookups) {
                     try {
                         var Feature=Lookup.Value() as IFeature;
@@ -545,17 +546,19 @@ public sealed partial class SolidWorksCapture
                 Lookups.Add(new KeyValuePair<string,Func<object>>("Persistent boundary reference",()=>ResolveBoundaryPersistentReference(Document,Observation.Reference)));
             var SelectionSpecifications=Rebuilt.Concat(Candidates)
                 .Where(Item=>Item.ID==ID && Item.Type==ExpectedType && !String.IsNullOrEmpty(Item.SelectionName) && !String.IsNullOrEmpty(Item.SelectionType))
-                .Select(Item=>new { Item.SelectionName, Item.SelectionType }).Distinct();
+                .Select(Item=>new { Item.SelectionName, Item.SelectionType, Item.Handle }).Distinct();
             foreach(var Specification in SelectionSpecifications)
                 Lookups.Add(new KeyValuePair<string,Func<object>>("Qualified boundary reselection: "+Specification.SelectionType+" "+Specification.SelectionName,()=>
-                    ReselectBoundaryFeature(Document,Selection,Specification.SelectionName,Specification.SelectionType)));
-            foreach(var ObservedName in ObservedNames) {
-                Lookups.Add(new KeyValuePair<string,Func<object>>("BODYFEATURE reselection: "+ObservedName,()=>
-                    ReselectBoundaryFeature(Document,Selection,ObservedName,"BODYFEATURE")));
+                    ReselectBoundaryFeature(Document,Selection,Specification.SelectionName,Specification.SelectionType,Specification.Handle,ID)));
+            foreach(var Candidate in Rebuilt.Concat(Candidates)
+                .Where(Item=>Item.ID==ID && Item.Type==ExpectedType && !String.IsNullOrEmpty(Item.Name))
+                .Select(Item=>new { Item.Name, Item.Handle }).Distinct()) {
+                Lookups.Add(new KeyValuePair<string,Func<object>>("BODYFEATURE reselection: "+Candidate.Name,()=>
+                    ReselectBoundaryFeature(Document,Selection,Candidate.Name,"BODYFEATURE",Candidate.Handle,ID)));
             }
             foreach(var Candidate in Candidates.Where(Item=>Item.ID==ID && Item.Type==ExpectedType)) {
                 Lookups.Add(new KeyValuePair<string,Func<object>>("Observed boundary handle reselection",()=>
-                    ReselectBoundaryFeature(Document,Selection,()=>Candidate.Handle.Select2(false,0),Candidate.Handle)));
+                    ReselectBoundaryFeature(Document,Selection,()=>Candidate.Handle.Select2(false,0),Candidate.Handle,ID)));
             }
             foreach(var Candidate in Candidates.Where(Item=>Item.ID==ID && Item.Type==ExpectedType))
                 Lookups.Add(new KeyValuePair<string,Func<object>>("Insertion-time boundary handle",()=>Candidate.Handle));
@@ -587,6 +590,8 @@ public sealed partial class SolidWorksCapture
                     return Feature;
                 } catch(COMException Error) {
                     LookupAttempts.Add(Lookup.Key+": "+Error.Message+" (HRESULT="+Error.ErrorCode+")");
+                } catch(InvalidComObjectException Error) {
+                    LookupAttempts.Add(Lookup.Key+": "+Error.Message);
                 }
             }
             throw new InvalidOperationException("Cannot resolve and validate rebuilt boundary by native feature ID; attempts="+Json.Serialize(LookupAttempts)+": "+State);
