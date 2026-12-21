@@ -1100,20 +1100,38 @@ public sealed partial class SolidWorksCapture
         if(Sketch==null) return null;
         var Owner=Sketch as IFeature;
         if(Owner!=null) return Owner;
+        string Name=null,Type=null;
+        int Kind=0;
+        bool HasSpecification=false;
         try {
             var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
-            string Name,Type;
-            int Kind;
-            if(Selection.GetSelectByIdSpecification(Sketch,out Name,out Type,out Kind)
-                && Kind==(int)swSelectType_e.swSelSKETCHES && !String.IsNullOrEmpty(Name)) {
+            HasSpecification=Selection.GetSelectByIdSpecification(Sketch,out Name,out Type,out Kind)
+                && Kind==(int)swSelectType_e.swSelSKETCHES && !String.IsNullOrEmpty(Name) && !String.IsNullOrEmpty(Type);
+            if(HasSpecification) {
                 var Named=NativeCast<IPartDoc>(Document).FeatureByName(Name) as IFeature;
-                if(Named!=null && Named.GetSpecificFeature2() is ISketch) return Named;
+                if(Named!=null && Named.GetSpecificFeature2() is ISketch
+                    && BoundarySketchSpecificationMatches(Document,Name,Type,Kind,Named)) return Named;
             }
         } catch(COMException) { }
         try {
             Owner=BoundaryPersistentObject(Document,Sketch) as IFeature;
             if(Owner!=null && Owner.GetSpecificFeature2() is ISketch) return Owner;
         } catch(COMException) { }
+        var Candidates=new Dictionary<int,IFeature>();
+        try {
+            foreach(var Feature in Features(Document)) {
+                try {
+                    var Specific=Feature.GetSpecificFeature2() as ISketch;
+                    if(Specific==null) continue;
+                    if((HasSpecification && BoundarySketchSpecificationMatches(Document,Name,Type,Kind,Feature))
+                        || BoundaryObjectMatches(Document,Sketch,Specific))
+                        Candidates[Feature.GetID()]=Feature;
+                } catch(COMException) { }
+                catch(InvalidComObjectException) { }
+            }
+        } catch(COMException) { }
+        if(Candidates.Count==1) return Candidates.Values.Single();
+        if(Candidates.Count>1) return null;
         try {
             var Selected=BoundarySelectedObject(Document,Sketch) as IFeature;
             if(Selected!=null && Selected.GetSpecificFeature2() is ISketch) return Selected;
@@ -1168,8 +1186,12 @@ public sealed partial class SolidWorksCapture
             if(Name==ExpectedName && Type==ExpectedType) return true;
         } catch(COMException) { }
         try {
-            var Named=NativeCast<IPartDoc>(Document).FeatureByName(Name) as IFeature;
-            return Named!=null && Named.GetID()==Profile.GetID() && Named.GetTypeName2()==Profile.GetTypeName2();
+            var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
+            var Specific=Profile.GetSpecificFeature2() as ISketch;
+            string ExpectedName,ExpectedType;
+            int ExpectedKind;
+            return Specific!=null && Selection.GetSelectByIdSpecification(Specific,out ExpectedName,out ExpectedType,out ExpectedKind)
+                && Name==ExpectedName && Type==ExpectedType && SelectionType==ExpectedKind;
         } catch(COMException) { return false; }
     }
     bool BoundarySelectSource(IModelDoc2 Document,ISelectionMgr Selection,object Source,bool Append)
