@@ -185,6 +185,8 @@ public sealed partial class SolidWorksCapture
                     continue;
                 }
                 var Selected=SelectedBoundaryFeature(Manager,1);
+                if((Selected==null || Selected.GetID()!=ID) && BoundarySelectedFaceBelongsTo(Document,Manager,Original))
+                    Selected=Original;
                 if(Selected==null) {
                     Attempts.Add("Boundary reselection returned no boundary feature or face owner");
                     continue;
@@ -385,16 +387,26 @@ public sealed partial class SolidWorksCapture
         return Observations.GroupBy(Item=>new { Item.ID,Item.Type })
             .Select(Group=>Row("id",Group.Key.ID,"name",Group.Select(Item=>Item.Name).FirstOrDefault(Name=>!String.IsNullOrEmpty(Name)),"type",Group.Key.Type)).ToArray();
     }
-    static IFeature ReselectBoundaryFeature(IModelDoc2 Document,ISelectionMgr Selection,string Name,string Type)
+    bool BoundarySelectedFaceBelongsTo(IModelDoc2 Document,ISelectionMgr Selection,IFeature Feature)
+    {
+        var Face=Selection.GetSelectedObject6(1,-1) as IFace2;
+        return Face!=null && Array(Feature.GetFaces()).OfType<IFace2>()
+            .Any(Owned=>BoundaryObjectMatches(Document,Face,Owned));
+    }
+    IFeature ReselectBoundaryFeature(IModelDoc2 Document,ISelectionMgr Selection,string Name,string Type)
     {
         return ReselectBoundaryFeature(Document,Selection,()=>Document.Extension.SelectByID2(Name,Type,0,0,0,false,0,null,0));
     }
-    static IFeature ReselectBoundaryFeature(IModelDoc2 Document,ISelectionMgr Selection,Func<bool> Select)
+    IFeature ReselectBoundaryFeature(IModelDoc2 Document,ISelectionMgr Selection,Func<bool> Select,IFeature Expected=null)
     {
         Document.ClearSelection2(true);
         try {
-            if(Select() && Selection.GetSelectedObjectCount2(-1)==1)
-                return SelectedBoundaryFeature(Selection,1);
+            if(Select() && Selection.GetSelectedObjectCount2(-1)==1) {
+                var Selected=SelectedBoundaryFeature(Selection,1);
+                if(Expected!=null && (Selected==null || Selected.GetID()!=Expected.GetID())
+                    && BoundarySelectedFaceBelongsTo(Document,Selection,Expected)) return Expected;
+                return Selected;
+            }
             return null;
         } finally { Document.ClearSelection2(true); }
     }
@@ -510,7 +522,7 @@ public sealed partial class SolidWorksCapture
             }
             foreach(var Candidate in Candidates.Where(Item=>Item.ID==ID && Item.Type==ExpectedType)) {
                 Lookups.Add(new KeyValuePair<string,Func<object>>("Observed boundary handle reselection",()=>
-                    ReselectBoundaryFeature(Document,Selection,()=>Candidate.Handle.Select2(false,0))));
+                    ReselectBoundaryFeature(Document,Selection,()=>Candidate.Handle.Select2(false,0),Candidate.Handle)));
             }
             if(RebuiltIDs.Contains(ID)) {
                 foreach(var Candidate in Candidates.Where(Item=>Item.ID==ID && Item.Type==ExpectedType))
