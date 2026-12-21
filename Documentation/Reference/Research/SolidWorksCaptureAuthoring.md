@@ -288,6 +288,7 @@ Check the [curve source candidate](../../Changes/Research/CurveSource.md) separa
 Inspect [origin dependencies](../../Changes/Research/SketchOriginDependencies.md) separately from inherited extrusion parents.
 Use [relationship discovery](../../Changes/Research/RelationshipDiscovery.md) to prioritize unresolved comparisons by distinct working-file hash.
 Inspect [embedded face candidates](../../Changes/Research/FaceSupportProbe.md) within deferred support evidence.
+Check the [extrusion face binding](../../Changes/Research/FaceCapBinding.md) before interpreting a face occurrence.
 For terminal offset starts, check [the profile object join](../../Changes/Research/OffsetAncestry.md).
 For [thin extrusions](../../Changes/Research/ThinOrigin.md), check the typed object extent and thin specification.
 For differing principal planes, inspect [the two datum frames](../../Changes/Research/DatumFrames.md).
