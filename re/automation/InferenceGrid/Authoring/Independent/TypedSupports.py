@@ -44,6 +44,79 @@ def curve_source(reader, node, model, nodes, supports):
                 prefix_span=[node.StartOffset, end], suffix="unread")
 
 
+def support_plane(profile, planes):
+    ref = RequireNative(profile.FieldsValue.get("pd_f78"), "moCompRefPlane_c")
+    if not (profile.StartOffset < ref.StartOffset < ref.EndOffset <= profile.EndOffset):
+        raise ValueError("support reference outside its profile")
+    identity = NativeRecord(ref.FieldsValue.get("ff0")).get("f00")
+    if type(identity) is not int or identity < 0:
+        raise ValueError("invalid plane identity")
+    plane, = [n for n in planes if NativeNodeId(n) == identity]
+    if plane.EndOffset > profile.StartOffset:
+        raise ValueError("expected a preceding plane")
+    return ref, plane
+
+
+def origin_chain(link, extrusion, planes, bind):
+    from convert.adapters.solidworks.Core.TypedResolved.BindAnnCentre import (
+        LocalPointSlot, ReadOriginComp, ReadOriginPoint, ReadPointValue)
+    from convert.adapters.solidworks.Core.TypedResolved.NativeRows import NativeRows
+    from convert.adapters.solidworks.Core.TypedResolved.ReadParents import ReadParents
+
+    profile, = ReadParents(extrusion)
+    RequireNative(profile, "moProfileFeature_c")
+    if (not any(profile is n for n in link.ResolvedValue.RootsValue)
+            or profile.EndOffset > extrusion.StartOffset or ReadParents(profile)):
+        raise ValueError("expected a preceding local extrusion profile without concept parents")
+    fields = RequireNative(profile.FieldsValue["pd_f80"], "sgSketch").FieldsValue
+    points = NativeRows(fields["points"])
+    dims = NativeRecord(fields["dims"])
+    relation, = NativeRows(dims["log_g2"])
+    rule = NativeRecord(relation["d"])
+    if (rule["f80"] != 9 or rule["f68"] != 0 or rule["f54"] != 0 or rule["f50"] != -1
+            or any(rule[k] is not None for k in ("f28", "ext1", "ext2", "ext3")) or dims.get("log_g3")):
+        raise ValueError("expected a single active binary point coincidence")
+    handles = [RequireNative(rule[k], "sgPointHandle") for k in ("h1", "h2")]
+    slots = [LocalPointSlot(h) for h in handles]
+    if len(set(slots)) != 2 or not all(0 <= i < len(points) for i in slots):
+        raise ValueError("invalid coincidence operands")
+    local, = [i for i in slots if points[i]["kind"] == 0]
+    proxy, = [i for i in slots if points[i]["kind"] == 1]
+    vertex, peer = (NativeRecord(points[i]["point"]) for i in (local, proxy))
+    centre = ReadPointValue(vertex)
+    if (vertex["ext"] is not None or vertex["fe4"] != 0 or peer["fe4"] != 6 or peer["f20"] != 1
+            or any(type(p["f0c"]) is not int or p["f0c"] <= 0 for p in (vertex, peer))
+            or vertex["f0c"] == peer["f0c"] or ReadPointValue(peer) != centre):
+        raise ValueError("expected coincident local point and active external peer")
+    component = ReadOriginComp(link, peer)
+    origin, identity, slot = ReadOriginPoint(link, component, centre)
+    if origin.EndOffset > profile.StartOffset or ReadParents(origin):
+        raise ValueError("expected a preceding datum without concept parents")
+    _, datum = support_plane(origin, planes)
+    _, support = support_plane(profile, planes)
+    if support is not datum:
+        raise ValueError("off-plane origin reference requires a separate transform check")
+    if not all(profile.StartOffset < n.StartOffset < n.EndOffset <= profile.EndOffset
+               for n in (*handles, component)):
+        raise ValueError("coincidence evidence outside the profile")
+    return dict(extrusion=bind(extrusion).name, profile=bind(profile).name, origin=bind(origin).name,
+                plane=bind(support).name, origin_id=identity, origin_slot=slot,
+                extrusion_id=NativeNodeId(extrusion), profile_id=NativeNodeId(profile),
+                plane_id=NativeNodeId(support), operand_slots=slots, proxy_slot=proxy, local_slot=local,
+                local_point_id=vertex["f0c"], proxy_point_id=peer["f0c"],
+                relation_type=rule["f80"], component_span=[component.StartOffset, component.EndOffset],
+                handle_spans=[[h.StartOffset, h.EndOffset] for h in handles])
+
+
+def origin_inputs(chain):
+    origin, plane, profile, extrusion = (chain[k] for k in ("origin", "plane", "profile", "extrusion"))
+    if len({origin, plane, profile, extrusion}) != 4:
+        raise ValueError("ambiguous origin chain")
+    direct = {origin: [plane], profile: sorted([plane, origin]), extrusion: [profile]}
+    expanded = {**direct, extrusion: sorted([profile, plane, origin])}
+    return direct, expanded
+
+
 def read_supports(raw):
     return archive_supports(SldprtArchive.from_bytes(raw))
 
@@ -52,6 +125,7 @@ def archive_supports(archive):
     model = NativePartModel(archive, None)
     data = archive.require("Contents/Config-0-ResolvedFeatures")
     nodes = []
+    roots = []
     stop = None
     expected = [s.object_id for s in model.sketches if s.support_source == "stream-order"]
     ends = [f.native_end for f in model.features if f.object_id in expected]
@@ -65,6 +139,10 @@ def archive_supports(archive):
     def observe(reader, node):
         if stop is not None:
             return
+        if (boundary is None and reader.NestingDepth == 1 and roots
+                and roots[-1].ClassValue.NameValue == "moExtrusion_c"
+                and roots[-1].EndOffset == node.StartOffset and all(n.EndOffset is not None for n in nodes)):
+            raise PrefixComplete(reader, node)
         if boundary is not None and nodes and nodes[-1].EndOffset is not None:
             start = node.StartOffset
             if start + ReadTag(data, start).size == boundary:
@@ -75,12 +153,19 @@ def archive_supports(archive):
                     raise ValueError("incomplete typed profile at feature boundary")
                 raise PrefixComplete(reader, node)
         nodes.append(node)
+        if reader.NestingDepth == 1:
+            roots.append(node)
 
     try:
-        ReadNativeLink(archive, 0, ReadSource=None, ObserveBody=observe)
+        link = ReadNativeLink(archive, 0, ReadSource=None, ObserveBody=observe)
     except PrefixComplete as exc:
+        from types import SimpleNamespace
+        from convert.adapters.solidworks.Archive.Resolved.FindModelRoot import FindModelRoot
         reader, following = exc.args
-        stop = dict(reason="completed fallback profiles", offset=following.StartOffset)
+        # Expose only actual completed roots and the inherited part to the existing point checks.
+        link = SimpleNamespace(ConfigValue=SimpleNamespace(RootValue=FindModelRoot(reader.MapValue.Snapshot())),
+                               ResolvedValue=SimpleNamespace(RootsValue=tuple(roots)))
+        stop = dict(reason="completed fallback profiles" if expected else "completed extrusion", offset=following.StartOffset)
     limit = len(data) if stop is None else stop["offset"]
 
     def bind(node):
@@ -101,14 +186,8 @@ def archive_supports(archive):
         sketch, = [s for s in model.sketches if s.object_id == owner.object_id]
         if sketch.support_source != "stream-order":
             continue
-        ref = RequireNative(profile.FieldsValue.get("pd_f78"), "moCompRefPlane_c")
-        if not (profile.StartOffset < ref.StartOffset < ref.EndOffset <= profile.EndOffset):
-            raise ValueError("support reference outside its profile")
-        identity = NativeRecord(ref.FieldsValue.get("ff0")).get("f00")
-        if type(identity) is not int or identity < 0:
-            raise ValueError("invalid plane identity")
-        matches = [n for n in planes if NativeNodeId(n) == identity]
-        plane, = matches
+        ref, plane = support_plane(profile, planes)
+        identity = NativeNodeId(plane)
         target = bind(plane)
         if plane.EndOffset > profile.StartOffset or owner.name in rows:
             raise ValueError("expected a unique profile and a preceding plane")
@@ -121,7 +200,15 @@ def archive_supports(archive):
     if sorted(expected) != sorted(r["profile_id"] for r in rows.values()):
         raise ValueError("incomplete typed coverage for fallback sketches")
     result = dict(stop=stop, supports=rows)
-    if stop and following.ClassValue.NameValue == "moRefCurve_c" and following.ClassValue.SchemaValue == 1:
+    for extrusion in roots:
+        if extrusion.ClassValue.NameValue != "moExtrusion_c":
+            continue
+        try:
+            chain = origin_chain(link, extrusion, planes, bind)
+            result.setdefault("origin_chains", []).append(chain)
+        except (ValueError, KeyError, TypeError, IndexError, AttributeError) as exc:
+            result.setdefault("origin_holds", []).append(dict(offset=extrusion.StartOffset, reason=str(exc)[:240]))
+    if expected and stop and following.ClassValue.NameValue == "moRefCurve_c" and following.ClassValue.SchemaValue == 1:
         try:
             result["curve_source"] = curve_source(reader, following, model, nodes, rows)
         except (ValueError, KeyError, TypeError, IndexError) as exc:

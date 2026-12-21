@@ -120,7 +120,7 @@ def read_case(folder, pin, exposed):
 def replay_case(name, report, sources):
     from RegistryQualification import Require
     from convert import open_document
-    from TypedSupports import read_supports
+    from TypedSupports import origin_inputs, read_supports
 
     observations = []
     traces = {}
@@ -135,6 +135,12 @@ def replay_case(name, report, sources):
         Require(len(names) == len(timeline), "duplicate timeline identity")
         decoded = unique((f.EntityName, [names[i] for i in f.InputFeatureIds]) for f in timeline)
         traces[key] = trace = read_supports(raw)
+        for chain in trace.get("origin_chains", []):
+            direct, expanded = origin_inputs(chain)
+            chain["direct"] = direct
+            chain["via_profile"] = expanded
+            chain["baseline"] = {k: decoded.get(k) for k in direct}
+            chain["matches_native"] = all(native.get(k) == v for k, v in expanded.items())
         candidate = decoded.copy()
         for owner, row in trace["supports"].items():
             if owner not in decoded or row["plane"] not in decoded or decoded[owner] != [row["prior_plane"]]:

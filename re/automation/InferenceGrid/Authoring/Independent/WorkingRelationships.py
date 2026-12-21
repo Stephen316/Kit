@@ -5,7 +5,7 @@ from pathlib import Path
 
 
 def compare(doc, source, expected):
-    from TypedSupports import ReadTag, SldprtArchive, archive_supports
+    from TypedSupports import ReadTag, SldprtArchive, archive_supports, origin_inputs
 
     raw = source.read_bytes()
     if sha256(raw).hexdigest() != expected or doc.source.sha256 != expected:
@@ -74,14 +74,43 @@ def compare(doc, source, expected):
             add_curve(trace["curve_source"])
         except (ValueError, KeyError, TypeError, IndexError, AttributeError) as exc:
             curve_hold = dict(error=type(exc).__name__, reason=str(exc)[:240])
+    origin_holds = trace.get("origin_holds", [])
+    for chain in trace.get("origin_chains", []):
+        try:
+            direct, expanded = origin_inputs(chain)
+            steps = {chain[role]: feature(chain[role + "_id"], chain[role], kind)
+                     for role, kind in (("origin", "Sketch"), ("plane", "Plane"),
+                                        ("profile", "Sketch"), ("extrusion", "Extrusion"))}
+            profile = bind(doc.sketches, "sketch", chain["profile_id"], chain["profile"])
+            support = bind(doc.support_planes, "plane", chain["plane_id"], chain["plane"])
+            if (profile.suppressed or profile.support_plane_id != support.id
+                    or steps[chain["profile"]].sketch_id != profile.id
+                    or steps[chain["extrusion"]].sketch_id != profile.id):
+                raise ValueError("extrusion sketch or plane binding differs")
+            changes = []
+            for name, parents in direct.items():
+                step = steps[name]
+                before = list(step.input_feature_ids)
+                if (any(steps[parent].order >= step.order for parent in parents)
+                        or len(set(before)) != len(before)
+                        or not set(before) <= {steps[parent].id for parent in parents}):
+                    raise ValueError("conflicting origin dependencies")
+                after = before + [steps[parent].id for parent in parents if steps[parent].id not in before]
+                changes.append(dict(field="input_feature_ids", owner=step.id, before=before, candidate=after,
+                                    changed=before != after, evidence=chain, via_profile=expanded[name]))
+            edges.extend(changes)
+        except (ValueError, KeyError, TypeError, IndexError, AttributeError) as exc:
+            origin_holds.append(dict(reason=str(exc)[:240]))
     if not edges:
-        raise ValueError("no completed typed relationships")
+        raise ValueError(origin_holds[0]["reason"] if origin_holds else "no completed typed relationships")
     return dict(status="research_candidates", edges=edges, stop=trace["stop"],
-                curve_hold=curve_hold, changed=sum(e["changed"] for e in edges))
+                curve_hold=curve_hold, origin_holds=origin_holds, changed=sum(e["changed"] for e in edges))
 
 
 def report(doc, source, expected):
-    if not any(s.attributes.get("support_plane_source") == "stream-order" for s in doc.sketches):
+    if (not any(s.attributes.get("support_plane_source") == "stream-order" for s in doc.sketches)
+            and not any(f.attributes.get("native_type") == "Extrusion" and f.sketch_id
+                        for f in doc.feature_timeline)):
         return {}
     try:
         result = compare(doc, source, expected)
