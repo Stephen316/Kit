@@ -30,8 +30,8 @@ def exclusions(path, pin, training=None):
         db.execute("BEGIN")
         Require(Checkpoint(db) == catalogue["exposure_checkpoint"], "exposure snapshot changed")
         if training is not None:
-            prefix = training["checkpoint"]
-            Require(Checkpoint(db, prefix["count"]) == prefix, "training history no longer extends reservation")
+            Require(catalogue["exposure_checkpoint"] == training["checkpoint"],
+                    "training history changed since reservation")
         seen = {row[0] for row in db.execute("SELECT digest FROM sources")}
     Require(seen == set(catalogue["exposed_sources"]), "catalogue differs from exposure ledger")
     CheckHistory(path, catalogue)

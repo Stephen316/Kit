@@ -9,12 +9,11 @@ Use the [reservation command](ProjectionReservations.md) with an additional
   to their raw SHA-256 digests. Include all exposed runs covering every
   registered projected sketch recipe at the frozen reader revision.
 
-Version 4 replays the pinned reports, checks the registered recipe digests
+Version 5 replays the pinned reports, checks the registered recipe digests
 and requires the saved archives in the sealed ledger. It records whole-file
 and resolved-stream exclusions before claiming any design. Keep the same
 evidence database at its original path. Staging and scoring check the
-training tokens. A newer catalogue must come from the original registry
-and its ledger must extend the reserved ordered history. An older
+training tokens and require the [same training checkpoint](ProjectionCheckpoint.md). An older
 reservation cannot be upgraded by editing its report.
 
 In training reports, compare `source_switches` to `derived_switches`.

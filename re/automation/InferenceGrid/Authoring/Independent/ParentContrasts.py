@@ -349,7 +349,7 @@ def design_record(designs_path, manifest):
             (path[1] == "setup" and path[3] == "plane" and choices[before]["kind"] == "plane" and
              operation["setup"][path[2]]["name"] in {v["name"] for v in operation["selections"] if v["kind"] == "feature"})
         ), "expected a selected source or its support to switch")
-    record = dict(projection_version=4, training=manifest["training"], **rule_pins(), reader_revision=manifest["reader_revision"],
+    record = dict(projection_version=5, training=manifest["training"], **rule_pins(), reader_revision=manifest["reader_revision"],
                   designs_sha256=manifest["designs_sha256"], pairs=pairs, programs=pins)
     tokens = ["shape:" + v for _, v in sorted(shapes)] + ["recipe:" + name for name in rows]
     return record, tokens
@@ -386,17 +386,19 @@ def bind_training(manifest, reader, database):
             tokens.update("resolved:" + value for value in case["resolved"].values())
     Require(covered and covered == set(expected), "projection training roster incomplete")
     Require(seen == exclusions(path, pin), "training history changed while reserving")
-    return dict(store=str(database), registry=str(path.parents[2]), catalogue_sha256=pin,
+    return dict(store=str(database), registry=str(path.parents[2]), catalogue=str(path), catalogue_sha256=pin,
                 checkpoint=Load(path, pin)["exposure_checkpoint"], manifests=spec["manifests"],
                 tokens=sorted(tokens))
 
 
 def check_training(store, record):
+    from ScalarExposure import CheckHistory
     from RegistryQualification import Require
 
     training = record["training"]
     database = Path(store.db.execute("PRAGMA database_list").fetchone()[2])
     Require(database.resolve(strict=True) == Path(training["store"]), "projection store differs")
+    CheckHistory(Path(training["catalogue"]), {"exposure_checkpoint": training["checkpoint"]})
     store.CheckOwner("projection", training["tokens"], "training")
 
 
