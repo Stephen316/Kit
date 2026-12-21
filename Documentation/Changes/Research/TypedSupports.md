@@ -17,9 +17,13 @@ existing timeline must identify the prior plane. Missing or ambiguous
 bindings stop the replay. No coordinates, feature names or byte offsets
 select the candidate. See the [loader evidence](../../../re/solidworks/records/PrincipalSupportCandidates.md).
 
-The recorded unsupported schema 1 reference curve may terminate the walk
-after those complete records. Its location stays in the trace. No curve
-body or later relationships are inferred. Explicit supports stay unchanged.
+The typed walk stops before the next feature after the final fallback
+profile. The profile must end at that tag, all observed objects must
+be closed, and the next feature must start at the corresponding neutral
+boundary. The trace records this deliberate stop. Earlier parser failures
+propagate. A later unsupported feature cannot invalidate a complete
+profile merely because its class differs from a reference curve.
+No later relationships are inferred. Explicit supports stay unchanged.
 The candidate never replaces a public reader output or grants qualification.
 
 Two fresh process runs per manifest at reader `2db4199026dc3` yielded
@@ -30,3 +34,14 @@ the corresponding reopened parents, correcting four errors and preserving
 manifest remained missed. A disposable four-design reservation reproduced
 the same report and rule pin on restart. These are training and restart
 checks only. Independent measurements and native acceptance remain open.
+
+The boundary correction preserved all results above, including the stop
+offsets. Two new runs per manifest agreed byte for byte. In two passes
+over 12 additional exposed saves from split-line projection, surface cut,
+surface thicken cut and surface flatten, all 12 fallback links matched
+the sole reopened parent and preserved the original choice. These cases
+exercise traversal beyond the original family. They do not distinguish
+plane selection from creation order. Corrupting the profile tag, support
+tag or reference tail in memory on both face projection saves stopped
+all six reads. A disposable two-design job stayed disabled. Re-freeze
+the changed rule before a new independent experiment.
