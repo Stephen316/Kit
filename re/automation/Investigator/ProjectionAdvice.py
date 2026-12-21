@@ -1,0 +1,122 @@
+"""Recommend a registered training pair without granting execution authority."""
+import argparse
+import os
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+AUTOMATION = ROOT / "re/automation"
+sys.path[:0] = [str(AUTOMATION), str(AUTOMATION / "InferenceGrid/Authoring/Independent")]
+from InferenceInputs import parse_metadata, read_file
+from Investigator.Actions import validate
+from Investigator.Storage import digest, read, record, reserve
+from Investigator.Transport import recommend, recommendation_request
+from ParentContrasts import challenges, contrasts
+from RegistryQualification import Clean, Require, WriteNew
+from Supervisor import lock
+
+
+def pinned(path, pin):
+    raw = read_file(Path(path), 16 * 1024 * 1024)
+    Require(digest(raw) == pin, "advice input changed")
+    return parse_metadata(raw)
+
+
+def options(report):
+    Require(report["scope"] == "training_only" and report["publication"] is False, "training report required")
+    cases = report["cases"]
+    switches = list(contrasts(cases))
+    proposals, skipped = challenges(cases, switches)
+    Require(digest([switches, proposals, skipped]) == digest([
+        report["switches"], report["challenges"], report["skipped_challenges"]]),
+        "contrast report differs from current registry replay")
+    choices, plans = {}, {}
+    for switch in switches:
+        if switch["outcome"] != "missed_switch" or switch["also_changed_parents"]:
+            continue
+        rows = [item for item in proposals.values() if item["status"] == "registered_training"
+                and all(item[k] == switch[k] for k in ("cases", "input_path", "owner"))]
+        if len(rows) != 2 or {r["source_recipe"] for r in rows} != set(switch["cases"]):
+            continue
+        if any(r["recipe"]["member"] != "InsertProjectedSketch2" for r in rows):
+            continue
+        pair = [r["registry_plan"] for r in rows]
+        key = digest(pair)
+        Require(key not in plans, "ambiguous experiment pair")
+        plans[key] = pair
+        choices[key] = dict(edge="source" if "selections" in switch["input_path"] else "support",
+                            missing=[len(row["missing"]) for row in switch["parent_differences"]],
+                            extra=[len(row["extra"]) for row in switch["parent_differences"]],
+                            unresolved=sum(row["unresolved"] for row in switch["parent_differences"]),
+                            inherited_changes=sum(switch["owner"] in s["also_changed_parents"]
+                                                  for s in switches if s["cases"] == switch["cases"]))
+    Require(1 < len(plans) <= 16, "advice requires two to sixteen eligible pairs")
+    return {"choices": choices}, plans
+
+
+def run(args):
+    config = pinned(args.config, args.config_sha256)
+    Require(set(config) == {"schema", "controller_revision", "report", "report_sha256",
+                            "shared_ledger", "authorization"} and type(config["schema"]) is int
+            and config["schema"] == 1, "invalid projection advice configuration")
+    shared = Path(config["shared_ledger"])
+    Require(shared.is_absolute() and Path(config["report"]).is_absolute(), "absolute evidence paths required")
+    shared = shared.resolve()
+    Require(not args.output.resolve().is_relative_to(shared) and not args.output.exists()
+            and not args.output.is_symlink(), "use an unused output outside the ledger")
+
+    def stopped():
+        return any((shared / name).exists() for name in ("Stop.json", "Pause.json"))
+
+    def check():
+        Require(not stopped(), "advice paused")
+        Clean(ROOT, config["controller_revision"])
+        pinned(args.config, args.config_sha256)
+        return options(pinned(config["report"], config["report_sha256"]))
+
+    context, plans = check()
+    request, schema = recommendation_request(context)
+    folder = shared / "ProjectionAdvice" / digest(context)
+    Require(folder.resolve() == folder, "redirected decision folder")
+    shared.mkdir(parents=True, exist_ok=True)
+    owner = lock(shared / "ProjectionAdvice.lock")
+    try:
+        authorization = config["authorization"]
+        binding = dict(report_sha256=config["report_sha256"], controller_revision=config["controller_revision"],
+                       config_sha256=args.config_sha256)
+        if not (folder / "Request.json").exists():
+            Require(not folder.exists(), "incomplete advice ledger")
+            reserve(shared, folder, authorization, stopped)
+            record(folder / "Binding.json", binding)
+            Require(check() == (context, plans), "advice changed after reservation")
+            recommend(folder, context, "gpt-6.1-terra", "low")
+        Require(read(folder / "Binding.json") == binding, "advice binding changed")
+        charge = read(folder / "Request.json")
+        Require((folder / "Response.json").exists(), "interrupted decision requires reconciliation")
+        Require(charge["authorization_sha256"] == digest(authorization)
+                and (charge["model"], charge["effort"]) == ("gpt-6.1-terra", "low")
+                and pinned(folder / "Input.json", charge["input_sha256"]) == request
+                and pinned(folder / "Schema.json", charge["schema_sha256"]) == schema,
+                "saved advice request differs")
+        response = validate(read(folder / "Response.json"), schema)
+        Require(response == read(folder / "RawResponse.json", 1024 * 1024), "saved advice changed")
+        choice = response["choice"]
+        Require(response["reason"] in ({"insufficient_evidence"} if choice == "hold" else
+                {"separate_creation_order", "isolate_" + context["choices"][choice]["edge"]}),
+                "advisor reason conflicts with selection")
+        Require(check() == (context, plans), "advice context changed")
+        WriteNew(args.output, dict(status="held" if choice == "hold" else "recommended",
+                                   response=response, plans=plans.get(choice, []), charge=charge["charge"],
+                                   config_sha256=args.config_sha256, report_sha256=config["report_sha256"],
+                                   controller_revision=config["controller_revision"], dispatch=False,
+                                   native_acceptance="not_established"))
+    finally:
+        os.close(owner)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("config", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--config-sha256", required=True)
+    run(parser.parse_args())

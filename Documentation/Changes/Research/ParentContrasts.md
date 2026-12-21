@@ -93,3 +93,5 @@ reverse-order observations to the comparison suppressed all eight repeat
 directions. No new SOLIDWORKS measurements were taken.
 
 Keep [independent projection designs](ProjectionReservations.md) outside the training roster.
+
+For authorized choices between registered pairs, see [bounded advice](ProjectionAdvice.md).
