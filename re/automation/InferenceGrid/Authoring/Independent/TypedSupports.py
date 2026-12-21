@@ -168,6 +168,59 @@ def origin_inputs(chain):
     return direct, expanded
 
 
+def curve_atom_probe(reader, node, feature, face):
+    """Continue the measured concept prefix on a private map using an inherited atom hypothesis."""
+    from dataclasses import replace
+    from functools import partial
+    from convert.adapters.solidworks.Archive.Bodies.BodyUsage import BodyUsage
+    from convert.adapters.solidworks.Archive.Bodies.FieldScope import FieldScope
+    from convert.adapters.solidworks.Archive.Bodies.ReadBodyMut import ReadBodyMut
+    from convert.adapters.solidworks.Archive.Bodies.ReadFrame import ReadFrame
+    from convert.adapters.solidworks.Archive.Bodies.Reading.ReadFieldsMut import ReadFieldsMut
+    from convert.adapters.solidworks.Archive.Bodies.Reading.ReadSchemaMut import ReadSchemaMut
+    from convert.adapters.solidworks.Archive.Maps.ArchiveMaps import ArchiveMaps
+
+    base = reader.BodyReader.args[0]
+    wire = "moWireEdgeIdRep_c"
+    layouts = dict(base.LayoutsValue)
+    if wire in layouts or wire in base.SchemasValue:
+        raise ValueError("review existing wire schema before using inherited layout")
+    layouts[wire] = layouts["moFromSktEntSurfIdRep_c"]
+    virtuals = {("moRefCurve_c", slot): base.VirtualValue["moRefPlane_c", slot] for slot in (1000, 1016)}
+    ctx = replace(base, LayoutsValue=layouts, VirtualValue=dict(base.VirtualValue) | virtuals,
+                  SchemasValue=dict(base.SchemasValue) | {wire: (1,)}, UsageValue=BodyUsage(),
+                  FlagsValue=dict(base.FlagsValue), PendingNodes=list(base.PendingNodes))
+    snapshot = reader.MapValue.Snapshot()
+    start, boundary = face["unchecked_prefix"]
+    cursor = replace(reader.Cursor, LimitValue=boundary)
+    local = replace(reader, Cursor=cursor, MapValue=ArchiveMaps(snapshot.CounterValue, snapshot),
+                    BodyReader=partial(ReadBodyMut, ctx))
+    fields = dict(node.FieldsValue)
+    frame = ReadFrame(ctx, local, FieldScope(fields), node, ReadSchemaMut, ReadFieldsMut)
+    for schema, parent in (("moFeature_c", "moNode_c.SerializeNode"), ("moModelFeature_c", "moFeature_c"),
+                           ("moAtomFeature_c", "moModelFeature_c")):
+        first, *rest = layouts[schema]
+        if (first.KindValue, first.NameValue) != ("Base", parent):
+            raise ValueError("unexpected inherited curve layout")
+        ReadFieldsMut(frame, tuple(rest))
+    if fields["f368"]["n"] != 0 or fields["f388"]["n"] != 1:
+        raise ValueError("unsupported candidate curve edge roster")
+    item, = fields["f388"]["items"]
+    edge = RequireNative(item["o"], wire)
+    ref = edge.FieldsValue["f10"]
+    owner = RequireNative(ref["f10"], "moFR_c").FieldsValue
+    file = RequireNative(owner["f08"], "moExtObject_c")
+    if (ref["f08"] is not node or owner["f10"]["f00"] != feature.object_id
+            or file.IndexValue != face["primary"]["file_ref_object"]
+            or not start < edge.StartOffset < edge.EndOffset <= cursor.OffsetValue <= boundary):
+        raise ValueError("curve wire identity or boundary differs")
+    return dict(status="held", inheritance="unverified", atom_span=[start, cursor.OffsetValue],
+                wire_span=[edge.StartOffset, edge.EndOffset], curve_object=node.IndexValue,
+                feature_id=owner["f10"]["f00"], time_word=owner["f10"]["f08"],
+                file_ref_object=file.IndexValue, f38=edge.FieldsValue["f38"],
+                remaining_gap=[cursor.OffsetValue, boundary])
+
+
 def curve_face_probe(reader, part, feature, nodes):
     """Test a local array hypothesis without advancing the unresolved curve body."""
     from convert.adapters.solidworks.Archive.Objects.ArchiveNode import ArchiveNode
@@ -552,4 +605,9 @@ def archive_supports(archive, *, inventory=False, independent_origin=False):
                 result["curve_face_probe"] = curve_face_probe(reader, link.ConfigValue.RootValue, feature, nodes)
             except (ArchiveError, ValueError, TypeError, KeyError, AttributeError, IndexError, StructError) as exc:
                 result["curve_face_probe"] = dict(status="held", reason=str(exc)[:240])
+            else:
+                try:
+                    result["curve_atom_probe"] = curve_atom_probe(reader, following, feature, result["curve_face_probe"])
+                except (ValueError, TypeError, KeyError, AttributeError, IndexError, StructError) as exc:
+                    result["curve_atom_probe"] = dict(status="held", reason=str(exc)[:240])
     return result
