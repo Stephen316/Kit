@@ -53,10 +53,10 @@ def CheckSquarePatch(case, observed):
         if native.get("definition_available") is False:
             raise ValueError(f"boundary native controls unavailable: {native['definition_attempts']}")
         if native["d1_count"]!=2 or native["d2_count"]!=2 or native["thin"] is not False:
-            raise ValueError("boundary surface curve count differs")
+            raise ValueError(f"boundary surface curve count differs: {native}")
         for key,indices in (("d1_equalities",{0,2}),("d2_equalities",{1,3})):
             rows=native[key]
             if len(rows)!=2 or any(len(row)!=4 or sum(value==1 for value in row)!=1 for row in rows):
-                raise ValueError("boundary surface curve identity differs")
+                raise ValueError(f"boundary surface curve identity differs: {key}={rows}")
             if {next(index for index,value in enumerate(row) if value==1) for row in rows}!=indices:
-                raise ValueError("boundary surface directions differ")
+                raise ValueError(f"boundary surface directions differ: {key}={rows}")

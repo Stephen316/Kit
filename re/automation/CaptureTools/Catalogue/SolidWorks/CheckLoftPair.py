@@ -64,7 +64,7 @@ def CheckLoftPair(case, observed):
                 raise ValueError(f"boundary native controls unavailable: {native['definition_attempts']}")
             if (native["profile_count"]!=2 or native["source_equalities"]!=[[1,0],[0,1]] or native["second_direction_count"]!=0
                     or native["thin"] is not False or native["tangencies"]!=[0,0]):
-                raise ValueError("boundary solid source or controls differ")
+                raise ValueError(f"boundary solid source or controls differ: {native}")
         elif (native["profile_count"]!=2 or native["source_equalities"]!=[[1,0],[0,1]] or native["guide_count"]!=0
                 or native["closed"] is not False or native["thin"] is not False or native["start_tangency"]!=0 or native["end_tangency"]!=0):
             raise ValueError("loft native source or controls differ")
