@@ -724,13 +724,13 @@ public sealed partial class SolidWorksCapture
                 }
             }
         }
+        Attempts.AddRange(CurveAttempts);
         try {
             string SelectionType;
             string SelectionName=Profile.GetNameForSelection(out SelectionType);
             if(!String.IsNullOrEmpty(SelectionName) && !String.IsNullOrEmpty(SelectionType))
                 Attempts.Add(()=>Document.Extension.SelectByID2(SelectionName,SelectionType,0,0,0,Append,Mark,null,0));
         } catch(COMException) { }
-        Attempts.AddRange(CurveAttempts);
         Attempts.Add(()=>Profile.Select2(Append,Mark));
         foreach(var Candidate in new[]{Curve,Profile}.Where(Item=>Item!=null)) {
             Attempts.Add(()=> {
