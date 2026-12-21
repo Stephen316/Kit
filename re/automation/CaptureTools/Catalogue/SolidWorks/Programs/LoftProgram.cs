@@ -1519,7 +1519,8 @@ public sealed partial class SolidWorksCapture
     bool[] BoundaryReselectedProfileMatches(IModelDoc2 Document,object Source,IFeature[] Profiles,ISketch[] Sketches)
     {
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
-        var Matches=new bool[Profiles.Length];
+        var Matches=BoundarySourceSpecificationMatches(Document,Selection,Source,Profiles,Sketches);
+        if(Matches.Any(Value=>Value)) return Matches;
         object[] Members=null;
         bool[] GeometryMatches=null;
         bool Read=BoundaryReadSourceSelection(Document,Selection,Source,Current=> {
@@ -1596,6 +1597,34 @@ public sealed partial class SolidWorksCapture
         try {
             foreach(int Slot in Slots) Specifications.Add(BoundarySelectedSpecification(Selection,Slot));
         } catch(COMException) { return new bool[Profiles.Length]; }
+        return BoundaryProfileSpecificationMatches(Document,Selection,Specifications,Profiles,Sketches,AllowRepresentative);
+    }
+    bool[] BoundarySourceSpecificationMatches(IModelDoc2 Document,ISelectionMgr Selection,object Source,IFeature[] Profiles,ISketch[] Sketches,bool AllowRepresentative=false)
+    {
+        var Specifications=new List<Tuple<string,string,int>>();
+        foreach(var Member in BoundarySourceMembers(Source)) {
+            if(Member==null) return new bool[Profiles.Length];
+            try {
+                var Segment=Member as ISketchSegment;
+                if(Segment!=null) {
+                    string QualifiedName=BoundarySegmentSelectionName(Selection,Segment,null);
+                    int SegmentKind=(int)swSelectType_e.swSelEXTSKETCHSEGS;
+                    if(!BoundaryQualifiedSegment(QualifiedName,SegmentKind)) return new bool[Profiles.Length];
+                    Specifications.Add(Tuple.Create(QualifiedName,"EXTSKETCHSEGMENT",SegmentKind));
+                    continue;
+                }
+                string Name,Type;
+                int Kind;
+                if(!Selection.GetSelectByIdSpecification(Member,out Name,out Type,out Kind)
+                    || String.IsNullOrEmpty(Name) || String.IsNullOrEmpty(Type)) return new bool[Profiles.Length];
+                Specifications.Add(Tuple.Create(Name,Type,Kind));
+            } catch(COMException) { return new bool[Profiles.Length]; }
+            catch(InvalidComObjectException) { return new bool[Profiles.Length]; }
+        }
+        return BoundaryProfileSpecificationMatches(Document,Selection,Specifications,Profiles,Sketches,AllowRepresentative);
+    }
+    bool[] BoundaryProfileSpecificationMatches(IModelDoc2 Document,ISelectionMgr Selection,List<Tuple<string,string,int>> Specifications,IFeature[] Profiles,ISketch[] Sketches,bool AllowRepresentative)
+    {
         if(Specifications.Count==1 && Specifications[0].Item3==(int)swSelectType_e.swSelSKETCHES) {
             var Specification=Specifications[0];
             return Profiles.Select(Profile=>BoundarySketchSpecificationMatches(Document,Specification.Item1,Specification.Item2,Specification.Item3,Profile)).ToArray();
@@ -2249,6 +2278,8 @@ public sealed partial class SolidWorksCapture
         }).ToArray();
         if(Matches.Any(Value=>Value)) return Matches;
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
+        var SpecificationMatches=BoundarySourceSpecificationMatches(Document,Selection,Source,Profiles,Sketches,AllowRepresentative:true);
+        if(SpecificationMatches.Any(Value=>Value)) return SpecificationMatches;
         if(BoundaryReadSourceSelection(Document,Selection,Source,Current=> {
             int Count=Current.GetSelectedObjectCount2(-1);
             Matches=BoundarySelectionSpecification(Document,Current,Enumerable.Range(1,Count).ToArray(),Profiles,Sketches,AllowRepresentative:true);
