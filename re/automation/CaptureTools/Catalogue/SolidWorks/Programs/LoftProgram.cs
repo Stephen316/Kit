@@ -476,23 +476,51 @@ public sealed partial class SolidWorksCapture
         return Segments.All(Segment=>Sources.Count(Source=>Matches(Source,Segment))==1)
             && Sources.All(Source=>Segments.Count(Segment=>Matches(Source,Segment))==1);
     }
-    bool[][] BoundaryDirectionSelections(IModelDoc2 Document,int Direction,int Count,IFeature[] Profiles,ISketch[] Sketches)
+    static int[][] BoundaryDirectionSlots(ISelectionMgr Selection,int Direction,int Count)
     {
         const int GroupFlag=4096, DirectionMask=GroupFlag-1, CurveIndexShift=13;
-        var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         var Slots=Enumerable.Range(1,Selection.GetSelectedObjectCount2(-1))
             .Select(Index=>new {Index,Mark=Selection.GetSelectedObjectMark(Index)})
             .Where(Slot=>Slot.Mark>0 && (Slot.Mark&DirectionMask)==Direction+1).ToArray();
-        int[][] Groups;
         if(Slots.All(Slot=>Slot.Mark==Direction+1)) {
-            if(Slots.Length!=Count) return new bool[0][];
-            Groups=Slots.Select(Slot=>new[]{Slot.Index}).ToArray();
-        } else {
-            var Indexed=Slots.GroupBy(Slot=>Slot.Mark>>CurveIndexShift).OrderBy(Group=>Group.Key).ToArray();
-            if(!Indexed.Select(Group=>Group.Key).SequenceEqual(Enumerable.Range(1,Count))) return new bool[0][];
-            if(Indexed.Any(Group=>Group.Count()>1 && Group.Any(Slot=>(Slot.Mark&GroupFlag)==0))) return new bool[0][];
-            Groups=Indexed.Select(Group=>Group.Select(Slot=>Slot.Index).ToArray()).ToArray();
+            if(Slots.Length!=Count) return new int[0][];
+            return Slots.Select(Slot=>new[]{Slot.Index}).ToArray();
         }
+        var Indexed=Slots.GroupBy(Slot=>Slot.Mark>>CurveIndexShift).OrderBy(Group=>Group.Key).ToArray();
+        if(Indexed.Length!=Count || Indexed.Any(Group=>Group.Key==0)) return new int[0][];
+        if(Indexed.Any(Group=>Group.Count()>1 && Group.Any(Slot=>(Slot.Mark&GroupFlag)==0))) return new int[0][];
+        return Indexed.Select(Group=>Group.Select(Slot=>Slot.Index).ToArray()).ToArray();
+    }
+    object[] BoundaryDirectionSources(IModelDoc2 Document,IBoundaryBossFeatureData Data,int Direction)
+    {
+        int Count=Data.GetCurvesCount(Direction);
+        var Sources=Array(Direction==0?Data.D1Curves:Data.D2Curves);
+        if(Sources.Length==Count) return Sources;
+
+        var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
+        var Groups=BoundaryDirectionSlots(Selection,Direction,Count);
+        var Members=Sources.SelectMany(Source=>Source is System.Array?Array(Source):new[]{Source}).ToArray();
+        string Context="direction="+Direction+" curves="+Count+" array_entries="+Sources.Length
+            +" members="+Members.Length+" selection_groups="+Json.Serialize(Groups);
+        Check(Groups.Length==Count && Groups.Sum(Group=>Group.Length)==Members.Length,
+            "Boundary curve array cannot be grouped by native selection marks: "+Context);
+        var Result=new object[Count];
+        int Offset=0;
+        for(int Curve=0;Curve<Count;Curve++) {
+            var Selected=Groups[Curve].Select(Slot=>Selection.GetSelectedObject6(Slot,-1)).ToArray();
+            var Actual=Members.Skip(Offset).Take(Selected.Length).ToArray();
+            Check(Selected.All(Item=>Actual.Count(Source=>BoundaryObjectMatches(Document,Source,Item))==1)
+                && Actual.All(Source=>Selected.Count(Item=>BoundaryObjectMatches(Document,Source,Item))==1),
+                "Boundary curve array members differ from native selection group: curve="+Curve+" "+Context);
+            Result[Curve]=Actual.Length==1?Actual[0]:Actual;
+            Offset+=Actual.Length;
+        }
+        return Result;
+    }
+    bool[][] BoundaryDirectionSelections(IModelDoc2 Document,int Direction,int Count,IFeature[] Profiles,ISketch[] Sketches)
+    {
+        var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
+        var Groups=BoundaryDirectionSlots(Selection,Direction,Count);
         return Groups.Select(Group=> {
             if(Group.Length>1) {
                 var Members=Group.Select(Index=>Selection.GetSelectedObject6(Index,-1)).ToArray();
@@ -560,7 +588,7 @@ public sealed partial class SolidWorksCapture
         Document.ClearSelection2(true);
         Check(Data.AccessSelections(Document,null),"Access boundary definition: "+Call);
         try {
-            var Sources=Array(Data.D1Curves);
+            var Sources=BoundaryDirectionSources(Document,Data,Direction1);
             var Primary=Data.GetCurvesCount(0); var Secondary=Data.GetCurvesCount(1);
             Check(Primary==2 && Secondary==0 && Sources.Length==2,
                 "Boundary profile counts differ: primary="+Primary+" secondary="+Secondary+" sources="+Sources.Length+" "+Call);
@@ -623,7 +651,7 @@ public sealed partial class SolidWorksCapture
             Document.ClearSelection2(true);
             Check(Data.AccessSelections(Document,null),"Access boundary profiles");
             try {
-                var Sources=Array(Data.D1Curves);
+                var Sources=BoundaryDirectionSources(Document,Data,0);
                 Reading["loft_controls"]=Row("profile_count",Data.GetCurvesCount(0),"second_direction_count",Data.GetCurvesCount(1),
                     "source_equalities",BoundaryProfileEqualities(Document,Sources,ProfileIds,0),
                     "thin",Data.IsThinFeature(),"tangencies",Enumerable.Range(0,Sources.Length).Select(Index=>Data.GetGuideTangencyType(0,Index)).ToArray());
