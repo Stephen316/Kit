@@ -2001,12 +2001,13 @@ public sealed partial class SolidWorksCapture
         var ResolvedSelection=Expected
             .Select(Member=>BoundarySelectedObject(Document,Member,AllowGroup:true)??Member).ToArray();
         if(BoundarySelectionGroupMatches(Document,Source,ResolvedSelection)) return true;
+        object[] ReselectedMembers=null;
         if(BoundaryReadSourceSelection(Document,Selection,Source,Current=> {
-            var Members=Enumerable.Range(1,Current.GetSelectedObjectCount2(-1))
+            ReselectedMembers=Enumerable.Range(1,Current.GetSelectedObjectCount2(-1))
                 .Select(Index=>Current.GetSelectedObject6(Index,-1)).ToArray();
-            return BoundarySelectionGroupMatches(Document,Members,Selected)
-                || BoundarySelectionGroupMatches(Document,Members,ResolvedSelection);
-        })) return true;
+            return ReselectedMembers.Length>0 && ReselectedMembers.All(Member=>Member!=null);
+        },()=>BoundarySelectionGroupMatches(Document,ReselectedMembers,Selected)
+            || BoundarySelectionGroupMatches(Document,ReselectedMembers,ResolvedSelection))) return true;
         var ResolvedSource=Actual
             .Select(Member=>BoundarySelectedObject(Document,Member,AllowGroup:true)??Member).ToArray();
         if(BoundarySelectionGroupMatches(Document,ResolvedSource,ResolvedSelection)
