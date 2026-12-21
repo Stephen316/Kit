@@ -218,7 +218,7 @@ def curve_atom_probe(reader, node, feature, face):
                 wire_span=[edge.StartOffset, edge.EndOffset], curve_object=node.IndexValue,
                 feature_id=owner["f10"]["f00"], time_word=owner["f10"]["f08"],
                 file_ref_object=file.IndexValue, f38=edge.FieldsValue["f38"],
-                remaining_gap=[cursor.OffsetValue, boundary])
+                remaining_gap=[cursor.OffsetValue, boundary]), local.MapValue
 
 
 def curve_face_probe(reader, part, feature, nodes):
@@ -612,7 +612,16 @@ def archive_supports(archive, *, inventory=False, independent_origin=False):
                 except (ImportError, ValueError, TypeError, KeyError, IndexError, OverflowError, StructError) as exc:
                     result["curve_geometry_probe"] = dict(status="held", reason=str(exc)[:240])
                 try:
-                    result["curve_atom_probe"] = curve_atom_probe(reader, following, feature, result["curve_face_probe"])
+                    result["curve_atom_probe"], atom_map = curve_atom_probe(
+                        reader, following, feature, result["curve_face_probe"])
+                    geometry = result["curve_geometry_probe"]
+                    if "gaps" in geometry:
+                        from CurveGeometry import repeated_face
+                        try:
+                            geometry["face_alias"] = repeated_face(
+                                data, atom_map, link.ConfigValue.RootValue.IndexValue, result["curve_face_probe"], geometry)
+                        except (ArchiveError, ValueError, TypeError, KeyError, AttributeError, IndexError, StructError) as exc:
+                            geometry["face_alias"] = dict(status="held", reason=str(exc)[:240])
                 except (ValueError, TypeError, KeyError, AttributeError, IndexError, StructError) as exc:
                     result["curve_atom_probe"] = dict(status="held", reason=str(exc)[:240])
     return result

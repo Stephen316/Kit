@@ -93,6 +93,45 @@ def inspect(data, bounds):
                 gaps=[[start + first.End, start + offset], [start + second.End, end]], **line(first.Data))
 
 
+def repeated_face(data, maps, part, face, geometry):
+    """Test the inter-frame alias assuming neither skipped prefix allocates objects."""
+    from convert.adapters.solidworks.Archive.Objects.ArchiveNode import ArchiveNode
+    from convert.adapters.solidworks.Archive.Objects.RuntimeClass import RuntimeClass
+    from convert.adapters.solidworks.Container.Archive import KClassRefKind, KDefinitionKind, KObjectRefKind
+    from convert.adapters.solidworks.Container.ArchiveCursor import ArchiveCursor
+    from convert.adapters.solidworks.Container.LocalFrame import ReadLocalPart
+    from convert.adapters.solidworks.Resolved.Support.FaceSupport import ReadCompFace
+
+    entries = maps.EntryMap
+    classes = {i: row.EntryValue.NameValue for i, row in entries.items()
+               if isinstance(row.EntryValue, RuntimeClass) and row.EntryValue.SchemaValue == 1}
+    objects = {i: row.EntryValue.ClassValue.NameValue for i, row in entries.items()
+               if isinstance(row.EntryValue, ArchiveNode)}
+    start, end = face["array_span"]
+    cursor = ArchiveCursor(data[:end], start, maps.CounterValue, classes, objects)
+    cursor.TakePointer(("suObArray",), KDefinitionKind, CompactOnly=True)
+    if cursor.ReadInts("<H") != (1,):
+        raise ValueError("ambiguous component array")
+    component = ReadCompFace(cursor, 19000, part)
+    if cursor.Offset != end:
+        raise ValueError("component array boundary differs")
+    left, right = geometry["gaps"][0]
+    if right - left != 138:
+        raise ValueError("unsupported inter-frame span")
+    alias = ArchiveCursor(data[:right], left + 26, cursor.NextIndex, classes, objects)
+    alias.TakePointer(("moCompFace_c",), KClassRefKind, CompactOnly=True)
+    _, owner = ReadLocalPart(alias, 19000)
+    if owner != part or alias.ReadInts("<B") != (0,):
+        raise ValueError("inter-frame component is not local")
+    _, _, ref = alias.TakePointer(("moFaceRef_c",), KObjectRefKind, CompactOnly=True)
+    alias.ReadNull()
+    if ref != component["occurrence"]["object_index"] or alias.Offset != right - 20:
+        raise ValueError("inter-frame face alias differs")
+    return dict(status="held", allocation_continuity="unverified", face_object=ref,
+                part_object=owner, span=[left + 26, alias.Offset],
+                unread=[[left, left + 26], [alias.Offset, right]])
+
+
 def compare(options, evidence):
     """Compare only an authored line in an XY-parallel plane projected normally onto a block cap."""
     program = options["program"]
