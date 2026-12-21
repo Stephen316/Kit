@@ -1032,8 +1032,9 @@ public sealed partial class SolidWorksCapture
             } catch(COMException) { }
             return BoundaryReadSourceSelection(Document,Selection,Source,Current=> {
                 if(Current.GetSelectedObjectCount2(-1)!=1) return false;
-                double X,Y,Z;
-                return Current.GetSelectionSpecification(1,out Name,out Type,out SelectionType,out X,out Y,out Z);
+                var Specification=BoundarySelectedSpecification(Current,1);
+                Name=Specification.Item1; Type=Specification.Item2; SelectionType=Specification.Item3;
+                return !String.IsNullOrEmpty(Name) && !String.IsNullOrEmpty(Type);
             },()=>BoundarySketchSpecificationMatches(Document,Name,Type,SelectionType,Profile));
         } catch(COMException) { return false; }
     }
@@ -1189,21 +1190,53 @@ public sealed partial class SolidWorksCapture
         }
         return new bool[Profiles.Length];
     }
+    static Tuple<string,string,int> BoundarySelectedSpecification(ISelectionMgr Selection,int Slot)
+    {
+        string Name=null,Type=null;
+        int Kind=0;
+        try {
+            string SelectedName,SelectedType; int SelectedKind; double X,Y,Z;
+            if(Selection.GetSelectionSpecification(Slot,out SelectedName,out SelectedType,out SelectedKind,out X,out Y,out Z)) {
+                Name=SelectedName; Type=SelectedType; Kind=SelectedKind;
+            }
+        } catch(COMException) { }
+        if(Kind==0) Kind=Selection.GetSelectedObjectType3(Slot,-1);
+        bool Segment=Kind==(int)swSelectType_e.swSelSKETCHSEGS || Kind==(int)swSelectType_e.swSelEXTSKETCHSEGS;
+        if(!Segment && !String.IsNullOrEmpty(Name) && !String.IsNullOrEmpty(Type)) return Tuple.Create(Name,Type,Kind);
+        object Source;
+        try { Source=Selection.GetSelectedObject6(Slot,-1); }
+        catch(COMException) { return Tuple.Create(Name,Type,Kind); }
+        if(Segment) Name=BoundarySegmentSelectionName(Selection,Source as ISketchSegment,null)??Name;
+        if((String.IsNullOrEmpty(Name) || String.IsNullOrEmpty(Type)) && Source!=null) {
+            try {
+                string SourceName,SourceType; int SourceKind;
+                if(Selection.GetSelectByIdSpecification(Source,out SourceName,out SourceType,out SourceKind)
+                    && SourceKind==Kind && !String.IsNullOrEmpty(SourceName) && !String.IsNullOrEmpty(SourceType)
+                    && (String.IsNullOrEmpty(Name) || Name==SourceName)) {
+                    Name=SourceName; Type=SourceType;
+                }
+            } catch(COMException) { }
+            if(Kind==(int)swSelectType_e.swSelSKETCHES && (String.IsNullOrEmpty(Name) || String.IsNullOrEmpty(Type))) {
+                var Feature=Source as IFeature;
+                if(Feature!=null) {
+                    try {
+                        string FeatureType;
+                        string FeatureName=Feature.GetNameForSelection(out FeatureType);
+                        if(!String.IsNullOrEmpty(FeatureName) && !String.IsNullOrEmpty(FeatureType)
+                            && (String.IsNullOrEmpty(Name) || Name==FeatureName)) {
+                            Name=FeatureName; Type=FeatureType;
+                        }
+                    } catch(COMException) { }
+                }
+            }
+        }
+        return Tuple.Create(Name,Type,Kind);
+    }
     bool[] BoundarySelectionSpecification(IModelDoc2 Document,ISelectionMgr Selection,int[] Slots,IFeature[] Profiles,ISketch[] Sketches,bool AllowRepresentative=false)
     {
         var Specifications=new List<Tuple<string,string,int>>();
         try {
-            foreach(int Slot in Slots) {
-                string Name,Type; int SelectionType; double X,Y,Z;
-                if(!Selection.GetSelectionSpecification(Slot,out Name,out Type,out SelectionType,out X,out Y,out Z)) {
-                    Name=null; Type=null; SelectionType=Selection.GetSelectedObjectType3(Slot,-1);
-                }
-                if(SelectionType==(int)swSelectType_e.swSelSKETCHSEGS || SelectionType==(int)swSelectType_e.swSelEXTSKETCHSEGS) {
-                    var Segment=Selection.GetSelectedObject6(Slot,-1) as ISketchSegment;
-                    Name=BoundarySegmentSelectionName(Selection,Segment,null)??Name;
-                }
-                Specifications.Add(Tuple.Create(Name,Type,SelectionType));
-            }
+            foreach(int Slot in Slots) Specifications.Add(BoundarySelectedSpecification(Selection,Slot));
         } catch(COMException) { return new bool[Profiles.Length]; }
         if(Specifications.Count==1 && Specifications[0].Item3==(int)swSelectType_e.swSelSKETCHES) {
             var Specification=Specifications[0];
