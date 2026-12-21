@@ -38,3 +38,8 @@ report on restart and kept eight identity tokens after conflicts. Changed
 pair order, overlapping designs, multiple input changes, duplicate picks,
 incorrect readback and recipe aliases were rejected. No blind measurements
 were opened. Native behavior remains unverified.
+
+The existing edit differential compatibility smoke now reads every
+[recipe page](../../Gotchas/Research/ExposurePages.md) and checks the
+six required identities. Running it with Python 3.14 and `-IB` replayed
+12 distinct plans and rejected 52 overlaps through the shared store.

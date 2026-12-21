@@ -23,7 +23,14 @@ from InferenceGrid.RecipeDiscovery.GenerateRecipes import GenerateRecipes
 def check(directory):
     revision = subprocess.check_output(["git","rev-parse","HEAD"], cwd=root, text=True).strip()
     catalogue = ReadCatalogue(root/"re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",None)
-    samples = GenerateRecipes(catalogue, revision, "qualification", GridValue="baseline")["samples"]
+    samples = {}
+    while True:
+        page = GenerateRecipes(catalogue, revision, "qualification", GridValue="baseline", Seen=set(samples))
+        assert samples.keys().isdisjoint(page["samples"])
+        samples.update(page["samples"])
+        if not page["remaining"]:
+            break
+        assert page["samples"]
     recipes = {"draft-neutral","scale-body","move-body","fillet-constant","chamfer-angle-distance","shell"}
     (directory/"AuthoringPlan.json").write_text(json.dumps(dict(mode="qualification")))
     used, cases = set(), []
@@ -33,6 +40,7 @@ def check(directory):
             batch = choose((directory,None,item),used)
             assert len(batch) == 2
             cases.extend(batch)
+    assert {c["selection"]["case"]["recipe"] for c in cases} == recipes
     assert len(cases)==12
     hashes = json.loads(subprocess.check_output(
         [sys.executable,"-I","-B",gate/"ReplayChallenges.py"],cwd=root,
