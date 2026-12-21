@@ -25,9 +25,15 @@ def compare(doc, source, expected):
             raise ValueError("relationship identity differs from strict document")
         return row
 
-    def feature(identity, name, kind, bounds=None):
+    def feature(identity, name, kind, bounds=None, *, record=None):
         step = bind(doc.feature_timeline, "feature", identity, name)
-        span, = step.provenance.spans
+        spans = step.provenance.spans
+        span, = [s for s in spans if s.record_kind == "feature-record"]
+        if record and record != [span.offset, span.offset + span.length]:
+            raise ValueError("terminal extrusion record differs from typed object")
+        if any(s.stream != stream or not span.offset <= s.offset < s.offset + s.length <= span.offset + span.length
+               for s in spans):
+            raise ValueError("feature evidence outside strict span")
         if (step.suppressed or step.attributes.get("native_type") != kind
                 or span.record_kind != "feature-record" or span.stream != stream):
             raise ValueError("relationship owner differs from typed feature")
@@ -78,9 +84,13 @@ def compare(doc, source, expected):
     for chain in trace.get("origin_chains", []):
         try:
             direct, expanded = origin_inputs(chain)
-            steps = {chain[role]: feature(chain[role + "_id"], chain[role], kind)
+            steps = {chain[role]: feature(chain[role + "_id"], chain[role], kind,
+                                          record=chain.get(role + "_record"))
                      for role, kind in (("origin", "Sketch"), ("plane", "Plane"),
                                         ("profile", "Sketch"), ("extrusion", "Extrusion"))}
+            if "datum" in chain:
+                steps[chain["datum"]] = feature(chain["datum_id"], chain["datum"], "Plane")
+                bind(doc.support_planes, "plane", chain["datum_id"], chain["datum"])
             profile = bind(doc.sketches, "sketch", chain["profile_id"], chain["profile"])
             support = bind(doc.support_planes, "plane", chain["plane_id"], chain["plane"])
             if (profile.suppressed or profile.support_plane_id != support.id

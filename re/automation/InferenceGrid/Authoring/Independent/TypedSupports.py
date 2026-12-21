@@ -100,12 +100,24 @@ def origin_chain(link, extrusion, planes, bind):
         raise ValueError("expected a preceding datum without concept parents")
     _, datum = support_plane(link, origin, planes)
     _, support = support_plane(link, profile, planes)
+    placement = {}
     if support is not datum:
-        raise ValueError("off-plane origin reference requires a separate transform check")
+        from convert.adapters.solidworks.Core.TypedResolved.Geometry.ReadPrismFrame import ReadPrismFrame
+
+        frames = [ReadPrismFrame(owner, link.ConfigValue.RootValue, {NativeNodeId(target): target},
+                                 FrontOnly=False) for owner, target in ((origin, datum), (profile, support))]
+        if (centre.point.x != 0 or centre.point.y != 0 or frames[0].origin != frames[1].origin
+                or frames[0].z_axis == frames[1].z_axis):
+            raise ValueError("distinct datum frames require the same verified zero point")
+        placement = dict(datum=bind(datum).name, datum_id=NativeNodeId(datum),
+                         normals=[[f.z_axis.x, f.z_axis.y, f.z_axis.z] for f in frames])
     if not all(profile.StartOffset < n.StartOffset < n.EndOffset <= profile.EndOffset
                for n in (*handles, component)):
         raise ValueError("coincidence evidence outside the profile")
-    return dict(extrusion=bind(extrusion).name, profile=bind(profile).name, origin=bind(origin).name,
+    owner = bind(extrusion)
+    if owner.native_offset == extrusion.StartOffset:
+        placement["extrusion_record"] = [extrusion.StartOffset, extrusion.EndOffset]
+    return dict(**placement, extrusion=owner.name, profile=bind(profile).name, origin=bind(origin).name,
                 plane=bind(support).name, origin_id=identity, origin_slot=slot,
                 extrusion_id=NativeNodeId(extrusion), profile_id=NativeNodeId(profile),
                 plane_id=NativeNodeId(support), operand_slots=slots, proxy_slot=proxy, local_slot=local,
@@ -118,7 +130,10 @@ def origin_inputs(chain):
     origin, plane, profile, extrusion = (chain[k] for k in ("origin", "plane", "profile", "extrusion"))
     if len({origin, plane, profile, extrusion}) != 4:
         raise ValueError("ambiguous origin chain")
-    direct = {origin: [plane], profile: sorted([plane, origin]), extrusion: [profile]}
+    datum = chain.get("datum", plane)
+    if "datum" in chain and datum in (origin, plane, profile, extrusion):
+        raise ValueError("ambiguous datum plane")
+    direct = {origin: [datum], profile: sorted([plane, origin]), extrusion: [profile]}
     expanded = {**direct, extrusion: sorted([profile, plane, origin])}
     return direct, expanded
 
@@ -216,7 +231,14 @@ def archive_supports(archive, *, inventory=False, independent_origin=False):
         identity = NativeNodeId(node)
         feature, = [f for f in model.features if f.object_id == identity]
         start, end = node.StartOffset, node.EndOffset
-        if not (ReadNativeName(node) == feature.name and start + ReadTag(data, start).size == feature.native_offset
+        tag = ReadTag(data, start)
+        payload = start + tag.size
+        framed = (tag.kind == "definition" and tag.class_name == feature.class_name == "moExtrusion_c"
+                  and node.ClassValue.NameValue == tag.class_name and node.ClassValue.SchemaValue == tag.schema == 1
+                  and stop is None and link.ResolvedValue.RootsValue[-1] is node
+                  and feature.native_offset == start and feature.native_end == end
+                  and feature.data == data[payload:])
+        if not (ReadNativeName(node) == feature.name and (framed or payload == feature.native_offset)
                 and start < end <= limit and end <= feature.native_end):
             raise ValueError("typed feature disagrees with neutral identity or boundary")
         return feature
