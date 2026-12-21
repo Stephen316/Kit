@@ -359,33 +359,41 @@ public sealed partial class SolidWorksCapture
     }
     bool SelectNetBlendProfile(IModelDoc2 Document,ISelectionMgr Selection,IFeature Profile,bool Append,int Mark)
     {
+        int Before=Selection.GetSelectedObjectCount2(-1);
+        bool PriorContourSelection=Selection.EnableContourSelection;
+        object Curve=null;
+        var Data=Selection.CreateSelectData(); Data.Mark=Mark;
         var Sketch=Profile.GetSpecificFeature2() as ISketch;
         if(Sketch!=null) {
             var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()
                 .Where(Segment=>!Segment.ConstructionGeometry).ToArray();
-            var Data=Selection.CreateSelectData(); Data.Mark=Mark;
             if(Segments.Length==1) {
-                int Before=Selection.GetSelectedObjectCount2(-1);
+                Curve=Segments[0];
                 if(Segments[0].Select4(Append,Data)) return true;
-                return Selection.GetSelectedObjectCount2(-1)==Before && Selection.AddSelectionListObject(Segments[0],Data);
-            }
-            var Contours=Array(Sketch.GetSketchContours()).Cast<ISketchContour>().ToArray();
-            if(Contours.Length==1 && Segments.Length>1) {
-                var Members=Array(Contours[0].GetSketchSegments()).Cast<ISketchSegment>().ToArray();
-                if(Members.Length==Segments.Length
-                    && Segments.All(Segment=>Members.Count(Member=>BoundarySegmentIDMatches(Member,Segment))==1)
-                    && Members.All(Member=>Segments.Count(Segment=>BoundarySegmentIDMatches(Member,Segment))==1)) {
-                    Selection.EnableContourSelection=true;
-                    int Before=Selection.GetSelectedObjectCount2(-1);
-                    if(Contours[0].Select2(Append,Data)) return true;
-                    return Selection.GetSelectedObjectCount2(-1)==Before && Selection.AddSelectionListObject(Contours[0],Data);
+            } else if(Segments.Length>1) {
+                var Contours=Array(Sketch.GetSketchContours()).Cast<ISketchContour>().ToArray();
+                if(Contours.Length==1) {
+                    var Members=Array(Contours[0].GetSketchSegments()).Cast<ISketchSegment>().ToArray();
+                    if(Members.Length==Segments.Length
+                        && Segments.All(Segment=>Members.Count(Member=>BoundarySegmentIDMatches(Member,Segment))==1)
+                        && Members.All(Member=>Segments.Count(Segment=>BoundarySegmentIDMatches(Member,Segment))==1)) {
+                        Curve=Contours[0];
+                        Selection.EnableContourSelection=true;
+                        if(Contours[0].Select2(Append,Data)) return true;
+                    }
                 }
             }
         }
+        if(Selection.GetSelectedObjectCount2(-1)!=Before) return false;
+        if(Selection.EnableContourSelection!=PriorContourSelection)
+            Selection.EnableContourSelection=PriorContourSelection;
         string SelectionType;
         string SelectionName=Profile.GetNameForSelection(out SelectionType);
-        return !String.IsNullOrEmpty(SelectionName) && !String.IsNullOrEmpty(SelectionType)
-            && Document.Extension.SelectByID2(SelectionName,SelectionType,0,0,0,Append,Mark,null,0);
+        if(!String.IsNullOrEmpty(SelectionName) && !String.IsNullOrEmpty(SelectionType)
+            && Document.Extension.SelectByID2(SelectionName,SelectionType,0,0,0,Append,Mark,null,0)) return true;
+        if(Curve==null || Selection.GetSelectedObjectCount2(-1)!=Before) return false;
+        if(Curve is ISketchContour) Selection.EnableContourSelection=true;
+        return Selection.AddSelectionListObject(Curve,Data);
     }
     void SelectNetBlendProfiles(IModelDoc2 Document,IFeature[][] Directions,bool Surface)
     {
@@ -470,7 +478,8 @@ public sealed partial class SolidWorksCapture
         var Selected=BoundarySelectedObject(Document,Source);
         var SelectedFeature=Selected as IFeature;
         if(SelectedFeature!=null) return SelectedFeature.GetID()==Profile.GetID();
-        if(BoundarySketchSelectionMatches(Document,Selected,Profile)) return true;
+        if(BoundaryObjectMatches(Document,Selected,Sketch) || BoundaryObjectMatches(Document,Selected,Profile)
+            || BoundarySketchSelectionMatches(Document,Selected,Profile)) return true;
         try {
             var Actual=Array(Source.GetSketchSegments());
             var Expected=Array(Sketch.GetSketchSegments());
@@ -569,6 +578,8 @@ public sealed partial class SolidWorksCapture
             bool PriorContourSelection=Selection.EnableContourSelection;
             Selection.SuspendSelectionList();
             try {
+                if((Group??new[]{Source}).Any(Member=>Member is ISketchContour || Member is ISketchRegion))
+                    Selection.EnableContourSelection=true;
                 bool Added=Attempt();
                 ReadOk=Added && Selection.GetSelectedObjectCount2(-1)>=(Group==null?1:Group.Length) && Read(Selection);
             } catch(COMException) { }
