@@ -168,9 +168,49 @@ def origin_inputs(chain):
     return direct, expanded
 
 
-def cap_binding(producer, support, fields, seam, center):
-    from math import dist, isfinite
-    from UpToPlaneExtent import ProfilePose, Dot
+def curve_face_probe(reader, part, feature, nodes):
+    """Test a local array hypothesis without advancing the unresolved curve body."""
+    from convert.adapters.solidworks.Archive.Objects.ArchiveNode import ArchiveNode
+    from convert.adapters.solidworks.Archive.Objects.RuntimeClass import RuntimeClass
+    from convert.adapters.solidworks.Container.Archive import KDefinitionKind
+    from convert.adapters.solidworks.Container.ArchiveCursor import ArchiveCursor
+    from convert.adapters.solidworks.Resolved.Support.FaceSupport import ReadCompFace
+
+    start = reader.Cursor.OffsetValue
+    data = reader.Cursor.BytesValue[:feature.native_end]
+    marker = b"\xff\xff\x01\x00\x09\x00suObArray"
+    offset = data.find(marker, start)
+    if offset < 0 or data.find(marker, offset + 1) >= 0:
+        raise ValueError("no unique candidate curve array definition")
+    entries = reader.MapValue.EntryMap
+    classes = {i: row.EntryValue.NameValue for i, row in entries.items()
+               if isinstance(row.EntryValue, RuntimeClass) and row.EntryValue.SchemaValue == 1}
+    objects = {i: row.EntryValue.ClassValue.NameValue for i, row in entries.items()
+               if isinstance(row.EntryValue, ArchiveNode)}
+    # Unknown intervening allocations preclude assigning document indices to local objects.
+    # Place scratch allocations beyond every compact reference accepted by these readers.
+    cursor = ArchiveCursor(data, offset, 0x10000, classes, objects)
+    cursor.TakePointer(("suObArray",), KDefinitionKind, CompactOnly=True)
+    if cursor.ReadInts("<H") != (1,):
+        raise ValueError("expected one candidate curve face")
+    component = ReadCompFace(cursor, 19000, part.IndexValue)
+    support = component["occurrence"]
+    primary = support["primary"]
+    producer, = [node for node in nodes if node.ClassValue.NameValue == "moExtrusion_c"
+                 and node.EndOffset <= feature.native_offset and NativeNodeId(node) == primary["feature_id"]]
+    caps, selected = match_cap(producer, support)
+    return dict(status="held", owner_binding="unverified", target_face="unverified",
+                unchecked_prefix=[start, offset], array_span=[offset, cursor.Offset],
+                component_span=[component["offset"], cursor.Offset], face_span=[support["offset"], support["end"]],
+                producer=ReadNativeName(producer), producer_id=NativeNodeId(producer),
+                primary=selected["primary"], ordered_edges=selected["edges"],
+                surface_spans=[[row["offset"], row["end"]] for row in [primary, *support["ordered_edges"]]],
+                unread_tail=[cursor.Offset, feature.native_end],
+                chooser_face=selected["face_object"], opposite_face=next(
+                    c["face_object"] for c in caps if c is not selected))
+
+
+def match_cap(producer, support):
     from convert.adapters.solidworks.Resolved.FaceIdentity import KCapClass, KEdgeClass, SurfaceKey
     from convert.adapters.solidworks.Resolved.Support.SupportPlane import RequireFaceCap
 
@@ -217,6 +257,14 @@ def cap_binding(producer, support, fields, seam, center):
     selected, = [cap for cap in caps if SurfaceKey(cap["primary"]) == SurfaceKey(support["primary"])]
     RequireFaceCap({"face": {"component": {"occurrence": support}}}, selected)
 
+    return caps, selected
+
+
+def cap_binding(producer, support, fields, seam, center):
+    from math import dist, isfinite
+    from UpToPlaneExtent import ProfilePose, Dot
+
+    caps, selected = match_cap(producer, support)
     axes, shift = ProfilePose(fields["pd_ff0"])
     points = fields["pd_f80"].FieldsValue["points"]
 
@@ -497,4 +545,11 @@ def archive_supports(archive, *, inventory=False, independent_origin=False):
             result["curve_source"] = curve_source(reader, following, model, nodes, rows)
         except (ValueError, KeyError, TypeError, IndexError) as exc:
             result["curve_source_hold"] = dict(error=type(exc).__name__, reason=str(exc)[:300])
+        if inventory and "curve_source" in result:
+            from convert.adapters.solidworks.Container.Archive import ArchiveError
+            try:
+                feature, = [f for f in model.features if f.object_id == NativeNodeId(following)]
+                result["curve_face_probe"] = curve_face_probe(reader, link.ConfigValue.RootValue, feature, nodes)
+            except (ArchiveError, ValueError, TypeError, KeyError, AttributeError, IndexError, StructError) as exc:
+                result["curve_face_probe"] = dict(status="held", reason=str(exc)[:240])
     return result
