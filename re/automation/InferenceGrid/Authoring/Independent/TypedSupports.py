@@ -236,10 +236,56 @@ def cap_binding(producer, support, fields, seam, center):
                 center_mm=world, radius_mm=radius)
 
 
+def hole_probe(archive, data, model, boundary, held, hole):
+    from SketchHoleGraphOwner import ReadArchive
+    from UpToPlaneExtent import CircleSlots, PlaceProfile
+
+    def bind(producer, support, part, profile, face):
+        fields = RequireNative(profile, "moProfileFeature_c").FieldsValue
+        sketch = RequireNative(fields["pd_f80"], "sgSketch")
+        seam, center = CircleSlots(fields)
+        ref = RequireNative(fields["pd_f78"], "moCompRefPlane_c")
+        unit = RequireNative(ref.FieldsValue["f58"], "moUnitComponent_c")
+        plane = RequireNative(ref.FieldsValue["ff8"], "moRefPlane_c")
+        if (unit.FieldsValue["owner"] is not part or unit.FieldsValue["has_ext"]
+                or ref.FieldsValue["ff0"]["f00"] != -1 or plane.FieldsValue["f6f8"] is not face
+                or not producer.EndOffset == boundary < profile.StartOffset < sketch.StartOffset
+                < sketch.EndOffset <= ref.StartOffset
+                < plane.StartOffset < face.StartOffset < face.EndOffset <= plane.EndOffset
+                <= ref.EndOffset <= profile.EndOffset):
+            raise ValueError("unbound nested profile support")
+        origin, normal = PlaceProfile(fields, face.FieldsValue["support_frame"])
+        return dict(origin_mm=[v * 1000 for v in origin], normal=list(normal),
+                    cap=support["primary"], binding=cap_binding(producer, support, fields, seam, center),
+                    profile_range=[profile.StartOffset, profile.EndOffset],
+                    sketch_range=[sketch.StartOffset, sketch.EndOffset],
+                    face_range=[face.StartOffset, face.EndOffset],
+                    producer_range=[producer.StartOffset, producer.EndOffset],
+                    producer=ReadNativeName(producer), profile=ReadNativeName(profile))
+
+    result, _, _ = ReadArchive(archive, hole.object_id, bind=bind)
+    start = result["graph_root"]["binding"]
+    producer, = [f for f in model.features if f.object_id == start["cap"]["feature_id"]]
+    profile, = [f for f in model.features if f.object_id == result["profile_id"]]
+    if (profile.object_id not in held or profile.name != start["profile"] or producer.name != start["producer"]
+            or producer.native_end != hole.native_offset or producer.class_name != "moExtrusion_c"
+            or result["provenance"]["owner_offset"] != boundary or result["owner_name"] != hole.name
+            or not profile.native_stream == producer.native_stream == hole.native_stream == "Contents/Config-0-ResolvedFeatures"
+            or not result["provenance"]["owner_end"] <= profile.native_end <= len(data)):
+        raise ValueError("nested hole profile conflicts with feature roster")
+    return dict(profile_id=profile.object_id, profile=profile.name, producer_id=producer.object_id,
+                producer=producer.name, hole_id=hole.object_id, hole=hole.name,
+                hole_prefix=[boundary, start["profile_range"][0]], start=start)
+
+
 def face_probe(archive, data, model, boundary, held):
     from UpToPlaneExtent import ReadStart
 
     payload = boundary + ReadTag(data, boundary).size
+    holes = [f for f in model.features if f.class_name == "moSketchHole" and f.native_offset == payload]
+    if holes:
+        hole, = holes
+        return hole_probe(archive, data, model, boundary, held, hole)
     profiles = [f for f in model.features if f.object_id in held and f.native_offset == payload]
     if len(profiles) != 1:
         raise ValueError("no unique deferred profile at the extrusion boundary")

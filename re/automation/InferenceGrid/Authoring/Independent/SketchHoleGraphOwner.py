@@ -81,7 +81,7 @@ def ReadFace(reader, node, part):
     return face
 
 
-def ReadRoot(archive, data, owner_id):
+def ReadRoot(archive, data, owner_id, *, bind=None):
     from convert.adapters.solidworks.Archive.Bodies.ReadBodyMut import ReadBodyMut
     from convert.adapters.solidworks.Archive.Objects.RuntimeClass import RuntimeClass
     from convert.adapters.solidworks.Archive.Reading.ReadGraphNode import ReadNodeMut
@@ -94,13 +94,13 @@ def ReadRoot(archive, data, owner_id):
     context = Layout(context)
     stack = []
     supports = []
+    previous = None
 
     def ReadBody(current, node):
         stack.append(node.ClassValue.NameValue)
         try:
             if tuple(stack) == (HOLE_CLASS, "moProfileFeature_c", "moCompRefPlane_c", "moRefPlane_c", "moFaceRefPlnData_c"):
-                ReadFace(current, node, part)
-                supports.append(node)
+                supports.append((node, ReadFace(current, node, part)))
             else:
                 ReadBodyMut(context, current, node)
         finally:
@@ -112,6 +112,7 @@ def ReadRoot(archive, data, owner_id):
         supports.clear()
         node = ReadNodeMut(reader)
         if node is None or node.ClassValue != RuntimeClass(HOLE_CLASS, 1) or NativeNodeId(node) != owner_id:
+            previous = node
             continue
         stop = reader.Cursor.GetOffset()
         Require(node.StartOffset == start and node.EndOffset == stop and len(supports) == 1,
@@ -128,12 +129,24 @@ def ReadRoot(archive, data, owner_id):
             cls = RuntimeClass(tag.class_name, tag.schema) if tag.kind == KDefinitionKind else getattr(entry, "EntryValue", None)
             Require(isinstance(cls, RuntimeClass), "following feature class is unresolved")
             next_class = cls.NameValue
-        return node, supports[0], dict(ordinal=ordinal, count=count, next_root_class=next_class)
+        face, support = supports[0]
+        location = dict(ordinal=ordinal, count=count, next_root_class=next_class)
+        if bind is not None:
+            Require(previous is not None and previous.ClassValue == RuntimeClass("moExtrusion_c", 1),
+                    "no preceding extrusion for nested hole")
+            child, = node.FieldsValue["f60"]["list"]["items"]
+            location["binding"] = bind(previous, support, part, child["o"], face)
+        return node, face, location
     raise ValueError("requested sketch hole was not found as a typed graph root")
 
 
 def ReadOwned(raw, owner_id):
     from convert.adapters.solidworks import SldprtArchive
+
+    return ReadArchive(SldprtArchive.from_bytes(raw), owner_id)
+
+
+def ReadArchive(archive, owner_id, *, bind=None):
     from convert.adapters.solidworks.Archive.Objects.RuntimeClass import RuntimeClass
     from convert.adapters.solidworks.Container.Archive import ContainerMo
     from convert.adapters.solidworks.Container.Format import KitResolvedStream
@@ -146,7 +159,6 @@ def ReadOwned(raw, owner_id):
     from UpToPlaneEnd import GENERATION, STREAM
 
     Require(type(owner_id) is int and owner_id > 0, "invalid sketch-hole owner id")
-    archive = SldprtArchive.from_bytes(raw)
     Require(archive.format_version == 4 and ContainerMo(archive.streams) == GENERATION
             and KitResolvedStream not in archive.streams, "unsupported sketch-hole archive generation")
     data = archive.require(STREAM)
@@ -159,7 +171,7 @@ def ReadOwned(raw, owner_id):
             and feature.native_stream == op.native_stream == STREAM
             and (op.family_code, op.operation_code) == (458, 2) and op.schema_code in (64, 192),
             "outside simple sketch-hole scope")
-    root, support, location = ReadRoot(archive, data, owner_id)
+    root, support, location = ReadRoot(archive, data, owner_id, bind=bind)
     children = NativeRows(root.FieldsValue["f60"]["list"]["items"])
     Require(len(children) == 1 and ReadNativeName(root) == feature.name,
             "typed sketch-hole owner or child roster differs")

@@ -77,6 +77,12 @@ def compare(doc, source, expected):
                     or sketch.attributes.get("support_plane_source") != "stream-order"
                     or probe["start"]["cap"]["feature_id"] != probe["producer_id"]):
                 raise ValueError("embedded face conflicts with strict sketch or producer")
+            if "hole_id" in probe:
+                hole = feature(probe["hole_id"], probe["hole"], "Cut", probe["hole_prefix"])
+                if (hole.sketch_id != sketch.id or hole.order <= profile.order
+                        or hole.input_feature_ids != (producer.id, profile.id)):
+                    raise ValueError("nested support conflicts with hole inputs")
+                feature(probe["producer_id"], probe["producer"], "Extrusion", probe["start"]["producer_range"])
             hold["cap_candidate"] = dict(**probe, fallback_plane=sketch.support_plane_id)
         except (ValueError, KeyError, TypeError, AttributeError, IndexError) as exc:
             hold["cap_probe_hold"] = str(exc)[:240]

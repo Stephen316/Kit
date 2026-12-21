@@ -90,16 +90,35 @@ def ReadEdge(reader, node):
     return edge
 
 
+def CircleSlots(fields):
+    from convert.adapters.solidworks.Core.TypedResolved.Lines.LineIndex import LineIndex
+    from convert.adapters.solidworks.Core.TypedResolved.NativeRecord import NativeRecord
+    from convert.adapters.solidworks.Core.TypedResolved.NativeRows import NativeRows
+
+    sketch = fields["pd_f80"]
+    sketch_fields = sketch.FieldsValue
+    row, = NativeRows(sketch_fields.get("arcs"))
+    arc = NativeRecord(row.get("arc"))
+    seam = LineIndex(arc, "fc8_s", "fc8", 65535)
+    center = LineIndex(arc, "fdc_s", "fdc", 65535)
+    Require(sketch_fields["narcs"] == 1 and not any(sketch_fields.get(key) for key in
+            ("lines", "texts", "hatches", "ellipses", "parabolas", "splines", "planes",
+             "cylinders", "spheres", "cones", "parametric", "blocks"))
+            and row.get("flags") == 0 and arc.get("ext") is None
+            and tuple(arc.get(key) for key in ("f54", "f38", "fd0", "fd8")) == (4, 1, 1, 1)
+            and 0 <= seam < sketch_fields["npoints"] and 0 <= center < sketch_fields["npoints"]
+            and seam == LineIndex(arc, "fcc_s", "fcc", 65535) and seam != center,
+            "up-to-plane scope requires one typed ordinary circle")
+    return seam, center
+
+
 def ReadStart(archive, data, profile, producer, stop, *, bind=None):
     from SketchHoleGraphOwner import ReadFace
     from UpToPlaneEnd import OpenTypedPrefix
     from convert.adapters.solidworks.Archive.Bodies.ReadBodyMut import ReadBodyMut
     from convert.adapters.solidworks.Archive.Reading.ReadGraphNode import ReadNodeMut
     from convert.adapters.solidworks.Container.Archive import ReadTag
-    from convert.adapters.solidworks.Core.TypedResolved.Lines.LineIndex import LineIndex
     from convert.adapters.solidworks.Core.TypedResolved.NativeNodeId import NativeNodeId
-    from convert.adapters.solidworks.Core.TypedResolved.NativeRecord import NativeRecord
-    from convert.adapters.solidworks.Core.TypedResolved.NativeRows import NativeRows
     from convert.adapters.solidworks.Core.TypedResolved.ReadNativeName import ReadNativeName
     from convert.adapters.solidworks.Core.TypedResolved.RequireNative import RequireNative
     from convert.adapters.solidworks.Resolved.FaceIdentity import SurfaceKey
@@ -150,19 +169,7 @@ def ReadStart(archive, data, profile, producer, stop, *, bind=None):
 
     fields = node.FieldsValue
     sketch = RequireNative(fields.get("pd_f80"), "sgSketch")
-    sketch_fields = sketch.FieldsValue
-    row, = NativeRows(sketch_fields.get("arcs"))
-    arc = NativeRecord(row.get("arc"))
-    seam = LineIndex(arc, "fc8_s", "fc8", 65535)
-    center = LineIndex(arc, "fdc_s", "fdc", 65535)
-    Require(sketch_fields["narcs"] == 1 and not any(sketch_fields.get(key) for key in
-            ("lines", "texts", "hatches", "ellipses", "parabolas", "splines", "planes",
-             "cylinders", "spheres", "cones", "parametric", "blocks"))
-            and row.get("flags") == 0 and arc.get("ext") is None
-            and tuple(arc.get(key) for key in ("f54", "f38", "fd0", "fd8")) == (4, 1, 1, 1)
-            and 0 <= seam < sketch_fields["npoints"] and 0 <= center < sketch_fields["npoints"]
-            and seam == LineIndex(arc, "fcc_s", "fcc", 65535) and seam != center,
-            "up-to-plane scope requires one typed ordinary circle")
+    seam, center = CircleSlots(fields)
     reference = RequireNative(fields.get("pd_f78"), "moCompRefPlane_c")
     component = RequireNative(reference.FieldsValue["f58"], "moUnitComponent_c")
     plane = RequireNative(reference.FieldsValue["ff8"], "moRefPlane_c")
