@@ -63,6 +63,8 @@ def verify(capture, name, item, program_pin):
     files = {f"{name}-solidworks-baseline-{suffix}.SLDPRT" for suffix in ("a", "b")}
     Require(len(report["archives"]) == 2 and files == set(report["measurements"]["observations"]["reopened_files"])
             == {r["file"] for r in report["archives"]}, "expected both repeat saves")
+    from CaptureTools.Catalogue.SolidWorks.CheckFeatureInsert import CheckProjectionLifecycle
+    CheckProjectionLifecycle(program["operation"], report["measurements"]["observations"], required=True)
     sources = {}
     for row in report["archives"]:
         path = folder / name / row["file"]

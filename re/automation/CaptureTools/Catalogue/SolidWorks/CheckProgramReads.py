@@ -15,6 +15,10 @@ from CaptureTools.Catalogue.SolidWorks.CheckProgramShape import CheckProgramShap
 # every declared edit variant and native archive needs its own verified reopen witness
 def CheckProgramReads(CaseValue, Observed):
     Program = CaseValue["options"]["program"]
+    operation = Program.get("operation")
+    if isinstance(operation, dict) and operation.get("member") == "InsertProjectedSketch2":
+        from CaptureTools.Catalogue.SolidWorks.CheckFeatureInsert import CheckProjectionLifecycle
+        CheckProjectionLifecycle(operation, Observed, required=False)
     Prefix = CaseValue["recipe"] + "-solidworks-"
     Expected = {
         Prefix + "baseline-a.SLDPRT": CaseValue,

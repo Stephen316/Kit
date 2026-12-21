@@ -3,6 +3,33 @@
 from math import isclose, isfinite
 
 
+def CheckProjectionOperands(operation, evidence):
+    source, = [s["name"] for s in operation["selections"] if s["kind"] == "feature"]
+    normal, = [s["normal"] for s in operation["selections"] if s["kind"] == "face"]
+    expected = dict(source=source, sketch_self=1, sketch_match=1, face_count=1, face_owner="SeedFeature",
+                    face_self=1, face_match=1, face_opposite=0, persistent_match=1,
+                    persistent_opposite=0, resolve_status=0, resolved_match=1)
+    if not isinstance(evidence, dict) or evidence.keys() != expected.keys() | {"face_normal"}:
+        raise ValueError("projected sketch and face evidence missing or malformed")
+    for key, value in expected.items():
+        if type(evidence[key]) is not type(value) or evidence[key] != value:
+            raise ValueError(f"projected operand differs at {key}")
+    actual = evidence["face_normal"]
+    if (not isinstance(actual, list) or len(actual) != 3 or len(normal) != 3
+            or any(type(v) not in (int, float) or not isfinite(v) or abs(v - n) >= 1e-8
+                   for v, n in zip(actual, normal))):
+        raise ValueError("projected face normal differs")
+
+
+def CheckProjectionLifecycle(operation, observed, *, required):
+    readings = [observed["baseline"], observed["fresh_reopen"]["measurements"],
+                observed["unchanged_rebuild"], *observed["reopened_files"].values()]
+    if not required and not any("projection_operands" in row for row in readings):
+        return
+    for row in readings:
+        CheckProjectionOperands(operation, row.get("projection_operands"))
+
+
 def CheckProjectedParents(operation, observed):
     def owner(name, kind):
         rows = [f for f in observed["feature_tree"] if f["name"] == name]
@@ -44,6 +71,8 @@ def CheckFeatureInsert(case, observed):
         if case["options"]["program"]["seed"]["kind"] != "block":
             raise ValueError("unsupported projected sketch seed")
         CheckProjectedParents(operation, observed)
+        if "projection_operands" in observed:
+            CheckProjectionOperands(operation, observed["projection_operands"])
     definitions = feature["definition"]
     if definitions.keys() != operation["readback"].keys():
         raise ValueError("SOLIDWORKS inserted definition readback roster differs")

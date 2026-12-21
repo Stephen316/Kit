@@ -147,6 +147,9 @@ def prepare(args, store):
             "expected separate absolute run and capture directories")
     Clean(root, admission["capture_revision"])
     sources = ReadSolidPins(admission["capture_revision"], root)
+    Require([s["sha256"] for s in sources if s["path"] ==
+             "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/FeatureInsertProgram.cs"]
+            == [record["projection_collector_sha256"]], "projection operand collector differs from reservation")
     host = run / "SolidWorksHost.json"
     Require(digest(Load(host)) == admission["host_sha256"], "prepared host changed")
     cases = compile_cases(root, sorted(record["programs"]))

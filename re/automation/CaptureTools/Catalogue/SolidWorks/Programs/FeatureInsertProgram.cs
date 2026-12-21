@@ -256,13 +256,64 @@ public sealed partial class SolidWorksCapture
                 Requested,Property.Name));
     }
 
+    Dictionary<string,object> ProjectionOperands(IModelDoc2 doc,IProjectionCurveFeatureData data,
+        IFeature source,IFace2 target,IFace2 opposite)
+    {
+        var selected=data.Sketch;
+        var sketch=selected as ISketch;
+        if(sketch==null && selected is IFeature)
+            sketch=((IFeature)selected).GetSpecificFeature2() as ISketch;
+        var expected=source.GetSpecificFeature2() as ISketch;
+        Check(sketch!=null && expected!=null,"Missing projected source sketch");
+        int count=data.GetFaceArrayCount();
+        var faces=Array(data.FaceArray);
+        Check(count==1 && faces.Length==count && faces[0] is IFace2,"Expected one projected target face");
+        var face=(IFace2)faces[0];
+        var owner=face.GetFeature() as IFeature;
+        Check(owner!=null,"Missing projected target owner");
+        var extension=doc.Extension;
+        Func<IFace2,byte[]> reference=item=>{
+            var bytes=extension.GetPersistReference3(item) as byte[];
+            Check(bytes!=null && bytes.Length>0,"Missing projected face reference");
+            return bytes;
+        };
+        var pick=reference(face);
+        var cap=reference(target);
+        var control=reference(opposite);
+        int status;
+        var resolved=extension.GetObjectByPersistReference3(pick,out status) as IFace2;
+        Check(resolved!=null && status==0,"Unresolved projected face reference: "+status);
+        return Row("source",source.Name,"sketch_self",app.IsSame(expected,expected),
+            "sketch_match",app.IsSame(sketch,expected),"face_count",count,"face_owner",owner.Name,
+            "face_normal",face.Normal,"face_self",app.IsSame(face,face),
+            "face_match",app.IsSame(face,target),"face_opposite",app.IsSame(face,opposite),
+            "persistent_match",extension.IsSamePersistentID(pick,cap),
+            "persistent_opposite",extension.IsSamePersistentID(pick,control),
+            "resolve_status",status,"resolved_match",app.IsSame(resolved,target));
+    }
+
+    Dictionary<string,object> ProjectionReading(IModelDoc2 doc,IFeature feature,Dictionary<string,object> op)
+    {
+        var selections=Array(op["selections"]).Select(MapValue).ToArray();
+        var source=selections.Single(s=>TextValue(s,"kind")=="feature");
+        var normal=InsertVector(selections.Single(s=>TextValue(s,"kind")=="face"),"normal");
+        var data=NativeCast<IProjectionCurveFeatureData>(feature.GetDefinition());
+        Check(data.AccessSelections(doc,null),"Access projected sketch and target face");
+        try {
+            return ProjectionOperands(doc,data,(IFeature)InsertSelection(doc,source),
+                ReferenceFace(doc,normal),ReferenceFace(doc,normal.Select(v=>-v).ToArray()));
+        } finally { data.ReleaseSelectionAccess(); }
+    }
+
     Dictionary<string,object> FeatureInsertMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)
     {
         var Op=MapValue(Program["operation"]); var Owner=InsertOwner(Document,Op);
         var Type=InsertDefinition(Op); var Data=Owner.GetDefinition();
         Check(Type.IsInstanceOfType(Data),"Inserted readback definition type differs");
         var Definition=MapValue(Op["readback"]).Keys.ToDictionary(Key=>Key,Key=>Type.GetProperty(Key).GetValue(Data,null));
+        var projection=Type==typeof(IProjectionCurveFeatureData)?ProjectionReading(Document,Owner,Op):null;
         var Reading=Measure(Document,Label,false);
+        if(projection!=null) Reading["projection_operands"]=projection;
         var Tree=Features(Document).Select(Feature=> {
             bool Warning;
             int Error=Feature.GetErrorCode2(out Warning);
