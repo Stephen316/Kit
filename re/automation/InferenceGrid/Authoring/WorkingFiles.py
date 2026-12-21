@@ -431,11 +431,16 @@ def BindHeld(run, learning, reader, expected):
                 transitions=transition_files,status=bound["status"],capture_authorized=False)
 
 
-def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None,guard=None,snapshot=None,defer_publication=False):
+def CheckedReader(reader):
     sdk = Path(reader["root"]).resolve(strict=True)
     revision = subprocess.check_output(["git","rev-parse","HEAD"], cwd=sdk, text=True).strip()
     if revision != reader["revision"] or subprocess.check_output(["git","status","--porcelain","--","src"], cwd=sdk):
         raise ValueError("reader checkout changed")
+    return sdk, revision
+
+
+def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None,guard=None,snapshot=None,defer_publication=False):
+    sdk, revision = CheckedReader(reader)
     catalogue = None
     if "scalar_catalogue" in reader:
         sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -1090,6 +1095,18 @@ def PublishWorking(run, report, runner_revision, catalogue, summary=None):
         if Hash(Path(reader["scalar_catalogue"])) != reader["scalar_catalogue_sha256"]:
             raise ValueError("scalar catalogue changed during working read")
         CheckHistory(reader["scalar_catalogue"], catalogue)
+    if any(entry.get("relationships") for entry in documents.values()):
+        from Independent.WorkingRelationships import discovery
+        review = discovery(documents, index.parent, reader["revision"], Hash)
+        CheckedReader(reader)
+        report["relationship_discovery"] = review
+        if summary is not None and (review["ranked"] or review["unavailable"]):
+            rows = ["", "Unresolved research relationships by distinct file hash (no capture authorized)"]
+            for gap in review["ranked"]:
+                rows.append(f"{gap['files']} | {gap['stage']} | {gap['reason']}")
+            for pin, reason in review["unavailable"].items():
+                rows.append(f"{pin} | unavailable | {reason}")
+            summary += "\n" + "\n".join(rows)
     if runner_revision:
         from WorkingResume import Runner
         Runner(Path(__file__).resolve().parents[4], runner_revision)

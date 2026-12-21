@@ -136,3 +136,52 @@ def report(doc, source, expected):
         result = dict(status="held", reason=str(exc)[:240])
     return dict(**result, rule_sha256=sha256(Path(__file__).with_name("TypedSupports.py").read_bytes()).hexdigest(),
                 source_sha256=expected, document_changed=False, native_acceptance="not_established")
+
+
+def unresolved(comparison):
+    if comparison["status"] == "held":
+        yield "comparison", comparison["reason"]
+        return
+    if comparison["status"] != "research_candidates":
+        raise ValueError("unrecognized relationship status")
+    for field in ("support_hold", "curve_hold"):
+        if comparison.get(field):
+            yield field.removesuffix("_hold"), comparison[field]["reason"]
+    for row in comparison.get("origin_holds", []):
+        yield "origin", row["reason"]
+
+
+def discovery(documents, output, revision, digest):
+    rule = digest(Path(__file__).with_name("TypedSupports.py"))
+    sources = {}
+    groups = {}
+    unavailable = {}
+    for path, entry in sorted(documents.items()):
+        if not path.lower().endswith(".sldprt") or not entry.get("strict"):
+            continue
+        pin = entry["sha256"]
+        comparison = entry.get("relationships")
+        if not comparison:
+            continue
+        try:
+            if (entry["revision"] != revision or comparison["source_sha256"] != pin
+                    or comparison["rule_sha256"] != rule or comparison["document_changed"] is not False
+                    or comparison["native_acceptance"] != "not_established"
+                    or digest(Path(path)) != pin
+                    or digest(output / entry["directory"] / "document.json") != entry["document"]):
+                raise ValueError("relationship evidence changed")
+            gaps = set(unresolved(comparison))
+            if any(not isinstance(reason, str) or not reason.strip() for _, reason in gaps):
+                raise ValueError("missing relationship failure reason")
+            if sources.setdefault(pin, gaps) != gaps:
+                raise ValueError("conflicting relationship evidence for identical source")
+        except (OSError, KeyError, TypeError, ValueError) as exc:
+            unavailable[pin] = str(exc)[:240]
+
+    for pin in sorted(sources.keys() - unavailable.keys()):
+        for gap in sources[pin]:
+            groups.setdefault(gap, []).append(pin)
+    ranked = [dict(stage=stage, reason=reason, files=len(pins), sources=pins)
+              for (stage, reason), pins in sorted(groups.items(), key=lambda item: (-len(item[1]), item[0]))]
+    return dict(scope="research_only", capture_authorized=False, reader_revision=revision, rule_sha256=rule,
+                compared_sources=len(sources.keys() - unavailable.keys()), unavailable=unavailable, ranked=ranked)

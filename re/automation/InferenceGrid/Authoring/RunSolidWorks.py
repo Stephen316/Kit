@@ -94,6 +94,9 @@ for source, item in data["documents"].items():
             rows.append("  relationship comparison held " + comparison["reason"])
         else:
             rows.append(f"  research relationships {comparison['changed']} proposed changes, document unchanged")
+            if comparison.get("support_hold"):
+                hold = comparison["support_hold"]
+                rows.append(f"  sketch support held for profiles {hold['profile_ids']} {hold['reason']}")
             if comparison["curve_hold"]:
                 rows.append("  curve source held " + comparison["curve_hold"]["reason"])
             if comparison.get("stop", {}) and comparison["stop"]["reason"] == "completed extrusion":
