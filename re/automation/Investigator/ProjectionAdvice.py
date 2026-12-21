@@ -22,7 +22,51 @@ def pinned(path, pin):
     return parse_metadata(raw)
 
 
-def options(report, prior=()):
+def working_route(spec, revision, report):
+    from InferenceGrid.Authoring.WorkingFiles import Hash
+    from InferenceGrid.Authoring.WorkingResume import Recover
+    from WorkingRelationships import discovery
+
+    Require(isinstance(spec, dict) and set(spec) == {"index", "sha256"}, "expected pinned working index")
+    path = Path(spec["index"])
+    Require(path.is_absolute() and path.resolve(strict=True) == path and path.name == "Documents.json",
+            "expected original working index")
+    index = pinned(path, spec["sha256"])
+    reader = index["reader"]
+    Require(index["state"] in ("held", "research") and index["verified_runner_revision"] == revision
+            and reader["revision"] == report["reader_revision"], "working replay revision or state differs")
+    documents = index["documents"]
+    for source, entry in documents.items():
+        if not (entry.get("strict") and entry.get("relationships") and source.lower().endswith(".sldprt")):
+            continue
+        folder = path.parent / digest(source.encode())
+        Require(entry["source"] == source and Path(source).is_absolute() and entry["directory"] == folder.name
+                and folder.resolve(strict=True) == folder, "working source or checkpoint redirected")
+        checkpoint = folder / "StrictRead.json"
+        Require(not checkpoint.is_symlink(), "redirected strict checkpoint")
+        binding = parse_metadata(read_file(checkpoint, 16 * 1024 * 1024))["payload"]["binding"]
+        expected = dict(source=source, sha256=entry["sha256"], reader=reader, runner=revision, search=binding["search"])
+        metadata = Recover(folder, expected, Hash)
+        Require(metadata and digest(metadata["relationships"]) == digest(entry["relationships"]),
+                "working relationship checkpoint differs")
+    review = discovery(documents, path.parent, reader["revision"], Hash)
+    Require(not review["unavailable"] and digest(review) == digest(index["relationship_discovery"]),
+            "working relationship ranking differs")
+    gaps = {}
+    for row in review["ranked"]:
+        gaps.setdefault(row["stage"], set()).update(row["sources"])
+    summary = dict(index_sha256=spec["sha256"], stages={k: len(v) for k, v in gaps.items()})
+    if "curve_suffix" in gaps:
+        from ParentContrasts import face_challenge, projection_review
+        challenge = face_challenge(report["cases"], projection_review(report["cases"], report["pair_scores"]))
+        Require(digest(challenge) == digest(report["face_challenge"]), "working face challenge differs")
+        if challenge and gaps["curve_suffix"].intersection(challenge["sources"]):
+            summary["held_experiment"] = dict(stage="curve_suffix", recipe=challenge["recipe"]["id"],
+                                              capture_authorized=False, required_evidence=challenge["required_evidence"])
+    return gaps, summary
+
+
+def options(report, prior=(), gaps=None):
     Require(report["scope"] == "training_only" and report["publication"] is False, "training report required")
     Require(all(report.get(k) == v for k, v in rule_pins().items()), "refresh the training comparison")
     cases = report["cases"]
@@ -54,6 +98,11 @@ def options(report, prior=()):
                 "projection edge score differs from replay")
         if score["status"] == "matched":
             continue
+        if gaps is not None:
+            stage = "curve" if "selections" in switch["input_path"] else "support"
+            if not any(row[0] in gaps.get(stage, ()) for name in switch["cases"]
+                       for row in cases[name]["saves"].values()):
+                continue
         key = digest(pair)
         Require(key not in plans, "ambiguous experiment pair")
         plans[key] = pair
@@ -69,7 +118,7 @@ def options(report, prior=()):
 
 def run(args):
     config = pinned(args.config, args.config_sha256)
-    Require(set(config) - {"prior_reports", "provider"} == {"schema", "controller_revision", "report", "report_sha256",
+    Require(set(config) - {"prior_reports", "provider", "working"} == {"schema", "controller_revision", "report", "report_sha256",
                             "shared_ledger", "authorization"} and type(config["schema"]) is int
             and config["schema"] == 1, "invalid projection advice configuration")
     prior = config.get("prior_reports", {})
@@ -82,6 +131,8 @@ def run(args):
             and not args.output.is_symlink(), "use an unused output outside the ledger")
 
     def publish(value):
+        if route is not None:
+            value["working"] = route
         if args.supervisor and args.output.exists():
             Require(read(args.output) == value, "recovered recommendation differs")
         else:
@@ -106,12 +157,15 @@ def run(args):
         Require(not stopped(), "advice paused")
         Clean(ROOT, config["controller_revision"])
         pinned(args.config, args.config_sha256)
-        return options(pinned(config["report"], config["report_sha256"]),
-                       [pinned(path, pin) for path, pin in prior.items()])
+        report = pinned(config["report"], config["report_sha256"])
+        gaps, route = (working_route(config["working"], config["controller_revision"], report)
+                       if "working" in config else (None, None))
+        context, plans = options(report, [pinned(path, pin) for path, pin in prior.items()], gaps)
+        return context, plans, route
 
-    context, plans = check()
+    context, plans, route = check()
     if len(plans) < 2:
-        Require(check() == (context, plans), "advice context changed")
+        Require(check() == (context, plans, route), "advice context changed")
         publish(dict(status="recommended" if plans else "held", dispatch=False,
                                    response=None, plans=next(iter(plans.values()), []), charge=None,
                                    reason="single_eligible_pair" if plans else "no_eligible_pairs",
@@ -134,7 +188,7 @@ def run(args):
             provider_path(provider)
             reserve(shared, folder, authorization, stopped)
             record(folder / "Binding.json", binding)
-            Require(check() == (context, plans), "advice changed after reservation")
+            Require(check() == (context, plans, route), "advice changed after reservation")
             recommend(folder, context, "gpt-6.1-terra", "low", provider)
         Require(read(folder / "Binding.json") == binding, "advice binding changed")
         charge = read(folder / "Request.json")
@@ -152,7 +206,7 @@ def run(args):
         Require(response["reason"] in ({"insufficient_evidence"} if choice == "hold" else
                 {"separate_creation_order", "isolate_" + context["choices"][choice]["edge"]}),
                 "advisor reason conflicts with selection")
-        Require(check() == (context, plans), "advice context changed")
+        Require(check() == (context, plans, route), "advice context changed")
         publish(dict(status="held" if choice == "hold" else "recommended",
                                    response=response, plans=plans.get(choice, []), charge=charge["charge"],
                                    config_sha256=args.config_sha256, report_sha256=config["report_sha256"],
