@@ -907,11 +907,10 @@ public sealed partial class SolidWorksCapture
         if(Sources.Length==Segments.Length
             && Segments.All(Segment=>Sources.Count(Source=>SegmentMatches(Source,Segment))==1)
             && Sources.All(Source=>Segments.Count(Segment=>SegmentMatches(Source,Segment))==1)) return true;
+        if(BoundarySelectionGroupMatches(Document,Sources,Segments)) return true;
         var Contours=Array(Sketch.GetSketchContours()).Cast<ISketchContour>().ToArray();
         foreach(var Edges in BoundaryProfileEdgeSets(Document,Profile,Sketch,Segments,Contours)) {
-            if(Edges.Length==Sources.Length
-                && Edges.All(Edge=>Sources.Count(Source=>BoundaryEdgeSourceMatches(Document,Source,Edge))==1)
-                && Sources.All(Source=>Edges.Count(Edge=>BoundaryEdgeSourceMatches(Document,Source,Edge))==1)) return true;
+            if(BoundarySelectionGroupMatches(Document,Sources,Edges)) return true;
             if(Sources.Length!=Segments.Length) continue;
             Func<object,ISketchSegment,bool> Matches=(Source,Segment)=>SegmentMatches(Source,Segment)
                 || Edges.Any(Edge=>BoundaryEdgeSourceMatches(Document,Source,Edge)
@@ -963,8 +962,9 @@ public sealed partial class SolidWorksCapture
                 var Resolved=BoundaryPersistentSource(Document,Actual[Index]);
                 Equalities[Index]=Selected.Select(Item=>BoundaryCurveMemberMatches(Document,Resolved,BoundaryPersistentSource(Document,Item))).ToArray();
             }
-            if(!Equalities.All(Row=>Row.Count(Value=>Value)==1)
+            if((!Equalities.All(Row=>Row.Count(Value=>Value)==1)
                 || !Enumerable.Range(0,Selected.Length).All(Index=>Equalities.Count(Row=>Row[Index])==1))
+                && !BoundarySelectionGroupMatches(Document,Actual,Selected))
                 return BoundaryPartitionSources(Document,Members,Count,ProfileIds,Direction,
                     "selection member identity unresolved at curve="+Curve+" "+Context);
             Result[Curve]=Actual.Length==1?Actual[0]:Actual;
@@ -1018,14 +1018,51 @@ public sealed partial class SolidWorksCapture
             return Tuple.Create(Item.Source,Matches.Any(Value=>Value)?Matches:Item.Specification);
         }).ToArray();
     }
+    static object[] BoundaryCurveGroupMembers(object Source,bool Edges)
+    {
+        if(Source==null) return new object[0];
+        try {
+            if(Source is System.Array) {
+                var Groups=Array(Source).Select(Member=>BoundaryCurveGroupMembers(Member,Edges)).ToArray();
+                return Groups.Any(Group=>Group.Length==0)?new object[0]:Groups.SelectMany(Group=>Group).ToArray();
+            }
+            var Contour=Source as ISketchContour;
+            if(Contour!=null) return Array(Edges?Contour.GetEdges():Contour.GetSketchSegments());
+            var Path=Source as ISketchPath;
+            if(Path!=null && !Edges) return Array(Path.GetSketchSegments());
+            var Region=Source as ISketchRegion;
+            if(Region!=null && Edges) return Array(Region.GetEdges());
+            var Face=Source as IFace2;
+            if(Face!=null && Edges) {
+                var Members=Array(Face.GetEdges());
+                return Members.Length==Face.GetEdgeCount()?Members:new object[0];
+            }
+            if(!Edges) {
+                var Sketch=Source as ISketch;
+                var Feature=Source as IFeature;
+                if(Sketch==null && Feature!=null) Sketch=Feature.GetSpecificFeature2() as ISketch;
+                if(Sketch!=null) return Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()
+                    .Where(Segment=>!Segment.ConstructionGeometry).Cast<object>().ToArray();
+            }
+            return new[]{Source};
+        } catch(COMException) { return new object[0]; }
+    }
+    bool BoundaryMemberSetsMatch(IModelDoc2 Document,object[] Actual,object[] Members)
+    {
+        if(Actual.Length==0 || Actual.Length!=Members.Length
+            || Actual.Any(Item=>Item==null) || Members.Any(Item=>Item==null)) return false;
+        var Equalities=Actual.Select(Item=>Members.Select(Member=>BoundaryCurveMemberMatches(Document,Item,Member)).ToArray()).ToArray();
+        return Equalities.All(Row=>Row.Count(Value=>Value)==1)
+            && Enumerable.Range(0,Members.Length).All(Index=>Equalities.Count(Row=>Row[Index])==1);
+    }
     bool BoundarySelectionGroupMatches(IModelDoc2 Document,object Source,object Selected)
     {
         var Actual=Source is System.Array?Array(Source):new[]{Source};
         var Members=Selected is System.Array?Array(Selected):new[]{Selected};
-        if(Actual.Length==0 || Actual.Length!=Members.Length) return false;
-        var Equalities=Actual.Select(Item=>Members.Select(Member=>BoundaryCurveMemberMatches(Document,Item,Member)).ToArray()).ToArray();
-        return Equalities.All(Row=>Row.Count(Value=>Value)==1)
-            && Enumerable.Range(0,Members.Length).All(Index=>Equalities.Count(Row=>Row[Index])==1);
+        if(BoundaryMemberSetsMatch(Document,Actual,Members)) return true;
+        foreach(bool Edges in new[]{false,true})
+            if(BoundaryMemberSetsMatch(Document,BoundaryCurveGroupMembers(Source,Edges),BoundaryCurveGroupMembers(Selected,Edges))) return true;
+        return false;
     }
     static bool BoundaryOpaqueSource(object Source)
     {
