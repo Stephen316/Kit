@@ -359,41 +359,49 @@ public sealed partial class SolidWorksCapture
         bool CompleteInventory;
         return BoundaryFeatureSnapshot(Document,Attempts,out CompleteInventory,RequireInventory,CaptureReferences,Profiles);
     }
+    static bool CompleteBoundaryInventory(List<BoundaryFeatureObservation> Features,BoundaryFeatureObservation[] Last,KeyValuePair<int,IFeature>[] Profiles,int? Count)
+    {
+        var Identities=Features.GroupBy(Item=>Item.ID).ToDictionary(Group=>Group.Key,Group=>Group.Select(Item=>Item.Type).Distinct().ToArray());
+        return Count.HasValue && Identities.Count==Count.Value
+            && Identities.Values.All(Types=>Types.Length==1)
+            && (Profiles==null || Profiles.All(Profile=>Identities.ContainsKey(Profile.Key)))
+            && Last.All(Item=>Identities.ContainsKey(Item.ID) && Identities[Item.ID].Contains(Item.Type));
+    }
     static BoundaryFeatureObservation[] BoundaryFeatureSnapshot(IModelDoc2 Document,List<string> Attempts,out bool CompleteInventory,bool RequireInventory=true,bool CaptureReferences=false,KeyValuePair<int,IFeature>[] Profiles=null)
     {
         CompleteInventory=false;
         var Result=new List<BoundaryFeatureObservation>();
         var Last=BoundaryLastFeature(Document,Attempts,CaptureReferences);
         bool Enumerated=CollectBoundaryFeatureObservations(Document,Result,Attempts,"GetFeatures",()=>Array(Document.FeatureManager.GetFeatures(false)).Select(Item=>Item as IFeature),CaptureReferences);
+        int? AllCount=null;
+        try { AllCount=Document.FeatureManager.GetFeatureCount(false); }
+        catch(COMException Error) { Attempts.Add("GetFeatureCount: "+Error.Message+" (HRESULT="+Error.ErrorCode+")"); }
+        catch(InvalidComObjectException Error) { Attempts.Add("GetFeatureCount: "+Error.Message); }
+        if(Enumerated && CompleteBoundaryInventory(Result,Last,Profiles,AllCount)) {
+            CompleteInventory=true;
+            Attempts.Add("GetFeatures: complete all-feature inventory confirmed by count and available profile and last-added identities");
+            return Result.Concat(Last).ToArray();
+        }
+        Attempts.Add("GetFeatureCount: all="+(AllCount.HasValue?AllCount.Value.ToString():"unavailable")+" observed="+Result.Select(Item=>Item.ID).Distinct().Count());
         var TopLevel=new List<BoundaryFeatureObservation>();
-        bool TopLevelEnumerated=CollectBoundaryFeatureObservations(Document,TopLevel,Attempts,"GetFeatures (top level)",()=>Array(Document.FeatureManager.GetFeatures(true)).Select(Item=>Item as IFeature),CaptureReferences);
-        if(Enumerated && Profiles!=null) {
-            var IDs=new HashSet<int>(Result.Select(Item=>Item.ID));
-            bool CountMatches=false;
-            try {
-                int AllCount=Document.FeatureManager.GetFeatureCount(false);
-                int TopCount=Document.FeatureManager.GetFeatureCount(true);
-                int ObservedTopCount=TopLevel.Select(Item=>Item.ID).Distinct().Count();
-                CountMatches=IDs.Count==AllCount && ObservedTopCount==TopCount;
-                if(!CountMatches) Attempts.Add("GetFeatureCount: all="+AllCount+" observed="+IDs.Count
-                    +"; top_level="+TopCount+" observed="+ObservedTopCount);
-            } catch(COMException Error) { Attempts.Add("GetFeatureCount: "+Error.Message+" (HRESULT="+Error.ErrorCode+")"); }
-            catch(InvalidComObjectException Error) { Attempts.Add("GetFeatureCount: "+Error.Message); }
-            bool Complete=CountMatches && TopLevelEnumerated && Profiles.All(Profile=>IDs.Contains(Profile.Key))
-                && Result.GroupBy(Item=>Item.ID).All(Group=>Group.Select(Item=>Item.Type).Distinct().Count()==1)
-                && TopLevel.Concat(Last).All(Item=>Result.Any(Feature=>Feature.ID==Item.ID && Feature.Type==Item.Type));
-            if(Complete) {
+        CollectBoundaryFeatureObservations(Document,TopLevel,Attempts,"GetFeatures (top level)",()=>Array(Document.FeatureManager.GetFeatures(true)).Select(Item=>Item as IFeature),CaptureReferences);
+        Result.AddRange(TopLevel);
+        var Part=NativeCast<IPartDoc>(Document);
+        var Traversals=new[]{
+            new KeyValuePair<string,Func<IEnumerable<IFeature>>>("Typed feature traversal",()=>BoundaryModelFeatureHandles(Document.IFirstFeature(),false,new HashSet<int>(),true)),
+            new KeyValuePair<string,Func<IEnumerable<IFeature>>>("Automation feature traversal",()=>BoundaryModelFeatureHandles((IFeature)Document.FirstFeature(),false,new HashSet<int>(),false)),
+            new KeyValuePair<string,Func<IEnumerable<IFeature>>>("Typed part feature traversal",()=>BoundaryModelFeatureHandles(Part.IFirstFeature(),false,new HashSet<int>(),true)),
+            new KeyValuePair<string,Func<IEnumerable<IFeature>>>("Automation part feature traversal",()=>BoundaryModelFeatureHandles((IFeature)Part.FirstFeature(),false,new HashSet<int>(),false))};
+        bool Traversed=false;
+        foreach(var Traversal in Traversals) {
+            bool Read=CollectBoundaryFeatureObservations(Document,Result,Attempts,Traversal.Key,Traversal.Value,CaptureReferences);
+            Traversed|=Read;
+            if(Read && CompleteBoundaryInventory(Result,Last,Profiles,AllCount)) {
                 CompleteInventory=true;
-                Attempts.Add("GetFeatures: complete inventory confirmed by counts, top-level and profile identities; observed last-added feature corroborated when available");
-                return Result.Concat(TopLevel).Concat(Last).ToArray();
+                Attempts.Add(Traversal.Key+": complete inventory confirmed by count and available profile and last-added identities");
+                return Result.Concat(Last).ToArray();
             }
         }
-        Result.AddRange(TopLevel);
-        bool Traversed=CollectBoundaryFeatureObservations(Document,Result,Attempts,"Typed feature traversal",()=>BoundaryModelFeatureHandles(Document.IFirstFeature(),false,new HashSet<int>(),true),CaptureReferences);
-        bool DispatchTraversed=CollectBoundaryFeatureObservations(Document,Result,Attempts,"Automation feature traversal",()=>BoundaryModelFeatureHandles((IFeature)Document.FirstFeature(),false,new HashSet<int>(),false),CaptureReferences);
-        var Part=NativeCast<IPartDoc>(Document);
-        bool PartTraversed=CollectBoundaryFeatureObservations(Document,Result,Attempts,"Typed part feature traversal",()=>BoundaryModelFeatureHandles(Part.IFirstFeature(),false,new HashSet<int>(),true),CaptureReferences);
-        bool PartDispatchTraversed=CollectBoundaryFeatureObservations(Document,Result,Attempts,"Automation part feature traversal",()=>BoundaryModelFeatureHandles((IFeature)Part.FirstFeature(),false,new HashSet<int>(),false),CaptureReferences);
         CollectBoundaryFeatureObservations(Document,Result,Attempts,"FeatureManager tree",()=>BoundaryTreeFeatureHandles(Document,Attempts),CaptureReferences);
         CollectBoundaryFeatureObservations(Document,Result,Attempts,"Reverse feature traversal",()=>BoundaryReverseFeatureHandles(Document,Attempts),CaptureReferences);
         foreach(var BodyType in new[]{swBodyType_e.swSolidBody,swBodyType_e.swSheetBody}) {
@@ -413,7 +421,7 @@ public sealed partial class SolidWorksCapture
             }
         }
         Result.AddRange(Last);
-        if(RequireInventory) Check(Traversed || DispatchTraversed || Enumerated || PartTraversed || PartDispatchTraversed,"Cannot establish boundary feature inventory; attempts="+Json.Serialize(Attempts));
+        if(RequireInventory) Check(Traversed || Enumerated,"Cannot establish boundary feature inventory; attempts="+Json.Serialize(Attempts));
         return Result.ToArray();
     }
     static IEnumerable<IFeature> BoundaryFaceFeatureHandles(IModelDoc2 Document,swBodyType_e BodyType,List<string> Attempts)
