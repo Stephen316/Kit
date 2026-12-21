@@ -1,6 +1,6 @@
 # Compare reserved projection pairs
 
-Use the [version 4 reservation](ProjectionReservations.md) and its original
+Use the [version 5 reservation](ProjectionReservations.md) and its original
 evidence store. Keep the approved capture checkout separate from the
 training registry. The capture checkout must register the reserved rows
 and written specifications at a clean revision. Use only a supervised,
@@ -32,6 +32,7 @@ describe the checked snapshot only. The scalar ledger excludes exact archive
 hashes. Resaved stream detection extends only to tokens in the shared store.
 The command cannot establish that all training streams were indexed.
 
+Check [projection_review](ProjectionRegression.md) for all setup and curve inputs.
 Read `pair_scores` in both this report and the training comparison. Each
 selected edge requires agreement across both saves of both selections.
 Inspect missing and extra parents even for a match. See the [curve source

@@ -203,6 +203,73 @@ def score_pairs(cases, pairs):
     return results
 
 
+def projection_scores(cases, switches):
+    pairs = [s["cases"] for s in switches if not s["also_changed_parents"]
+             and s["input_path"][:3] == ("options", "program", "operation")
+             and len(s["input_path"]) == 6 and s["input_path"][3::2] in (("setup", "plane"), ("selections", "name"))
+             and cases[s["cases"][0]]["inputs"]["options"]["program"]["operation"].get("member") == "InsertProjectedSketch2"]
+    return score_pairs(cases, pairs)
+
+
+def projection_review(cases, scores):
+    """Compare projected-sketch ancestry while retaining unrelated document gaps."""
+    results = {}
+    for name, case in sorted(cases.items()):
+        op = case["inputs"].get("options", {}).get("program", {}).get("operation", {})
+        if not isinstance(op, dict) or (op.get("owner"), op.get("member")) != ("IModelDoc2", "InsertProjectedSketch2"):
+            continue
+        sketches = {s["name"]: s["plane"] for s in op["setup"]
+                    if s["kind"] in ("polyline_sketch", "rectangle_sketch")}
+        source, = [s["name"] for s in op["selections"] if s["kind"] == "feature"]
+        expected = {s["name"]: [s["from"]] for s in op["setup"] if s["kind"] == "plane"}
+        expected.update({k: [v] for k, v in sketches.items()})
+        expected["RecipeFeature"] = sorted([source, sketches[source], "SeedFeature"])
+        native, before, after = case["native"], case["decoded"], case["derived_candidate"]
+        changed = sorted(k for k in before.keys() | after.keys() if before.get(k) != after.get(k))
+        regressions = [k for k in changed if k not in {*sketches, "RecipeFeature"}
+                       or k not in before or after.get(k) != native.get(k)]
+        gaps = {k: dict(native=native.get(k), candidate=after.get(k))
+                for k in sorted(native.keys() | after.keys()) if native.get(k) != after.get(k)}
+        errors = [k for k, parents in expected.items() if native.get(k) != parents
+                  or after.get(k) != parents or any(p not in after or p not in native for p in parents)]
+        direct = case["source_candidate"].get("RecipeFeature")
+        direct_ok = direct in (sorted([source, "SeedFeature"]), expected["RecipeFeature"])
+        traces = case["typed_traces"]
+        files = case["saves"] if "saves" in case else case["archives"]
+        evidence = {}
+        for file, trace in traces.items():
+            curve = trace.get("curve_source", {})
+            path = trace.get("via_support", {})
+            evidence[file] = (set(trace["supports"]) == sketches.keys()
+                              and all(row["plane"] == sketches[k] and row["matches_native"] is True
+                                      for k, row in trace["supports"].items())
+                              and curve.get("owner") == "RecipeFeature" and curve.get("source") == source
+                              and curve.get("matches_native") is True
+                              and path.get("path") == ["RecipeFeature", source, sketches[source]]
+                              and path.get("matches_native") is True)
+        matched = (len(expected) == len(op["setup"]) + 1 and direct_ok
+                   and not regressions and not errors and len(files) == 2
+                   and files.keys() == evidence.keys() and all(evidence.values()))
+        results[name] = dict(status="matched" if matched else "held", changed=changed,
+                             regressions=regressions, parent_errors=errors, source_inputs_ok=direct_ok,
+                             repeated_evidence=evidence, remaining_graph_differences=gaps)
+    pairs = []
+    for score in scores:
+        improved = sorted({c["case"] for c in score["checks"]
+                           if c["expected"] not in (c["baseline"] or [])})
+        passed = (score["status"] == "matched" and improved
+                  and all(results.get(k, {}).get("status") == "matched" for k in score["cases"]))
+        pairs.append(dict(cases=score["cases"], field=score["field"], baseline_misses=improved,
+                          status="improved" if passed else "held"))
+    fields = {field: "untested" if not any(p["field"] == field for p in pairs)
+              else "improved" if all(p["status"] == "improved" for p in pairs if p["field"] == field)
+              else "held" for field in ("support", "curve_source")}
+    passed = pairs and "held" not in fields.values() and all(r["status"] == "matched" for r in results.values())
+    return dict(scope="projection_parents_via_support", cases=results, pairs=pairs, fields=fields,
+                both_switches_improved=bool(passed and "untested" not in fields.values()),
+                status="improved" if passed else "held", direct_plane_reference="unverified")
+
+
 def registered_plan(proposal, compiled):
     from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
     from RegistryQualification import Digest, Plan, Recipes, Require
@@ -372,23 +439,34 @@ def bind_training(manifest, reader, database):
     Require(Path(convert.__file__).resolve().is_relative_to(reader / "src"), "unexpected training reader")
     tokens = set()
     covered = set()
+    regressions = {}
     for location, digest in sorted(spec["manifests"].items()):
         parent = Path(location)
         Require(parent.resolve(strict=True) == parent, "expected absolute training manifest")
         training = Load(parent, digest)
         Require(training["reader_revision"] == manifest["reader_revision"], "training reader differs")
+        cases = {}
         for name, report_pin in training["reports"].items():
             Require(name in expected, "unregistered projection training case")
             case = read_case(parent.parent / name, report_pin, seen)
             Require(case["recipe_sha256"] == expected[name], "training program differs")
+            cases[name] = case
             covered.add(name)
             tokens.update("archive:" + row[0] for row in case["saves"].values())
             tokens.update("resolved:" + value for value in case["resolved"].values())
+        review = projection_review(cases, projection_scores(cases, list(contrasts(cases))))
+        Require(cases and review["cases"].keys() == cases.keys()
+                and all(row["status"] == "matched" for row in review["cases"].values())
+                and all(row["status"] == "improved" for row in review["pairs"]),
+                "projection regression controls incomplete or held")
+        regressions[location] = review
+    Require({row["field"] for review in regressions.values() for row in review["pairs"]}
+            == {"support", "curve_source"}, "missing projection regression pair")
     Require(covered and covered == set(expected), "projection training roster incomplete")
     Require(seen == exclusions(path, pin), "training history changed while reserving")
     return dict(store=str(database), registry=str(path.parents[2]), catalogue=str(path), catalogue_sha256=pin,
                 checkpoint=Load(path, pin)["exposure_checkpoint"], manifests=spec["manifests"],
-                tokens=sorted(tokens))
+                tokens=sorted(tokens), regressions=regressions)
 
 
 def check_training(store, record):
@@ -468,16 +546,14 @@ def main():
     sources = {name: dict(case, decoded=case["source_candidate"]) for name, case in cases.items()}
     derived = {name: dict(case, decoded=case["derived_candidate"]) for name, case in cases.items()}
     proposals, skipped = challenges(cases, switches)
-    pairs = [s["cases"] for s in switches if not s["also_changed_parents"]
-             and s["input_path"][:3] == ("options", "program", "operation")
-             and len(s["input_path"]) == 6 and s["input_path"][3::2] in (("setup", "plane"), ("selections", "name"))
-             and cases[s["cases"][0]]["inputs"]["options"]["program"]["operation"].get("member") == "InsertProjectedSketch2"]
+    scores = projection_scores(cases, switches)
     Clean(root, revision)
     Require(pins == rule_pins(), "support rule changed during replay")
     WriteNew(args.output, dict(**pins, scope="training_only", publication=False, reader_revision=revision,
                                catalogue_sha256=manifest["catalogue_sha256"], cases=cases, switches=switches,
                                support_switches=list(contrasts(replay)), source_switches=list(contrasts(sources)),
-                               derived_switches=list(contrasts(derived)), pair_scores=score_pairs(cases, pairs), challenges=proposals, skipped_challenges=skipped))
+                               derived_switches=list(contrasts(derived)), pair_scores=scores,
+                               projection_review=projection_review(cases, scores), challenges=proposals, skipped_challenges=skipped))
 
 
 if __name__ == "__main__":

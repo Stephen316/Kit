@@ -11,7 +11,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parents[2])]
 from ExposureStore import ExposureStore
-from ParentContrasts import check_training, design_record, replay_case, score_pairs, rule_pins
+from ParentContrasts import check_training, design_record, projection_review, replay_case, score_pairs, rule_pins
 from RegistryQualification import Clean, Digest, Load, Require, WriteNew
 from ScalarExposure import CheckHistory, Checkpoint
 
@@ -140,7 +140,8 @@ def score(args, store):
     store.CheckOwner("projection-job", [baseline], digest(job))
     WriteNew(args.output, dict(completion=owner["completion"], scope="reserved_comparison", publication=False, native_acceptance="not_established",
                                owner_sha256=args.owner_sha256, catalogue_sha256=args.catalogue_sha256,
-                               baseline=baseline, frozen=frozen, cases=cases, pair_scores=results))
+                               baseline=baseline, frozen=frozen, cases=cases, pair_scores=results,
+                               projection_review=projection_review(cases, results)))
 
 
 def main():

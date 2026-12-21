@@ -13,7 +13,7 @@ the feature insert registry format.
 python -IB re/automation/InferenceGrid/Authoring/Independent/ParentContrasts.py pairs.json C:/Candidate reservation.json --reserve-designs designs.json --store C:/IndependentEvidence
 ```
 
-Add the [version 4 training inputs](ProjectionHistory.md) to the manifest.
+Add the [version 5 training inputs](ProjectionHistory.md) to the manifest.
 It also needs the full `reader_revision`, the raw file
 `designs_sha256` and `pairs`, a list of two-ID lists covering every
 design exactly once. Use one selected sketch or support change between
@@ -22,6 +22,7 @@ for their names. Retain the same manifest bytes and design roster on
 restart. The comparison ignores recipe IDs and normalizes setup names
 to their creation positions when checking program overlap.
 
+Run the [projection regression checks](ProjectionRegression.md) on complete training pairs.
 A successful command reserves the complete roster in the projection
 namespace and records a frozen baseline. Repeating the same inputs with
 a fresh output path recovers the reservation. Conflicts claim no new design
