@@ -633,6 +633,8 @@ public sealed partial class SolidWorksCapture
             Added=ImmediateLast.Concat(BoundaryFeatureSnapshot(Document,InventoryAttempts,out AfterComplete,RequireInventory:false,CaptureReferences:true,Profiles:RequestedProfiles,Before:Before,ExpectedType:ExpectedType))
                 .Where(Item=>!Before.Contains(Item.ID)).ToArray();
             bool CompleteDelta=BeforeComplete && AfterComplete;
+            var Boundaries=Added.Where(Item=>IsBoundaryType(Item.Type)).ToArray();
+            bool RecoverFromSelection=ReturnObservation==null && Boundaries.Length==0;
             var SelectionState=new List<Dictionary<string,object>>();
             var SelectedBoundaries=new List<BoundaryFeatureObservation>();
             var SelectionAttempts=new List<string>();
@@ -641,7 +643,7 @@ public sealed partial class SolidWorksCapture
             catch(COMException Error) { SelectionAttempts.Add("Selection count: "+Error.Message); }
             catch(InvalidComObjectException Error) { SelectionAttempts.Add("Selection count: "+Error.Message); }
             for(int Index=1;Index<=SelectedCount;Index++) {
-                if(!CompleteDelta) {
+                if(RecoverFromSelection) {
                     try {
                         var Selected=ObserveBoundaryFeature(Document,SelectedBoundaryFeature(Document,Selection,Index,SelectionAttempts),SelectionAttempts,true);
                         if(Selected!=null && IsBoundaryType(Selected.Type) && !Before.Contains(Selected.ID))
@@ -656,9 +658,9 @@ public sealed partial class SolidWorksCapture
             }
             int? ReturnedID=ReturnObservation==null?(int?)null:ReturnObservation.ID;
             var SelectedIDs=SelectedBoundaries.Select(Item=>Item.ID).Distinct().ToArray();
-            var Boundaries=Added.Where(Item=>IsBoundaryType(Item.Type)).ToArray();
             string State=Context+"; expected_type="+ExpectedType+"; returned_id="+(ReturnedID.HasValue?ReturnedID.Value.ToString():Returned==null?"null":"unreadable")
                 +"; complete_inventory_delta="+CompleteDelta
+                +"; selection_recovery="+RecoverFromSelection
                 +"; selections="+Json.Serialize(SelectionState)
                 +"; selection_attempts="+Json.Serialize(SelectionAttempts)
                 +"; inventory_attempts="+Json.Serialize(InventoryAttempts)
