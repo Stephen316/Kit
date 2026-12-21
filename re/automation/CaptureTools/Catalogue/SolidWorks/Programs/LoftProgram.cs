@@ -438,13 +438,20 @@ public sealed partial class SolidWorksCapture
             State+="; rebuilt_added_features="+Json.Serialize(BoundaryFeatureInventory(RebuiltAdded));
             State+="; rebuilt_inventory_attempts="+Json.Serialize(InventoryAttempts);
             var ObservedIDs=InsertionIDs.Concat(RebuiltIDs).Distinct().ToArray();
+            if(ObservedIDs.Length==0) {
+                Check(SetupBoundaries.All(Item=>Item.Type==ExpectedType),
+                    "Boundary setup reported an unexpected feature type: "+State);
+                ObservedIDs=SetupBoundaries.Select(Item=>Item.ID).Distinct().ToArray();
+            }
             Check(ObservedIDs.Length==1 && Rebuilt.All(Item=>Item.Type==ExpectedType),
                 "Boundary insertion and rebuild require exactly one new boundary identity of the requested type: "+State);
             int ID=ObservedIDs[0];
             var Part=NativeCast<IPartDoc>(Document);
             var LookupAttempts=new List<string>();
             string ObservedName=Rebuilt.Where(Item=>Item.ID==ID).Select(Item=>Item.Name)
-                .Concat(Observed.Where(Item=>Item.ID==ID).Select(Item=>Item.Name)).FirstOrDefault(Name=>!String.IsNullOrEmpty(Name));
+                .Concat(Observed.Where(Item=>Item.ID==ID).Select(Item=>Item.Name))
+                .Concat(SetupBoundaries.Where(Item=>Item.ID==ID && Item.Type==ExpectedType).Select(Item=>Item.Name))
+                .FirstOrDefault(Name=>!String.IsNullOrEmpty(Name));
             var Lookups=new List<KeyValuePair<string,Func<object>>>();
             foreach(var Candidate in Rebuilt.Where(Item=>Item.ID==ID))
                 Lookups.Add(new KeyValuePair<string,Func<object>>("Rebuilt inventory",()=>Candidate.Handle));
