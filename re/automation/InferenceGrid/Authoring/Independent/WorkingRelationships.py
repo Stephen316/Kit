@@ -16,7 +16,7 @@ def compare(doc, source, expected):
     archive = SldprtArchive.from_bytes(raw)
     stream = "Contents/Config-0-ResolvedFeatures"
     data = archive.require(stream)
-    trace = archive_supports(archive)
+    trace = archive_supports(archive, independent_origin=True)
 
     def bind(rows, kind, identity, name):
         row, = [v for v in rows if v.attributes.get("native_object_id") == identity]
@@ -104,6 +104,7 @@ def compare(doc, source, expected):
     if not edges:
         raise ValueError(origin_holds[0]["reason"] if origin_holds else "no completed typed relationships")
     return dict(status="research_candidates", edges=edges, stop=trace["stop"],
+                **({"support_hold": trace["support_hold"]} if "support_hold" in trace else {}),
                 curve_hold=curve_hold, origin_holds=origin_holds, changed=sum(e["changed"] for e in edges))
 
 

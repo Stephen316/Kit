@@ -286,6 +286,7 @@ Review [recovery evidence](../../Changes/Research/RecoveryEvidence.md) for [miss
 Use [parent contrasts](../../Changes/Research/ParentContrasts.md) to plan creation-order controls from exposed structural captures.
 Check the [curve source candidate](../../Changes/Research/CurveSource.md) separately from the remaining parent differences.
 Inspect [origin dependencies](../../Changes/Research/SketchOriginDependencies.md) separately from inherited extrusion parents.
+Check [deferred sketch supports](../../Changes/Research/OriginPrefix.md) before interpreting partial working-file evidence.
 Use the [inventory review](../../Changes/Research/ProjectionInventory.md) to separate empty manager records from unexplained graph differences.
 Check the [projection parent regressions](../../Changes/Research/ProjectionRegression.md) on both selection pairs.
 [Freeze the projection training history](../../Changes/Research/ProjectionHistory.md) before reserving independent designs. Keep the [training checkpoint](../../Changes/Research/ProjectionCheckpoint.md) unchanged through scoring.

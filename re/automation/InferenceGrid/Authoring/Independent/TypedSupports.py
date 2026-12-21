@@ -141,7 +141,8 @@ def read_supports(raw):
     return archive_supports(SldprtArchive.from_bytes(raw), inventory=True)
 
 
-def archive_supports(archive, *, inventory=False):
+def archive_supports(archive, *, inventory=False, independent_origin=False):
+    from convert.adapters.solidworks.Archive.Bodies.BodyUnsupported import BodyUnsupported
     model = NativePartModel(archive, None)
     data = archive.require("Contents/Config-0-ResolvedFeatures")
     nodes = []
@@ -156,13 +157,19 @@ def archive_supports(archive, *, inventory=False):
     class PrefixComplete(Exception):
         pass
 
+    deferred = completed_extrusion = None
+
     def observe(reader, node):
+        nonlocal completed_extrusion
         if stop is not None:
             return
-        if (boundary is None and reader.NestingDepth == 1 and roots
+        if (reader.NestingDepth == 1 and roots
                 and roots[-1].ClassValue.NameValue == "moExtrusion_c"
                 and roots[-1].EndOffset == node.StartOffset and all(n.EndOffset is not None for n in nodes)):
-            raise PrefixComplete(reader, node)
+            if boundary is None:
+                raise PrefixComplete(reader, node)
+            if completed_extrusion is None:
+                completed_extrusion = node.StartOffset
         if boundary is not None and nodes and nodes[-1].EndOffset is not None:
             start = node.StartOffset
             if start + ReadTag(data, start).size == boundary:
@@ -176,16 +183,33 @@ def archive_supports(archive, *, inventory=False):
         if reader.NestingDepth == 1:
             roots.append(node)
 
-    try:
-        link = ReadNativeLink(archive, 0, ReadSource=None, ObserveBody=observe)
-    except PrefixComplete as exc:
+    for attempt in range(2):
+        try:
+            link = ReadNativeLink(archive, 0, ReadSource=None, ObserveBody=observe)
+        except BodyUnsupported as exc:
+            if attempt or not independent_origin or completed_extrusion is None:
+                raise
+            # Replay only the closed extrusion prefix with a fresh object map.
+            deferred = dict(reason=str(exc)[:240], profile_ids=expected)
+            expected, boundary = [], None
+            nodes.clear()
+            roots.clear()
+            continue
+        except PrefixComplete as exc:
+            reader, following = exc.args
+            if attempt and following.StartOffset != completed_extrusion:
+                raise ValueError("extrusion boundary changed on replay") from exc
+        else:
+            if attempt:
+                raise ValueError("extrusion boundary missing on replay")
+            break
         from types import SimpleNamespace
         from convert.adapters.solidworks.Archive.Resolved.FindModelRoot import FindModelRoot
-        reader, following = exc.args
         # Expose only actual completed roots and the inherited part to the existing point checks.
         link = SimpleNamespace(ConfigValue=SimpleNamespace(RootValue=FindModelRoot(reader.MapValue.Snapshot())),
                                ResolvedValue=SimpleNamespace(RootsValue=tuple(roots)))
         stop = dict(reason="completed fallback profiles" if expected else "completed extrusion", offset=following.StartOffset)
+        break
     limit = len(data) if stop is None else stop["offset"]
 
     def bind(node):
@@ -200,7 +224,7 @@ def archive_supports(archive, *, inventory=False):
     planes = [n for n in nodes if n.ClassValue.NameValue == "moRefPlane_c"]
     rows = {}
     for profile in nodes:
-        if profile.ClassValue.NameValue != "moProfileFeature_c":
+        if deferred or profile.ClassValue.NameValue != "moProfileFeature_c":
             continue
         owner = bind(profile)
         sketch, = [s for s in model.sketches if s.object_id == owner.object_id]
@@ -220,6 +244,8 @@ def archive_supports(archive, *, inventory=False):
     if sorted(expected) != sorted(r["profile_id"] for r in rows.values()):
         raise ValueError("incomplete typed coverage for fallback sketches")
     result = dict(stop=stop, supports=rows)
+    if deferred:
+        result["support_hold"] = deferred
     if inventory:
         try:
             trace_manager(link, result)
