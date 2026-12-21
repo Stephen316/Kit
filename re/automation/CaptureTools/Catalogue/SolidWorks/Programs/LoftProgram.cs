@@ -701,7 +701,8 @@ public sealed partial class SolidWorksCapture
             var Observed=Candidates.Select(Item=>new { Item.ID, Item.Name, Reference=Item.Reference??BoundaryPersistentReference(Document,Item.Handle) }).ToArray();
             Document.ClearSelection2(true);
             Rebuild(Document);
-            var RebuiltAdded=BoundaryFeatureSnapshot(Document,InventoryAttempts,CaptureReferences:true,Profiles:RequestedProfiles,Before:Before,ExpectedType:ExpectedType).Where(Item=>!Before.Contains(Item.ID)).ToArray();
+            var RebuiltAdded=BoundaryFeatureSnapshot(Document,InventoryAttempts,RequireInventory:!InsertedID.HasValue && !NamedID.HasValue,
+                CaptureReferences:true,Profiles:RequestedProfiles,Before:Before,ExpectedType:ExpectedType).Where(Item=>!Before.Contains(Item.ID)).ToArray();
             var Rebuilt=RebuiltAdded.Where(Item=>IsBoundaryType(Item.Type)).ToArray();
             var RebuiltIDs=Rebuilt.Select(Item=>Item.ID).Distinct().ToArray();
             State+="; rebuilt_added_features="+Json.Serialize(BoundaryFeatureInventory(RebuiltAdded));
@@ -716,6 +717,9 @@ public sealed partial class SolidWorksCapture
                 var LiveLookups=BoundaryFeatureLookups(Part,Group.Key,LiveNames).ToList();
                 foreach(var Observation in Observed.Where(Item=>Item.ID==Group.Key && Item.Reference!=null))
                     LiveLookups.Add(new KeyValuePair<string,Func<object>>("Persistent insertion reference",()=>ResolveBoundaryPersistentReference(Document,Observation.Reference)));
+                foreach(var Candidate in Group.Where(Item=>Item.Type==ExpectedType).GroupBy(Item=>Item.Handle).Select(Handles=>Handles.First())) {
+                    LiveLookups.Add(new KeyValuePair<string,Func<object>>("Observed insertion handle after rebuild",()=>Candidate.Handle));
+                }
                 foreach(var Specification in Group.Where(Item=>Item.Type==ExpectedType && !String.IsNullOrEmpty(Item.SelectionName) && !String.IsNullOrEmpty(Item.SelectionType))
                     .Select(Item=>new { Item.SelectionName, Item.SelectionType, Item.Handle }).Distinct())
                     LiveLookups.Add(new KeyValuePair<string,Func<object>>("Qualified insertion reselection",()=>
@@ -741,6 +745,16 @@ public sealed partial class SolidWorksCapture
                         if(Observation!=null) {
                             if(Observation.Type!=ExpectedType) {
                                 LiveLookupAttempts.Add(Lookup.Key+": rebuilt insertion feature type did not match");
+                                continue;
+                            }
+                            bool Warning;
+                            if(Feature.GetErrorCode2(out Warning)!=0 || Feature.IsSuppressed()) {
+                                LiveLookupAttempts.Add(Lookup.Key+": rebuilt insertion feature has a native error or suppression");
+                                continue;
+                            }
+                            var Parents=Array(Feature.GetParents()).Select(Parent=>Parent as IFeature).ToArray();
+                            if(Parents.Any(Parent=>Parent==null) || !RequestedIDs.All(new HashSet<int>(Parents.Select(Parent=>Parent.GetID())).Contains)) {
+                                LiveLookupAttempts.Add(Lookup.Key+": rebuilt insertion feature lacks requested native profile parents");
                                 continue;
                             }
                             Resolved.Add(Observation);
