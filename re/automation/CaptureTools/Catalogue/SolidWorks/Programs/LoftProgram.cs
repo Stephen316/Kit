@@ -57,6 +57,20 @@ public sealed partial class SolidWorksCapture
     }
     static IBoundaryBossFeatureData ReadBoundaryDefinition(IFeature Feature,List<string> Attempts)
     {
+        try {
+            bool Warning;
+            int Error=Feature.GetErrorCode2(out Warning);
+            if(Error!=0 || Feature.IsSuppressed()) {
+                Attempts.Add("Boundary definition handle has a native error or suppression; error="+Error+"; warning="+(Error!=0 && Warning));
+                return null;
+            }
+        } catch(COMException Error) {
+            Attempts.Add("Boundary definition handle state: "+Error.Message+" (HRESULT="+Error.ErrorCode+")");
+            return null;
+        } catch(InvalidComObjectException Error) {
+            Attempts.Add("Boundary definition handle state: "+Error.Message);
+            return null;
+        }
         foreach(var Reader in new Func<object>[]{Feature.GetDefinition,Feature.IGetDefinition}) {
             try {
                 var Definition=Reader();
@@ -157,9 +171,7 @@ public sealed partial class SolidWorksCapture
             var Marks=Enumerable.Range(1,Selection.GetSelectedObjectCount2(-1)).Select(Index=>Selection.GetSelectedObjectMark(Index)).ToArray();
             throw new InvalidOperationException("Boundary insertion returned null; selection_marks="+Json.Serialize(Marks)+": "+Context);
         }
-        bool Warning=false; int Error=Feature.GetErrorCode2(out Warning);
-        string State="name="+Feature.Name+"; type="+Feature.GetTypeName2()+"; error="+Error+"; warning="+(Error!=0 && Warning)+": "+Context;
-        Check(Error==0,"Boundary feature has a native error; "+State);
+        string State="name="+Feature.Name+"; type="+Feature.GetTypeName2()+": "+Context;
         var Attempts=Diagnostics??new List<string>();
         var Data=ReadBoundaryDefinition(Feature,Attempts);
         if(Data!=null) return Data;
@@ -842,12 +854,12 @@ public sealed partial class SolidWorksCapture
                 .Concat(Observed.Where(Item=>Item.ID==ID).Select(Item=>Item.Name))
                 .Concat(NamedID==ID?new[]{FeatureName}:new string[0])
                 .Where(Name=>!String.IsNullOrEmpty(Name)).Distinct().ToArray();
-            var Lookups=Rebuilt.Where(Item=>Item.ID==ID).Select(Candidate=>
-                new KeyValuePair<string,Func<object>>("Rebuilt inventory",()=>Candidate.Handle)).ToList();
-            Lookups.AddRange(BoundaryFeatureLookups(Part,ID,ObservedNames));
+            var Lookups=BoundaryFeatureLookups(Part,ID,ObservedNames).ToList();
             foreach(var Reference in Rebuilt.Where(Item=>Item.ID==ID).Select(Item=>Item.Reference)
                 .Concat(Observed.Where(Item=>Item.ID==ID).Select(Item=>Item.Reference)).Where(Value=>Value!=null))
                 Lookups.Add(new KeyValuePair<string,Func<object>>("Persistent boundary reference",()=>ResolveBoundaryPersistentReference(Document,Reference)));
+            Lookups.AddRange(Rebuilt.Where(Item=>Item.ID==ID).Select(Candidate=>
+                new KeyValuePair<string,Func<object>>("Rebuilt inventory",()=>Candidate.Handle)));
             foreach(var Handle in Candidates.Where(Item=>Item.ID==ID && Item.Type==ExpectedType).Select(Item=>Item.Handle).Distinct())
                 Lookups.Add(new KeyValuePair<string,Func<object>>("Observed insertion handle after rebuild",()=>Handle));
             var SelectionSpecifications=Rebuilt.Concat(Candidates)
@@ -882,8 +894,10 @@ public sealed partial class SolidWorksCapture
                     }
                     bool Warning=false;
                     int ErrorCode=Feature.GetErrorCode2(out Warning);
-                    Check(ErrorCode==0 && !Feature.IsSuppressed(),
-                        "Boundary feature has a native error, warning or suppression; error="+ErrorCode+"; warning="+(ErrorCode!=0 && Warning)+": "+State);
+                    if(ErrorCode!=0 || Feature.IsSuppressed()) {
+                        LookupAttempts.Add(Lookup.Key+": boundary handle has a native error or suppression; error="+ErrorCode+"; warning="+(ErrorCode!=0 && Warning));
+                        continue;
+                    }
                     var Parents=Array(Feature.GetParents()).Select(Parent=>Parent as IFeature).ToArray();
                     if(Parents.Any(Parent=>Parent==null)) {
                         LookupAttempts.Add(Lookup.Key+": unreadable native parent handle");
