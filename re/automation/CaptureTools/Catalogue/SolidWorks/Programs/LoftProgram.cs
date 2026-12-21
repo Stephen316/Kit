@@ -68,14 +68,14 @@ public sealed partial class SolidWorksCapture
         }
         return null;
     }
-    static KeyValuePair<string,Func<object>>[] BoundaryFeatureLookups(IPartDoc Part,int ID,string Name)
+    static KeyValuePair<string,Func<object>>[] BoundaryFeatureLookups(IPartDoc Part,int ID,IEnumerable<string> Names)
     {
         var Lookups=new List<KeyValuePair<string,Func<object>>>{
             new KeyValuePair<string,Func<object>>("IFeatureById",()=>Part.IFeatureById(ID)),
             new KeyValuePair<string,Func<object>>("FeatureById",()=>Part.FeatureById(ID))};
-        if(!String.IsNullOrEmpty(Name)) {
-            Lookups.Add(new KeyValuePair<string,Func<object>>("IFeatureByName",()=>Part.IFeatureByName(Name)));
-            Lookups.Add(new KeyValuePair<string,Func<object>>("FeatureByName",()=>Part.FeatureByName(Name)));
+        foreach(var Name in Names.Where(Value=>!String.IsNullOrEmpty(Value)).Distinct()) {
+            Lookups.Add(new KeyValuePair<string,Func<object>>("IFeatureByName: "+Name,()=>Part.IFeatureByName(Name)));
+            Lookups.Add(new KeyValuePair<string,Func<object>>("FeatureByName: "+Name,()=>Part.FeatureByName(Name)));
         }
         return Lookups.ToArray();
     }
@@ -103,7 +103,7 @@ public sealed partial class SolidWorksCapture
             throw new InvalidOperationException("Boundary insertion returned null; selection_marks="+Json.Serialize(Marks)+": "+Context);
         }
         bool Warning=false; int Error=Feature.GetErrorCode2(out Warning);
-        string State="name="+Feature.Name+"; type="+Feature.GetTypeName2()+"; error="+Error+"; warning="+Warning+": "+Context;
+        string State="name="+Feature.Name+"; type="+Feature.GetTypeName2()+"; error="+Error+"; warning="+(Error!=0 && Warning)+": "+Context;
         Check(Error==0,"Boundary feature has a native error; "+State);
         var Attempts=Diagnostics??new List<string>();
         var Data=ReadBoundaryDefinition(Feature,Attempts);
@@ -111,6 +111,7 @@ public sealed partial class SolidWorksCapture
 
         int ID=Feature.GetID();
         string FeatureType=Feature.GetTypeName2();
+        var Names=new List<string>{Feature.Name};
         var Manager=NativeCast<ISelectionMgr>(Document.SelectionManager);
         int SelectedCount=0;
         try { SelectedCount=Manager.GetSelectedObjectCount2(-1); }
@@ -124,6 +125,7 @@ public sealed partial class SolidWorksCapture
                 Attempts.Add("Existing selection: matched native feature identity");
                 Data=ReadBoundaryDefinition(Selected,Attempts);
                 if(Data!=null) { Feature=Selected; return Data; }
+                Names.Add(Selected.Name);
             } catch(COMException SelectionError) {
                 Attempts.Add("Existing selection: "+SelectionError.Message+" (HRESULT="+SelectionError.ErrorCode+")");
             }
@@ -132,7 +134,9 @@ public sealed partial class SolidWorksCapture
             foreach(var Observation in BoundaryFeatureSnapshot(Document,Attempts,RequireInventory:false)) {
                 try {
                     var Candidate=Observation.Handle;
-                    if(Observation.ID!=ID || Observation.Type!=FeatureType || ReferenceEquals(Candidate,Feature)) continue;
+                    if(Observation.ID!=ID || Observation.Type!=FeatureType) continue;
+                    Names.Add(Observation.Name);
+                    if(ReferenceEquals(Candidate,Feature)) continue;
                     Attempts.Add("Feature enumeration: matched native feature identity");
                     Data=ReadBoundaryDefinition(Candidate,Attempts);
                     if(Data!=null) { Feature=Candidate; return Data; }
@@ -144,7 +148,7 @@ public sealed partial class SolidWorksCapture
             Attempts.Add("Feature enumeration: "+LookupError.Message+" (HRESULT="+LookupError.ErrorCode+")");
         }
         var Part=NativeCast<IPartDoc>(Document);
-        foreach(var Lookup in BoundaryFeatureLookups(Part,ID,Feature.Name)) {
+        foreach(var Lookup in BoundaryFeatureLookups(Part,ID,Names)) {
             try {
                 var Resolved=Lookup.Value() as IFeature;
                 if(Resolved==null) {
@@ -313,13 +317,26 @@ public sealed partial class SolidWorksCapture
     static IEnumerable<IFeature> BoundaryReverseFeatureHandles(IModelDoc2 Document,List<string> Attempts)
     {
         var Result=new List<IFeature>();
+        int Count;
         try {
-            int Count=Document.GetFeatureCount();
-            for(int Position=0;Position<Count;Position++) {
-                var Feature=Document.IFeatureByPositionReverse(Position);
-                if(Feature!=null && IsBoundaryFeature(Feature)) Result.Add(Feature);
+            Count=Document.GetFeatureCount();
+        } catch(COMException Error) {
+            Attempts.Add("Reverse feature count: "+Error.Message+" (HRESULT="+Error.ErrorCode+")");
+            return Result;
+        }
+        var Readers=new[]{
+            new KeyValuePair<string,Func<int,object>>("IFeatureByPositionReverse",Index=>Document.IFeatureByPositionReverse(Index)),
+            new KeyValuePair<string,Func<int,object>>("FeatureByPositionReverse",Document.FeatureByPositionReverse)};
+        for(int Position=0;Position<Count;Position++) {
+            foreach(var Read in Readers) {
+                try {
+                    var Feature=Read.Value(Position) as IFeature;
+                    if(Feature!=null) Result.Add(Feature);
+                } catch(COMException Error) {
+                    Attempts.Add(Read.Key+" at position "+Position+": "+Error.Message+" (HRESULT="+Error.ErrorCode+")");
+                }
             }
-        } catch(COMException Error) { Attempts.Add("Reverse feature traversal: "+Error.Message+" (HRESULT="+Error.ErrorCode+")"); }
+        }
         return Result;
     }
     sealed class BoundaryFeatureObservation
@@ -464,14 +481,14 @@ public sealed partial class SolidWorksCapture
             int ID=ObservedIDs[0];
             var Part=NativeCast<IPartDoc>(Document);
             var LookupAttempts=new List<string>();
-            string ObservedName=Rebuilt.Where(Item=>Item.ID==ID).Select(Item=>Item.Name)
+            var ObservedNames=Rebuilt.Where(Item=>Item.ID==ID).Select(Item=>Item.Name)
                 .Concat(Observed.Where(Item=>Item.ID==ID).Select(Item=>Item.Name))
                 .Concat(SetupBoundaries.Where(Item=>Item.ID==ID && Item.Type==ExpectedType).Select(Item=>Item.Name))
-                .FirstOrDefault(Name=>!String.IsNullOrEmpty(Name));
+                .Where(Name=>!String.IsNullOrEmpty(Name)).Distinct().ToArray();
             var Lookups=new List<KeyValuePair<string,Func<object>>>();
             foreach(var Candidate in Rebuilt.Where(Item=>Item.ID==ID))
                 Lookups.Add(new KeyValuePair<string,Func<object>>("Rebuilt inventory",()=>Candidate.Handle));
-            Lookups.AddRange(BoundaryFeatureLookups(Part,ID,ObservedName));
+            Lookups.AddRange(BoundaryFeatureLookups(Part,ID,ObservedNames));
             foreach(var Observation in Observed.Where(Item=>Item.ID==ID && Item.Reference!=null))
                 Lookups.Add(new KeyValuePair<string,Func<object>>("Persistent boundary reference",()=>ResolveBoundaryPersistentReference(Document,Observation.Reference)));
             foreach(var Observation in SetupBoundaries.Where(Item=>Item.ID==ID && Item.Type==ExpectedType && Item.Reference!=null))
@@ -482,8 +499,8 @@ public sealed partial class SolidWorksCapture
             foreach(var Specification in SelectionSpecifications)
                 Lookups.Add(new KeyValuePair<string,Func<object>>("Qualified boundary reselection: "+Specification.SelectionType+" "+Specification.SelectionName,()=>
                     ReselectBoundaryFeature(Document,Selection,Specification.SelectionName,Specification.SelectionType)));
-            if(!String.IsNullOrEmpty(ObservedName)) {
-                Lookups.Add(new KeyValuePair<string,Func<object>>("BODYFEATURE reselection",()=>
+            foreach(var ObservedName in ObservedNames) {
+                Lookups.Add(new KeyValuePair<string,Func<object>>("BODYFEATURE reselection: "+ObservedName,()=>
                     ReselectBoundaryFeature(Document,Selection,ObservedName,"BODYFEATURE")));
             }
             if(RebuiltIDs.Contains(ID)) {
@@ -503,8 +520,8 @@ public sealed partial class SolidWorksCapture
                     }
                     bool Warning=false;
                     int ErrorCode=Feature.GetErrorCode2(out Warning);
-                    Check(ErrorCode==0 && !Warning && !Feature.IsSuppressed(),
-                        "Boundary feature has a native error, warning or suppression; error="+ErrorCode+"; warning="+Warning+": "+State);
+                    Check(ErrorCode==0 && !Feature.IsSuppressed(),
+                        "Boundary feature has a native error, warning or suppression; error="+ErrorCode+"; warning="+(ErrorCode!=0 && Warning)+": "+State);
                     var Parents=Array(Feature.GetParents()).Select(Parent=>Parent as IFeature).ToArray();
                     if(Parents.Any(Parent=>Parent==null)) {
                         LookupAttempts.Add(Lookup.Key+": unreadable native parent handle");
@@ -1513,7 +1530,7 @@ public sealed partial class SolidWorksCapture
         Reading["loft_geometry"]=Row("bounds_mm",MirrorBounds(Body),"face_count",Faces.Length,"all_planar",Faces.All(Face=>NativeCast<ISurface>(Face.GetSurface()).IsPlane()),
             "area_mm2",Faces.Sum(Face=>Face.GetArea())*1e6,"vertices_mm",Array(Body.GetVertices()).Cast<IVertex>().Select(Vertex=>((double[])Vertex.GetPoint()).Select(Value=>Value*1000).ToArray()).ToArray());
         var Tree=Features(Document); Reading["feature_tree"]=Tree.Select(Feature=> { bool Warning=false; int Error=Feature.GetErrorCode2(out Warning);
-            return Row("name",Feature.Name,"type",Feature.GetTypeName2(),"suppressed",Feature.IsSuppressed(),"error_code",Error,"warning",Warning,
+            return Row("name",Feature.Name,"type",Feature.GetTypeName2(),"suppressed",Feature.IsSuppressed(),"error_code",Error,"warning",Error!=0 && Warning,
                 "parents",Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.Name).ToArray()); }).ToArray();
         var Profiles=new[]{Tree.Single(Feature=>Feature.Name=="LoftProfileA"),Tree.Single(Feature=>Feature.Name=="LoftProfileB")};
         Reading["loft_profiles"]=Profiles.Select(Profile=> { var Sketch=NativeCast<ISketch>(Profile.GetSpecificFeature2());

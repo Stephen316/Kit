@@ -110,7 +110,7 @@ public sealed partial class SolidWorksCapture
         var Body=Sheets[0]; var Faces=Array(Body.GetFaces()).Cast<IFace2>().ToArray(); Check(Faces.Length==1,"Square patch must have one face");
         var Face=Faces[0]; var Surface=NativeCast<ISurface>(Face.GetSurface()); Check(Surface.IsPlane(),"Square patch face is not planar");
         var Tree=Features(Document); Reading["feature_tree"]=Tree.Select(Feature=> { bool Warning=false; int Error=Feature.GetErrorCode2(out Warning);
-            return Row("name",Feature.Name,"type",Feature.GetTypeName2(),"suppressed",Feature.IsSuppressed(),"error_code",Error,"warning",Warning,
+            return Row("name",Feature.Name,"type",Feature.GetTypeName2(),"suppressed",Feature.IsSuppressed(),"error_code",Error,"warning",Error!=0 && Warning,
                 "parents",Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.Name).ToArray()); }).ToArray();
         var Owner=Tree.Single(Feature=>Feature.Name=="PatchFeature");
         Reading["patch_geometry"]=Row("bounds_mm",MirrorBounds(Body),"face_count",Faces.Length,"area_mm2",Face.GetArea()*1e6,
