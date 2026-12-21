@@ -188,6 +188,12 @@ def challenges(cases, switches):
             if prior:
                 skipped.append(dict(source, reason="setup_already_measured", recipes=prior))
                 continue
+            if proposal["id"] not in INSERT_BUILDERS:
+                equivalent = sorted(recipe for recipe, registered in INSERT_BUILDERS.items()
+                                    if Digest(dict(registered["insert"], id=proposal["id"])) == Digest(proposal))
+                if equivalent:
+                    skipped.append(dict(source, reason="setup_already_registered", recipes=equivalent))
+                    continue
             Require(proposal["id"] not in plans, "challenge recipe identity collision")
             plans[proposal["id"]] = dict(source, recipe=proposal, program=compiled,
                                          expected_parents=cases[name]["native"][switch["owner"]],

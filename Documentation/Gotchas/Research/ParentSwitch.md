@@ -27,3 +27,10 @@ projection row, including rows intended for validation. Keep blind rows
 outside that roster. The shared store normally records uncontested tokens
 even on a partial conflict. Use all-or-none reservation for a paired
 experiment so a failed group cannot consume a new control.
+
+The first reversed capture used a different capture-tools tree. The
+same-context check alone therefore proposed four reversals back to
+existing controls. Before proposing an unregistered experiment, compare
+the complete written row against registered rows ignoring only the ID.
+Report any matches as `setup_already_registered`. Registration does not
+prove that an earlier measurement is interchangeable across revisions.

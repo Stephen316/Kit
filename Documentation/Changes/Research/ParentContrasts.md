@@ -95,3 +95,20 @@ directions. No new SOLIDWORKS measurements were taken.
 Keep [independent projection designs](ProjectionReservations.md) outside the training roster.
 
 For authorized choices between registered pairs, see [bounded advice](ProjectionAdvice.md).
+
+## Reversed training replay
+
+The supervised batch `11352baf178e5e90` produced two saves for each of
+the four reversed setups. The committed reader `2db4199026dc3` returned
+only the seed for the curve in all eight. Comparing the four original
+plane saves and four reversed plane saves, the reader always selected
+the last framed plane. The wrong support moved from original A to
+reversed B. The unique candidate word matching a plane ID followed the
+native selection across all eight plane saves. The capture-tools trees
+differed across orders. These training comparisons do not establish the
+record owner, a general decoder rule or independent acceptance.
+
+The reversed-only replay now reports four existing setups and two
+inherited changes, with zero new proposals. The original comparison still
+offers both registered pairs. This prevents a second reversal producing
+a new ID for a control already present in the registry.
