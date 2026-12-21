@@ -478,7 +478,7 @@ public sealed partial class SolidWorksCapture
             return null;
         } finally { if(ClearAfter) Document.ClearSelection2(true); }
     }
-    static BoundaryFeatureObservation NameInsertedBoundary(IModelDoc2 Document,BoundaryFeatureObservation[] Candidates,string ExpectedType,int[] RequestedIDs,string Name,List<string> Attempts)
+    BoundaryFeatureObservation NameInsertedBoundary(IModelDoc2 Document,BoundaryFeatureObservation[] Candidates,string ExpectedType,string Name,List<string> Attempts)
     {
         var Identities=Candidates.Select(Item=>Item.ID).Distinct().ToArray();
         if(Identities.Length!=1 || Candidates.Any(Item=>Item.Type!=ExpectedType)) return null;
@@ -490,6 +490,17 @@ public sealed partial class SolidWorksCapture
                 Lookups.Add(new KeyValuePair<string,Func<object>>("Persistent insertion reference",()=>ResolveBoundaryPersistentReference(Document,Candidate.Reference)));
             Lookups.Add(new KeyValuePair<string,Func<object>>("Observed insertion handle",()=>Candidate.Handle));
         }
+        var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
+        foreach(var Candidate in Candidates.GroupBy(Item=>Item.Handle).Select(Group=>Group.First())) {
+            if(!String.IsNullOrEmpty(Candidate.SelectionName) && !String.IsNullOrEmpty(Candidate.SelectionType))
+                Lookups.Add(new KeyValuePair<string,Func<object>>("Qualified insertion reselection",()=>
+                    ReselectBoundaryFeature(Document,Selection,Candidate.SelectionName,Candidate.SelectionType,Candidate.Handle,ID,ClearAfter:false)));
+            if(!String.IsNullOrEmpty(Candidate.Name))
+                Lookups.Add(new KeyValuePair<string,Func<object>>("BODYFEATURE insertion reselection",()=>
+                    ReselectBoundaryFeature(Document,Selection,Candidate.Name,"BODYFEATURE",Candidate.Handle,ID,ClearAfter:false)));
+            Lookups.Add(new KeyValuePair<string,Func<object>>("Observed insertion handle reselection",()=>
+                ReselectBoundaryFeature(Document,Selection,()=>Candidate.Handle.Select2(false,0),Candidate.Handle,ID,ClearAfter:false)));
+        }
         foreach(var Lookup in Lookups) {
             try {
                 var Feature=Lookup.Value() as IFeature;
@@ -499,10 +510,6 @@ public sealed partial class SolidWorksCapture
                 }
                 bool Warning;
                 if(Feature.GetErrorCode2(out Warning)!=0 || Feature.IsSuppressed()) continue;
-                var Parents=Array(Feature.GetParents()).Select(Parent=>Parent as IFeature).ToArray();
-                if(Parents.Any(Parent=>Parent==null)) continue;
-                var ParentIDs=new HashSet<int>(Parents.Select(Parent=>Parent.GetID()));
-                if(!RequestedIDs.All(ParentIDs.Contains)) continue;
                 Feature.Name=Name;
                 if(Feature.Name==Name && Feature.GetID()==ID) {
                     var Named=ObserveBoundaryFeature(Document,Feature,Attempts,true);
@@ -585,7 +592,7 @@ public sealed partial class SolidWorksCapture
                 .Concat(ReturnObservation==null?new BoundaryFeatureObservation[0]:new[]{ReturnObservation}).ToArray();
             var Inserted=Boundaries.Concat(SelectedBoundaries)
                 .Concat(ReturnObservation==null?new BoundaryFeatureObservation[0]:new[]{ReturnObservation}).ToArray();
-            var Named=NameInsertedBoundary(Document,Inserted,ExpectedType,RequestedIDs,FeatureName,InventoryAttempts);
+            var Named=NameInsertedBoundary(Document,Inserted,ExpectedType,FeatureName,InventoryAttempts);
             int? NamedID=Named==null?(int?)null:Named.ID;
             State+="; named_insertion_id="+(NamedID.HasValue?NamedID.Value.ToString():"unresolved")
                 +"; insertion_name_attempts="+Json.Serialize(InventoryAttempts);
