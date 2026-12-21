@@ -397,7 +397,7 @@ public sealed partial class SolidWorksCapture
                 if(Selection.GetSelectByIdSpecification(Source,out Name,out Type,out SelectionType)
                     && BoundarySketchSpecificationMatches(Document,Name,Type,SelectionType,Profile)) return true;
             } catch(COMException) { }
-            return BoundaryReadSourceSelection(Selection,Source,Current=> {
+            return BoundaryReadSourceSelection(Document,Selection,Source,Current=> {
                 if(Current.GetSelectedObjectCount2(-1)!=1) return false;
                 double X,Y,Z;
                 return Current.GetSelectionSpecification(1,out Name,out Type,out SelectionType,out X,out Y,out Z);
@@ -417,8 +417,30 @@ public sealed partial class SolidWorksCapture
             return Named!=null && Named.GetID()==Profile.GetID() && Named.GetTypeName2()==Profile.GetTypeName2();
         } catch(COMException) { return false; }
     }
-    bool BoundaryReadSourceSelection(ISelectionMgr Selection,object Source,Func<ISelectionMgr,bool> Read,Func<bool> Verify=null)
+    bool BoundarySelectSource(IModelDoc2 Document,ISelectionMgr Selection,object Source,bool Append)
     {
+        var Data=Selection.CreateSelectData();
+        var Feature=Source as IFeature;
+        if(Feature!=null) return Feature.Select2(Append,0);
+        var Segment=Source as ISketchSegment;
+        if(Segment!=null) return Segment.Select4(Append,Data);
+        var Contour=Source as ISketchContour;
+        if(Contour!=null) return Contour.Select2(Append,Data);
+        var Region=Source as ISketchRegion;
+        if(Region!=null) return Region.Select2(Append,Data);
+        var Path=Source as ISketchPath;
+        if(Path!=null) return Path.Select(Append,Data);
+        var Entity=Source as IEntity;
+        if(Entity!=null) return Entity.Select4(Append,Data);
+        string Name,Type;
+        int Kind;
+        return Selection.GetSelectByIdSpecification(Source,out Name,out Type,out Kind)
+            && !String.IsNullOrEmpty(Name) && !String.IsNullOrEmpty(Type)
+            && Document.Extension.SelectByID2(Name,Type,0,0,0,Append,0,null,0);
+    }
+    bool BoundaryReadSourceSelection(IModelDoc2 Document,ISelectionMgr Selection,object Source,Func<ISelectionMgr,bool> Read,Func<bool> Verify=null)
+    {
+        if(Source==null) return false;
         var Group=Source is System.Array?Array(Source):null;
         if(Group!=null && (Group.Length==0 || Group.Any(Member=>Member==null || Member is System.Array))) return false;
         DispatchWrapper[] Wrapped=null;
@@ -426,15 +448,28 @@ public sealed partial class SolidWorksCapture
             if(Group!=null) Wrapped=Group.Select(Member=>new DispatchWrapper(Member)).ToArray();
         } catch(InvalidCastException) { }
         catch(COMException) { }
-        foreach(bool Bulk in Wrapped==null?new[]{false}:new[]{true,false})
+        var Attempts=new List<Func<bool>>();
+        if(Wrapped!=null)
+            foreach(bool DefaultData in new[]{true,false})
+                Attempts.Add(()=>Selection.AddSelectionListObjects(Wrapped,DefaultData?null:Selection.CreateSelectData())==Group.Length);
         foreach(bool DefaultData in new[]{true,false}) {
+            Attempts.Add(()=> {
+                object SelectData=DefaultData?null:Selection.CreateSelectData();
+                return Group==null?Selection.AddSelectionListObject(Source,SelectData)
+                    :Group.All(Member=>Selection.AddSelectionListObject(Member,SelectData));
+            });
+        }
+        Attempts.Add(()=> {
+            var Members=Group??new[]{Source};
+            for(int Index=0;Index<Members.Length;Index++)
+                if(!BoundarySelectSource(Document,Selection,Members[Index],Index!=0)) return false;
+            return true;
+        });
+        foreach(var Attempt in Attempts) {
             bool ReadOk=false;
             Selection.SuspendSelectionList();
             try {
-                object SelectData=DefaultData?null:Selection.CreateSelectData();
-                bool Added=Group==null?Selection.AddSelectionListObject(Source,SelectData)
-                    :Bulk?Selection.AddSelectionListObjects(Wrapped,SelectData)==Group.Length
-                    :Group.All(Member=>Selection.AddSelectionListObject(Member,SelectData));
+                bool Added=Attempt();
                 ReadOk=Added && Selection.GetSelectedObjectCount2(-1)>=(Group==null?1:Group.Length) && Read(Selection);
             } catch(COMException) { }
             finally { Selection.ResumeSelectionList2(false); }
@@ -448,7 +483,7 @@ public sealed partial class SolidWorksCapture
     {
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         object Selected=null;
-        return BoundaryReadSourceSelection(Selection,Source,Current=> {
+        return BoundaryReadSourceSelection(Document,Selection,Source,Current=> {
             if(Current.GetSelectedObjectCount2(-1)!=1) return false;
             Selected=Current.GetSelectedObject6(1,-1);
             return Selected!=null;
@@ -459,7 +494,7 @@ public sealed partial class SolidWorksCapture
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         var Matches=new bool[Profiles.Length];
         object[] Members=null;
-        bool Read=BoundaryReadSourceSelection(Selection,Source,Current=> {
+        bool Read=BoundaryReadSourceSelection(Document,Selection,Source,Current=> {
             int Count=Current.GetSelectedObjectCount2(-1);
             Matches=new bool[Profiles.Length];
             if(Count==1) {
