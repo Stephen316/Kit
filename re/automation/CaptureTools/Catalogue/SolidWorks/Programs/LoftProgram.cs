@@ -575,7 +575,7 @@ public sealed partial class SolidWorksCapture
                 }
                 bool Warning;
                 if(Feature.GetErrorCode2(out Warning)!=0 || Feature.IsSuppressed()) continue;
-                Feature.Name=Name;
+                if(Feature.Name!=Name) Feature.Name=Name;
                 if(Feature.Name==Name && Feature.GetID()==ID) {
                     var Named=ObserveBoundaryFeature(Document,Feature,Attempts,true);
                     if(Named!=null && Named.ID==ID && Named.Type==ExpectedType && Named.Name==Name) return Named;
@@ -699,9 +699,12 @@ public sealed partial class SolidWorksCapture
                 }
             }
             var Observed=Candidates.Select(Item=>new { Item.ID, Item.Name, Reference=Item.Reference??BoundaryPersistentReference(Document,Item.Handle) }).ToArray();
+            var RecoveryIDs=Candidates.Select(Item=>Item.ID).Distinct().ToArray();
+            int? RecoveryID=RecoveryIDs.Length==1 && Candidates.All(Item=>Item.Type==ExpectedType)?(int?)RecoveryIDs[0]:null;
+            State+="; recovery_id="+(RecoveryID.HasValue?RecoveryID.Value.ToString():"unresolved");
             Document.ClearSelection2(true);
             Rebuild(Document);
-            var RebuiltAdded=BoundaryFeatureSnapshot(Document,InventoryAttempts,RequireInventory:!InsertedID.HasValue && !NamedID.HasValue,
+            var RebuiltAdded=BoundaryFeatureSnapshot(Document,InventoryAttempts,RequireInventory:!RecoveryID.HasValue,
                 CaptureReferences:true,Profiles:RequestedProfiles,Before:Before,ExpectedType:ExpectedType).Where(Item=>!Before.Contains(Item.ID)).ToArray();
             var Rebuilt=RebuiltAdded.Where(Item=>IsBoundaryType(Item.Type)).ToArray();
             var RebuiltIDs=Rebuilt.Select(Item=>Item.ID).Distinct().ToArray();
@@ -774,6 +777,8 @@ public sealed partial class SolidWorksCapture
             Check(RebuiltIDs.Length==1 && Rebuilt.All(Item=>Item.Type==ExpectedType),
                 "Boundary insertion and rebuild require exactly one new boundary identity of the requested type: "+State);
             int ID=RebuiltIDs[0];
+            Check(!RecoveryID.HasValue || RecoveryID.Value==ID,
+                "Observed recovery and rebuilt feature identities differ: "+State);
             Check(!InsertedID.HasValue || InsertedID.Value==ID,
                 "Observed insertion and rebuilt feature identities differ: "+State);
             Check(!ReturnedID.HasValue || ReturnedID.Value==ID,
