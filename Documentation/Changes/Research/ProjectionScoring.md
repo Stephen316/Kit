@@ -23,9 +23,10 @@ pins. A list of local case folders is no longer sufficient.
 
 Before decoding, the comparison recompiles each case in a fresh verifier
 process, checks the frozen source and program, loads both saves and checks
-the scalar ledger and reserved tokens. It binds the first verified owner
-digest to the reservation. Resume with identical owner bytes. An interrupted
-run may have bound that digest before reserving archives. Conflicts stay held.
+the scalar ledger and reserved tokens. It binds the owner and archive
+tokens in [one transaction](ProjectionScorePublication.md). Use a private
+destination supporting hard links. Resume with identical owner bytes.
+Conflicts stay held.
 The comparison rechecks the clean revisions, rule, ownership and exposure
 checkpoint before writing. Run during a settled capture window. Results
 describe the checked snapshot only. The scalar ledger excludes exact archive

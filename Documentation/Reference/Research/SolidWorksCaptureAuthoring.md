@@ -299,6 +299,7 @@ Check the [projection parent regressions](../../Changes/Research/ProjectionRegre
 Inspect [document replay](../../Changes/Research/ProjectionDocumentReplay.md) for each save before attributing a recovered link.
 Compare the [working curve replay](../../Changes/Research/WorkingCurveReplay.md) separately from the original strict document.
 [Freeze the projection training history](../../Changes/Research/ProjectionHistory.md) before reserving independent designs. Keep the [training checkpoint](../../Changes/Research/ProjectionCheckpoint.md) unchanged through scoring.
+Use the [private score publication procedure](../../Changes/Research/ProjectionScorePublication.md) when resuming an interrupted comparison.
 [Check the registered build and private batch](../../Changes/Research/ProjectionHost.md) before enabling any resource.
 [Exclude completed controls](../../Changes/Research/ProjectionAdviceReuse.md) before requesting a model recommendation. Use [supervised projection advice](../../Changes/Research/SupervisedProjectionAdvice.md) for an approved Windows decision.
 [Inspect typed relationship candidates](../../Changes/Research/WorkingRelationships.md) when reprocessing working parts.
