@@ -175,13 +175,16 @@ public sealed partial class SolidWorksCapture
             .GroupBy(Item=>new { ID=Item.GetID(), Type=Item.GetTypeName2() })
             .Select(Group=>Group.First()).ToArray();
     }
-    IFeature InsertBoundary(IModelDoc2 Document,short Type,short PrimaryCount,short SecondaryCount,string Context,out IBoundaryBossFeatureData Data)
+    IFeature InsertBoundary(IModelDoc2 Document,short Type,IFeature[][] Directions,string Context,out IBoundaryBossFeatureData Data)
     {
         Check(Type>=0 && Type<=3,"Invalid boundary operation type: "+Type);
+        Check(Directions.Length==2,"Boundary requires two direction sets");
+        short PrimaryCount=checked((short)Directions[0].Length), SecondaryCount=checked((short)Directions[1].Length);
         string ExpectedType=Type==3?"NetBlendCut":"NetBlend";
         bool Solid=Type!=2;
         var Manager=Document.FeatureManager;
         var Before=new HashSet<int>(BoundaryFeatureSnapshot(Document).Select(Item=>Item.GetID()));
+        SelectNetBlendProfiles(Document,Directions,!Solid);
         var Returned=Solid
             ?Manager.InsertNetBlend2(Type,PrimaryCount,SecondaryCount,false,1,true,true,false,true,false,
                 NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendInactiveThinType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,false,false)
@@ -729,10 +732,9 @@ public sealed partial class SolidWorksCapture
             Type,2,0,false,TessellationFactor,true,true,false,true,false,NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendInactiveThinType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,ForceNonRational,false,
             First.Name,FirstMark,Second.Name,SecondMark,
             new[]{Direction1,NoTangency,NetBlendGlobalInfluence},new[]{Direction2,NetBlendGlobalInfluence});
-        SelectNetBlendProfiles(Document,new[]{new[]{First,Second},new IFeature[0]},false);
         var ProfileIds=new[]{First.GetID(),Second.GetID()};
         IBoundaryBossFeatureData Data;
-        var Feature=InsertBoundary(Document,Type,2,0,Call,out Data);
+        var Feature=InsertBoundary(Document,Type,new[]{new[]{First,Second},new IFeature[0]},Call,out Data);
         Document.ClearSelection2(true);
         Check(Data.AccessSelections(Document,null),"Access boundary definition: "+Call);
         try {

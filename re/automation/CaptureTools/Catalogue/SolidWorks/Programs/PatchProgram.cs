@@ -98,9 +98,8 @@ public sealed partial class SolidWorksCapture
             var P=new[]{new[]{0.0,0,0},new[]{.020,0,0},new[]{.020,.020,0},new[]{0.0,.020,0}};
             var Profiles=Enumerable.Range(0,4).Select(Index=>PatchLine(Document,"PatchLine"+(Index+1),Index<2?P[Index]:P[(Index+1)%4],Index<2?P[(Index+1)%4]:P[Index])).ToArray();
             var Directions=new[]{new[]{Profiles[0],Profiles[2]},new[]{Profiles[1],Profiles[3]}};
-            SelectNetBlendProfiles(Document,Directions,true);
             IBoundaryBossFeatureData Data;
-            Created=InsertBoundary(Document,2,(short)Directions[0].Length,(short)Directions[1].Length,"Create typed boundary surface",out Data);
+            Created=InsertBoundary(Document,2,Directions,"Create typed boundary surface",out Data);
         }
         Created.Name="PatchFeature"; Document.ClearSelection2(true); Rebuild(Document);
     }
