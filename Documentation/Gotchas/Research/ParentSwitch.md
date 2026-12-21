@@ -21,3 +21,9 @@ Reversing the setup of a reverse-order control recreates the original
 experiment under another recipe ID. Include both orders in the training
 manifest. Compare the compiled inputs without the recipe identity or its
 digest and require matching capture context before skipping a repeat.
+
+An unrestricted structural registry run can select every registered
+projection row, including rows intended for validation. Keep blind rows
+outside that roster. The shared store normally records uncontested tokens
+even on a partial conflict. Use all-or-none reservation for a paired
+experiment so a failed group cannot consume a new control.

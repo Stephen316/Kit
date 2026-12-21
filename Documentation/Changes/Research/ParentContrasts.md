@@ -91,3 +91,5 @@ and respected structural opt-in, holds and budget limits with zero charges.
 Eight altered definitions or programs were rejected. Adding synthetic
 reverse-order observations to the comparison suppressed all eight repeat
 directions. No new SOLIDWORKS measurements were taken.
+
+Keep [independent projection designs](ProjectionReservations.md) outside the training roster.

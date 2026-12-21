@@ -196,6 +196,89 @@ def challenges(cases, switches):
     return plans, skipped
 
 
+def reserve_designs(args, manifest, reader):
+    from contextlib import closing
+    from CaptureTools.Catalogue.Recipes.FeatureInsertRecipes import INSERT_BUILDERS, descriptor, insert_program
+    from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
+    from RegistryQualification import Clean, Digest, Load, Require, WriteNew
+    from ExposureStore import ExposureStore
+
+    def program(row):
+        return {k: v for k, v in insert_program({"parameters": {}}, descriptor(row)).items()
+                if k != "recipe_sha256"}
+
+    def identities(value):
+        operation = value["operation"]
+        Require(len(operation["selections"]) == 2, "expected two projection selections")
+        source, face = operation["selections"]
+        setup = operation["setup"]
+        names = {step["name"]: i for i, step in enumerate(setup)}
+        Require(source["kind"] == "feature" and source.get("name") in names and face["kind"] == "face" and
+                setup[names[source["name"]]]["kind"] in ("polyline_sketch", "rectangle_sketch") and
+                all(step["kind"] in ("plane", "polyline_sketch", "rectangle_sketch") for step in setup),
+                "expected one selected projection sketch and one face")
+        contract = dict(operation, setup=[], selections=[dict(source, name=None), face])
+        normalized = [{k: names.get(v, v) if k in ("name", "plane", "from") else v
+                       for k, v in step.items()} for step in setup]
+        return Digest(contract), Digest([contract, normalized, names[source["name"]]])
+
+    designs = Load(args.reserve_designs, manifest["designs_sha256"])
+    Require(designs["schema_version"] == 1, "unsupported design schema")
+    rows = {r["id"]: r for r in designs["recipes"]}
+    pairs = manifest["pairs"]
+    Require(pairs and all(isinstance(pair, list) and len(pair) == 2 for pair in pairs)
+            and sorted(name for pair in pairs for name in pair) == sorted(rows)
+            and len(rows) == len(designs["recipes"]), "expected disjoint pairs covering every design")
+    known = {identities(program(b["insert"])) for b in INSERT_BUILDERS.values()
+             if b["insert"]["member"] == "InsertProjectedSketch2" and not b["insert"]["controls"]}
+    programs = {}
+    for name, row in rows.items():
+        Require(name not in KRecipeBuilders and row["owner"] == "IModelDoc2"
+                and row["member"] == "InsertProjectedSketch2" and row["seed"] == "block"
+                and not row["controls"], "expected unregistered static projection controls")
+        programs[name] = program(row)
+    pins = {name: Digest(value) for name, value in programs.items()}
+    shapes = {identities(value) for value in programs.values()}
+    Require({contract for contract, _ in shapes} <= {contract for contract, _ in known},
+            "projection contract differs from registered controls")
+    Require(len(shapes) == len(rows) and known.isdisjoint(shapes),
+            "repeated or registered projection program")
+    for left, right in pairs:
+        changes = list(differences(programs[left], programs[right]))
+        Require(len(changes) == 1, "expected one changed projection input")
+        path, before, after = changes[0]
+        operation = programs[left]["operation"]
+        choices = {step["name"]: step for step in operation["setup"]}
+        Require(isinstance(before, str) and isinstance(after, str) and before in choices and after in choices and
+                list(differences(choices[before], choices[after])) == [(("name",), before, after)],
+                "alternatives must differ only in name")
+        Require(len(path) == 4 and path[0] == "operation" and (
+            (path[1] == "selections" and path[3] == "name" and
+             operation["selections"][path[2]]["kind"] == "feature" and
+             choices[before]["kind"] in ("polyline_sketch", "rectangle_sketch")) or
+            (path[1] == "setup" and path[3] == "plane" and choices[before]["kind"] == "plane" and
+             operation["setup"][path[2]]["name"] in {v["name"] for v in operation["selections"] if v["kind"] == "feature"})
+        ), "expected a selected source or its support to switch")
+    record = dict(projection_version=1, reader_revision=manifest["reader_revision"],
+                  designs_sha256=manifest["designs_sha256"], pairs=pairs, programs=pins)
+    tokens = ["shape:" + v for _, v in sorted(shapes)] + ["recipe:" + name for name in rows]
+    Require(args.store.is_dir() and not args.output.exists() and not args.output.is_symlink(),
+            "use an existing evidence directory and unused report path")
+    database = args.store.resolve() / "Exposure.sqlite3"
+    Require(not database.is_symlink() and args.output.resolve() not in
+            {Path(str(database) + suffix) for suffix in ("", "-wal", "-shm", "-journal")},
+            "redirected exposure store or conflicting report path")
+    with closing(ExposureStore(database)) as store:
+        baseline = store.Freeze(record, {})
+        Require(not store.Reserve("projection", tokens, baseline, all_or_none=True),
+                "projection reserved for another baseline")
+        Require(store.Frozen(baseline) == record, "reservation differs")
+        Clean(reader, record["reader_revision"])
+        store.CheckOwner("projection", tokens, baseline)
+        WriteNew(args.output, dict(record, baseline=baseline, status="designs_reserved",
+                                   publication=False, native_acceptance="not_established"))
+
+
 def main():
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from RegistryQualification import Clean, Load, Require, WriteNew, ROOT
@@ -204,11 +287,17 @@ def main():
     parser.add_argument("manifest", type=Path)
     parser.add_argument("reader", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--reserve-designs", type=Path)
+    parser.add_argument("--store", type=Path)
     args = parser.parse_args()
+    Require(bool(args.reserve_designs) == bool(args.store), "reservation requires designs and store together")
     manifest = Load(args.manifest)
     root = args.reader.resolve(strict=True)
     revision = manifest["reader_revision"]
     Clean(root, revision)
+    if args.reserve_designs:
+        sys.path.append(str(Path(__file__).resolve().parent.parent))
+        return reserve_designs(args, manifest, root)
     sys.path.insert(0, str(root / "src"))
     import convert
     Require(Path(convert.__file__).resolve().is_relative_to(root / "src"), "unexpected reader")
