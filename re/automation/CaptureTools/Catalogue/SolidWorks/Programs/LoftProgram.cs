@@ -786,9 +786,19 @@ public sealed partial class SolidWorksCapture
         var CurveAttempts=new List<Func<bool>>();
         var Data=Selection.CreateSelectData(); Data.Mark=Mark;
         var Sketch=Profile.GetSpecificFeature2() as ISketch;
+        double[] ModelPoint=null;
         if(Sketch!=null) {
             var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()
                 .Where(Segment=>!Segment.ConstructionGeometry).ToArray();
+            foreach(var Segment in Segments) {
+                var Point=SketchSegmentPickPoint(Segment);
+                if(Point==null) continue;
+                ModelPoint=Sketch.Is3D()?Point:Transform(Point,Sketch.ModelToSketchTransform.IInverse());
+                Check(ModelPoint.Length==3 && ModelPoint.All(CurveFinite),"Invalid boundary selection point");
+                Data.X=ModelPoint[0]; Data.Y=ModelPoint[1]; Data.Z=ModelPoint[2];
+                break;
+            }
+            Check(ModelPoint!=null,"Boundary sketch has no usable curve selection point: "+Profile.Name);
             if(Segments.Length==1) {
                 Curve=Segments[0];
                 var QualifiedName=BoundarySegmentSelectionName(Selection,Segments[0],Profile);
@@ -851,6 +861,8 @@ public sealed partial class SolidWorksCapture
                             || BoundarySelectionSpecification(Document,Selection,new[]{Before+1},new[]{Profile},new[]{Sketch})[0];
                     }
                 }
+                if(Selected && ModelPoint!=null)
+                    Selected=Selection.SetSelectionPoint2(Before+1,-1,ModelPoint[0],ModelPoint[1],ModelPoint[2]);
                 if(Selected) return true;
             } catch(COMException) { }
             int Count=Selection.GetSelectedObjectCount2(-1);
