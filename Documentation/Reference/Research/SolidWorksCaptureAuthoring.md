@@ -298,6 +298,7 @@ Use the [inventory review](../../Changes/Research/ProjectionInventory.md) to sep
 Check the [projection parent regressions](../../Changes/Research/ProjectionRegression.md) on both selection pairs.
 Inspect [reader candidates and version scope](../../Changes/Research/ProjectionRuleScope.md) before reserving validation cases.
 Check [unresolved curve operations and face contrasts](../../Changes/Research/CurveGapDiscovery.md) even when document copies validate.
+Require [sketch and target face measurements](../../Changes/Research/ProjectionOperands.md) when scoring reserved projections.
 Inspect [document replay](../../Changes/Research/ProjectionDocumentReplay.md) for each save before attributing a recovered link.
 Compare the [working curve replay](../../Changes/Research/WorkingCurveReplay.md) separately from the original strict document.
 [Freeze the projection training history](../../Changes/Research/ProjectionHistory.md) before reserving independent designs. Keep the [training checkpoint](../../Changes/Research/ProjectionCheckpoint.md) unchanged through scoring.
