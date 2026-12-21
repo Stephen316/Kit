@@ -604,6 +604,7 @@ public sealed partial class SolidWorksCapture
         int Before=Selection.GetSelectedObjectCount2(-1);
         bool PriorContourSelection=Selection.EnableContourSelection;
         object Curve=null;
+        var Attempts=new List<Func<bool>>();
         var Data=Selection.CreateSelectData(); Data.Mark=Mark;
         var Sketch=Profile.GetSpecificFeature2() as ISketch;
         if(Sketch!=null) {
@@ -611,7 +612,7 @@ public sealed partial class SolidWorksCapture
                 .Where(Segment=>!Segment.ConstructionGeometry).ToArray();
             if(Segments.Length==1) {
                 Curve=Segments[0];
-                if(Segments[0].Select4(Append,Data)) return true;
+                Attempts.Add(()=>Segments[0].Select4(Append,Data));
             } else if(Segments.Length>1) {
                 var Contours=Array(Sketch.GetSketchContours()).Cast<ISketchContour>().ToArray();
                 if(Contours.Length==1) {
@@ -620,22 +621,65 @@ public sealed partial class SolidWorksCapture
                         && Segments.All(Segment=>Members.Count(Member=>BoundarySegmentIDMatches(Member,Segment))==1)
                         && Members.All(Member=>Segments.Count(Segment=>BoundarySegmentIDMatches(Member,Segment))==1)) {
                         Curve=Contours[0];
-                        Selection.EnableContourSelection=true;
-                        if(Contours[0].Select2(Append,Data)) return true;
+                        Attempts.Add(()=> {
+                            Selection.EnableContourSelection=true;
+                            return Contours[0].Select2(Append,Data);
+                        });
                     }
                 }
             }
         }
-        if(Selection.GetSelectedObjectCount2(-1)!=Before) return false;
-        if(Selection.EnableContourSelection!=PriorContourSelection)
-            Selection.EnableContourSelection=PriorContourSelection;
-        string SelectionType;
-        string SelectionName=Profile.GetNameForSelection(out SelectionType);
-        if(!String.IsNullOrEmpty(SelectionName) && !String.IsNullOrEmpty(SelectionType)
-            && Document.Extension.SelectByID2(SelectionName,SelectionType,0,0,0,Append,Mark,null,0)) return true;
-        if(Curve==null || Selection.GetSelectedObjectCount2(-1)!=Before) return false;
-        if(Curve is ISketchContour) Selection.EnableContourSelection=true;
-        return Selection.AddSelectionListObject(Curve,Data);
+        try {
+            string SelectionType;
+            string SelectionName=Profile.GetNameForSelection(out SelectionType);
+            if(!String.IsNullOrEmpty(SelectionName) && !String.IsNullOrEmpty(SelectionType))
+                Attempts.Add(()=>Document.Extension.SelectByID2(SelectionName,SelectionType,0,0,0,Append,Mark,null,0));
+        } catch(COMException) { }
+        Attempts.Add(()=>Profile.Select2(Append,Mark));
+        foreach(var Candidate in new[]{Curve,Profile}.Where(Item=>Item!=null)) {
+            Attempts.Add(()=> {
+                if(Candidate is ISketchContour) Selection.EnableContourSelection=true;
+                bool Added=false;
+                Selection.SuspendSelectionList();
+                try {
+                    Added=Selection.AddSelectionListObject(Candidate,Data)
+                        && Selection.GetSelectedObjectCount2(-1)==1
+                        && Selection.GetSelectedObjectMark(1)==Mark;
+                    return Added;
+                } finally { Selection.ResumeSelectionList2(Added); }
+            });
+        }
+        foreach(var Attempt in Attempts) {
+            bool Selected=false;
+            try {
+                if(Attempt() && Selection.GetSelectedObjectCount2(-1)==Before+1
+                    && Selection.GetSelectedObjectMark(Before+1)==Mark) {
+                    var Source=Selection.GetSelectedObject6(Before+1,-1);
+                    if(Sketch==null) {
+                        var Feature=Source as IFeature;
+                        var Face=Source as IFace2;
+                        Selected=BoundaryObjectMatches(Document,Source,Profile)
+                            || (Feature!=null && Feature.GetID()==Profile.GetID())
+                            || (Face!=null && Array(Profile.GetFaces()).Any(Owned=>BoundaryObjectMatches(Document,Face,Owned)));
+                    }
+                    else {
+                        object Resolved;
+                        Selected=BoundarySourceMatches(Document,Source,new[]{Profile},new[]{Sketch},out Resolved)[0]
+                            || BoundarySelectionSpecification(Document,Selection,new[]{Before+1},new[]{Profile},new[]{Sketch})[0];
+                    }
+                }
+                if(Selected) return true;
+            } catch(COMException) { }
+            int Count=Selection.GetSelectedObjectCount2(-1);
+            while(Count>Before) {
+                if(Selection.DeSelect2(Count,-1)!=1 || Selection.GetSelectedObjectCount2(-1)!=Count-1) return false;
+                Count--;
+            }
+            if(Count!=Before) return false;
+            if(Selection.EnableContourSelection!=PriorContourSelection)
+                Selection.EnableContourSelection=PriorContourSelection;
+        }
+        return false;
     }
     IFeature[] SelectNetBlendProfiles(IModelDoc2 Document,IFeature[][] Directions,bool Surface)
     {
