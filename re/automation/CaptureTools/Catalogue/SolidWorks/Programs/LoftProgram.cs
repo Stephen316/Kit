@@ -139,13 +139,19 @@ public sealed partial class SolidWorksCapture
         Check(Data!=null,"Boundary definition lacks IBoundaryBossFeatureData; attempts="+Json.Serialize(Attempts)+"; "+State);
         return Data;
     }
+    static IFeature[] BoundaryFeatureSnapshot(IModelDoc2 Document)
+    {
+        return Features(Document).Concat(Array(Document.FeatureManager.GetFeatures(false)).Cast<IFeature>())
+            .GroupBy(Item=>new { ID=Item.GetID(), Type=Item.GetTypeName2() })
+            .Select(Group=>Group.First()).ToArray();
+    }
     IFeature InsertBoundary(IModelDoc2 Document,short Type,short PrimaryCount,short SecondaryCount,string Context)
     {
         Check(Type>=0 && Type<=3,"Invalid boundary operation type: "+Type);
         string ExpectedType=Type==3?"NetBlendCut":"NetBlend";
         bool Solid=Type!=2;
         var Manager=Document.FeatureManager;
-        var Before=new HashSet<int>(Array(Manager.GetFeatures(false)).Cast<IFeature>().Select(Item=>Item.GetID()));
+        var Before=new HashSet<int>(BoundaryFeatureSnapshot(Document).Select(Item=>Item.GetID()));
         var Returned=Solid
             ?Manager.InsertNetBlend2(Type,PrimaryCount,SecondaryCount,false,1,true,true,false,true,false,
                 NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendInactiveThinType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,false,false)
@@ -157,21 +163,22 @@ public sealed partial class SolidWorksCapture
             .Select(Index=>Selection.GetSelectedObject6(Index,-1) as IFeature)
             .Where(Item=>Item!=null && IsBoundaryFeature(Item) && !Before.Contains(Item.GetID())).ToArray();
         var SelectedIDs=SelectedBoundaries.Select(Item=>Item.GetID()).Distinct().ToArray();
-        var Added=Array(Manager.GetFeatures(false)).Cast<IFeature>().Where(Item=>!Before.Contains(Item.GetID())).ToArray();
+        var Added=BoundaryFeatureSnapshot(Document).Where(Item=>!Before.Contains(Item.GetID())).ToArray();
         var Boundaries=Added.Where(IsBoundaryFeature).ToArray();
         var AddedIDs=Boundaries.Select(Item=>Item.GetID()).Distinct().ToArray();
         string State=Context+"; expected_type="+ExpectedType+"; returned_id="+(ReturnedID.HasValue?ReturnedID.Value.ToString():"null")
             +"; selected_ids="+Json.Serialize(SelectedIDs)
             +"; added_features="+Json.Serialize(Added.Select(Item=>Row("id",Item.GetID(),"name",Item.Name,"type",Item.GetTypeName2())).ToArray());
         Check(AddedIDs.Length<=1 && Boundaries.All(Item=>Item.GetTypeName2()==ExpectedType),"Boundary insertion created unexpected boundaries: "+State);
-        Check(!ReturnedID.HasValue || (!Before.Contains(ReturnedID.Value) && AddedIDs.All(AddedID=>AddedID==ReturnedID.Value)),
+        Check(!ReturnedID.HasValue || (Returned.GetTypeName2()==ExpectedType && !Before.Contains(ReturnedID.Value)
+            && AddedIDs.All(AddedID=>AddedID==ReturnedID.Value)),
             "Boundary insertion returned a different feature: "+State);
         Check(SelectedIDs.Length<=1 && SelectedBoundaries.All(Item=>Item.GetTypeName2()==ExpectedType)
             && (SelectedIDs.Length==0 || AddedIDs.All(AddedID=>AddedID==SelectedIDs[0])),
             "Boundary insertion selected a different feature: "+State);
         Document.ClearSelection2(true);
         Rebuild(Document);
-        var RebuiltAdded=Array(Manager.GetFeatures(false)).Cast<IFeature>().Where(Item=>!Before.Contains(Item.GetID())).ToArray();
+        var RebuiltAdded=BoundaryFeatureSnapshot(Document).Where(Item=>!Before.Contains(Item.GetID())).ToArray();
         var Rebuilt=RebuiltAdded.Where(IsBoundaryFeature).ToArray();
         var RebuiltIDs=Rebuilt.Select(Item=>Item.GetID()).Distinct().ToArray();
         State+="; rebuilt_added_features="+Json.Serialize(RebuiltAdded.Select(Item=>Row("id",Item.GetID(),"name",Item.Name,"type",Item.GetTypeName2())).ToArray());
