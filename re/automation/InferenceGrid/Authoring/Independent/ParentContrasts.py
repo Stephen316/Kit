@@ -447,6 +447,8 @@ def registered_plan(proposal, compiled):
 
 def face_contrasts(cases, review):
     """Report one-axis target contrasts independently of the unchanged parent names."""
+    from CurveGeometry import compare
+
     results = []
     for left, right in combinations(sorted(review["cases"]), 2):
         a, b = cases[left], cases[right]
@@ -469,6 +471,8 @@ def face_contrasts(cases, review):
         for name, case, side in ((left, a, before), (right, b, after)):
             if review["cases"][name]["status"] != "matched":
                 issues.append(name + ": unresolved ancestry")
+            if not (case["saves"].keys() == case["resolved"].keys() == case["typed_traces"].keys()):
+                issues.append(name + ": inconsistent save roster")
             normals = case.get("projection_normals", {})
             if (normals.keys() != {"baseline", "fresh_reopen", "unchanged_rebuild", *case["saves"]}
                     or any(len(n) != 3 or not all(type(v) in (float, int) and abs(v - target) < 1e-8
@@ -480,8 +484,13 @@ def face_contrasts(cases, review):
                 face = trace.get("curve_face_probe", {})
                 geometry = trace.get("curve_geometry_probe", {})
                 occurrence = face.get("primary", {}).get("occurrence")
-                wire = geometry.get("configured_projection", {}).get("distinguishes_cap") is True
-                alias = "face_object" in geometry.get("face_alias", {})
+                try:
+                    actual = compare(case["inputs"]["options"], geometry)
+                    wire = actual["distinguishes_cap"] and geometry.get("configured_projection") == actual
+                except (KeyError, ValueError, TypeError, IndexError, OverflowError):
+                    wire = False
+                ref = geometry.get("face_alias", {}).get("face_object")
+                alias = type(ref) is int and ref > 0
                 checks.append(dict(case=name, file=file, normal_z=side, occurrence=occurrence,
                                    wire_matches=wire, repeated_reference=alias))
                 if (face.get("producer") != "SeedFeature" or type(occurrence) is not int
