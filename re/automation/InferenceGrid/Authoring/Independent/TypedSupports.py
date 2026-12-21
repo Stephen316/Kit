@@ -50,6 +50,10 @@ def support_plane(link, profile, planes):
     ref = RequireNative(profile.FieldsValue.get("pd_f78"), "moCompRefPlane_c")
     if not (profile.StartOffset < ref.StartOffset < ref.EndOffset <= profile.EndOffset):
         raise ValueError("support reference outside its profile")
+    return ref, local_plane(link, ref, profile, planes)
+
+
+def local_plane(link, ref, owner, planes):
     local = RequireNative(ref.FieldsValue.get("f58"), "moUnitComponent_c").FieldsValue
     if local.get("owner") is not link.ConfigValue.RootValue or local.get("has_ext") != 0:
         raise ValueError("plane reference outside the local part")
@@ -57,9 +61,39 @@ def support_plane(link, profile, planes):
     if type(identity) is not int or identity < 0:
         raise ValueError("invalid plane identity")
     plane, = [n for n in planes if NativeNodeId(n) == identity]
-    if plane.EndOffset > profile.StartOffset:
+    if plane.EndOffset > owner.StartOffset:
         raise ValueError("expected a preceding plane")
-    return ref, plane
+    return plane
+
+
+def nested_planes(link, planes, bind):
+    def offset(node):
+        data = RequireNative(node.FieldsValue.get("f6f8"), "moFaceRefPlnData_c")
+        ref = RequireNative(NativeRecord(data.FieldsValue.get("f90")).get("f58"), "moCompRefPlane_c")
+        if not node.StartOffset < data.StartOffset < ref.StartOffset < ref.EndOffset <= data.EndOffset <= node.EndOffset:
+            raise ValueError("offset reference outside plane")
+        return local_plane(link, ref, node, planes), ref
+
+    rows = {}
+    roots = {}
+    for node in sorted(planes, key=lambda n: n.StartOffset):
+        data = node.FieldsValue.get("f6f8")
+        if getattr(getattr(data, "ClassValue", None), "NameValue", None) != "moFaceRefPlnData_c":
+            continue
+        parent, ref = offset(node)
+        owner, target = bind(node), bind(parent)
+        prior = roots.get(target.object_id)
+        roots[owner.object_id] = prior or target
+        if prior is None:
+            continue
+        if owner.name in rows or len({owner.name, target.name, prior.name}) != 3:
+            raise ValueError("ambiguous nested plane")
+        rows[owner.name] = dict(owner_id=owner.object_id, parent=target.name, parent_id=target.object_id,
+                                datum=prior.name, datum_id=prior.object_id,
+                                owner_span=[node.StartOffset, node.EndOffset],
+                                parent_span=[parent.StartOffset, parent.EndOffset],
+                                reference_span=[ref.StartOffset, ref.EndOffset])
+    return rows
 
 
 def offset_ancestry(part, model, link, following, planes, bind):
@@ -595,7 +629,11 @@ def archive_supports(archive, *, inventory=False, independent_origin=False):
             result.setdefault("origin_holds", []).append(dict(offset=extrusion.StartOffset, reason=str(exc)[:240]))
     if expected and stop and following.ClassValue.NameValue == "moRefCurve_c" and following.ClassValue.SchemaValue == 1:
         try:
-            result["curve_source"] = curve_source(reader, following, model, nodes, rows)
+            source = curve_source(reader, following, model, nodes, rows)
+            nested = nested_planes(link, planes, bind)
+            if nested:
+                result["nested_planes"] = nested
+            result["curve_source"] = source
         except (ValueError, KeyError, TypeError, IndexError) as exc:
             result["curve_source_hold"] = dict(error=type(exc).__name__, reason=str(exc)[:300])
         if inventory and "curve_source" in result:

@@ -59,6 +59,17 @@ def compare_graph(doc, archive, trace):
         return step
 
     edges = []
+    for name, row in trace.get("nested_planes", {}).items():
+        owner = feature(row["owner_id"], name, "Plane", row["owner_span"])
+        parent = feature(row["parent_id"], row["parent"], "Plane", row["parent_span"])
+        datum = feature(row["datum_id"], row["datum"], "Plane")
+        ancestor = trace["nested_planes"].get(parent.name)
+        direct = f"sldprt:feature:{ancestor['parent_id']}" if ancestor else datum.id
+        if not (datum.order < parent.order < owner.order and parent.input_feature_ids in ((datum.id,), (direct,))
+                and owner.input_feature_ids in ((datum.id,), (parent.id,))):
+            raise ValueError("unexpected nested plane ancestry")
+        edges.append(dict(field="input_feature_ids", owner=owner.id, before=list(owner.input_feature_ids),
+                          candidate=[parent.id], changed=owner.input_feature_ids != (parent.id,), evidence=row))
     for name, row in trace["supports"].items():
         owner = feature(row["profile_id"], name, "Sketch", row["profile_span"])
         sketch = bind(doc.sketches, "sketch", row["profile_id"], name)
@@ -181,6 +192,9 @@ def projection_copy(doc, raw):
     planes = {plane.id: plane for plane in doc.support_planes}
     if (len(steps), len(sketches), len(planes)) != (len(doc.feature_timeline), len(doc.sketches), len(doc.support_planes)):
         raise ValueError("ambiguous projection identity")
+    for row in trace.get("nested_planes", {}).values():
+        key = f"sldprt:feature:{row['owner_id']}"
+        steps[key] = replace(steps[key], input_feature_ids=(f"sldprt:feature:{row['parent_id']}",))
     linked = set()
     for edge in result["edges"]:
         if edge["field"] != "support_plane_id":
@@ -238,6 +252,10 @@ def verify_projection_copy(doc, candidate, trace):
     inputs = {f"sldprt:feature:{row['profile_id']}": (f"sldprt:feature:{row['plane_id']}",)
               for row in trace["supports"].values()}
     Require(parent_id in inputs and curve_id not in inputs, "unbound curve source")
+    for row in trace.get("nested_planes", {}).values():
+        key = f"sldprt:feature:{row['owner_id']}"
+        Require(key not in inputs and key != curve_id, "duplicate nested plane owner")
+        inputs[key] = (f"sldprt:feature:{row['parent_id']}",)
     curve, = [f for f in doc.feature_timeline if f.id == curve_id]
     prior_inputs = curve.input_feature_ids
     inputs[curve_id] = prior_inputs if parent_id in prior_inputs else (*prior_inputs, parent_id)
@@ -253,7 +271,8 @@ def document_digest(doc):
 
 
 def replay_copy(doc, raw, trace):
-    evidence = dict(scope="typed_sketch_and_curve_inputs", operation="unverified",
+    scope = "typed_plane_sketch_and_curve_inputs" if trace.get("nested_planes") else "typed_sketch_and_curve_inputs"
+    evidence = dict(scope=scope, operation="unverified",
                     curve_suffix=trace["curve_source"]["suffix"], publication=False,
                     transform_sha256=sha256(Path(__file__).read_bytes()).hexdigest())
     try:

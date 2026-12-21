@@ -324,4 +324,4 @@ Check the [reserved source gate](../../Changes/Research/ProjectionSourceGate.md)
 
 Check the [Windows executable path and tool isolation](../../Gotchas/Research/AdviceExecutable.md) before enabling advice.
 [Bind working gaps](../../Changes/Research/WorkingAdvice.md) to limit advice to matching exposed controls.
-[Inspect typed relationship candidates](../../Changes/Research/WorkingRelationships.md) when reprocessing working parts.
+[Inspect typed relationship candidates](../../Changes/Research/WorkingRelationships.md) when reprocessing working parts. Check [nested plane inputs](../../Changes/Research/NestedPlaneInputs.md) before crediting a support switch.

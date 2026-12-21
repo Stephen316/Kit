@@ -235,6 +235,11 @@ def replay_case(name, report, sources):
             chain["baseline"] = {k: decoded.get(k) for k in direct}
             chain["matches_native"] = all(native.get(k) == v for k, v in expanded.items())
         candidate = decoded.copy()
+        for owner, row in trace.get("nested_planes", {}).items():
+            Require(decoded.get(owner) in ([row["datum"]], [row["parent"]])
+                    and row["parent"] in decoded, "nested plane input differs")
+            candidate[owner] = [row["parent"]]
+            row["matches_native"] = candidate[owner] == native.get(owner)
         for owner, row in trace["supports"].items():
             if owner not in decoded or row["plane"] not in decoded or decoded[owner] != [row["prior_plane"]]:
                 raise ValueError("expected one timeline support and both typed names")
@@ -380,7 +385,10 @@ def projection_review(cases, scores):
         expected["RecipeFeature"] = sorted([source, sketches[source], "SeedFeature"])
         native, before, after = case["native"], case["decoded"], case["derived_candidate"]
         changed = sorted(k for k in before.keys() | after.keys() if before.get(k) != after.get(k))
-        regressions = [k for k in changed if k not in {*sketches, "RecipeFeature"}
+        nested = {k for k in expected if k not in sketches and k != "RecipeFeature"
+                  and all(t.get("nested_planes", {}).get(k, {}).get("matches_native") is True
+                          for t in case["typed_traces"].values())}
+        regressions = [k for k in changed if k not in {*sketches, *nested, "RecipeFeature"}
                        or k not in before or after.get(k) != native.get(k)]
         gaps = {k: dict(native=native.get(k), candidate=after.get(k))
                 for k in sorted(native.keys() | after.keys()) if native.get(k) != after.get(k)}
