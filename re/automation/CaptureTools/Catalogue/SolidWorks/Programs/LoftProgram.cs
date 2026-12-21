@@ -76,17 +76,26 @@ public sealed partial class SolidWorksCapture
         var Before=new HashSet<int>(Array(Manager.GetFeatures(false)).Cast<IFeature>().Select(Item=>Item.GetID()));
         var Returned=Manager.InsertNetBlend(Type,PrimaryCount,SecondaryCount,false,1,Solid,Solid,false,true,false,
             0,0,false,(short)swThinWallType_e.swThinWallOneDirection,false,false,0,false,0,false);
+        int? ReturnedID=Returned==null?(int?)null:Returned.GetID();
         var Added=Array(Manager.GetFeatures(false)).Cast<IFeature>().Where(Item=>!Before.Contains(Item.GetID())).ToArray();
         var Boundaries=Added.Where(IsBoundaryFeature).ToArray();
-        string State=Context+"; expected_type="+ExpectedType+"; returned_id="+(Returned==null?"null":Returned.GetID().ToString())
+        var AddedIDs=Boundaries.Select(Item=>Item.GetID()).Distinct().ToArray();
+        string State=Context+"; expected_type="+ExpectedType+"; returned_id="+(ReturnedID.HasValue?ReturnedID.Value.ToString():"null")
             +"; added_features="+Json.Serialize(Added.Select(Item=>Row("id",Item.GetID(),"name",Item.Name,"type",Item.GetTypeName2())).ToArray());
-        Check(Boundaries.Length==1 && Boundaries[0].GetTypeName2()==ExpectedType,"Boundary insertion requires exactly one new boundary of the requested type: "+State);
-        int ID=Boundaries[0].GetID();
-        Check(Returned==null || Returned.GetID()==ID,"Boundary insertion returned a different feature: "+State);
+        Check(AddedIDs.Length<=1 && Boundaries.All(Item=>Item.GetTypeName2()==ExpectedType),"Boundary insertion created unexpected boundaries: "+State);
+        Check(!ReturnedID.HasValue || (!Before.Contains(ReturnedID.Value) && AddedIDs.All(AddedID=>AddedID==ReturnedID.Value)),
+            "Boundary insertion returned a different feature: "+State);
         Document.ClearSelection2(true);
         Rebuild(Document);
-        var Rebuilt=Array(Manager.GetFeatures(false)).Cast<IFeature>().Where(Item=>!Before.Contains(Item.GetID()) && IsBoundaryFeature(Item)).ToArray();
-        Check(Rebuilt.Length==1 && Rebuilt[0].GetID()==ID && Rebuilt[0].GetTypeName2()==ExpectedType,"Boundary feature identity changed during rebuild: "+State);
+        var RebuiltAdded=Array(Manager.GetFeatures(false)).Cast<IFeature>().Where(Item=>!Before.Contains(Item.GetID())).ToArray();
+        var Rebuilt=RebuiltAdded.Where(IsBoundaryFeature).ToArray();
+        var RebuiltIDs=Rebuilt.Select(Item=>Item.GetID()).Distinct().ToArray();
+        State+="; rebuilt_added_features="+Json.Serialize(RebuiltAdded.Select(Item=>Row("id",Item.GetID(),"name",Item.Name,"type",Item.GetTypeName2())).ToArray());
+        Check(RebuiltIDs.Length==1 && Rebuilt.All(Item=>Item.GetTypeName2()==ExpectedType),
+            "Boundary rebuild requires exactly one new boundary of the requested type: "+State);
+        int ID=RebuiltIDs[0];
+        Check(AddedIDs.All(AddedID=>AddedID==ID) && (!ReturnedID.HasValue || ReturnedID.Value==ID),
+            "Boundary feature identity changed during rebuild: "+State);
         var Feature=Rebuilt[0];
         BoundaryDefinition(Document,Feature,State);
         return Feature;
