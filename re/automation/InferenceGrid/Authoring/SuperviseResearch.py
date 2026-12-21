@@ -502,7 +502,49 @@ def ComponentCheck(settings, workers, output):
                 summary=f"{matched}/{total} component links match {len(seen)} standalone parts")
 
 
-def Supervise(config):
+def ProjectionAdvice(config, settings, approved, output, children, attempts):
+    name = "projection_advice"
+    child = children.get(name)
+    if child is not None and child.poll() is None:
+        return dict(state="running", pid=child.pid, summary="checking training experiments")
+    Require(approved and sha256(ReadBytes(config)).hexdigest() == approved and Load(config) == settings,
+            "operator approval of exact supervisor settings required")
+    source = config.parent / "ProjectionAdvice.json"
+    pin = settings["projection_advice_sha256"]
+    Require(sha256(ReadBytes(source)).hexdigest() == pin, "projection advice configuration changed")
+    Require(not (config.parent / "Pause.json").exists(), "projection advice paused")
+    path = output / f"ProjectionAdvice-{pin}.json"
+    key = name + "-" + pin
+    if child is None and key not in attempts:
+        Require(not path.exists() and not path.is_symlink(), "unowned advice output")
+        attempts[key] = dict(settings=approved)
+        Publish(output / "Attempts.json", attempts)
+        script = ROOT / "re/automation/Investigator/ProjectionAdvice.py"
+        with (output / "ProjectionAdvice.log").open("ab") as log:
+            children[name] = subprocess.Popen(
+                [sys.executable, "-IB", script, source, path, "--config-sha256", pin,
+                 "--supervisor", config, "--supervisor-sha256", approved],
+                cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        return dict(state="starting", summary="checking registered projection pairs")
+    attempt = attempts[key]
+    Require(attempt["settings"] == approved and (child is None or child.returncode == 0),
+            "inspect projection advice attempt")
+    raw = ReadBytes(path)
+    report = json.loads(raw)
+    Require(report["config_sha256"] == pin and report["controller_revision"] == settings["revision"]
+            and report["dispatch"] is False and report["native_acceptance"] == "not_established"
+            and report["status"] in ("recommended", "held"), "invalid advisory result")
+    value = sha256(raw).hexdigest()
+    if child is not None and "result" not in attempt:
+        attempt["result"] = value
+        Publish(output / "Attempts.json", attempts)
+    Require(attempt.get("result") == value, "interrupted or changed recommendation")
+    return dict(state=report["status"], summary="training advice only", detail=str(path),
+                sha256=value, charge=report["charge"])
+
+
+def Supervise(config, approved=None):
     settings = Load(config)
     Clean(ROOT, settings["revision"])
     guard = config.parent
@@ -615,6 +657,12 @@ def Supervise(config):
                 except (KeyError, ValueError, TypeError, RuntimeError, OSError, subprocess.CalledProcessError) as exc:
                     pending = any(k.startswith("assembly_read_") and c.poll() is None for k,c in children.items())
                     state["workers"]["assembly_inputs"] = dict(state="running" if pending else "held", summary=str(exc)[:160])
+            if "projection_advice_sha256" in settings:
+                try:
+                    state["workers"]["projection_advice"] = ProjectionAdvice(
+                        config, settings, approved, output, children, attempts)
+                except (KeyError, ValueError, TypeError, RuntimeError, OSError) as exc:
+                    state["workers"]["projection_advice"] = dict(state="held", summary=str(exc)[:160])
             advice = guard / "ResearchAdvice.sqlite3"
             calls = 0
             if advice.exists():
@@ -658,4 +706,9 @@ def Supervise(config):
 
 
 if __name__ == "__main__":
-    Supervise(Path(sys.argv[1]).resolve(strict=True))
+    import argparse
+    parser = argparse.ArgumentParser(allow_abbrev=False)
+    parser.add_argument("config", type=Path)
+    parser.add_argument("--approved-settings-sha256")
+    args = parser.parse_args()
+    Supervise(args.config.resolve(strict=True), args.approved_settings_sha256)

@@ -82,7 +82,17 @@ def run(args):
             and not args.output.is_symlink(), "use an unused output outside the ledger")
 
     def stopped():
-        return any((shared / name).exists() for name in ("Stop.json", "Pause.json"))
+        roots = [shared]
+        if args.supervisor:
+            guard = args.supervisor.parent
+            settings = pinned(args.supervisor, args.supervisor_sha256)
+            Require(settings["projection_advice_sha256"] == args.config_sha256
+                    and settings["revision"] == config["controller_revision"]
+                    and config["authorization"]["mode"] == "limited",
+                    "expected an approved bounded supervisor decision")
+            pinned(guard / "Status.json", settings["snapshot"])
+            roots.append(guard)
+        return any((root / name).exists() for root in roots for name in ("Stop.json", "Pause.json"))
 
     def check():
         Require(not stopped(), "advice paused")
@@ -149,4 +159,6 @@ if __name__ == "__main__":
     parser.add_argument("config", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--config-sha256", required=True)
+    parser.add_argument("--supervisor", type=Path)
+    parser.add_argument("--supervisor-sha256")
     run(parser.parse_args())
