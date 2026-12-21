@@ -1403,14 +1403,17 @@ public sealed partial class SolidWorksCapture
         }
         return false;
     }
-    object BoundarySelectedObject(IModelDoc2 Document,object Source)
+    object BoundarySelectedObject(IModelDoc2 Document,object Source,bool AllowGroup=false)
     {
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         object Selected=null;
         return BoundaryReadSourceSelection(Document,Selection,Source,Current=> {
-            if(Current.GetSelectedObjectCount2(-1)!=1) return false;
-            Selected=Current.GetSelectedObject6(1,-1);
-            return Selected!=null;
+            int Count=Current.GetSelectedObjectCount2(-1);
+            if(Count==0 || (!AllowGroup && Count!=1)) return false;
+            var Members=Enumerable.Range(1,Count).Select(Index=>Current.GetSelectedObject6(Index,-1)).ToArray();
+            if(Members.Any(Member=>Member==null)) return false;
+            Selected=Count==1?Members[0]:Members;
+            return true;
         })?Selected:null;
     }
     bool[] BoundaryReselectedProfileMatches(IModelDoc2 Document,object Source,IFeature[] Profiles,ISketch[] Sketches)
@@ -1437,7 +1440,7 @@ public sealed partial class SolidWorksCapture
         if(Read) return Matches;
         if(Source is System.Array) {
             var Group=BoundarySourceMembers(Source);
-            var Resolved=Group.Select(Member=>BoundarySelectedObject(Document,Member)??Member).ToArray();
+            var Resolved=Group.Select(Member=>BoundarySelectedObject(Document,Member,AllowGroup:true)??Member).ToArray();
             if(Resolved.Length>0 && Resolved.All(Member=>Member!=null)) {
                 Matches=BoundaryNativeProfileMatches(Document,Resolved,Profiles,Sketches);
                 return Matches.Any(Value=>Value)?Matches:BoundaryLineProfileMatches(Resolved,Sketches,false);
@@ -2072,7 +2075,7 @@ public sealed partial class SolidWorksCapture
     object BoundaryRepresentativeSource(IModelDoc2 Document,object Source)
     {
         if(Source is System.Array) return Array(Source).Select(Member=>BoundaryRepresentativeSource(Document,Member)).ToArray();
-        return BoundaryOpaqueSource(Source)?BoundarySelectedObject(Document,Source)??Source:Source;
+        return BoundaryOpaqueSource(Source)?BoundarySelectedObject(Document,Source,AllowGroup:true)??Source:Source;
     }
     bool[] BoundaryRepresentativeProfileMatches(IModelDoc2 Document,object Source,IFeature[] Profiles,ISketch[] Sketches)
     {
@@ -2093,6 +2096,11 @@ public sealed partial class SolidWorksCapture
         if(BoundaryReadSourceSelection(Document,Selection,Source,Current=> {
             int Count=Current.GetSelectedObjectCount2(-1);
             Matches=BoundarySelectionSpecification(Document,Current,Enumerable.Range(1,Count).ToArray(),Profiles,Sketches,AllowRepresentative:true);
+            if(!Matches.Any(Value=>Value)) {
+                var Members=Enumerable.Range(1,Count).Select(Index=>Current.GetSelectedObject6(Index,-1)).ToArray();
+                if(Members.Any(Member=>Member==null)) return false;
+                Matches=BoundaryLineProfileMatches(Members.Length==1?Members[0]:Members,Sketches,true);
+            }
             return Matches.Any(Value=>Value);
         })) return Matches;
         return BoundaryLineProfileMatches(Source,Sketches,true);
