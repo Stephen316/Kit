@@ -49,6 +49,12 @@ public sealed partial class SolidWorksCapture
     T RunSketchCommand<T>(IModelDoc2 Document,ISketchSegment[] Segments,string Member,Func<T> Invoke,
         Func<T,bool> Accepted,params object[] Arguments)
     {
+        return RunSelectedSketchCommand(Document,Segments,Member,Invoke,Accepted,Arguments);
+    }
+
+    T RunSelectedSketchCommand<T>(IModelDoc2 Document,ISketchSegment[] Segments,string Member,Func<T> Invoke,
+        Func<T,bool> Accepted,object[] Arguments,Func<T> Alternate=null,Func<bool> Unchanged=null)
+    {
         var View=Document.IActiveView;
         Check(View!=null,"Sketch command requires an active model view");
         bool Graphics=View.EnableGraphicsUpdate;
@@ -60,7 +66,7 @@ public sealed partial class SolidWorksCapture
             View.Activate();
             var Roster=SelectSketchSegments(Document,Segments);
             return RunSketchCommandCore(Document,Member,Invoke,Accepted,null,
-                ()=>VerifySketchCommandRoster(Document,Roster),Arguments);
+                ()=>VerifySketchCommandRoster(Document,Roster),Arguments,Alternate,Unchanged);
         } finally {
             try { View.EnableGraphicsUpdate=Graphics; }
             finally { if(Previous) Manager.AddToDB=true; }
@@ -68,7 +74,8 @@ public sealed partial class SolidWorksCapture
     }
 
     T RunSketchCommandCore<T>(IModelDoc2 Document,string Member,Func<T> Invoke,Func<T,bool> Accepted,
-        int? UnmarkedSegments,Func<object> VerifyRoster,object[] Arguments)
+        int? UnmarkedSegments,Func<object> VerifyRoster,object[] Arguments,
+        Func<T> Alternate=null,Func<bool> Unchanged=null)
     {
         var Manager=Document.SketchManager;
         bool Previous=Manager.AddToDB;
@@ -108,6 +115,15 @@ public sealed partial class SolidWorksCapture
             object Returned=Value;
             Result=Returned==null?"null":Returned is bool?Returned.ToString():
                 Returned is System.Array?("array["+((System.Array)Returned).Length+"]"):"object returned";
+            if(Returned is bool && !(bool)Returned && Alternate!=null) {
+                Check(Unchanged(),"Rejected command changed native state; cannot retry");
+                Check(Object.ReferenceEquals(app.IActiveDoc2,Document) && Manager.ActiveSketch!=null
+                    && app.IsSame(NativeCast<IFeature>(Manager.ActiveSketch),NativeCast<IFeature>(Sketch))==(int)swObjectEquality.swObjectSame,
+                    "Rejected command changed the active sketch");
+                if(VerifyRoster!=null) FinalRoster=VerifyRoster();
+                Value=Alternate();
+                Result+="; native command return="+Value;
+            }
             Check(Accepted(Value),"Command returned a rejected result");
             return Value;
         } catch(Exception Failure) {
@@ -126,6 +142,68 @@ public sealed partial class SolidWorksCapture
             try { if(View!=null) View.EnableGraphicsUpdate=Graphics; }
             finally { if(Previous) Manager.AddToDB=true; }
         }
+    }
+
+    void RunVerifiedSketchAction(IModelDoc2 Document,ISketchSegment[] Segments,string Member,int CommandId,
+        Func<bool> Invoke,Func<bool> Completed,Func<bool> Unchanged,params object[] Arguments)
+    {
+        Func<bool,bool> Accepted=Result=> {
+            if(!Result) return false;
+            Check(Completed(),Member+" native command did not produce the requested state");
+            return true;
+        };
+        Func<bool> Alternate=()=> {
+            Check(app.IsCommandEnabled(CommandId),Member+" native command is disabled: "+CommandId);
+            return Document.Extension.RunCommand(CommandId,"");
+        };
+        if(Segments==null)
+            RunSketchCommandCore(Document,Member,Invoke,Accepted,null,null,Arguments,Alternate,Unchanged);
+        else
+            RunSelectedSketchCommand(Document,Segments,Member,Invoke,Accepted,Arguments,Alternate,Unchanged);
+    }
+
+    void SetSketchDynamicMirror(IModelDoc2 Document,ISketchSegment Axis,bool Enabled)
+    {
+        const int DynamicMirrorEntities=529;
+        var Manager=Document.SketchManager;
+        bool WasEnabled=Manager.GetDynamicMirror();
+        if(!Enabled && !WasEnabled) return;
+        Check(!Enabled || !WasEnabled,"Disable dynamic mirror before selecting a new axis");
+        Check(!Enabled || Axis!=null && OptionalSketchInterface<ISketchLine>(Axis)!=null,
+            "Enabling dynamic mirror requires a selected line");
+        RunVerifiedSketchAction(Document,Enabled?new[]{Axis}:null,"SetDynamicMirror",DynamicMirrorEntities,
+            ()=>Manager.SetDynamicMirror(Enabled),()=>Manager.GetDynamicMirror()==Enabled,
+            ()=>Manager.GetDynamicMirror()==WasEnabled,Enabled);
+    }
+
+    static string SketchPathMembership(ISketchSegment[] Segments)
+    {
+        return String.Join(";",Segments.Select(Segment=>Segment.GetType()+":"+Json.Serialize(Segment.GetID()))
+            .OrderBy(Identity=>Identity,StringComparer.Ordinal));
+    }
+
+    static string[] SketchPathMemberships(ISketch Sketch)
+    {
+        var Paths=Array(Sketch.GetSketchPaths()).Cast<ISketchPath>().ToArray();
+        Check(Paths.Length==Sketch.GetSketchPathCount(),"Sketch path count differs");
+        return Paths.Select(Path=> {
+            var Members=Array(Path.GetSketchSegments()).Cast<ISketchSegment>().ToArray();
+            Check(Members.Length==Path.GetSketchSegmentCount(),"Sketch path segment count differs");
+            return SketchPathMembership(Members);
+        }).OrderBy(Membership=>Membership,StringComparer.Ordinal).ToArray();
+    }
+
+    void MakeVerifiedSketchPath(IModelDoc2 Document,ISketchSegment[] Segments)
+    {
+        const int SketchCreateChain=617;
+        var Manager=Document.SketchManager;
+        var Sketch=Manager.ActiveSketch as ISketch;
+        Check(Sketch!=null && !Sketch.Is3D() && Segments.Length>0,"Sketch paths require selected entities in an active planar sketch");
+        var Before=SketchPathMemberships(Sketch);
+        var Expected=Before.Concat(new[]{SketchPathMembership(Segments)}).OrderBy(Membership=>Membership,StringComparer.Ordinal).ToArray();
+        RunVerifiedSketchAction(Document,Segments,"MakeSketchChain",SketchCreateChain,
+            ()=>Manager.MakeSketchChain(),()=>SketchPathMemberships((ISketch)Manager.ActiveSketch).SequenceEqual(Expected),
+            ()=>SketchPathMemberships((ISketch)Manager.ActiveSketch).SequenceEqual(Before));
     }
 
     object VerifySketchCommandRoster(IModelDoc2 Document,SketchCommandRoster Roster)

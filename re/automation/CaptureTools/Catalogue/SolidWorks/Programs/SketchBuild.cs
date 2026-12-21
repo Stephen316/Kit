@@ -212,14 +212,14 @@ public sealed partial class SolidWorksCapture
                 var Axis=SketchLine(Document,0,-10,0,20,true);
                 ISketchSegment Source;
                 if(Recipe=="sk-dynamic-mirror") {
-                    RunSketchCommand(Document,new[]{Axis},"SetDynamicMirror",()=>Manager.SetDynamicMirror(true),Result=>Result,true);
+                    SetSketchDynamicMirror(Document,Axis,true);
                     try { Source=SketchLine(Document,5,0,15,10); }
                     catch {
-                        try { RunSketchCommand(Document,"SetDynamicMirror",()=>Manager.SetDynamicMirror(false),Result=>Result,null,false); }
+                        try { SetSketchDynamicMirror(Document,null,false); }
                         catch(InvalidOperationException) {}
                         throw;
                     }
-                    RunSketchCommand(Document,"SetDynamicMirror",()=>Manager.SetDynamicMirror(false),Result=>Result,null,false);
+                    SetSketchDynamicMirror(Document,null,false);
                 } else {
                     Source=SketchLine(Document,5,0,15,10);
                     Document.ClearSelection2(true);
@@ -233,7 +233,7 @@ public sealed partial class SolidWorksCapture
                 Manager.AddToDB=false;
                 var Edges=Rectangle(Document,Sketch,"XY",0,0,.030,.020,0);
                 if(Recipe=="sk-path") {
-                    RunSketchCommand(Document,Edges,"MakeSketchChain",()=>Manager.MakeSketchChain(),Result=>Result);
+                    MakeVerifiedSketchPath(Document,Edges);
                     foreach(var EdgeValue in Edges) SketchRelation(Document,"sgFIXED",EdgeValue);
                 } else {
                     Document.ClearSelection2(true);
