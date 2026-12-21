@@ -16,7 +16,7 @@ using SolidWorks.Interop.swconst;
 public sealed partial class SolidWorksCapture
 {
     const short NetBlendGlobalInfluence=(short)swBoundaryBossCurveInfluenceType_e.swBoundaryBossCurve_GlobalInfluence;
-    const short NetBlendInactiveThinType=-1;
+    const short NetBlendInactiveThinType=(short)swThinWallType_e.swThinWallOneDirection;
     const double NetBlendInactiveLength=-1;
     const double NetBlendTessellationFactor=0.0001;
     static bool IsLoftPairProgram(Dictionary<string,object> Program)
