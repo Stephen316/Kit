@@ -163,7 +163,11 @@ public sealed partial class SolidWorksCapture
     }
     static IEnumerable<IFeature> BoundaryFeatureHandles(IModelDoc2 Document)
     {
-        return Features(Document).Concat(Array(Document.FeatureManager.GetFeatures(false)).Cast<IFeature>());
+        IFeature LastAdded=null;
+        try { LastAdded=Document.Extension.GetLastFeatureAdded(); }
+        catch(COMException) { }
+        var Enumerated=Features(Document).Concat(Array(Document.FeatureManager.GetFeatures(false)).Cast<IFeature>());
+        return LastAdded==null?Enumerated:new[]{LastAdded}.Concat(Enumerated);
     }
     static IFeature[] BoundaryFeatureSnapshot(IModelDoc2 Document)
     {
