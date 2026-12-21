@@ -65,6 +65,8 @@ public sealed partial class SolidWorksCapture
                 Attempts.Add(Reader.Method.Name+": runtime_type="+(Definition==null?"null":Definition.GetType().FullName));
             } catch(COMException Error) {
                 Attempts.Add(Reader.Method.Name+": "+Error.Message+" (HRESULT="+Error.ErrorCode+")");
+            } catch(InvalidComObjectException Error) {
+                Attempts.Add(Reader.Method.Name+": "+Error.Message);
             }
         }
         return null;
@@ -97,9 +99,17 @@ public sealed partial class SolidWorksCapture
         object Selected=null;
         try { Selected=Selection.GetSelectedObject6(Index,-1); }
         catch(COMException Error) { Attempts.Add("Selected boundary object: "+Error.Message); }
+        catch(InvalidComObjectException Error) { Attempts.Add("Selected boundary object: "+Error.Message); }
         var Feature=Selected as IFeature;
         try { if(Feature!=null && IsBoundaryFeature(Feature)) return Feature; }
         catch(COMException Error) { Attempts.Add("Selected boundary type: "+Error.Message); }
+        catch(InvalidComObjectException Error) { Attempts.Add("Selected boundary type: "+Error.Message); }
+        try {
+            var Reference=BoundaryPersistentReference(Document,Selected);
+            var Resolved=ResolveBoundaryPersistentReference(Document,Reference) as IFeature;
+            if(Resolved!=null && IsBoundaryFeature(Resolved)) return Resolved;
+        } catch(COMException Error) { Attempts.Add("Selected boundary persistent reference: "+Error.Message); }
+        catch(InvalidComObjectException Error) { Attempts.Add("Selected boundary persistent reference: "+Error.Message); }
         try {
             string Name,Type;
             int SelectionType;
@@ -157,6 +167,7 @@ public sealed partial class SolidWorksCapture
         int ID=Feature.GetID();
         string FeatureType=Feature.GetTypeName2();
         var Names=new List<string>{Feature.Name};
+        var PersistentReference=BoundaryPersistentReference(Document,Feature);
         var Manager=NativeCast<ISelectionMgr>(Document.SelectionManager);
         int SelectedCount=0;
         try { SelectedCount=Manager.GetSelectedObjectCount2(-1); }
@@ -193,7 +204,10 @@ public sealed partial class SolidWorksCapture
             Attempts.Add("Feature enumeration: "+LookupError.Message+" (HRESULT="+LookupError.ErrorCode+")");
         }
         var Part=NativeCast<IPartDoc>(Document);
-        foreach(var Lookup in BoundaryFeatureLookups(Part,ID,Names)) {
+        var Lookups=BoundaryFeatureLookups(Part,ID,Names).ToList();
+        if(PersistentReference!=null)
+            Lookups.Insert(0,new KeyValuePair<string,Func<object>>("Persistent boundary definition reference",()=>ResolveBoundaryPersistentReference(Document,PersistentReference)));
+        foreach(var Lookup in Lookups) {
             try {
                 var Resolved=Lookup.Value() as IFeature;
                 if(Resolved==null) {
@@ -209,6 +223,8 @@ public sealed partial class SolidWorksCapture
                 if(Data!=null) { Feature=Resolved; return Data; }
             } catch(COMException LookupError) {
                 Attempts.Add(Lookup.Key+": "+LookupError.Message+" (HRESULT="+LookupError.ErrorCode+")");
+            } catch(InvalidComObjectException LookupError) {
+                Attempts.Add(Lookup.Key+": "+LookupError.Message);
             }
         }
         var Original=Feature;
@@ -689,8 +705,6 @@ public sealed partial class SolidWorksCapture
                 foreach(var Candidate in Group.Where(Item=>Item.Type==ExpectedType))
                     LiveLookups.Add(new KeyValuePair<string,Func<object>>("Observed insertion handle reselection",()=>
                         ReselectBoundaryFeature(Document,Selection,()=>Candidate.Handle.Select2(false,0),Candidate.Handle,Group.Key)));
-                foreach(var Candidate in Group.Where(Item=>Item.Type==ExpectedType))
-                    LiveLookups.Add(new KeyValuePair<string,Func<object>>("Insertion-time boundary handle after rebuild",()=>Candidate.Handle));
                 foreach(var Lookup in LiveLookups) {
                     try {
                         var Feature=Lookup.Value() as IFeature;
@@ -735,8 +749,9 @@ public sealed partial class SolidWorksCapture
             var Lookups=BoundaryFeatureLookups(Part,ID,ObservedNames).ToList();
             foreach(var Candidate in Rebuilt.Where(Item=>Item.ID==ID))
                 Lookups.Add(new KeyValuePair<string,Func<object>>("Rebuilt inventory",()=>Candidate.Handle));
-            foreach(var Observation in Observed.Where(Item=>Item.ID==ID && Item.Reference!=null))
-                Lookups.Add(new KeyValuePair<string,Func<object>>("Persistent boundary reference",()=>ResolveBoundaryPersistentReference(Document,Observation.Reference)));
+            foreach(var Reference in Rebuilt.Where(Item=>Item.ID==ID).Select(Item=>Item.Reference)
+                .Concat(Observed.Where(Item=>Item.ID==ID).Select(Item=>Item.Reference)).Where(Value=>Value!=null))
+                Lookups.Add(new KeyValuePair<string,Func<object>>("Persistent boundary reference",()=>ResolveBoundaryPersistentReference(Document,Reference)));
             var SelectionSpecifications=Rebuilt.Concat(Candidates)
                 .Where(Item=>Item.ID==ID && Item.Type==ExpectedType && !String.IsNullOrEmpty(Item.SelectionName) && !String.IsNullOrEmpty(Item.SelectionType))
                 .Select(Item=>new { Item.SelectionName, Item.SelectionType, Item.Handle }).Distinct();
@@ -753,8 +768,6 @@ public sealed partial class SolidWorksCapture
                 Lookups.Add(new KeyValuePair<string,Func<object>>("Observed boundary handle reselection",()=>
                     ReselectBoundaryFeature(Document,Selection,()=>Candidate.Handle.Select2(false,0),Candidate.Handle,ID)));
             }
-            foreach(var Candidate in Candidates.Where(Item=>Item.ID==ID && Item.Type==ExpectedType))
-                Lookups.Add(new KeyValuePair<string,Func<object>>("Insertion-time boundary handle",()=>Candidate.Handle));
             foreach(var Lookup in Lookups) {
                 try {
                     var Feature=Lookup.Value() as IFeature;
