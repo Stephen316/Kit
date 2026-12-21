@@ -249,7 +249,7 @@ def replay_case(name, report, sources):
             if "endpoints_mm" in geometry:
                 from CurveGeometry import compare
                 try:
-                    geometry["configured_projection"] = compare(report["case"]["options"]["program"], geometry)
+                    geometry["configured_projection"] = compare(report["case"]["options"], geometry)
                 except (ValueError, KeyError, TypeError, IndexError, OverflowError) as exc:
                     geometry["comparison_hold"] = str(exc)[:240]
             support = trace["supports"][sketch]

@@ -93,9 +93,23 @@ def inspect(data, bounds):
                 gaps=[[start + first.End, start + offset], [start + second.End, end]], **line(first.Data))
 
 
-def compare(program, evidence):
+def compare(options, evidence):
     """Compare only an authored line in an XY-parallel plane projected normally onto a block cap."""
+    program = options["program"]
     op, seed = program["operation"], program["seed"]
+    if (options["basis"] != "XY" or options["direction"] != 1 or options["variant"] != "baseline"
+            or program["schema"] != 1 or program["bindings"] or program["edits"] or program["variants"]
+            or program["profile"] is not None or op["owner"] != "IModelDoc2"
+            or op["kind"] != "feature_insert" or op["type"] != "RefCurve"
+            or op["definition"] != "IProjectionCurveFeatureData" or op["controls"]
+            or op["arguments"] != {"Reverse": 0} or op["readback"] != {"Reverse": False}
+            or [(s["kind"], s["mark"]) for s in op["selections"]] != [("feature", 0), ("face", 0)]
+            or any(s["kind"] not in ("plane", "polyline_sketch") for s in op["setup"])
+            or len({s["name"] for s in op["setup"]}) != len(op["setup"])
+            or set(seed) != {"kind", "width_mm", "depth_mm", "height_mm"}
+            or any(type(seed[k]) not in (int, float) or not isfinite(seed[k]) or seed[k] <= 0
+                   for k in ("width_mm", "depth_mm", "height_mm"))):
+        raise ValueError("unsupported projected wire configuration")
     source, = [s["name"] for s in op["selections"] if s["kind"] == "feature"]
     normal, = [s["normal"] for s in op["selections"] if s["kind"] == "face"]
     sketch, = [s for s in op["setup"] if s["kind"] == "polyline_sketch" and s["name"] == source]
@@ -105,7 +119,7 @@ def compare(program, evidence):
             or plane["from"] != "Front Plane" or normal not in ([0, 0, 1], [0, 0, -1])
             or any(len(p) != 3 or p[2] != plane["offset_mm"]
                    or not 0 < p[0] < seed["width_mm"] or not 0 < p[1] < seed["depth_mm"] for p in (a, b))
-            or a == b or not isfinite(seed["height_mm"]) or seed["height_mm"] <= 0):
+            or a == b or not all(isfinite(x) for pt in (a, b) for x in pt)):
         raise ValueError("outside single line block projection comparison")
     height = seed["height_mm"]
     ends = evidence["endpoints_mm"]
