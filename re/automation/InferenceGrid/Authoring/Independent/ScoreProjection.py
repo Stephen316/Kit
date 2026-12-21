@@ -11,13 +11,16 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parents[2])]
 from ExposureStore import ExposureStore
-from ParentContrasts import design_record, replay_case, score_pairs, rule_pins
+from ParentContrasts import check_training, design_record, replay_case, score_pairs, rule_pins
 from RegistryQualification import Clean, Digest, Load, Require, WriteNew
 from ScalarExposure import CheckHistory, Checkpoint
 
 
-def exclusions(path, pin):
+def exclusions(path, pin, training=None):
     path = path.absolute()
+    if training is not None:
+        Require(path.resolve(strict=True) == path and path.parents[2] == Path(training["registry"]),
+                "training registry differs from reservation")
     catalogue = Load(path, pin)
     Require(path.parent.parent.name == "Scalars" and catalogue.get("exposure_checkpoint"),
             "expected sealed registry catalogue")
@@ -26,6 +29,9 @@ def exclusions(path, pin):
     with closing(sqlite3.connect(database.as_uri() + "?mode=ro", uri=True, timeout=1)) as db:
         db.execute("BEGIN")
         Require(Checkpoint(db) == catalogue["exposure_checkpoint"], "exposure snapshot changed")
+        if training is not None:
+            prefix = training["checkpoint"]
+            Require(Checkpoint(db, prefix["count"]) == prefix, "training history no longer extends reservation")
         seen = {row[0] for row in db.execute("SELECT digest FROM sources")}
     Require(seen == set(catalogue["exposed_sources"]), "catalogue differs from exposure ledger")
     CheckHistory(path, catalogue)
@@ -98,7 +104,8 @@ def score(args, store):
     sys.path.insert(0, str(reader / "src"))
     import convert
     Require(Path(convert.__file__).resolve().is_relative_to(reader / "src"), "unexpected reader")
-    seen = exclusions(args.catalogue, args.catalogue_sha256)
+    check_training(store, record)
+    seen = exclusions(args.catalogue, args.catalogue_sha256, record["training"])
     from ProjectionCustody import read_cohort, completed
     from Records import digest
     cohort, job = read_cohort(owner, capture, record, recipes, store, verify)
@@ -123,9 +130,10 @@ def score(args, store):
     results = score_pairs(cases, record["pairs"])
     Clean(reader, record["reader_revision"])
     Clean(capture, admission["capture_revision"])
-    Require(all(record[k] == v for k, v in rule_pins().items()) and exclusions(args.catalogue, args.catalogue_sha256) == seen,
+    Require(all(record[k] == v for k, v in rule_pins().items()) and exclusions(args.catalogue, args.catalogue_sha256, record["training"]) == seen,
             "support rule or training history changed")
     check_conflicts()
+    check_training(store, record)
     store.CheckOwner("projection-cohort", [baseline], args.owner_sha256)
     store.CheckOwner("projection", designs + tokens, baseline)
     completed(Path(admission["run"]) / "Store", owner["completion"], job)

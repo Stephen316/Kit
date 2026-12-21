@@ -13,7 +13,8 @@ the feature insert registry format.
 python -IB re/automation/InferenceGrid/Authoring/Independent/ParentContrasts.py pairs.json C:/Candidate reservation.json --reserve-designs designs.json --store C:/IndependentEvidence
 ```
 
-The manifest needs the full `reader_revision`, the raw file
+Add the [version 4 training inputs](ProjectionHistory.md) to the manifest.
+It also needs the full `reader_revision`, the raw file
 `designs_sha256` and `pairs`, a list of two-ID lists covering every
 design exactly once. Use one selected sketch or support change between
 otherwise identical programs. Keep the two alternatives identical except
@@ -23,8 +24,9 @@ to their creation positions when checking program overlap.
 
 A successful command reserves the complete roster in the projection
 namespace and records a frozen baseline. Repeating the same inputs with
-a fresh output path recovers the reservation. Conflicts claim no new
-tokens. Separate stores cannot detect each other's reservations.
+a fresh output path recovers the reservation. Conflicts claim no new design
+tokens. Previously recorded training exclusions remain in force. Separate
+stores cannot detect each other's reservations.
 
 This is an offline design check. It neither schedules a capture nor proves
 that archives are independent. Before scoring, recheck the frozen reader,

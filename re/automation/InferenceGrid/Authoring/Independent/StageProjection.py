@@ -10,7 +10,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parents[2]), str(HERE.parents[2] / "ApplicationWorkers")]
 from ExposureStore import ExposureStore
-from ParentContrasts import design_record
+from ParentContrasts import check_training, design_record
 from RegistryQualification import Clean, Digest, Load, Require, WriteNew
 from CaptureTools.Catalogue.Recipes.FeatureInsertRecipes import descriptor
 from CaptureTools.Catalogue.SolidWorks.SolidBatchSize import KSolidBatchCases
@@ -96,6 +96,7 @@ def prepare(args, store):
     frozen = store.Frozen(baseline)
     record, tokens = design_record(args.designs, frozen)
     Require(record == frozen, "reservation differs from the frozen reader or rule")
+    check_training(store, record)
     store.CheckOwner("projection", tokens, baseline)
     run = Path(admission["run"])
     root = Path(admission["capture_root"])
@@ -110,6 +111,7 @@ def prepare(args, store):
     recipes = Load(args.designs, record["designs_sha256"])["recipes"]
     plan = schedule(admission, record, recipes, cases, Load(host))
     Clean(root, admission["capture_revision"])
+    check_training(store, record)
     store.CheckOwner("projection", tokens, baseline)
     stage(run, plan, store, baseline)
     Require(digest(Load(host)) == admission["host_sha256"], "host changed during staging")

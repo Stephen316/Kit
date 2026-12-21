@@ -4,7 +4,7 @@ Run the [parent contrast command](ParentContrasts.md) on exposed projection
 training manifests with a clean pinned reader. The original timeline,
 switches and experiment proposals remain unchanged. Compare `support_switches`
 with `switches`. Each case records a separate `support_candidate` timeline
-and `typed_traces` by archive. The report and version 3 [design reservations](ProjectionReservations.md)
+and `typed_traces` by archive. The report and version 4 [design reservations](ProjectionReservations.md)
 pin the exact bytes of `TypedSupports.py`. Preserve the source line endings.
 A prior reservation without that pin cannot verify this candidate.
 

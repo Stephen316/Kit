@@ -109,7 +109,10 @@ def read_case(folder, pin, exposed):
         raw = path.read_bytes()
         Require(len(raw) == size and sha256(raw).hexdigest() == digest, "archive digest differs")
         sources[key] = raw
-    return dict(inputs=inputs, context=[report["capture_tools"], measured["exact_application_build"]],
+    from convert.adapters.solidworks.Container.Container import SldprtArchive
+    resolved = {key: sha256(SldprtArchive.from_bytes(raw).require("Contents/Config-0-ResolvedFeatures")).hexdigest()
+                for key, raw in sources.items()}
+    return dict(inputs=inputs, resolved=resolved, context=[report["capture_tools"], measured["exact_application_build"]],
                 recipe_sha256=measured["written_recipe_sha256"], saves=saves, report_sha256=pin,
                 **replay_case(name, report, sources))
 
@@ -148,9 +151,22 @@ def replay_case(name, report, sources):
             source["matches_native"] = measured.intersection(trace["supports"]) == {sketch}
             source["missing_parents"] = sorted(measured - set(with_source[owner]))
             source["extra_parents"] = sorted(set(with_source[owner]) - measured)
-        observations.append((native, decoded, candidate, with_source))
+        derived = with_source.copy()
+        operation = report["case"].get("options", {}).get("program", {}).get("operation", {})
+        if source and operation.get("member") == "InsertProjectedSketch2":
+            support = trace["supports"][sketch]
+            plane = support["plane"]
+            derived[owner] = sorted(set(with_source[owner]) | {plane})
+            trace["via_support"] = dict(
+                path=[owner, sketch, plane], direct_plane_reference="unverified",
+                missing_parents=sorted(measured - set(derived[owner])),
+                extra_parents=sorted(set(derived[owner]) - measured),
+                matches_native=source["matches_native"] and support["matches_native"]
+                and derived[owner] == native.get(owner))
+        observations.append((native, decoded, candidate, with_source, derived))
     Require(len(observations) == 2 and observations[0] == observations[1], f"{name}: repeat saves disagree")
-    return dict(native=native, decoded=decoded, support_candidate=candidate, source_candidate=with_source, typed_traces=traces)
+    return dict(native=native, decoded=decoded, support_candidate=candidate, source_candidate=with_source,
+                derived_candidate=derived, typed_traces=traces)
 
 
 def score_pairs(cases, pairs):
@@ -333,10 +349,55 @@ def design_record(designs_path, manifest):
             (path[1] == "setup" and path[3] == "plane" and choices[before]["kind"] == "plane" and
              operation["setup"][path[2]]["name"] in {v["name"] for v in operation["selections"] if v["kind"] == "feature"})
         ), "expected a selected source or its support to switch")
-    record = dict(projection_version=3, **rule_pins(), reader_revision=manifest["reader_revision"],
+    record = dict(projection_version=4, training=manifest["training"], **rule_pins(), reader_revision=manifest["reader_revision"],
                   designs_sha256=manifest["designs_sha256"], pairs=pairs, programs=pins)
     tokens = ["shape:" + v for _, v in sorted(shapes)] + ["recipe:" + name for name in rows]
     return record, tokens
+
+
+def bind_training(manifest, reader, database):
+    from CaptureTools.Catalogue.Recipes.FeatureInsertRecipes import INSERT_BUILDERS, descriptor
+    from RegistryQualification import Load, Require
+    from ScoreProjection import exclusions
+
+    spec = manifest["training"]
+    path = Path(spec["catalogue"])
+    Require(path.resolve(strict=True) == path, "expected absolute training catalogue")
+    pin = spec["catalogue_sha256"]
+    seen = exclusions(path, pin)
+    expected = {name: descriptor(b["insert"])["written_recipe_sha256"]
+                for name, b in INSERT_BUILDERS.items() if b["insert"]["member"] == "InsertProjectedSketch2"}
+    sys.path.insert(0, str(reader / "src"))
+    import convert
+    Require(Path(convert.__file__).resolve().is_relative_to(reader / "src"), "unexpected training reader")
+    tokens = set()
+    covered = set()
+    for location, digest in sorted(spec["manifests"].items()):
+        parent = Path(location)
+        Require(parent.resolve(strict=True) == parent, "expected absolute training manifest")
+        training = Load(parent, digest)
+        Require(training["reader_revision"] == manifest["reader_revision"], "training reader differs")
+        for name, report_pin in training["reports"].items():
+            Require(name in expected, "unregistered projection training case")
+            case = read_case(parent.parent / name, report_pin, seen)
+            Require(case["recipe_sha256"] == expected[name], "training program differs")
+            covered.add(name)
+            tokens.update("archive:" + row[0] for row in case["saves"].values())
+            tokens.update("resolved:" + value for value in case["resolved"].values())
+    Require(covered and covered == set(expected), "projection training roster incomplete")
+    Require(seen == exclusions(path, pin), "training history changed while reserving")
+    return dict(store=str(database), registry=str(path.parents[2]), catalogue_sha256=pin,
+                checkpoint=Load(path, pin)["exposure_checkpoint"], manifests=spec["manifests"],
+                tokens=sorted(tokens))
+
+
+def check_training(store, record):
+    from RegistryQualification import Require
+
+    training = record["training"]
+    database = Path(store.db.execute("PRAGMA database_list").fetchone()[2])
+    Require(database.resolve(strict=True) == Path(training["store"]), "projection store differs")
+    store.CheckOwner("projection", training["tokens"], "training")
 
 
 def reserve_designs(args, manifest, reader):
@@ -351,7 +412,11 @@ def reserve_designs(args, manifest, reader):
     Require(not database.is_symlink() and args.output.resolve() not in
             {Path(str(database) + suffix) for suffix in ("", "-wal", "-shm", "-journal")},
             "redirected exposure store or conflicting report path")
+    record["training"] = bind_training(manifest, reader, database)
     with closing(ExposureStore(database)) as store:
+        Require(not store.Reserve("projection", record["training"]["tokens"], "training", all_or_none=True),
+                "training overlaps an existing reservation")
+        check_training(store, record)
         baseline = store.Freeze(record, {})
         Require(not store.Reserve("projection", tokens, baseline, all_or_none=True),
                 "projection reserved for another baseline")
@@ -399,6 +464,7 @@ def main():
     switches = list(contrasts(cases))
     replay = {name: dict(case, decoded=case["support_candidate"]) for name, case in cases.items()}
     sources = {name: dict(case, decoded=case["source_candidate"]) for name, case in cases.items()}
+    derived = {name: dict(case, decoded=case["derived_candidate"]) for name, case in cases.items()}
     proposals, skipped = challenges(cases, switches)
     pairs = [s["cases"] for s in switches if not s["also_changed_parents"]
              and s["input_path"][:3] == ("options", "program", "operation")
@@ -409,7 +475,7 @@ def main():
     WriteNew(args.output, dict(**pins, scope="training_only", publication=False, reader_revision=revision,
                                catalogue_sha256=manifest["catalogue_sha256"], cases=cases, switches=switches,
                                support_switches=list(contrasts(replay)), source_switches=list(contrasts(sources)),
-                               pair_scores=score_pairs(cases, pairs), challenges=proposals, skipped_challenges=skipped))
+                               derived_switches=list(contrasts(derived)), pair_scores=score_pairs(cases, pairs), challenges=proposals, skipped_challenges=skipped))
 
 
 if __name__ == "__main__":
