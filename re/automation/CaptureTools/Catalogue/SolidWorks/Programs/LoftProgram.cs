@@ -1754,6 +1754,32 @@ public sealed partial class SolidWorksCapture
         if(Indexed.Any(Group=>Group.Count()>1 && Group.Any(Slot=>(Slot.Mark&GroupFlag)==0))) return new int[0][];
         return Indexed.Select(Group=>Group.Select(Slot=>Slot.Index).ToArray()).ToArray();
     }
+    void BoundarySelectedSourcePartitions(IModelDoc2 Document,object[] Members,object[][] Selected,int Offset,List<object> Current,List<object[]> Results)
+    {
+        int Remaining=Selected.Length-Current.Count;
+        if(Remaining==0) {
+            if(Offset==Members.Length) Results.Add(Current.ToArray());
+            return;
+        }
+        var SelectionGroup=Selected[Current.Count];
+        for(int Length=1;Length<=Members.Length-Offset-Remaining+1 && Results.Count<2;Length++) {
+            if(Remaining==1 && Offset+Length!=Members.Length) continue;
+            var Group=Members.Skip(Offset).Take(Length).ToArray();
+            if(!BoundarySelectionGroupMatches(Document,Group,SelectionGroup)) continue;
+            Current.Add(Length==1?Group[0]:Group);
+            BoundarySelectedSourcePartitions(Document,Members,Selected,Offset+Length,Current,Results);
+            Current.RemoveAt(Current.Count-1);
+        }
+    }
+    object[] BoundarySelectedSourcePartition(IModelDoc2 Document,object[] Members,object[][] Selected)
+    {
+        if(Selected.Length==0 || Selected.Any(Group=>Group.Length==0 || Group.Any(Item=>Item==null))) return null;
+        var Results=new List<object[]>();
+        try { BoundarySelectedSourcePartitions(Document,Members,Selected,0,new List<object>(),Results); }
+        catch(COMException) { return null; }
+        catch(InvalidComObjectException) { return null; }
+        return Results.Count==1?Results[0]:null;
+    }
     object[] BoundaryDirectionSources(IModelDoc2 Document,IBoundaryBossFeatureData Data,int Direction,int[] ProfileIds)
     {
         int Count=Data.GetCurvesCount(Direction);
@@ -1768,14 +1794,22 @@ public sealed partial class SolidWorksCapture
         var Groups=BoundaryDirectionSlots(Selection,Direction,Count);
         string Context="direction="+Direction+" curves="+Count+" array_entries="+Sources.Length
             +" members="+Members.Length+" selection_groups="+Json.Serialize(Groups);
-        if(Sources.Any(Source=>Source is System.Array))
+        if(Groups.Length!=Count)
             return BoundaryPartitionSources(Document,Sources,Count,ProfileIds,Direction,Context);
-        if(Groups.Length!=Count || Groups.Sum(Group=>Group.Length)!=Members.Length)
-            return BoundaryPartitionSources(Document,Members,Count,ProfileIds,Direction,Context);
+        object[][] SelectedGroups;
+        try { SelectedGroups=Groups.Select(Group=>Group.Select(Slot=>Selection.GetSelectedObject6(Slot,-1)).ToArray()).ToArray(); }
+        catch(COMException) { return BoundaryPartitionSources(Document,Sources,Count,ProfileIds,Direction,Context); }
+        catch(InvalidComObjectException) { return BoundaryPartitionSources(Document,Sources,Count,ProfileIds,Direction,Context); }
+        if(Sources.Any(Source=>Source is System.Array))
+            return BoundarySelectedSourcePartition(Document,Sources,SelectedGroups)
+                ??BoundaryPartitionSources(Document,Sources,Count,ProfileIds,Direction,Context);
+        if(Groups.Sum(Group=>Group.Length)!=Members.Length)
+            return BoundarySelectedSourcePartition(Document,Members,SelectedGroups)
+                ??BoundaryPartitionSources(Document,Members,Count,ProfileIds,Direction,Context);
         var Result=new object[Count];
         int Offset=0;
         for(int Curve=0;Curve<Count;Curve++) {
-            var Selected=Groups[Curve].Select(Slot=>Selection.GetSelectedObject6(Slot,-1)).ToArray();
+            var Selected=SelectedGroups[Curve];
             var Actual=Members.Skip(Offset).Take(Selected.Length).ToArray();
             var Equalities=Actual.Select(Source=>Selected.Select(Item=>BoundaryCurveMemberMatches(Document,Source,Item)).ToArray()).ToArray();
             for(int Index=0;Index<Actual.Length;Index++) {
@@ -1789,7 +1823,8 @@ public sealed partial class SolidWorksCapture
             if((!Equalities.All(Row=>Row.Count(Value=>Value)==1)
                 || !Enumerable.Range(0,Selected.Length).All(Index=>Equalities.Count(Row=>Row[Index])==1))
                 && !BoundarySelectionGroupMatches(Document,Actual,Selected))
-                return BoundaryPartitionSources(Document,Members,Count,ProfileIds,Direction,
+                return BoundarySelectedSourcePartition(Document,Members,SelectedGroups)
+                    ??BoundaryPartitionSources(Document,Members,Count,ProfileIds,Direction,
                     "selection member identity unresolved at curve="+Curve+" "+Context);
             Result[Curve]=Actual.Length==1?Actual[0]:Actual;
             Offset+=Actual.Length;
