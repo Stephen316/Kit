@@ -142,7 +142,10 @@ public sealed partial class SolidWorksCapture
         for(int Direction=0;Direction<Directions.Length;Direction++) {
             for(int Curve=0;Curve<Directions[Direction].Length;Curve++) {
                 int Mark=NetBlendMark(Direction,Curve,Surface);
-                Check(Document.Extension.SelectByID2(Directions[Direction][Curve].Name,"SKETCH",0,0,0,Marks.Count!=0,Mark,null,0),"Select boundary direction curve");
+                string SelectionType;
+                string SelectionName=Directions[Direction][Curve].GetNameForSelection(out SelectionType);
+                Check(!String.IsNullOrEmpty(SelectionName) && !String.IsNullOrEmpty(SelectionType)
+                    && Document.Extension.SelectByID2(SelectionName,SelectionType,0,0,0,Marks.Count!=0,Mark,null,0),"Select boundary direction curve");
                 Marks.Add(Mark);
             }
         }
@@ -286,6 +289,7 @@ public sealed partial class SolidWorksCapture
     bool BoundaryProfileMatches(IModelDoc2 Document,object Source,IFeature Profile,ISketch Sketch)
     {
         if(Source==null) return false;
+        if(Source is System.Array) return BoundaryGroupMatches(Document,Array(Source),Profile,Sketch);
         var Contour=Source as ISketchContour;
         var Region=Source as ISketchRegion;
         var Segment=Source as ISketchSegment;
@@ -314,24 +318,54 @@ public sealed partial class SolidWorksCapture
         var ExpectedCurve=Curve==null?null:Segments[0].GetCurve();
         return ExpectedCurve!=null && BoundaryObjectMatches(Document,Curve,ExpectedCurve);
     }
+    bool BoundaryGroupMatches(IModelDoc2 Document,object[] Sources,IFeature Profile,ISketch Sketch)
+    {
+        if(Sources.Length==1) return BoundaryProfileMatches(Document,Sources[0],Profile,Sketch);
+        var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().Where(Item=>!Item.ConstructionGeometry).ToArray();
+        if(Sources.Length==0 || Segments.Length==0) return false;
+        if(Sources.All(Source=>Source is IEdge)) {
+            var Contours=Array(Sketch.GetSketchContours()).Cast<ISketchContour>().ToArray();
+            var Members=Contours.SelectMany(Contour=>Array(Contour.GetSketchSegments())).ToArray();
+            var Edges=Contours.SelectMany(Contour=>Array(Contour.GetEdges())).ToArray();
+            return BoundaryMembersMatch(Document,Sketch,Members,Profile,Sketch,Segments) && Edges.Length==Sources.Length
+                && Edges.All(Edge=>Sources.Count(Source=>BoundaryObjectMatches(Document,Source,Edge))==1)
+                && Sources.All(Source=>Edges.Count(Edge=>BoundaryObjectMatches(Document,Source,Edge))==1);
+        }
+        if(Sources.Length!=Segments.Length || !Sources.All(Source=>Source is ISketchSegment || Source is ICurve)) return false;
+        Func<object,ISketchSegment,bool> Matches=(Source,Segment)=>Source is ISketchSegment
+            ?BoundarySegmentMatches(Document,(ISketchSegment)Source,Segment,Profile,Sketch)
+            :BoundaryObjectMatches(Document,Source,Segment.GetCurve());
+        return Segments.All(Segment=>Sources.Count(Source=>Matches(Source,Segment))==1)
+            && Sources.All(Source=>Segments.Count(Segment=>Matches(Source,Segment))==1);
+    }
     bool[][] BoundaryDirectionSelections(IModelDoc2 Document,int Direction,int Count,IFeature[] Profiles,ISketch[] Sketches)
     {
+        const int GroupFlag=4096, DirectionMask=GroupFlag-1, CurveIndexShift=13;
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         var Slots=Enumerable.Range(1,Selection.GetSelectedObjectCount2(-1))
             .Select(Index=>new {Index,Mark=Selection.GetSelectedObjectMark(Index)})
-            .Where(Slot=>Slot.Mark>0 && (Slot.Mark&8191)==Direction+1).ToArray();
-        if(Slots.Length!=Count) return new bool[0][];
-        if(!Slots.All(Slot=>Slot.Mark==Direction+1)) {
-            Slots=Slots.OrderBy(Slot=>Slot.Mark).ToArray();
-            if(!Slots.Select(Slot=>Slot.Mark).SequenceEqual(
-                Enumerable.Range(0,Count).Select(Index=>NetBlendMark(Direction,Index,false)))) return new bool[0][];
+            .Where(Slot=>Slot.Mark>0 && (Slot.Mark&DirectionMask)==Direction+1).ToArray();
+        int[][] Groups;
+        if(Slots.All(Slot=>Slot.Mark==Direction+1)) {
+            if(Slots.Length!=Count) return new bool[0][];
+            Groups=Slots.Select(Slot=>new[]{Slot.Index}).ToArray();
+        } else {
+            var Indexed=Slots.GroupBy(Slot=>Slot.Mark>>CurveIndexShift).OrderBy(Group=>Group.Key).ToArray();
+            if(!Indexed.Select(Group=>Group.Key).SequenceEqual(Enumerable.Range(1,Count))) return new bool[0][];
+            if(Indexed.Any(Group=>Group.Count()>1 && Group.Any(Slot=>(Slot.Mark&GroupFlag)==0))) return new bool[0][];
+            Groups=Indexed.Select(Group=>Group.Select(Slot=>Slot.Index).ToArray()).ToArray();
         }
-        return Slots.Select(Slot=> {
-            var Selected=Selection.GetSelectedObject6(Slot.Index,-1);
+        return Groups.Select(Group=> {
+            if(Group.Length>1) {
+                var Members=Group.Select(Index=>Selection.GetSelectedObject6(Index,-1)).ToArray();
+                return Profiles.Select((Profile,Target)=>BoundaryGroupMatches(Document,Members,Profile,Sketches[Target])).ToArray();
+            }
+            int Slot=Group[0];
+            var Selected=Selection.GetSelectedObject6(Slot,-1);
             var Matches=Profiles.Select((Profile,Target)=>BoundaryProfileMatches(Document,Selected,Profile,Sketches[Target])).ToArray();
             if(Matches.Any(Value=>Value)) return Matches;
             string Name,Type; int SelectionType; double X,Y,Z;
-            if(!Selection.GetSelectionSpecification(Slot.Index,out Name,out Type,out SelectionType,out X,out Y,out Z)
+            if(!Selection.GetSelectionSpecification(Slot,out Name,out Type,out SelectionType,out X,out Y,out Z)
                 || SelectionType!=(int)swSelectType_e.swSelSKETCHES || String.IsNullOrEmpty(Name)) return Matches;
             return Profiles.Select(Profile=> {
                 string ExpectedType;
@@ -350,13 +384,13 @@ public sealed partial class SolidWorksCapture
             var Source=Sources[Index];
             var Matches=Profiles.Select((Profile,Target)=>BoundaryProfileMatches(Document,Source,Profile,Sketches[Target])).ToArray();
             if(Source!=null && !Matches.Any(Value=>Value)
-                && !(Source is ISketchContour) && !(Source is ISketchRegion) && !(Source is ISketchSegment)
+                && !(Source is System.Array) && !(Source is ISketchContour) && !(Source is ISketchRegion) && !(Source is ISketchSegment)
                 && !(Source is ISketchPath) && !(Source is IEdge)) {
                 var Selected=BoundarySelectedObject(Document,Source);
                 Matches=Profiles.Select((Profile,Target)=>BoundaryProfileMatches(Document,Selected,Profile,Sketches[Target])).ToArray();
             }
             if(Source!=null && !Matches.Any(Value=>Value)
-                && !(Source is IFeature) && !(Source is ISketch) && !(Source is ISketchContour)
+                && !(Source is System.Array) && !(Source is IFeature) && !(Source is ISketch) && !(Source is ISketchContour)
                 && !(Source is ISketchRegion) && !(Source is ISketchSegment) && !(Source is ISketchPath) && !(Source is IEdge)) {
                 if(Selections==null) Selections=BoundaryDirectionSelections(Document,Direction,Sources.Length,Profiles,Sketches);
                 if(Selections.Length==Sources.Length) Matches=Selections[Index];
@@ -397,7 +431,8 @@ public sealed partial class SolidWorksCapture
             var Matches=BoundaryProfileEqualities(Document,Sources,ProfileIds,Direction1);
             Check(Matches.Select((Values,Index)=>Values.SequenceEqual(ProfileIds.Select((Id,Target)=>Index==Target?1:0))).All(Value=>Value),
                 "Boundary owner differs: equalities="+Json.Serialize(Matches)+" interfaces="+Json.Serialize(Sources.Select(Source=>Row(
-                    "feature",Source is IFeature,"sketch",Source is ISketch,"contour",Source is ISketchContour,"region",Source is ISketchRegion,"segment",Source is ISketchSegment,"path",Source is ISketchPath,"edge",Source is IEdge,"curve",Source is ICurve)).ToArray())+" "+Call);
+                    "feature",Source is IFeature,"sketch",Source is ISketch,"contour",Source is ISketchContour,"region",Source is ISketchRegion,"segment",Source is ISketchSegment,"path",Source is ISketchPath,"edge",Source is IEdge,"curve",Source is ICurve,
+                    "group_count",Source is System.Array?Array(Source).Length:(int?)null)).ToArray())+" "+Call);
         } finally { Data.ReleaseSelectionAccess(); }
         return Feature;
     }
