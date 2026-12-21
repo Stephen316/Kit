@@ -1,4 +1,6 @@
 """Read sketch support candidates from completed typed objects at a verified feature boundary."""
+from struct import error as StructError
+
 from convert.adapters.solidworks.Container.Archive import ReadTag
 from convert.adapters.solidworks.Container.Container import SldprtArchive
 from convert.adapters.solidworks.Core.Adapter import NativePartModel
@@ -166,6 +168,29 @@ def origin_inputs(chain):
     return direct, expanded
 
 
+def face_probe(archive, data, model, boundary, held):
+    from UpToPlaneExtent import ReadStart
+
+    payload = boundary + ReadTag(data, boundary).size
+    profiles = [f for f in model.features if f.object_id in held and f.native_offset == payload]
+    if len(profiles) != 1:
+        raise ValueError("no unique deferred profile at the extrusion boundary")
+    profile, = profiles
+    producers = [f for f in model.features if f.class_name == "moExtrusion_c" and f.native_end == payload]
+    if len(producers) != 1:
+        raise ValueError("no unique extrusion adjacent to the deferred profile")
+    producer, = producers
+    if (profile.native_stream != "Contents/Config-0-ResolvedFeatures"
+            or producer.native_stream != profile.native_stream
+            or not payload < profile.native_end <= len(data)):
+        raise ValueError("deferred sketch belongs to a different stream or range")
+    start = ReadStart(archive, data, profile, producer, profile.native_end)
+    if start["profile_range"][0] != boundary:
+        raise ValueError("face sketch boundary differs")
+    return dict(profile_id=profile.object_id, profile=profile.name,
+                producer_id=producer.object_id, producer=producer.name, start=start)
+
+
 def trace_manager(link, result):
     root = link.ConfigValue.RootValue
     manager = root.FieldsValue.get("f13f8")
@@ -324,6 +349,11 @@ def archive_supports(archive, *, inventory=False, independent_origin=False):
         result["origin_chains"] = [offset_ancestry(offset_part, model, link, following, planes, bind)]
     if deferred:
         result["support_hold"] = deferred
+        try:
+            result["cap_probe"] = face_probe(archive, data, model, stop["offset"], deferred["profile_ids"])
+        except (ImportError, ValueError, TypeError, KeyError, AttributeError, IndexError, RuntimeError,
+                OSError, StructError, OverflowError) as exc:
+            deferred["cap_probe_hold"] = str(exc)[:240]
     if inventory:
         try:
             trace_manager(link, result)

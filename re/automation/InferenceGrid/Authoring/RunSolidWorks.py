@@ -97,6 +97,9 @@ for source, item in data["documents"].items():
             if comparison.get("support_hold"):
                 hold = comparison["support_hold"]
                 rows.append(f"  sketch support held for profiles {hold['profile_ids']} {hold['reason']}")
+                if "cap_candidate" in hold:
+                    cap = hold["cap_candidate"]
+                    rows.append(f"    embedded face candidate {cap['profile']} on {cap['producer']}, plane unresolved")
             if comparison["curve_hold"]:
                 rows.append("  curve source held " + comparison["curve_hold"]["reason"])
             if comparison.get("stop", {}) and comparison["stop"]["reason"] == "completed extrusion":

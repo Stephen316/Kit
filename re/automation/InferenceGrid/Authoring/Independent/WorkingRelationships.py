@@ -65,6 +65,22 @@ def compare(doc, source, expected):
         edges.append(dict(field="support_plane_id", owner=sketch.id, before=prior.id, candidate=support.id,
                           changed=prior.id != support.id, evidence=row))
 
+    if "cap_probe" in trace:
+        probe = trace["cap_probe"]
+        hold = trace["support_hold"]
+        try:
+            profile = feature(probe["profile_id"], probe["profile"], "Sketch", probe["start"]["profile_range"])
+            sketch = bind(doc.sketches, "sketch", probe["profile_id"], probe["profile"])
+            producer = feature(probe["producer_id"], probe["producer"], "Extrusion")
+            if (sketch.suppressed or profile.sketch_id != sketch.id or producer.order >= profile.order
+                    or profile.input_feature_ids != (producer.id,)
+                    or sketch.attributes.get("support_plane_source") != "stream-order"
+                    or probe["start"]["cap"]["feature_id"] != probe["producer_id"]):
+                raise ValueError("embedded face conflicts with strict sketch or producer")
+            hold["cap_candidate"] = dict(**probe, fallback_plane=sketch.support_plane_id)
+        except (ValueError, KeyError, TypeError, AttributeError, IndexError) as exc:
+            hold["cap_probe_hold"] = str(exc)[:240]
+
     def add_curve(curve):
         step = feature(curve["owner_id"], curve["owner"], "Curve", curve["prefix_span"])
         parent = feature(curve["source_id"], curve["source"], "Sketch")
