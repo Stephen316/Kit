@@ -990,9 +990,14 @@ public sealed partial class SolidWorksCapture
         if(SourceSegment!=null && ExpectedSegment!=null) {
             try {
                 if(!BoundarySegmentIDMatches(SourceSegment,ExpectedSegment)) return false;
-                var SourceOwner=SourceSegment.GetSketch() as IFeature;
-                var ExpectedOwner=ExpectedSketchOwner??ExpectedSegment.GetSketch() as IFeature;
+                var SourceOwner=BoundarySketchOwner(Document,SourceSegment.GetSketch());
+                var ExpectedOwner=ExpectedSketchOwner??BoundarySketchOwner(Document,ExpectedSegment.GetSketch());
                 if(SourceOwner!=null && ExpectedOwner!=null) return SourceOwner.GetID()==ExpectedOwner.GetID();
+                var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
+                string SourceName=BoundarySegmentSelectionName(Selection,SourceSegment,SourceOwner);
+                string ExpectedName=BoundarySegmentSelectionName(Selection,ExpectedSegment,ExpectedOwner);
+                if(!String.IsNullOrEmpty(SourceName) && !String.IsNullOrEmpty(ExpectedName))
+                    return String.Equals(SourceName,ExpectedName,StringComparison.Ordinal);
             } catch(COMException) { }
         }
         try {
@@ -1013,8 +1018,8 @@ public sealed partial class SolidWorksCapture
                 if(!BoundarySegmentIDMatches(LeftSegment,RightSegment)) return false;
                 var LeftSketch=LeftSegment.GetSketch();
                 var RightSketch=RightSegment.GetSketch();
-                var LeftOwner=LeftSketch as IFeature;
-                var RightOwner=ExpectedSketchOwner??RightSketch as IFeature;
+                var LeftOwner=BoundarySketchOwner(Document,LeftSketch);
+                var RightOwner=ExpectedSketchOwner??BoundarySketchOwner(Document,RightSketch);
                 if(LeftOwner!=null && RightOwner!=null) return LeftOwner.GetID()==RightOwner.GetID();
                 if(LeftSketch!=null && RightSketch!=null && BoundaryObjectMatches(Document,LeftSketch,RightSketch)) return true;
                 if(LeftSketch!=null && RightOwner!=null && BoundaryObjectMatches(Document,LeftSketch,RightOwner)) return true;
@@ -1090,15 +1095,38 @@ public sealed partial class SolidWorksCapture
     {
         return ResolveBoundaryPersistentReference(Document,BoundaryPersistentReference(Document,Source));
     }
+    IFeature BoundarySketchOwner(IModelDoc2 Document,ISketch Sketch)
+    {
+        if(Sketch==null) return null;
+        var Owner=Sketch as IFeature;
+        if(Owner!=null) return Owner;
+        try {
+            var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
+            string Name,Type;
+            int Kind;
+            if(Selection.GetSelectByIdSpecification(Sketch,out Name,out Type,out Kind)
+                && Kind==(int)swSelectType_e.swSelSKETCHES && !String.IsNullOrEmpty(Name)) {
+                var Named=NativeCast<IPartDoc>(Document).FeatureByName(Name) as IFeature;
+                if(Named!=null && Named.GetSpecificFeature2() is ISketch) return Named;
+            }
+        } catch(COMException) { }
+        try {
+            Owner=BoundaryPersistentObject(Document,Sketch) as IFeature;
+            if(Owner!=null && Owner.GetSpecificFeature2() is ISketch) return Owner;
+        } catch(COMException) { }
+        try {
+            var Selected=BoundarySelectedObject(Document,Sketch) as IFeature;
+            if(Selected!=null && Selected.GetSpecificFeature2() is ISketch) return Selected;
+        } catch(COMException) { }
+        return null;
+    }
     bool BoundarySketchMatches(IModelDoc2 Document,ISketch Source,IFeature Profile,ISketch Sketch)
     {
         if(Source==null) return false;
-        var Owner=Source as IFeature;
+        var Owner=BoundarySketchOwner(Document,Source);
         if(Owner!=null) return Owner.GetID()==Profile.GetID();
         if(BoundaryObjectMatches(Document,Source,Sketch) || BoundaryObjectMatches(Document,Source,Profile)
             || BoundarySketchSelectionMatches(Document,Source,Profile)) return true;
-        var Resolved=BoundaryPersistentObject(Document,Source) as IFeature;
-        if(Resolved!=null) return Resolved.GetID()==Profile.GetID();
         var Selected=BoundarySelectedObject(Document,Source);
         var SelectedFeature=Selected as IFeature;
         if(SelectedFeature!=null) return SelectedFeature.GetID()==Profile.GetID();
@@ -1361,6 +1389,8 @@ public sealed partial class SolidWorksCapture
     bool BoundarySegmentMatches(IModelDoc2 Document,ISketchSegment Source,ISketchSegment Expected,IFeature Profile,ISketch Sketch)
     {
         if(Source.GetType()!=Expected.GetType()) return false;
+        var Owner=BoundarySketchOwner(Document,Source.GetSketch());
+        if(Owner!=null) return Owner.GetID()==Profile.GetID() && BoundarySegmentIDMatches(Source,Expected);
         if(BoundaryObjectMatches(Document,Source,Expected,Profile)) return true;
         return BoundarySegmentIDMatches(Source,Expected)
             && BoundarySketchMatches(Document,Source.GetSketch(),Profile,Sketch);
@@ -1996,7 +2026,7 @@ public sealed partial class SolidWorksCapture
     {
         Resolved=Source;
         var Matches=BoundaryNativeProfileMatches(Document,Source,Profiles,Sketches);
-        var OriginalGeometry=Matches.Any(Value=>Value)?null:BoundaryLineProfileMatches(Source,Sketches,false);
+        var OriginalGeometry=BoundaryLineProfileMatches(Source,Sketches,false);
         if(Source!=null && !Matches.Any(Value=>Value))
             Matches=BoundaryReselectedProfileMatches(Document,Source,Profiles,Sketches);
         if(Source!=null && !Matches.Any(Value=>Value)) {
@@ -2009,13 +2039,13 @@ public sealed partial class SolidWorksCapture
         }
         if(!Matches.Any(Value=>Value)) {
             Matches=ReferenceEquals(Resolved,Source)?OriginalGeometry:BoundaryLineProfileMatches(Resolved,Sketches,false);
-            if(OriginalGeometry!=null && OriginalGeometry.Any(Value=>Value)) {
+            if(OriginalGeometry.Any(Value=>Value)) {
                 if(!Matches.Any(Value=>Value)) Matches=OriginalGeometry;
                 else Matches=Matches.Select((Value,Index)=>Value && OriginalGeometry[Index]).ToArray();
             }
         }
-        if(Matches.Count(Value=>Value)>1) {
-            var Geometry=OriginalGeometry??BoundaryLineProfileMatches(Source,Sketches,false);
+        if(Matches.Any(Value=>Value)) {
+            var Geometry=OriginalGeometry;
             if(!Geometry.Any(Value=>Value) && !ReferenceEquals(Resolved,Source))
                 Geometry=BoundaryLineProfileMatches(Resolved,Sketches,false);
             if(Geometry.Any(Value=>Value))
