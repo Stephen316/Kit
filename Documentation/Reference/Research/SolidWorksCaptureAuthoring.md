@@ -285,6 +285,7 @@ Check [sketch and sweep evidence](../../Changes/Research/Supervisor/Runtime/Sket
 Review [recovery evidence](../../Changes/Research/RecoveryEvidence.md) for [missing witnesses and sweep picks](../../Gotchas/Research/RecoveryEvidence.md).
 Use [parent contrasts](../../Changes/Research/ParentContrasts.md) to plan creation-order controls from exposed structural captures.
 Check the [curve source candidate](../../Changes/Research/CurveSource.md) separately from the remaining parent differences.
+Inspect [origin dependencies](../../Changes/Research/SketchOriginDependencies.md) separately from inherited extrusion parents.
 Check the [projection parent regressions](../../Changes/Research/ProjectionRegression.md) on both selection pairs.
 [Freeze the projection training history](../../Changes/Research/ProjectionHistory.md) before reserving independent designs. Keep the [training checkpoint](../../Changes/Research/ProjectionCheckpoint.md) unchanged through scoring.
 [Check the registered build and private batch](../../Changes/Research/ProjectionHost.md) before enabling any resource.
