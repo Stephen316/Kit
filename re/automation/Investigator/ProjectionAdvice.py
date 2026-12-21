@@ -10,7 +10,7 @@ sys.path[:0] = [str(AUTOMATION), str(AUTOMATION / "InferenceGrid/Authoring/Indep
 from InferenceInputs import parse_metadata, read_file
 from Investigator.Actions import validate
 from Investigator.Storage import digest, read, record, reserve
-from Investigator.Transport import recommend, recommendation_request
+from Investigator.Transport import provider_path, recommend, recommendation_request
 from ParentContrasts import challenges, contrasts, rule_pins, score_pairs
 from RegistryQualification import Clean, Require, WriteNew
 from Supervisor import lock
@@ -69,7 +69,7 @@ def options(report, prior=()):
 
 def run(args):
     config = pinned(args.config, args.config_sha256)
-    Require(set(config) - {"prior_reports"} == {"schema", "controller_revision", "report", "report_sha256",
+    Require(set(config) - {"prior_reports", "provider"} == {"schema", "controller_revision", "report", "report_sha256",
                             "shared_ledger", "authorization"} and type(config["schema"]) is int
             and config["schema"] == 1, "invalid projection advice configuration")
     prior = config.get("prior_reports", {})
@@ -100,6 +100,8 @@ def run(args):
                                    config_sha256=args.config_sha256, report_sha256=config["report_sha256"],
                                    controller_revision=config["controller_revision"], native_acceptance="not_established"))
         return
+    provider = config.get("provider")
+    Require(isinstance(provider, dict), "multiple pairs require an approved provider")
     request, schema = recommendation_request(context)
     folder = shared / "ProjectionAdvice" / digest(context)
     Require(folder.resolve() == folder, "redirected decision folder")
@@ -111,14 +113,17 @@ def run(args):
                        config_sha256=args.config_sha256)
         if not (folder / "Request.json").exists():
             Require(not folder.exists(), "incomplete advice ledger")
+            provider_path(provider)
             reserve(shared, folder, authorization, stopped)
             record(folder / "Binding.json", binding)
             Require(check() == (context, plans), "advice changed after reservation")
-            recommend(folder, context, "gpt-6.1-terra", "low")
+            recommend(folder, context, "gpt-6.1-terra", "low", provider)
         Require(read(folder / "Binding.json") == binding, "advice binding changed")
         charge = read(folder / "Request.json")
         Require((folder / "Response.json").exists(), "interrupted decision requires reconciliation")
         Require(charge["authorization_sha256"] == digest(authorization)
+                and charge.get("provider") == provider
+                and read(folder / "ProviderDispatch.json")["command"][0] == provider["path"]
                 and (charge["model"], charge["effort"]) == ("gpt-6.1-terra", "low")
                 and pinned(folder / "Input.json", charge["input_sha256"]) == request
                 and pinned(folder / "Schema.json", charge["schema_sha256"]) == schema,

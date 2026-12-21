@@ -1,3 +1,4 @@
+from hashlib import file_digest
 import json
 import os
 import subprocess
@@ -77,12 +78,25 @@ def recommendation_request(context):
     return request, schema
 
 
-def recommend(folder, context, model, effort):
+def provider_path(provider):
+    if not isinstance(provider, dict) or set(provider) != {"path", "sha256"}:
+        raise ValueError("projection advice needs an approved provider path and digest")
+    path = Path(provider["path"])
+    if (not path.is_absolute() or path.resolve(strict=True) != path or not path.is_file()
+            or (os.name == "nt" and path.suffix.lower() != ".exe") or not os.access(path, os.X_OK)):
+        raise ValueError("expected a direct executable path")
+    with path.open("rb") as stream:
+        if file_digest(stream, "sha256").hexdigest() != provider["sha256"]:
+            raise ValueError("approved provider changed")
+    return str(path)
+
+
+def recommend(folder, context, model, effort, provider):
     request, schema = recommendation_request(context)
-    return _request(folder, request, schema, model, effort)
+    return _request(folder, request, schema, model, effort, provider=provider)
 
 
-def _request(folder, request, schema, model, effort, *, host_disclosure_tracked=False):
+def _request(folder, request, schema, model, effort, *, host_disclosure_tracked=False, provider=None):
     if (model, effort) not in {("gpt-6.2-sol", "medium"), ("gpt-6.1-terra", "low")}:
         raise ValueError("unsupported authorized model routing")
     check_public(request)
@@ -98,9 +112,12 @@ def _request(folder, request, schema, model, effort, *, host_disclosure_tracked=
                     service_tier="priority", fast_mode=True)
     if host_disclosure_tracked:
         reserved["host_disclosure_schema"] = 1
+    if provider is not None:
+        reserved["provider"] = provider
     record(folder / "Request.json", reserved)
     options = AdviceOptions("codex", "login", model, 1)
-    command = ["codex", "exec", "--ignore-user-config", "--ignore-rules", "--ephemeral", "--skip-git-repo-check",
+    executable = provider_path(provider) if provider is not None else "codex"
+    command = [executable, "exec", "--ignore-user-config", "--ignore-rules", "--ephemeral", "--skip-git-repo-check",
                "--sandbox", "read-only", "--disable", "shell_tool", "--disable", "unified_exec", "--disable", "apps",
                "--disable", "plugins", "--disable", "multi_agent", "--disable", "hooks", "--disable", "view_image",
                "-c", 'web_search="disabled"', "-c", "mcp_servers={}", "-c", "project_doc_max_bytes=0",
@@ -114,6 +131,8 @@ def _request(folder, request, schema, model, effort, *, host_disclosure_tracked=
         subprocess.run(command, input=(folder / "Input.json").read_text(encoding="utf-8"), encoding="utf-8",
                        cwd=Path(folder.anchor),
                        env=provider_env(options), stdout=log, stderr=log, timeout=600, check=True)
+    if provider is not None:
+        provider_path(provider)
     response = validate(read(folder / "RawResponse.json", 1024 * 1024), schema)
     check_public(response)
     record(folder / "Response.json", response)
