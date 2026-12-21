@@ -81,23 +81,27 @@ def identities(sources, seen):
 
 def score(args, store):
     owner = Load(args.owner, args.owner_sha256)
-    baseline = owner["baseline"]
+    Require(set(owner) == {"admission", "completion"}, "expected the pinned admission and controller completion")
+    admission = owner["admission"]
+    baseline = admission["baseline"]
     frozen = store.Frozen(baseline)
     record, designs = design_record(args.designs, frozen)
     from CaptureTools.Catalogue.Recipes.FeatureInsertRecipes import descriptor
     recipes = Load(args.designs, record["designs_sha256"])["recipes"]
     recipe_pins = {row["id"]: descriptor(row)["written_recipe_sha256"] for row in recipes}
-    Require(record == frozen and set(record["programs"]) == set(owner["cases"]), "frozen projection roster differs")
+    Require(record == frozen, "frozen projection roster differs")
     store.CheckOwner("projection", designs, baseline)
     reader = args.reader.resolve(strict=True)
     capture = args.capture.resolve(strict=True)
     Clean(reader, frozen["reader_revision"])
-    Clean(capture, owner["capture_revision"])
+    Clean(capture, admission["capture_revision"])
     sys.path.insert(0, str(reader / "src"))
     import convert
     Require(Path(convert.__file__).resolve().is_relative_to(reader / "src"), "unexpected reader")
     seen = exclusions(args.catalogue, args.catalogue_sha256)
-    cohort = {name: verify(capture, name, owner["cases"][name], pin) for name, pin in record["programs"].items()}
+    from ProjectionCustody import read_cohort, completed
+    from Records import digest
+    cohort, job = read_cohort(owner, capture, record, recipes, store, verify)
     Require(len({report["measurements"]["exact_application_build"] for report, _ in cohort.values()}) == 1,
             "mixed application builds")
     Require(all(report["measurements"]["written_recipe_sha256"] == recipe_pins[name]
@@ -118,13 +122,15 @@ def score(args, store):
                            **replay_case(name, report, saves))
     results = score_pairs(cases, record["pairs"])
     Clean(reader, record["reader_revision"])
-    Clean(capture, owner["capture_revision"])
+    Clean(capture, admission["capture_revision"])
     Require(record["support_rule_sha256"] == support_rule_pin() and exclusions(args.catalogue, args.catalogue_sha256) == seen,
             "support rule or training history changed")
     check_conflicts()
     store.CheckOwner("projection-cohort", [baseline], args.owner_sha256)
     store.CheckOwner("projection", designs + tokens, baseline)
-    WriteNew(args.output, dict(scope="reserved_comparison", publication=False, native_acceptance="not_established",
+    completed(Path(admission["run"]) / "Store", owner["completion"], job)
+    store.CheckOwner("projection-job", [baseline], digest(job))
+    WriteNew(args.output, dict(completion=owner["completion"], scope="reserved_comparison", publication=False, native_acceptance="not_established",
                                owner_sha256=args.owner_sha256, catalogue_sha256=args.catalogue_sha256,
                                baseline=baseline, frozen=frozen, cases=cases, pair_scores=results))
 

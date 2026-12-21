@@ -35,7 +35,7 @@ existing owner may proceed after checking custody, health, capacity, budget,
 lifecycle and the private output boundary. Retain the controller result
 and the native directories for [scoring](ProjectionScoring.md). The ordinary
 authoring finish loop expects decode jobs and cannot finish this capture-only
-run. The owner result handoff and independent capture are still pending.
+run. Use the [controller receipt handoff](ProjectionCustody.md). Independent capture is still pending.
 
 A temporary pinned source fixture with four private definitions and synthetic
 written entries passed route and source checks. Two executions produced the

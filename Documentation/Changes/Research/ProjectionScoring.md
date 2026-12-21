@@ -15,14 +15,11 @@ checkout and current sealed registry catalogue.
 python -IB re/automation/InferenceGrid/Authoring/Independent/ScoreProjection.py owner.json designs.json C:/Reader C:/Capture C:/Training/Scalars/Generation/ScalarCatalogue.json C:/IndependentEvidence result.json --owner-sha256 $ownerPin --catalogue-sha256 $cataloguePin
 ```
 
-Obtain both file digests from the trusted owner. The owner JSON requires
-the pre-capture reservation's `baseline`, the full `capture_revision` and
-`cases` keyed by every reserved recipe ID. Each entry supplies an absolute
-`case_directory` containing ConfiguredCase.json, its raw `configuration_sha256`
-and `verified_digest`. The latter is RegistryQualification.Digest of the
-fresh VerifySolid return before batch wrapping. The owner must independently
-attest this roster and its admission. A locally computed hash alone cannot
-authenticate the owner, launch revision or timing of the reservation.
+Obtain both file digests from the trusted owner. The owner JSON now requires
+exactly two objects, the [original admission](ProjectionStaging.md) under
+`admission` and the controller's accepted job status under `completion`.
+Use the [controller custody checks](ProjectionCustody.md) for the required
+pins. A list of local case folders is no longer sufficient.
 
 Before decoding, the comparison recompiles each case in a fresh verifier
 process, checks the frozen source and program, loads both saves and checks
