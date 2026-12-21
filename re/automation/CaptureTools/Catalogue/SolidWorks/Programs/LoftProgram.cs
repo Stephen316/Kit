@@ -1072,7 +1072,7 @@ public sealed partial class SolidWorksCapture
         return Sources.Select(Item=> {
             object Resolved;
             var Matches=BoundarySourceMatches(Document,Item.Source,Profiles,Sketches,out Resolved);
-            return Tuple.Create(Item.Source,Matches.Any(Value=>Value)?Matches:Item.Specification);
+            return Matches.Any(Value=>Value)?Tuple.Create(Resolved,Matches):Tuple.Create(Item.Source,Item.Specification);
         }).ToArray();
     }
     object[][] BoundaryCurveGroupMembers(object Source,bool Edges)
@@ -1115,13 +1115,13 @@ public sealed partial class SolidWorksCapture
             return new[]{new[]{Source}};
         } catch(COMException) { return new object[0][]; }
     }
-    bool BoundaryMemberSetsMatch(IModelDoc2 Document,object[] Actual,object[] Members)
+    bool BoundaryMemberSetsMatch(IModelDoc2 Document,object[] Actual,object[] Members,bool AllowRepresentative=false)
     {
-        if(Actual.Length==0 || Actual.Length!=Members.Length
+        if(Actual.Length==0 || Actual.Length>Members.Length || (!AllowRepresentative && Actual.Length!=Members.Length)
             || Actual.Any(Item=>Item==null) || Members.Any(Item=>Item==null)) return false;
         var Equalities=Actual.Select(Item=>Members.Select(Member=>BoundaryCurveMemberMatches(Document,Item,Member)).ToArray()).ToArray();
         return Equalities.All(Row=>Row.Count(Value=>Value)==1)
-            && Enumerable.Range(0,Members.Length).All(Index=>Equalities.Count(Row=>Row[Index])==1);
+            && Enumerable.Range(0,Members.Length).All(Index=>Equalities.Count(Row=>Row[Index])<=1);
     }
     bool BoundarySelectionGroupMatches(IModelDoc2 Document,object Source,object Selected)
     {
@@ -1132,6 +1132,16 @@ public sealed partial class SolidWorksCapture
             var ActualSets=BoundaryCurveGroupMembers(Source,Edges);
             var MemberSets=BoundaryCurveGroupMembers(Selected,Edges);
             if(ActualSets.Any(ActualSet=>MemberSets.Any(MemberSet=>BoundaryMemberSetsMatch(Document,ActualSet,MemberSet)))) return true;
+        }
+        return false;
+    }
+    bool BoundarySelectionRepresentativeMatches(IModelDoc2 Document,object Source,object Selected)
+    {
+        var Actual=Source is System.Array?Array(Source):new[]{Source};
+        if(Actual.Length==0 || Actual.Any(Item=>!(Item is ISketchSegment) && !(Item is IEdge) && !(Item is ICurve))) return false;
+        foreach(bool Edges in new[]{false,true}) {
+            var MemberSets=BoundaryCurveGroupMembers(Selected,Edges);
+            if(MemberSets.Any(Members=>BoundaryMemberSetsMatch(Document,Actual,Members,AllowRepresentative:true))) return true;
         }
         return false;
     }
@@ -1190,7 +1200,8 @@ public sealed partial class SolidWorksCapture
                 bool[] Consistent=Enumerable.Range(0,Sources.Length).Select(Index=> {
                     if(Equalities[Index].Any(Value=>Value)) return Equalities[Index].SequenceEqual(Selections[Index].Item2);
                     if(BoundaryOpaqueSource(ResolvedSources[Index])) return true;
-                    var Matches=Selections.Select(Item=>BoundarySelectionGroupMatches(Document,ResolvedSources[Index],Item.Item1)).ToArray();
+                    var Matches=Selections.Select(Item=>BoundarySelectionGroupMatches(Document,ResolvedSources[Index],Item.Item1)
+                        || BoundarySelectionRepresentativeMatches(Document,ResolvedSources[Index],Item.Item1)).ToArray();
                     return Matches[Index] && Matches.Count(Value=>Value)==1;
                 }).ToArray();
                 if(Consistent.All(Value=>Value)) {
