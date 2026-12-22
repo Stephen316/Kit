@@ -2536,9 +2536,16 @@ public sealed partial class SolidWorksCapture
         var Observations=Captured.Select(Group=>Group.Select(Item=>Tuple.Create(
             (Item.Item3==null?null:BoundaryReselectSpecifications(Document,Selection,new[]{Item.Item3}))??Item.Item1,
             Item.Item2)).ToArray()).ToArray();
-        if(!RecoverGroups)
-            return Observations.Select(Group=>ReadBoundaryDirectionSelection(Document,Selection,Group,Profiles,Sketches,Direction,
+        if(!RecoverGroups) {
+            var Selections=Observations.Select(Group=>ReadBoundaryDirectionSelection(Document,Selection,Group,Profiles,Sketches,Direction,
                 AllowRepresentative && Group.Length==1)).ToArray();
+            if(Selections.All(Item=>!Item.Item3)) {
+                var Assignment=UniqueBoundaryAssignment(Selections.Select(Item=>Item.Item2).ToArray());
+                if(Assignment!=null)
+                    return Selections.Select((Item,Index)=>Tuple.Create(Item.Item1,Assignment[Index],Item.Item3)).ToArray();
+            }
+            return Selections;
+        }
 
         var Runs=new List<List<Tuple<object,Tuple<string,string,int>>>>();
         var Targets=new List<int>();
