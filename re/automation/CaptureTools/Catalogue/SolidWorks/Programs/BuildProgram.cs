@@ -145,10 +145,19 @@ public sealed partial class SolidWorksCapture
                 } finally { Frame.KeepInvisible=KeepInvisible; }
             }
         }
-        Check(app.Visible==ApplicationVisible && app.GetDocumentVisible(Part)==PartVisible
-            && app.UserControlBackground==Background && app.UserControl==UserControl
-            && Frame.KeepInvisible==KeepInvisible,
-            "Restore part operation visibility and background lifetime");
+        bool RestoredVisible=app.Visible;
+        bool RestoredPartVisible=app.GetDocumentVisible(Part);
+        bool RestoredBackground=app.UserControlBackground;
+        bool RestoredUserControl=app.UserControl;
+        bool RestoredKeepInvisible=Frame.KeepInvisible;
+        Check(RestoredVisible==ApplicationVisible && RestoredPartVisible==PartVisible
+            && RestoredBackground==Background && RestoredUserControl==UserControl
+            && RestoredKeepInvisible==KeepInvisible,
+            "Restore part operation visibility and background lifetime: visible="+RestoredVisible+" expected="+ApplicationVisible
+            +" part_visible="+RestoredPartVisible+" expected="+PartVisible
+            +" background="+RestoredBackground+" expected="+Background
+            +" user_control="+RestoredUserControl+" expected="+UserControl
+            +" keep_invisible="+RestoredKeepInvisible+" expected="+KeepInvisible);
     }
 
     IModelDoc2 BuildVisiblePart(Action<IModelDoc2> Build)
