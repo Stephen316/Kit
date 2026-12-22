@@ -733,7 +733,8 @@ public sealed partial class SolidWorksCapture
                 } catch(COMException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
                 catch(InvalidComObjectException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
             }
-            bool CorroboratedIdentity=BeforeComplete && Returned==null && ConsistentBoundaryDelta
+            bool CorroboratedIdentity=BeforeComplete && EnumeratedImmediately && Returned==null && ConsistentBoundaryDelta
+                && Before.IsSubsetOf(ImmediateEnumeration.Select(Item=>Item.ID))
                 && ImmediateLast.Any(Item=>Item.Type==ExpectedType);
             bool RecoverImmediateSelection=!ImmediateUniqueDelta && !CorroboratedIdentity;
             var SelectionState=new List<Dictionary<string,object>>();
@@ -782,7 +783,8 @@ public sealed partial class SolidWorksCapture
                 }
             }
             var Recovered=new List<BoundaryFeatureObservation>();
-            var ImmediateCandidates=ImmediateLast.Where(Item=>IsBoundaryType(Item.Type)).Concat(EnumeratedBoundaries).Concat(ImmediateSelected).ToArray();
+            var ImmediateCandidates=ImmediateLast.Where(Item=>IsBoundaryType(Item.Type)).Concat(EnumeratedBoundaries)
+                .Concat(ImmediateSelected).Concat(SetupBoundaries).ToArray();
             var ImmediateDependencies=new BoundaryFeatureObservation[0];
             if(ReturnObservation==null && ImmediateCandidates.Length==0) {
                 ImmediateDependencies=BoundaryProfileDependencies(Document,RequestedProfiles.Select(Profile=>Profile.Value),InventoryAttempts,true)
@@ -802,7 +804,8 @@ public sealed partial class SolidWorksCapture
                 .Concat(ReturnObservation==null?new BoundaryFeatureObservation[0]:new[]{ReturnObservation})
                 .Concat(Named==null?new BoundaryFeatureObservation[0]:new[]{Named}).Distinct().ToArray();
             bool AfterComplete=ImmediateUniqueDelta;
-            var After=ImmediateUniqueDelta?ImmediateInventory:BoundaryFeatureSnapshot(Document,InventoryAttempts,out AfterComplete,RequireInventory:false,CaptureReferences:true,Profiles:RequestedProfiles,Immediate:ImmediateInventory);
+            var After=ImmediateUniqueDelta || CorroboratedIdentity?ImmediateInventory:
+                BoundaryFeatureSnapshot(Document,InventoryAttempts,out AfterComplete,RequireInventory:false,CaptureReferences:true,Profiles:RequestedProfiles,Immediate:ImmediateInventory);
             Added=After.Where(Item=>!Before.Contains(Item.ID)).ToArray();
             bool CompleteDelta=BeforeComplete && AfterComplete;
             var Boundaries=Added.Where(Item=>IsBoundaryType(Item.Type)).ToArray();
@@ -873,8 +876,7 @@ public sealed partial class SolidWorksCapture
             Check(InsertedIDs.Length<=1 && Inserted.All(Item=>Item.Type==ExpectedType),
                 "Boundary insertion observed conflicting new feature identities: "+State);
             int? InsertedID=InsertedIDs.Length==1?(int?)InsertedIDs[0]:null;
-            var Candidates=Inserted.Concat(SetupBoundaries.Where(Item=>!InsertedID.HasValue
-                || (Item.ID==InsertedID.Value && Item.Type==ExpectedType))).ToArray();
+            var Candidates=Inserted;
             if(Selection.EnableContourSelection!=PriorContourSelection)
                 Selection.EnableContourSelection=PriorContourSelection;
             if(!ReturnedID.HasValue && Named==null)
