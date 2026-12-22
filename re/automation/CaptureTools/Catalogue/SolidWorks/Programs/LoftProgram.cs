@@ -219,7 +219,7 @@ public sealed partial class SolidWorksCapture
         var Lookups=BoundaryFeatureLookups(Part,ID,Names).ToList();
         if(PersistentReference!=null)
             Lookups.Insert(0,new KeyValuePair<string,Func<object>>("Persistent boundary definition reference",()=>ResolveBoundaryPersistentReference(Document,PersistentReference)));
-        foreach(var Lookup in Lookups) {
+        foreach(var Lookup in Lookups.Concat(BoundaryLiveFeatureLookups(Document,ID,Attempts))) {
             try {
                 var Resolved=Lookup.Value() as IFeature;
                 if(Resolved==null) {
@@ -520,28 +520,47 @@ public sealed partial class SolidWorksCapture
     }
     static IEnumerable<IFeature> BoundaryReverseFeatureHandles(IModelDoc2 Document,List<string> Attempts,int MaxPositions=int.MaxValue)
     {
-        var Result=new List<IFeature>();
         int Count;
         try {
             Count=Document.GetFeatureCount();
         } catch(COMException Error) {
             Attempts.Add("Reverse feature count: "+Error.Message+" (HRESULT="+Error.ErrorCode+")");
-            return Result;
+            Count=0;
+        } catch(InvalidComObjectException Error) {
+            Attempts.Add("Reverse feature count: "+Error.Message);
+            Count=0;
         }
         var Readers=new[]{
             new KeyValuePair<string,Func<int,object>>("IFeatureByPositionReverse",Index=>Document.IFeatureByPositionReverse(Index)),
             new KeyValuePair<string,Func<int,object>>("FeatureByPositionReverse",Document.FeatureByPositionReverse)};
         for(int Position=0;Position<Math.Min(Count,MaxPositions);Position++) {
             foreach(var Read in Readers) {
+                IFeature Feature=null;
                 try {
-                    var Feature=Read.Value(Position) as IFeature;
-                    if(Feature!=null) Result.Add(Feature);
+                    Feature=Read.Value(Position) as IFeature;
                 } catch(COMException Error) {
                     Attempts.Add(Read.Key+" at position "+Position+": "+Error.Message+" (HRESULT="+Error.ErrorCode+")");
+                } catch(InvalidComObjectException Error) {
+                    Attempts.Add(Read.Key+" at position "+Position+": "+Error.Message);
                 }
+                if(Feature!=null) yield return Feature;
             }
         }
-        return Result;
+    }
+    static IEnumerable<KeyValuePair<string,Func<object>>> BoundaryLiveFeatureLookups(IModelDoc2 Document,int ID,List<string> Attempts)
+    {
+        foreach(var Observation in BoundaryLastFeature(Document,Attempts,false)) {
+            if(Observation.ID==ID)
+                yield return new KeyValuePair<string,Func<object>>("Live last-added feature",()=>Observation.Handle);
+        }
+        foreach(var Handle in BoundaryReverseFeatureHandles(Document,Attempts)) {
+            int? ObservedID=null;
+            try { ObservedID=Handle.GetID(); }
+            catch(COMException Error) { Attempts.Add("Reverse feature identity: "+Error.Message); }
+            catch(InvalidComObjectException Error) { Attempts.Add("Reverse feature identity: "+Error.Message); }
+            if(ObservedID==ID)
+                yield return new KeyValuePair<string,Func<object>>("Live reverse-position feature",()=>Handle);
+        }
     }
     sealed class BoundaryFeatureObservation
     {
@@ -672,6 +691,7 @@ public sealed partial class SolidWorksCapture
             .Select(Candidate=>new KeyValuePair<string,Func<object>>("BODYFEATURE insertion reselection",()=>
                 ReselectBoundaryFeature(Document,Selection,Candidate.Name,"BODYFEATURE",Candidate.Handle,ID,ClearAfter:false))));
         foreach(var Lookup in Lookups.Take(DirectLookupCount).Concat(BoundaryDependencyLookups(Document,RequestedProfiles,ID,ExpectedType,Attempts))
+            .Concat(BoundaryLiveFeatureLookups(Document,ID,Attempts))
             .Concat(Lookups.Skip(DirectLookupCount))) {
             try {
                 var Feature=Lookup.Value() as IFeature;
@@ -947,7 +967,8 @@ public sealed partial class SolidWorksCapture
                 var RebuildLookups=BoundaryFeatureLookups(Part,RecoveryID.Value,RecoveryNames).ToList();
                 foreach(var Reference in Observed.Where(Item=>Item.ID==RecoveryID.Value).Select(Item=>Item.Reference).Where(Value=>Value!=null))
                     RebuildLookups.Add(new KeyValuePair<string,Func<object>>("Persistent rebuilt boundary reference",()=>ResolveBoundaryPersistentReference(Document,Reference)));
-                foreach(var Lookup in RebuildLookups.Concat(BoundaryDependencyLookups(Document,RequestedProfiles,RecoveryID.Value,ExpectedType,InventoryAttempts))) {
+                foreach(var Lookup in RebuildLookups.Concat(BoundaryDependencyLookups(Document,RequestedProfiles,RecoveryID.Value,ExpectedType,InventoryAttempts))
+                    .Concat(BoundaryLiveFeatureLookups(Document,RecoveryID.Value,InventoryAttempts))) {
                     try {
                         var Feature=Lookup.Value() as IFeature;
                         var Observation=ObserveBoundaryFeature(Document,Feature,InventoryAttempts,false);
@@ -1001,6 +1022,7 @@ public sealed partial class SolidWorksCapture
                     LiveLookups.Add(new KeyValuePair<string,Func<object>>("Observed insertion handle reselection",()=>
                         ReselectBoundaryFeature(Document,Selection,()=>Candidate.Handle.Select2(false,0),Candidate.Handle,Group.Key)));
                 foreach(var Lookup in LiveLookups.Take(DirectLookupCount).Concat(BoundaryDependencyLookups(Document,RequestedProfiles,Group.Key,ExpectedType,LiveLookupAttempts))
+                    .Concat(BoundaryLiveFeatureLookups(Document,Group.Key,LiveLookupAttempts))
                     .Concat(LiveLookups.Skip(DirectLookupCount))) {
                     try {
                         var Feature=Lookup.Value() as IFeature;
@@ -1093,6 +1115,7 @@ public sealed partial class SolidWorksCapture
                     ReselectBoundaryFeature(Document,Selection,()=>Candidate.Handle.Select2(false,0),Candidate.Handle,ID)));
             }
             foreach(var Lookup in Lookups.Take(DirectRebuiltLookupCount).Concat(BoundaryDependencyLookups(Document,RequestedProfiles,ID,ExpectedType,LookupAttempts))
+                .Concat(BoundaryLiveFeatureLookups(Document,ID,LookupAttempts))
                 .Concat(Lookups.Skip(DirectRebuiltLookupCount))) {
                 try {
                     var Feature=Lookup.Value() as IFeature;
