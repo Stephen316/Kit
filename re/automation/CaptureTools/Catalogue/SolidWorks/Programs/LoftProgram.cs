@@ -3458,6 +3458,23 @@ public sealed partial class SolidWorksCapture
             if(app.IsSame(Owner,Sketch)==(int)swObjectEquality.swObjectSame) return true;
         } catch(COMException) { }
         catch(InvalidComObjectException) { }
+        var Left=BoundaryPersistentReference(Document,Owner);
+        if(Left!=null) {
+            try {
+                var Resolved=ResolveBoundaryPersistentReference(Document,Left) as IFeature;
+                if(Resolved!=null && Resolved.GetSpecificFeature2() is ISketch)
+                    return Resolved.GetID()==Profile.GetID() && Resolved.GetTypeName2()==Profile.GetTypeName2();
+            } catch(COMException) { }
+            catch(InvalidComObjectException) { }
+            foreach(var Target in new object[]{Profile,Sketch}) {
+                var Right=BoundaryPersistentReference(Document,Target);
+                if(Right==null) continue;
+                try {
+                    if(Document.Extension.IsSamePersistentID(Left,Right)==(int)swObjectEquality.swObjectSame) return true;
+                } catch(COMException) { }
+                catch(InvalidComObjectException) { }
+            }
+        }
         try {
             var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
             string Name,Type;
@@ -3466,10 +3483,7 @@ public sealed partial class SolidWorksCapture
                 && BoundarySketchSpecificationMatches(Document,Name,Type,Kind,Profile)) return true;
         } catch(COMException) { }
         catch(InvalidComObjectException) { }
-        var Left=BoundaryPersistentReference(Document,Owner);
-        var Right=BoundaryPersistentReference(Document,Sketch);
-        return Left!=null && Right!=null
-            && Document.Extension.IsSamePersistentID(Left,Right)==(int)swObjectEquality.swObjectSame;
+        return false;
     }
     bool[] BoundaryLiveSketchProfileMatches(IModelDoc2 Document,object Source,IFeature[] Profiles,ISketch[] Sketches,bool AllowRepresentative)
     {
