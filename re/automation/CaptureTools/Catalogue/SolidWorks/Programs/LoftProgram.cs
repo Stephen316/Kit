@@ -1115,12 +1115,9 @@ public sealed partial class SolidWorksCapture
                         && BeforeTopLevel.Where(Item=>IsBoundaryType(Item.Type)).All(Item=>AfterTopLevel.Any(Current=>Current.ID==Item.ID && Current.Type==Item.Type))) {
                         var Candidate=TopLevelAdded[0];
                         TopLevelProvesInsertion=NewBoundaries.Concat(SetupBoundaries).Concat(ImmediateSelected).Concat(ImmediateLast.Where(Item=>IsBoundaryType(Item.Type)))
-                            .All(Item=>Item.ID==Candidate.ID && Item.Type==Candidate.Type)
-                            && (BeforeComplete || NotifiedNames.Contains(Candidate.Name)
-                                || (ImmediateLast.Length==1 && ImmediateLast[0].ID==Candidate.ID && ImmediateLast[0].Type==Candidate.Type)
-                                || ImmediateSelected.Any(Item=>Item.ID==Candidate.ID && Item.Type==Candidate.Type));
+                            .All(Item=>Item.ID==Candidate.ID && Item.Type==Candidate.Type);
                         if(TopLevelProvesInsertion)
-                            InventoryAttempts.Add("Null insertion return: count-confirmed top-level boundary delta, corroborated by the prior full inventory, add-item notification, last-added identity or immediate selection");
+                            InventoryAttempts.Add("Null insertion return: count-confirmed before and after top-level boundary delta without conflicting observed boundary identities");
                     }
                     ImmediateEnumeration.AddRange(AfterTopLevel);
                     NewBoundaries=ImmediateEnumeration.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
@@ -1128,9 +1125,7 @@ public sealed partial class SolidWorksCapture
                 bool InventoryProvesInsertion=ReturnObservation==null && (ImmediateInventoryComplete || TopLevelProvesInsertion) && NewBoundaries.Select(Item=>Item.ID).Distinct().Count()==1
                     && NewBoundaries.All(Item=>Item.Type==ExpectedType)
                     && SetupBoundaries.Concat(ImmediateSelected).Concat(ImmediateLast.Where(Item=>IsBoundaryType(Item.Type)))
-                        .All(Item=>NewBoundaries.Any(Candidate=>Candidate.ID==Item.ID && Candidate.Type==Item.Type))
-                    && (ImmediateInventoryComplete || NotifiedNames.All(Name=>ImmediateEnumeration.Any(Item=>Item.Name==Name && !Before.Contains(Item.ID))
-                        || (EarlyLast!=null && EarlyLast.Name==Name && NewBoundaries.Any(Item=>Item.ID==EarlyLast.ID && Item.Type==EarlyLast.Type))));
+                        .All(Item=>NewBoundaries.Any(Candidate=>Candidate.ID==Item.ID && Candidate.Type==Item.Type));
                 TopLevelProvesInsertion=TopLevelProvesInsertion && InventoryProvesInsertion;
                 if(InventoryProvesInsertion && Named==null)
                     Named=NameInsertedBoundary(Document,NewBoundaries.Concat(ImmediateSelected).Concat(ImmediateLast.Where(Item=>IsBoundaryType(Item.Type))).ToArray(),
@@ -1237,7 +1232,7 @@ public sealed partial class SolidWorksCapture
                 .Concat(ImmediateSelected).Concat(SetupBoundaries).Concat(NotifiedBoundaries).ToArray();
             bool EstablishedInsertion=ImmediateUniqueDelta || CorroboratedIdentity || TopLevelProvesInsertion;
             if(Named==null && ReturnObservation==null && EstablishedInsertion)
-                Named=NameInsertedBoundary(Document,ImmediateCandidates,ExpectedType,FeatureName,RequestedProfiles,BeforeComplete,InventoryAttempts,Recovered);
+                Named=NameInsertedBoundary(Document,ImmediateCandidates,ExpectedType,FeatureName,RequestedProfiles,true,InventoryAttempts,Recovered);
             if(Selection.EnableContourSelection) Selection.EnableContourSelection=false;
             var ImmediateDependencies=new BoundaryFeatureObservation[0];
             if(ReturnObservation==null && ImmediateCandidates.Length==0) {
@@ -1367,15 +1362,17 @@ public sealed partial class SolidWorksCapture
                 } catch(COMException Error) { InventoryAttempts.Add("Rebuilt inventory count: "+Error.Message); }
                 catch(InvalidComObjectException Error) { InventoryAttempts.Add("Rebuilt inventory count: "+Error.Message); }
             }
-            if(TopLevelProvesInsertion && !RebuiltInventoryComplete) {
+            if(BeforeTopLevelComplete && !RebuiltInventoryComplete) {
                 var RebuiltTopLevel=new List<BoundaryFeatureObservation>();
                 bool RebuiltTopLevelComplete=CollectTopLevelBoundaryInventory(Document,RebuiltTopLevel,InventoryAttempts);
                 var RebuiltTopLevelAdded=RebuiltTopLevel.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
-                RebuiltTopLevelProvesInsertion=RebuiltTopLevelComplete && RecoveryID.HasValue && RebuiltTopLevelAdded.Length!=0
-                    && RebuiltTopLevelAdded.All(Item=>Item.ID==RecoveryID.Value && Item.Type==ExpectedType)
+                var RebuiltTopLevelIDs=RebuiltTopLevelAdded.Select(Item=>Item.ID).Distinct().ToArray();
+                RebuiltTopLevelProvesInsertion=RebuiltTopLevelComplete && RebuiltTopLevelIDs.Length==1
+                    && (!RecoveryID.HasValue || RecoveryID.Value==RebuiltTopLevelIDs[0])
+                    && RebuiltTopLevelAdded.All(Item=>Item.Type==ExpectedType)
                     && BeforeTopLevel.Where(Item=>IsBoundaryType(Item.Type)).All(Item=>RebuiltTopLevel.Any(Current=>Current.ID==Item.ID && Current.Type==Item.Type))
                     && RebuiltInventory.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID))
-                        .All(Item=>Item.ID==RecoveryID.Value && Item.Type==ExpectedType);
+                        .All(Item=>Item.ID==RebuiltTopLevelIDs[0] && Item.Type==ExpectedType);
                 RebuiltInventory.AddRange(RebuiltTopLevel);
             }
             if(RecoveryID.HasValue) {
