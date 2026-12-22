@@ -2291,6 +2291,20 @@ public sealed partial class SolidWorksCapture
         object Source=Handles.Length==1?Handles[0]:Handles;
         object Resolved;
         var Matches=BoundarySourceMatches(Document,Source,Profiles,Sketches,out Resolved);
+        if(!Matches.Any(Value=>Value) && !Specification.Any(Value=>Value)) {
+            var Recovered=Group.Select(Item=>Item.Item1==null || BoundaryOpaqueSource(Item.Item1)
+                ?BoundaryNamedSelectionMember(Document,Selection,Item.Item2,Profiles,Sketches)??Item.Item1
+                :Item.Item1).ToArray();
+            if(Recovered.Where((Member,Index)=>!ReferenceEquals(Member,Handles[Index])).Any()) {
+                object RecoveredSource=Recovered.Length==1?Recovered[0]:Recovered;
+                object RecoveredResolved;
+                var RecoveredMatches=BoundarySourceMatches(Document,RecoveredSource,Profiles,Sketches,out RecoveredResolved);
+                if(RecoveredMatches.Any(Value=>Value)) {
+                    Matches=RecoveredMatches;
+                    Resolved=RecoveredResolved;
+                }
+            }
+        }
         if(Matches.Any(Value=>Value) && Specification.Any(Value=>Value)) {
             var Consistent=Matches.Select((Value,Index)=>Value && Specification[Index]).ToArray();
             Check(Consistent.Any(Value=>Value),"Boundary selection object and specification identify different profiles: direction="+Direction);
@@ -2308,6 +2322,28 @@ public sealed partial class SolidWorksCapture
             if(Matches.Count(Value=>Value)==1) return Tuple.Create(Resolved,Matches,true);
         }
         return Tuple.Create(Source,Specification,false);
+    }
+    object BoundaryNamedSelectionMember(IModelDoc2 Document,ISelectionMgr Selection,Tuple<string,string,int> Specification,IFeature[] Profiles,ISketch[] Sketches)
+    {
+        if(Specification==null) return null;
+        if(Specification.Item3==(int)swSelectType_e.swSelSKETCHES) {
+            var Matches=Profiles.Where(Profile=>BoundarySketchSpecificationMatches(Document,Specification.Item1,Specification.Item2,Specification.Item3,Profile)).ToArray();
+            return Matches.Length==1?Matches[0]:null;
+        }
+        if(!BoundaryQualifiedSegment(Specification.Item1,Specification.Item3)) return null;
+        var Candidates=new List<ISketchSegment>();
+        try {
+            for(int Index=0;Index<Sketches.Length;Index++) {
+                foreach(var Segment in Array(Sketches[Index].GetSketchSegments()).Cast<ISketchSegment>()) {
+                    if(Segment.ConstructionGeometry) continue;
+                    var Name=BoundarySegmentSelectionName(Selection,Segment,Profiles[Index]);
+                    if(String.IsNullOrEmpty(Name)) return null;
+                    if(String.Equals(Name,Specification.Item1,StringComparison.Ordinal)) Candidates.Add(Segment);
+                }
+            }
+        } catch(COMException) { return null; }
+        catch(InvalidComObjectException) { return null; }
+        return Candidates.Count==1?Candidates[0]:null;
     }
     object[][] BoundaryCurveGroupMembers(object Source,bool Edges)
     {
