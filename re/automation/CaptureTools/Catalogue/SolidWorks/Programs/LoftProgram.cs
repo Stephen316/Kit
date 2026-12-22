@@ -1560,8 +1560,10 @@ public sealed partial class SolidWorksCapture
         } catch(COMException) { }
         var Candidates=new Dictionary<int,IFeature>();
         try {
-            foreach(var Feature in Features(Document)) {
+            var Attempts=new List<string>();
+            foreach(var Observation in BoundaryFeatureSnapshot(Document,Attempts,RequireInventory:false)) {
                 try {
+                    var Feature=Observation.Handle;
                     var Specific=Feature.GetSpecificFeature2() as ISketch;
                     if(Specific==null) continue;
                     if((HasSpecification && BoundarySketchSpecificationMatches(Document,Name,Type,Kind,Feature))
@@ -2231,14 +2233,18 @@ public sealed partial class SolidWorksCapture
     }
     sealed class BoundaryProfileIdentity
     {
+        public readonly IFeature Handle;
         public readonly int ID;
         public readonly string Name;
+        public readonly string Type;
         public readonly byte[] Reference;
 
         public BoundaryProfileIdentity(IModelDoc2 Document,IFeature Profile)
         {
+            Handle=Profile;
             ID=Profile.GetID();
             Name=Profile.Name;
+            Type=Profile.GetTypeName2();
             Reference=BoundaryPersistentReference(Document,Profile);
         }
     }
@@ -2254,30 +2260,30 @@ public sealed partial class SolidWorksCapture
             if(Identity.Reference!=null)
                 Lookups.Add(new KeyValuePair<string,Func<object>>("Persistent profile reference",()=>
                     ResolveBoundaryPersistentReference(Document,Identity.Reference)));
+            Lookups.Add(new KeyValuePair<string,Func<object>>("Profile handle before rollback",()=>Identity.Handle));
             var Attempts=new List<string>();
             foreach(var Lookup in Lookups) {
                 try {
                     var Profile=Lookup.Value() as IFeature;
-                    if(Profile!=null && Profile.GetID()==Identity.ID && Profile.GetSpecificFeature2() is ISketch)
+                    if(Profile!=null && Profile.GetID()==Identity.ID && Profile.GetTypeName2()==Identity.Type
+                        && Profile.GetSpecificFeature2() is ISketch)
                         return Profile;
                     Attempts.Add(Lookup.Key+": no matching sketch feature");
                 } catch(COMException Error) { Attempts.Add(Lookup.Key+": "+Error.Message); }
                 catch(InvalidComObjectException Error) { Attempts.Add(Lookup.Key+": "+Error.Message); }
             }
-            var Candidates=new List<IFeature>();
-            try {
-                foreach(var Profile in Features(Document)) {
-                    try {
-                        if(Profile.GetID()==Identity.ID && Profile.GetSpecificFeature2() is ISketch)
-                            Candidates.Add(Profile);
-                    } catch(COMException Error) { Attempts.Add("Feature inventory: "+Error.Message); }
-                    catch(InvalidComObjectException Error) { Attempts.Add("Feature inventory: "+Error.Message); }
-                }
-            } catch(COMException Error) { Attempts.Add("Feature inventory: "+Error.Message); }
-            catch(InvalidComObjectException Error) { Attempts.Add("Feature inventory: "+Error.Message); }
-            Check(Candidates.Count==1,"Cannot recover boundary sketch in rollback: id="+Identity.ID+" name="+Identity.Name
+            foreach(var Observation in BoundaryFeatureSnapshot(Document,Attempts,RequireInventory:false)
+                .Where(Item=>Item.ID==Identity.ID && Item.Type==Identity.Type)) {
+                try {
+                    var Profile=Observation.Handle;
+                    if(Profile.GetID()==Identity.ID && Profile.GetTypeName2()==Identity.Type
+                        && Profile.GetSpecificFeature2() is ISketch) return Profile;
+                    Attempts.Add("Feature inventory: matching identity has no sketch interface");
+                } catch(COMException Error) { Attempts.Add("Feature inventory: "+Error.Message); }
+                catch(InvalidComObjectException Error) { Attempts.Add("Feature inventory: "+Error.Message); }
+            }
+            throw new InvalidOperationException("Cannot recover boundary sketch in rollback: id="+Identity.ID+" name="+Identity.Name
                 +" attempts="+Json.Serialize(Attempts));
-            return Candidates[0];
         }).ToArray();
     }
     object[] BoundaryPartitionSources(IModelDoc2 Document,object[] Members,int Count,BoundaryProfileIdentity[] ProfileIdentities,int Direction,string Context)
