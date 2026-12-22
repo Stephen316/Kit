@@ -425,6 +425,30 @@ public sealed partial class SolidWorksCapture
             }
         }
     }
+    static bool BoundaryProfileDependenciesMatch(IModelDoc2 Document,IFeature Feature,KeyValuePair<int,IFeature>[] Profiles,List<string> Attempts)
+    {
+        int ID=Feature.GetID();
+        string Type=Feature.GetTypeName2();
+        var Parents=new HashSet<int>();
+        try {
+            foreach(var Parent in Array(Feature.GetParents()).OfType<IFeature>()) {
+                try { Parents.Add(Parent.GetID()); }
+                catch(COMException Error) { Attempts.Add("Boundary parent identity: "+Error.Message); }
+                catch(InvalidComObjectException Error) { Attempts.Add("Boundary parent identity: "+Error.Message); }
+            }
+        } catch(COMException Error) { Attempts.Add("Boundary parent inventory: "+Error.Message); }
+        catch(InvalidComObjectException Error) { Attempts.Add("Boundary parent inventory: "+Error.Message); }
+        foreach(var Profile in Profiles) {
+            if(Parents.Contains(Profile.Key)) continue;
+            var Dependency=BoundaryDependencyLookups(Document,new[]{Profile},ID,Type,Attempts).FirstOrDefault();
+            if(Dependency.Value==null) {
+                Attempts.Add("Missing native boundary profile dependency: "+Profile.Key+"; direct parents="+Json.Serialize(Parents.ToArray()));
+                return false;
+            }
+            Attempts.Add(Dependency.Key+": corroborated boundary profile dependency for feature "+ID);
+        }
+        return true;
+    }
     static BoundaryFeatureObservation[] BoundaryFeatureSnapshot(IModelDoc2 Document,List<string> Attempts,bool RequireInventory=true,bool CaptureReferences=false,KeyValuePair<int,IFeature>[] Profiles=null)
     {
         bool CompleteInventory;
@@ -744,9 +768,8 @@ public sealed partial class SolidWorksCapture
                 if(!BeforeComplete) {
                     bool Warning;
                     if(Feature.GetErrorCode2(out Warning)!=0 || Feature.IsSuppressed()) continue;
-                    var Parents=Array(Feature.GetParents()).OfType<IFeature>().Select(Parent=>Parent.GetID()).ToArray();
-                    if(!RequestedProfiles.All(Profile=>Parents.Contains(Profile.Key))) {
-                        Attempts.Add(Lookup.Key+": insertion profile parents not established");
+                    if(!BoundaryProfileDependenciesMatch(Document,Feature,RequestedProfiles,Attempts)) {
+                        Attempts.Add(Lookup.Key+": insertion profile dependencies not established");
                         continue;
                     }
                 }
@@ -754,7 +777,7 @@ public sealed partial class SolidWorksCapture
                 if(Feature.Name==Name && Feature.GetID()==ID) {
                     var Named=ObserveBoundaryFeature(Document,Feature,Attempts,CaptureReferences);
                     if(Named!=null && Named.ID==ID && Named.Type==ExpectedType && Named.Name==Name) {
-                        if(BeforeComplete) Attempts.Add(Lookup.Key+": retained new boundary identity before rebuild; native state and profile parents will be validated after rebuild");
+                        if(BeforeComplete) Attempts.Add(Lookup.Key+": retained new boundary identity before rebuild; native state and profile dependencies will be validated after rebuild");
                         return Named;
                     }
                 }
@@ -778,7 +801,6 @@ public sealed partial class SolidWorksCapture
         var Manager=Document.FeatureManager;
         var RequestedProfiles=Directions.SelectMany(Profiles=>Profiles)
             .Select(Profile=>new KeyValuePair<int,IFeature>(Profile.GetID(),Profile)).ToArray();
-        var RequestedIDs=RequestedProfiles.Select(Profile=>Profile.Key).ToArray();
         var InventoryAttempts=new List<string>();
         bool BeforeComplete;
         var Before=new HashSet<int>(BoundaryFeatureSnapshot(Document,InventoryAttempts,out BeforeComplete,Profiles:RequestedProfiles).Select(Item=>Item.ID));
@@ -827,9 +849,6 @@ public sealed partial class SolidWorksCapture
                 }
             }
             var ReturnObservation=ObserveBoundaryFeature(Document,Returned,InventoryAttempts,true);
-            var ImmediateLast=ReturnObservation==null
-                ?BoundaryLastFeature(Document,InventoryAttempts,true).Where(Item=>!Before.Contains(Item.ID)).ToArray()
-                :new BoundaryFeatureObservation[0];
             var SelectionState=new List<Dictionary<string,object>>();
             var ImmediateSelected=new List<BoundaryFeatureObservation>();
             var SelectionAttempts=new List<string>();
@@ -865,6 +884,9 @@ public sealed partial class SolidWorksCapture
                 } catch(COMException Error) { SelectionAttempts.Add("Immediate selection "+Captured.Key+" identity: "+Error.Message); }
                 catch(InvalidComObjectException Error) { SelectionAttempts.Add("Immediate selection "+Captured.Key+" identity: "+Error.Message); }
             }
+            var ImmediateLast=ReturnObservation==null
+                ?BoundaryLastFeature(Document,InventoryAttempts,true).Where(Item=>!Before.Contains(Item.ID)).ToArray()
+                :new BoundaryFeatureObservation[0];
             var NotifiedBoundaries=ReturnObservation==null
                 ?BoundaryNotifiedFeatures(Document,NotifiedNames,Before,InventoryAttempts)
                 :new BoundaryFeatureObservation[0];
@@ -1117,9 +1139,8 @@ public sealed partial class SolidWorksCapture
                                 LiveLookupAttempts.Add(Lookup.Key+": rebuilt insertion feature has a native error or suppression");
                                 continue;
                             }
-                            var Parents=Array(Feature.GetParents()).Select(Parent=>Parent as IFeature).ToArray();
-                            if(Parents.Any(Parent=>Parent==null) || !RequestedIDs.All(new HashSet<int>(Parents.Select(Parent=>Parent.GetID())).Contains)) {
-                                LiveLookupAttempts.Add(Lookup.Key+": rebuilt insertion feature lacks requested native profile parents");
+                            if(!BoundaryProfileDependenciesMatch(Document,Feature,RequestedProfiles,LiveLookupAttempts)) {
+                                LiveLookupAttempts.Add(Lookup.Key+": rebuilt insertion feature lacks requested native profile dependencies");
                                 continue;
                             }
                             Resolved.Add(Observation);
@@ -1209,14 +1230,8 @@ public sealed partial class SolidWorksCapture
                         LookupAttempts.Add(Lookup.Key+": boundary handle has a native error or suppression; error="+ErrorCode+"; warning="+(ErrorCode!=0 && Warning));
                         continue;
                     }
-                    var Parents=Array(Feature.GetParents()).Select(Parent=>Parent as IFeature).ToArray();
-                    if(Parents.Any(Parent=>Parent==null)) {
-                        LookupAttempts.Add(Lookup.Key+": unreadable native parent handle");
-                        continue;
-                    }
-                    var ParentIDs=new HashSet<int>(Parents.Select(Parent=>Parent.GetID()));
-                    if(!RequestedIDs.All(ParentIDs.Contains)) {
-                        LookupAttempts.Add(Lookup.Key+": missing requested native profile parents; actual="+Json.Serialize(ParentIDs.ToArray()));
+                    if(!BoundaryProfileDependenciesMatch(Document,Feature,RequestedProfiles,LookupAttempts)) {
+                        LookupAttempts.Add(Lookup.Key+": missing requested native profile dependencies");
                         continue;
                     }
                     if(Feature.Name!=FeatureName) Feature.Name=FeatureName;
