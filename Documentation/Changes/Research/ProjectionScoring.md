@@ -47,7 +47,7 @@ A disposable process replay used the four reserved design IDs with a
 synthetic verification boundary, substituted recipe pins and retained
 training bytes. It reproduced identical scores after restart and rejected
 a changed owner digest, a pending capture marker and a training archive.
-The actual blind capture and owner handoff remain outstanding. This smoke
+This smoke preceded blind capture and owner handoff. This smoke
 does not exercise the full VerifySolid subprocess on independent cases.
 
 A separate replay exercised the actual VerifySolid subprocess on all four
@@ -56,3 +56,5 @@ control path](../../Gotchas/Research/ProjectionStockPath.md), all four
 verified digests and eight saves matched. The capture checkout had advanced
 to 0ecc641fb2 from c524579d82. This demonstrates verifier compatibility
 only. A scoring run requires the exact trusted owner revision.
+
+For disclosed scores, audit [field coverage](ProjectionEvidence.md) before interpreting individual switch results.
