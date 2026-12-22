@@ -498,18 +498,19 @@ public sealed partial class SolidWorksCapture
         try { AllCount=Document.FeatureManager.GetFeatureCount(false); }
         catch(COMException Error) { Attempts.Add("GetFeatureCount: "+Error.Message+" (HRESULT="+Error.ErrorCode+")"); }
         catch(InvalidComObjectException Error) { Attempts.Add("GetFeatureCount: "+Error.Message); }
-        if(Enumerated && CompleteBoundaryInventory(Result,Profiles,AllCount)) {
-            CompleteInventory=true;
-            Attempts.Add("GetFeatures: complete live inventory confirmed by count and requested profile identities");
+        bool LiveComplete=Enumerated && CompleteBoundaryInventory(Result,Profiles,AllCount);
+        if(Immediate!=null) Result.AddRange(Immediate);
+        if(LiveComplete) {
+            CompleteInventory=CompleteBoundaryInventory(Result,Profiles,AllCount);
+            Attempts.Add(CompleteInventory
+                ?"GetFeatures: complete live inventory confirmed by count and requested profile identities"
+                :"GetFeatures: count-confirmed live inventory conflicts with retained feature identities");
             return Result.ToArray();
         }
-        if(Immediate!=null) {
-            Result.AddRange(Immediate);
-            if(CompleteBoundaryInventory(Result,Profiles,AllCount)) {
-                CompleteInventory=true;
-                Attempts.Add("Retained live observations completed the count-confirmed feature identities");
-                return Result.ToArray();
-            }
+        if(Immediate!=null && CompleteBoundaryInventory(Result,Profiles,AllCount)) {
+            CompleteInventory=true;
+            Attempts.Add("Retained live observations completed the count-confirmed feature identities");
+            return Result.ToArray();
         }
         Result.AddRange(BoundaryLastFeature(Document,Attempts,CaptureReferences));
         if(CompleteBoundaryInventory(Result,Profiles,AllCount)) {
@@ -975,7 +976,10 @@ public sealed partial class SolidWorksCapture
                     :Manager.InsertNetBlend(Type,PrimaryCount,SecondaryCount,false,NetBlendTessellationFactor,false,false,FeatureScope,FeatureScope,false,
                         NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendThinWallType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true);
                 RecordingNotifications=false;
-                ReturnObservation=ObserveBoundaryFeature(Document,Returned,InventoryAttempts,true);
+                ReturnObservation=ObserveBoundaryFeature(Document,Returned,InventoryAttempts,false);
+                ImmediateLast=ReturnObservation==null
+                    ?BoundaryLastFeature(Document,InventoryAttempts,false).Where(Item=>!Before.Contains(Item.ID)).ToArray()
+                    :new BoundaryFeatureObservation[0];
                 int SelectedCount=0;
                 try { if(ReturnObservation==null) SelectedCount=Selection.GetSelectedObjectCount2(-1); }
                 catch(COMException Error) { SelectionAttempts.Add("Selection count: "+Error.Message); }
@@ -994,9 +998,6 @@ public sealed partial class SolidWorksCapture
                     SelectionState.Add(Metadata);
                     CapturedSelections[Index]=Tuple.Create(Selected,Specification);
                 }
-                ImmediateLast=ReturnObservation==null
-                    ?BoundaryLastFeature(Document,InventoryAttempts,true).Where(Item=>!Before.Contains(Item.ID)).ToArray()
-                    :new BoundaryFeatureObservation[0];
                 foreach(var Captured in CapturedSelections) {
                     try {
                         var Handle=Captured.Value.Item1 as IFeature;
