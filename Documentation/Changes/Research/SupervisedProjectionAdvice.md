@@ -54,3 +54,6 @@ and post-output journal fixtures recovered with one total call each.
 A stop during the simulated provider wait drained without a decision.
 Disabled, paused, stopped, changed and unapproved inputs launched no provider.
 No live Terra availability, native capture or independent acceptance was tested.
+
+Use a limited authorization for model decisions. Keep the original journal and
+[reservation binding](AdviceCharge.md) for restart.

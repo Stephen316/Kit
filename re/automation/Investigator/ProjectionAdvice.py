@@ -2,6 +2,7 @@
 import argparse
 import os
 import sys
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -156,6 +157,25 @@ def options(report, exclusion, gaps):
     return {"choices": choices}, plans
 
 
+def reservation_pin(shared, authorization, charge):
+    key = digest(authorization)
+    journal_path = shared / "Authorizations" / (key + ".json")
+    Require(journal_path.resolve(strict=True) == journal_path and journal_path.is_file(),
+            "redirected authorization journal")
+    journal = read(journal_path)
+    number = charge["charge"]
+    prior = journal["prior_charges"]
+    Require(type(charge["schema"]) is int and charge["schema"] == 1
+            and charge["kind"] == "research_agent_decision"
+            and charge["authorization_sha256"] == key and digest(journal["authorization"]) == key
+            and type(number) is int and type(prior) is int
+            and 0 <= prior < number <= authorization["total_calls"], "invalid advice reservation")
+    datetime.fromisoformat(journal["recorded_at"])
+    datetime.fromisoformat(charge["reserved_at"])
+    fields = ("schema", "kind", "charge", "authorization_sha256", "reserved_at")
+    return digest(dict(reservation={name: charge[name] for name in fields}, journal=journal))
+
+
 def run(args):
     config = pinned(args.config, args.config_sha256)
     Require(set(config) - {"prior_reports", "provider", "working"} == {"schema", "controller_revision", "report", "report_sha256",
@@ -177,7 +197,7 @@ def run(args):
         if route is not None:
             value["working"] = route
         if args.replay_only or (args.supervisor and args.output.exists()):
-            Require(read(args.output) == value, "recovered recommendation differs")
+            Require(digest(read(args.output)) == digest(value), "recovered recommendation differs")
         else:
             WriteNew(args.output, value)
 
@@ -226,17 +246,22 @@ def run(args):
     owner = lock(shared / "ProjectionAdvice.lock")
     try:
         authorization = config["authorization"]
+        Require(authorization["mode"] == "limited" and type(authorization["total_calls"]) is int
+                and authorization["total_calls"] > 0, "bounded advice authorization required")
         binding = dict(report_sha256=config["report_sha256"], controller_revision=config["controller_revision"],
                        config_sha256=args.config_sha256)
         if not (folder / "Request.json").exists():
             Require(not args.replay_only and not folder.exists() and not args.output.exists(), "incomplete advice ledger")
             provider_path(provider)
-            reserve(shared, folder, authorization, stopped)
-            record(folder / "Binding.json", binding)
+            number = reserve(shared, folder, authorization, stopped)
+            charge = read(folder / "Request.json")
+            Require(charge["charge"] == number, "advice reservation changed")
+            record(folder / "Binding.json", dict(binding, reservation_sha256=reservation_pin(shared, authorization, charge)))
             Require(check() == (context, plans, route), "advice changed after reservation")
             recommend(folder, context, "gpt-6.1-terra", "low", provider)
-        Require(read(folder / "Binding.json") == binding, "advice binding changed")
         charge = read(folder / "Request.json")
+        expected = dict(binding, reservation_sha256=reservation_pin(shared, authorization, charge))
+        Require(digest(read(folder / "Binding.json")) == digest(expected), "advice binding changed")
         Require((folder / "Response.json").exists(), "interrupted decision requires reconciliation")
         dispatch = provider_dispatch(folder, str(Path(provider["path"])), "gpt-6.1-terra", "low", projection=True)
         Require(charge["authorization_sha256"] == digest(authorization)

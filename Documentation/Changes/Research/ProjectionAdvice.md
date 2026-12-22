@@ -42,3 +42,6 @@ An unrelated choice and a missing response each retained one charge and
 produced no output on either launch. A stop marker and an exhausted
 cumulative allowance prevented calls. The real provider, native host and
 live deployment were outside the replay.
+
+Use a limited authorization for model decisions. Keep the original journal and
+[reservation binding](AdviceCharge.md) for restart.
