@@ -2074,6 +2074,7 @@ public sealed partial class SolidWorksCapture
             if(Selection.GetSelectByIdSpecification(Segment,out Name,out Type,out Kind)
                 && BoundaryQualifiedSegment(Name,Kind)) return Name;
         } catch(COMException) { }
+        catch(InvalidComObjectException) { }
         try {
             var Sketch=Profile==null?Segment.GetSketch():null;
             Profile=Profile??Sketch as IFeature;
@@ -2090,6 +2091,7 @@ public sealed partial class SolidWorksCapture
                 if(SegmentName.EndsWith("@"+SketchName,StringComparison.Ordinal)) return SegmentName;
             }
         } catch(COMException) { }
+        catch(InvalidComObjectException) { }
         return null;
     }
     bool BoundarySegmentNameMatches(IModelDoc2 Document,ISelectionMgr Selection,string Name,ISketchSegment Segment,IFeature Profile)
@@ -2412,9 +2414,9 @@ public sealed partial class SolidWorksCapture
             } finally { Selection.ResumeSelectionList2(false); }
         }
     }
-    static Tuple<string,string,int,double,double,double> BoundaryReselectionSpecification(ISelectionMgr Selection,int Slot)
+    static Tuple<string,string,int,double,double,double> BoundaryReselectionSpecification(ISelectionMgr Selection,int Slot,Tuple<string,string,int> Named=null)
     {
-        var Named=BoundarySelectedSpecification(Selection,Slot);
+        Named=Named??BoundarySelectedSpecification(Selection,Slot);
         if(!String.IsNullOrEmpty(Named.Item1) && !String.IsNullOrEmpty(Named.Item2)) {
             if(Named.Item3==(int)swSelectType_e.swSelSKETCHSEGS || Named.Item3==(int)swSelectType_e.swSelEXTSKETCHSEGS
                 || Named.Item3==(int)swSelectType_e.swSelSKETCHCONTOUR || Named.Item3==(int)swSelectType_e.swSelSKETCHREGION) {
@@ -2480,17 +2482,20 @@ public sealed partial class SolidWorksCapture
         if(!Segment && !String.IsNullOrEmpty(Name) && !String.IsNullOrEmpty(Type)) return Tuple.Create(Name,Type,Kind);
         object Source=BoundarySelectionHandle(Selection,Slot);
         if(Source==null) return Tuple.Create(Name,Type,Kind);
-        if(Segment && !BoundaryQualifiedSegment(Name,Kind))
-            Name=BoundarySegmentSelectionName(Selection,Source as ISketchSegment,null)??Name;
-        if(String.IsNullOrEmpty(Name) || String.IsNullOrEmpty(Type)) {
+        if(Segment && !BoundaryQualifiedSegment(Name,Kind)) {
+            string Qualified=BoundarySegmentSelectionName(Selection,Source as ISketchSegment,null);
+            if(BoundarySpecificationNameMatches(Name,Qualified,true)) Name=Qualified;
+        }
+        if(String.IsNullOrEmpty(Name) || String.IsNullOrEmpty(Type) || (Segment && !BoundaryQualifiedSegment(Name,Kind))) {
             try {
                 string SourceName,SourceType; int SourceKind;
                 if(Selection.GetSelectByIdSpecification(Source,out SourceName,out SourceType,out SourceKind)
-                    && SourceKind==Kind && !String.IsNullOrEmpty(SourceName) && !String.IsNullOrEmpty(SourceType)
-                    && (String.IsNullOrEmpty(Name) || Name==SourceName)) {
-                    Name=SourceName; Type=SourceType;
+                    && (SourceKind==Kind || (Segment && BoundaryQualifiedSegment(SourceName,SourceKind)))
+                    && !String.IsNullOrEmpty(SourceType) && BoundarySpecificationNameMatches(Name,SourceName,Segment)) {
+                    Name=SourceName; Type=SourceType; Kind=SourceKind;
                 }
             } catch(COMException) { }
+            catch(InvalidComObjectException) { }
             if(Kind==(int)swSelectType_e.swSelSKETCHES && (String.IsNullOrEmpty(Name) || String.IsNullOrEmpty(Type))) {
                 var Feature=Source as IFeature;
                 if(Feature!=null) {
@@ -2506,6 +2511,13 @@ public sealed partial class SolidWorksCapture
             }
         }
         return Tuple.Create(Name,Type,Kind);
+    }
+    static bool BoundarySpecificationNameMatches(string Observed,string Recovered,bool Segment)
+    {
+        if(String.IsNullOrEmpty(Recovered)) return false;
+        if(String.IsNullOrEmpty(Observed) || String.Equals(Observed,Recovered,StringComparison.Ordinal)) return true;
+        return Segment && Observed.IndexOf('@')<0 && Recovered.StartsWith(Observed+"@",StringComparison.Ordinal)
+            && Recovered.Length>Observed.Length+1;
     }
     bool[] BoundarySelectionSpecification(IModelDoc2 Document,ISelectionMgr Selection,int[] Slots,IFeature[] Profiles,ISketch[] Sketches,bool AllowRepresentative=false)
     {
@@ -2847,9 +2859,13 @@ public sealed partial class SolidWorksCapture
             Check(Influence==NetBlendGlobalInfluence,"Boundary direction influence differs: direction="+Direction
                 +" curves="+Count+" expected="+NetBlendGlobalInfluence+" observed="+Influence);
         }
-        var ResolvedProfiles=BoundaryProfilesInRollback(Document,ProfileIdentities);
-        var Profiles=ResolvedProfiles.Select(Item=>Item.Item1).ToArray();
-        var Sketches=ResolvedProfiles.Select(Item=>Item.Item2).ToArray();
+        object[] Sources=null;
+        Exception CurveReadError=null;
+        try {
+            Sources=CurveItems(Direction==0?Data.D1Curves:Data.D2Curves).Select(NormalizeBoundaryCurveSource).ToArray();
+        } catch(COMException Error) { CurveReadError=Error; }
+        catch(InvalidComObjectException Error) { CurveReadError=Error; }
+        var ResolvedProfiles=new Lazy<Tuple<IFeature,ISketch>[]>(()=>BoundaryProfilesInRollback(Document,ProfileIdentities));
         int[][] Groups=new int[0][];
         object[][] SelectedGroups=new object[0][];
         Func<Tuple<object,bool[],bool>[]> CapturedSelections;
@@ -2857,7 +2873,7 @@ public sealed partial class SolidWorksCapture
             var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
             Groups=BoundaryDirectionSlots(Selection,Direction,Count);
             SelectedGroups=Groups.Select(Group=>Group.Select(Slot=>BoundarySelectionHandle(Selection,Slot)).ToArray()).ToArray();
-            CapturedSelections=CaptureBoundaryDirectionSelections(Document,Direction,Count,Profiles,Sketches,true);
+            CapturedSelections=CaptureBoundaryDirectionSelections(Document,Direction,Count,()=>ResolvedProfiles.Value,true);
         } catch(COMException Error) {
             CapturedSelections=()=> { throw new InvalidOperationException("Cannot capture native boundary direction selections: direction="+Direction,Error); };
         } catch(InvalidComObjectException Error) {
@@ -2865,14 +2881,10 @@ public sealed partial class SolidWorksCapture
         } catch(InvalidOperationException Error) {
             CapturedSelections=()=> { throw new InvalidOperationException("Conflicting native boundary direction selections: direction="+Direction,Error); };
         }
+        var Profiles=ResolvedProfiles.Value.Select(Item=>Item.Item1).ToArray();
+        var Sketches=ResolvedProfiles.Value.Select(Item=>Item.Item2).ToArray();
         var RetainedSelections=new Lazy<Tuple<object,bool[],bool>[]>(CapturedSelections);
         Func<Tuple<object,bool[],bool>[]> ResolveSelections=()=>RetainedSelections.Value;
-        object[] Sources=null;
-        Exception CurveReadError=null;
-        try {
-            Sources=CurveItems(Direction==0?Data.D1Curves:Data.D2Curves).Select(NormalizeBoundaryCurveSource).ToArray();
-        } catch(COMException Error) { CurveReadError=Error; }
-        catch(InvalidComObjectException Error) { CurveReadError=Error; }
         if(CurveReadError!=null) {
             if(Count==0) return new int[0][];
             var Selections=ResolveSelections();
@@ -3044,7 +3056,7 @@ public sealed partial class SolidWorksCapture
             }
         }
     }
-    Func<Tuple<object,bool[],bool>[]> CaptureBoundaryDirectionSelections(IModelDoc2 Document,int Direction,int Count,IFeature[] Profiles,ISketch[] Sketches,bool AllowRepresentative)
+    Func<Tuple<object,bool[],bool>[]> CaptureBoundaryDirectionSelections(IModelDoc2 Document,int Direction,int Count,Func<Tuple<IFeature,ISketch>[]> ResolveProfiles,bool AllowRepresentative)
     {
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         var Groups=BoundaryDirectionSlots(Selection,Direction,Count);
@@ -3063,11 +3075,14 @@ public sealed partial class SolidWorksCapture
             var Handle=BoundarySelectionHandle(Selection,Slot);
             var Specification=NetBlendSelectionSpecification(Selection,Slot);
             Tuple<string,string,int,double,double,double> Reselection=null;
-            try { Reselection=BoundaryReselectionSpecification(Selection,Slot); }
+            try { Reselection=BoundaryReselectionSpecification(Selection,Slot,Specification); }
             catch(COMException) { }
             catch(InvalidComObjectException) { }
             return Tuple.Create(Handle,Specification,Reselection);
         }).ToArray()).ToArray();
+        var ResolvedProfiles=ResolveProfiles();
+        var Profiles=ResolvedProfiles.Select(Item=>Item.Item1).ToArray();
+        var Sketches=ResolvedProfiles.Select(Item=>Item.Item2).ToArray();
         var LiveEvidence=Captured.Select(Group=>BoundaryCapturedDirectionEvidence(Document,Selection,Group,Profiles,Sketches,
             RecoverGroups || (AllowRepresentative && Group.Length==1))).ToArray();
         var RunEvidence=new Dictionary<Tuple<int,int>,Tuple<bool[],bool[],bool[],bool[]>>();
