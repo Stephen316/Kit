@@ -128,17 +128,18 @@ public sealed partial class SolidWorksCapture
                     "contacts",Sources.Select(Data.GetCurvatureControl).ToArray(),"constraint_count",Data.GetConstraintCurvesCount(),"merge",Data.Merge,"form_solid",Data.TryToFormSolid);
             } finally { Data.ReleaseSelectionAccess(); }
         } else {
+            var ProfileIdentities=CaptureBoundaryProfileIdentities(Document,Profiles);
             var Attempts=new List<string>();
             var Data=BoundaryDefinition(Document,ref Owner,"Measure boundary surface curves",AllowUnavailable:true,Diagnostics:Attempts);
             if(Data==null) {
                 Reading["patch_controls"]=Row("kind","boundary","definition_available",false,"definition_attempts",Attempts.ToArray());
                 return Reading;
             }
-            var ProfileIds=Profiles.Select(Profile=>Profile.GetID()).ToArray(); Document.ClearSelection2(true); Check(Data.AccessSelections(Document,null),"Access boundary surface curves");
+            Document.ClearSelection2(true); Check(Data.AccessSelections(Document,null),"Access boundary surface curves");
             try {
-                var First=BoundaryDirectionSources(Document,Data,0,ProfileIds); var Second=BoundaryDirectionSources(Document,Data,1,ProfileIds);
+                var First=BoundaryDirectionSources(Document,Data,0,ProfileIdentities); var Second=BoundaryDirectionSources(Document,Data,1,ProfileIdentities);
                 Reading["patch_controls"]=Row("kind","boundary","d1_count",Data.GetCurvesCount(0),"d2_count",Data.GetCurvesCount(1),
-                    "d1_equalities",BoundaryProfileEqualities(Document,First,ProfileIds,0),"d2_equalities",BoundaryProfileEqualities(Document,Second,ProfileIds,1),"thin",Data.IsThinFeature());
+                    "d1_equalities",BoundaryProfileEqualities(Document,First,ProfileIdentities,0),"d2_equalities",BoundaryProfileEqualities(Document,Second,ProfileIdentities,1),"thin",Data.IsThinFeature());
             } finally { Data.ReleaseSelectionAccess(); }
         }
         return Reading;
