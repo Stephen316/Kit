@@ -1,0 +1,155 @@
+# SPDX-License-Identifier: MIT
+"""Exercise RankGaps.py as a real process on copies of a finished working run."""
+from argparse import ArgumentParser
+from hashlib import sha256
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+
+def Command(run, output, *extra):
+    script = Path(__file__).with_name("RankGaps.py")
+    return subprocess.run([sys.executable, "-B", str(script), "--run", str(run), "--output", str(output),
+                           *map(str, extra)], capture_output=True, text=True, timeout=900)
+
+
+def Load(path):
+    return json.loads(path.read_bytes())
+
+
+def Save(path, value):
+    path.write_text(json.dumps(value), encoding="utf-8")
+
+
+def Require(condition, reason):
+    if not condition:
+        raise ValueError(reason)
+
+
+def Clone(run, target):
+    shutil.copytree(run / "Output", target / "Output")
+    return target / "Output" / "Documents.json"
+
+
+def Refused(result, output, text):
+    Require(result.returncode == 1 and text in result.stderr and not output.exists(),
+            "expected refusal: " + text + " got " + str(result.returncode) + " " + result.stderr[-300:])
+
+
+def Main():
+    parser = ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("--run", type=Path, required=True, help="finished run holding at least two parts")
+    parser.add_argument("--output", type=Path, required=True, help="unused directory for the evidence")
+    args = parser.parse_args()
+    root = args.output
+    root.mkdir(parents=True)
+    passed = []
+
+    first = Command(args.run, root / "First")
+    Require(first.returncode in (0, 3), first.stderr)
+    second = Command(args.run, root / "Second")
+    names = sorted(p.name for p in (root / "First").iterdir())
+    Require(second.returncode == first.returncode and names == sorted(p.name for p in (root / "Second").iterdir())
+            and all((root / "First" / n).read_bytes() == (root / "Second" / n).read_bytes() for n in names),
+            "a fresh process produced different output")
+    passed.append("repeat run is byte identical")
+
+    ranking, selection = Load(root / "First/Ranking.json"), Load(root / "First/Selection.json")
+    Require(ranking["parts"] and ranking["ranked"], "nothing was ranked")
+    Require(selection["capture_authorized"] is False and all(d["capture_authorized"] is False
+            for d in selection["decisions"]), "ranking claimed capture authority")
+    roles = {}
+    for name, batch in selection["batches"].items():
+        roles.setdefault(name.split("-")[1], set()).update(t for c in batch.values() for t in c["tokens"])
+        Require(Load(root / "First" / (name + "Plan.json"))["samples"].keys() == batch.keys(), "planner roster differs")
+    if roles:
+        Require(roles["probe"] and roles["holdout"] and not roles["probe"] & roles["holdout"], "holdout overlaps probe")
+        passed.append("planner accepted disjoint probe and holdout cases")
+        third = Command(args.run, root / "Third", "--reserved", root / "First/Selection.json")
+        Require(third.returncode in (0, 3), third.stderr)
+        later = {t for b in Load(root / "Third/Selection.json")["batches"].values() for c in b.values()
+                 for t in c["tokens"]}
+        Require(not later & (roles["probe"] | roles["holdout"]), "a reserved case was selected twice")
+        passed.append("reserved cases are never selected again")
+
+    Refused(Command(args.run, root / "Missing" / "Out", "--reserved", root / "absent.json"), root / "Missing/Out", "absent")
+    occupied = Command(args.run, root / "First")
+    Require(occupied.returncode == 2, "an existing result was overwritten")
+    passed.append("existing output is preserved")
+
+    index = Clone(args.run, root / "Running")
+    Save(index, dict(Load(index), state="running"))
+    Refused(Command(root / "Running", root / "RunningOut"), root / "RunningOut", "has not finished")
+    passed.append("interrupted run is refused")
+
+    index = Clone(args.run, root / "Damaged")
+    report = Load(index)
+    entry = next(e for p, e in sorted(report["documents"].items()) if p.lower().endswith(".sldprt"))
+    target = root / "Damaged/Output" / entry["directory"] / "document.json"
+    target.write_bytes(target.read_bytes()[:-2])
+    result = Command(root / "Damaged", root / "DamagedOut")
+    Require(result.returncode in (0, 3), result.stderr)
+    damaged = Load(root / "DamagedOut/Ranking.json")
+    Require(entry["sha256"] in damaged["unavailable"] and entry["sha256"] not in damaged["parts"]
+            and len(damaged["parts"]) == len(ranking["parts"]) - 1, "damage was not isolated to one part")
+    Refused(Command(root / "Damaged", root / "DamagedCompare", "--baseline", root / "First/Ranking.json"),
+            root / "DamagedCompare", "same nonempty source roster")
+    passed.append("damaged part is isolated and cannot earn repair credit")
+
+    index = Clone(args.run, root / "Lost")
+    report = Load(index)
+    for entry in report["documents"].values():
+        target = root / "Lost/Output" / entry["directory"] / "document.json"
+        document = Load(target)
+        steps = document["feature_timeline"]["$tuple"]
+        kept = [s for s in steps if s["kind"]["value"] != "extrusion"]
+        if len(kept) < len(steps):
+            break
+    else:
+        raise ValueError("the run needs one part with an extrusion")
+    document["feature_timeline"]["$tuple"] = kept
+    Save(target, document)
+    entry["document"] = sha256(target.read_bytes()).hexdigest()
+    Save(index, report)
+    result = Command(root / "Lost", root / "LostOut", "--baseline", root / "First/Ranking.json")
+    Require(result.returncode in (0, 3), result.stderr)
+    comparison = Load(root / "LostOut/Comparison.json")["parts"][entry["sha256"]]
+    Require(comparison["refused"] == "features disappeared" and not comparison["closed"], "a lost feature earned credit")
+    passed.append("dropping a feature earns no repair credit")
+
+    index = Clone(args.run, root / "Unread")
+    report = Load(index)
+    for entry in report["documents"].values():
+        target = root / "Unread/Output" / entry["directory"] / "document.json"
+        document = Load(target)
+        if document["sketches"]["$tuple"]:
+            break
+    else:
+        raise ValueError("the run needs one part with a sketch")
+    document["sketches"]["$tuple"] = []
+    Save(target, document)
+    entry["document"] = sha256(target.read_bytes()).hexdigest()
+    Save(index, report)
+    result = Command(root / "Unread", root / "UnreadOut", "--baseline", root / "First/Ranking.json")
+    Require(result.returncode in (0, 3), result.stderr)
+    comparison = Load(root / "UnreadOut/Comparison.json")["parts"][entry["sha256"]]
+    Require(comparison["refused"] and not comparison["closed"], "lost sketches earned credit")
+    passed.append("dropping sketches earns no repair credit")
+
+    reserved = {pin for pin, part in ranking["parts"].items() if part["split"] in ("holdout", "quarantine")}
+    Require(not any(reserved & set(d["usable_sources"]) for d in selection["decisions"]), "reserved part offered for use")
+    Require(not any(d["decision"] in ("repair_tool", "investigate_reader", "identify_class", "design_decision")
+                    and not d["usable_sources"] for d in selection["decisions"]),
+            "an action depends only on reserved parts")
+    passed.append("reserved parts are never offered as working evidence")
+
+    for name in ("Running", "Damaged", "Lost", "Unread"):
+        shutil.rmtree(root / name)
+    Save(root / "Checks.json", dict(status="passed", checks=passed, parts=len(ranking["parts"])))
+    print("\n".join(passed))
+
+
+if __name__ == "__main__":
+    Main()

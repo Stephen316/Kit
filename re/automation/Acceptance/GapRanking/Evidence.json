@@ -1,0 +1,68 @@
+{
+  "checks": [
+    "repeat run is byte identical",
+    "planner accepted disjoint probe and holdout cases",
+    "reserved cases are never selected again",
+    "existing output is preserved",
+    "interrupted run is refused",
+    "damaged part is isolated and cannot earn repair credit",
+    "dropping a feature earns no repair credit",
+    "dropping sketches earns no repair credit",
+    "reserved parts are never offered as working evidence"
+  ],
+  "crash_fix_comparison": {
+    "added": 47,
+    "closed": 0,
+    "moved": 47,
+    "refused": 0
+  },
+  "decisions": {
+    "deferred": 27,
+    "design_decision": 1,
+    "executable": 3,
+    "identify_class": 3,
+    "incomplete_controls": 8,
+    "investigate_reader": 10,
+    "irrelevant_contrast": 2,
+    "missing_primitive": 9,
+    "reserved_evidence": 137,
+    "reserved_holdout": 3,
+    "retained_controls": 2
+  },
+  "designs": 65,
+  "gaps_by_category": {
+    "format": 178,
+    "housekeeping": 27
+  },
+  "native_acceptance": "not_established",
+  "native_capture": false,
+  "parts": 110,
+  "planned": {
+    "discovery-holdout": [
+      "extrude-midplane",
+      "extrude-offset-start"
+    ],
+    "discovery-probe": [
+      "extrude-midplane",
+      "extrude-offset-start"
+    ],
+    "qualification-holdout": [
+      "shell"
+    ],
+    "qualification-probe": [
+      "shell"
+    ]
+  },
+  "reader_revision": "1a79a30326a9d241f4a913b9d3ac23ccf77114a8",
+  "rule_sha256": "c3c3c7267a4fcc1a947af3a42b6c005edd8fdd607bd03501dd57e43cdb4afde4",
+  "runner_base": "a841c1fa813c552876c712faf01e9174d1c1436b",
+  "splits": {
+    "holdout": 57,
+    "unregistered": 53
+  },
+  "status": "offline_checks_passed",
+  "tool_faults_after": 0,
+  "tool_faults_before": 4,
+  "unavailable": 0,
+  "windows_run": false
+}
