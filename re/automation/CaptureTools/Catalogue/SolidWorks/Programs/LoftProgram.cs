@@ -2641,7 +2641,7 @@ public sealed partial class SolidWorksCapture
                 if(!Matches.Any(Value=>Value)) Matches=RepresentativeSpecification;
                 else Matches=Matches.Select((Value,Index)=>Value && RepresentativeSpecification[Index]).ToArray();
             }
-            if(Matches.Count(Value=>Value)==1) return Tuple.Create(Resolved,Matches,true);
+            if(Matches.Any(Value=>Value)) return Tuple.Create(Resolved,Matches,true);
         }
         return Tuple.Create(Source,Specification,false);
     }
@@ -3055,10 +3055,11 @@ public sealed partial class SolidWorksCapture
     }
     bool[] BoundaryIncompleteProfileMatches(IModelDoc2 Document,object Source,IFeature[] Profiles,ISketch[] Sketches,Tuple<object,bool[],bool> Selected)
     {
-        if(Selected==null || Selected.Item3 || Selected.Item2.Count(Value=>Value)!=1)
+        if(Selected==null || Selected.Item3 || !Selected.Item2.Any(Value=>Value))
             return new bool[Profiles.Length];
         var Members=BoundarySourceMembers(Source).Where(Member=>Member!=null).ToArray();
-        if(Members.Length==0) return Selected.Item2;
+        if(Members.Length==0)
+            return Selected.Item2.Count(Value=>Value)==1?Selected.Item2:new bool[Profiles.Length];
         object Present=Members.Length==1?Members[0]:Members;
         object Resolved;
         var Matches=BoundarySourceMatches(Document,Present,Profiles,Sketches,out Resolved);
@@ -3067,7 +3068,8 @@ public sealed partial class SolidWorksCapture
         if(!Matches.Any(Value=>Value) && BoundarySourceMembers(Resolved).Any(BoundaryOpaqueSource)) {
             var Available=BoundarySourceMembers(BoundaryRepresentativeSource(Document,Resolved))
                 .Where(Member=>Member!=null && !BoundaryOpaqueSource(Member)).ToArray();
-            if(Available.Length==0) return Selected.Item2;
+            if(Available.Length==0)
+                return Selected.Item2.Count(Value=>Value)==1?Selected.Item2:new bool[Profiles.Length];
             Present=Available.Length==1?Available[0]:Available;
             Matches=BoundarySourceMatches(Document,Present,Profiles,Sketches,out Resolved);
             if(!Matches.Any(Value=>Value))
