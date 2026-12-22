@@ -10,7 +10,7 @@ sys.path[:0] = [str(AUTOMATION), str(AUTOMATION / "InferenceGrid/Authoring/Indep
 from InferenceInputs import parse_metadata, read_file
 from Investigator.Actions import validate
 from Investigator.Storage import digest, read, record, reserve
-from Investigator.Transport import provider_path, recommend, recommendation_request
+from Investigator.Transport import provider_dispatch, provider_path, recommend, recommendation_request
 from ParentContrasts import challenges, contrasts, rule_pins, score_pairs
 from RegistryQualification import Clean, Require, WriteNew
 from Supervisor import lock
@@ -238,9 +238,12 @@ def run(args):
         Require(read(folder / "Binding.json") == binding, "advice binding changed")
         charge = read(folder / "Request.json")
         Require((folder / "Response.json").exists(), "interrupted decision requires reconciliation")
+        dispatch = provider_dispatch(folder, str(Path(provider["path"])), "gpt-6.1-terra", "low")
         Require(charge["authorization_sha256"] == digest(authorization)
                 and charge.get("provider") == provider
-                and read(folder / "ProviderDispatch.json")["command"][0] == provider["path"]
+                and digest(read(folder / "ProviderDispatch.json")) == digest(dispatch)
+                and charge.get("service_tier") == dispatch["service_tier"]
+                and charge.get("fast_mode") is dispatch["fast_mode"]
                 and (charge["model"], charge["effort"]) == ("gpt-6.1-terra", "low")
                 and pinned(folder / "Input.json", charge["input_sha256"]) == request
                 and pinned(folder / "Schema.json", charge["schema_sha256"]) == schema,

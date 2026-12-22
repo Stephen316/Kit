@@ -96,6 +96,18 @@ def recommend(folder, context, model, effort, provider):
     return _request(folder, request, schema, model, effort, provider=provider)
 
 
+def provider_dispatch(folder, executable, model, effort):
+    command = [executable, "exec", "--ignore-user-config", "--ignore-rules", "--ephemeral", "--skip-git-repo-check",
+               "--sandbox", "read-only", "--disable", "shell_tool", "--disable", "unified_exec", "--disable", "apps",
+               "--disable", "plugins", "--disable", "multi_agent", "--disable", "hooks", "--disable", "view_image",
+               "-c", 'web_search="disabled"', "-c", "mcp_servers={}", "-c", "project_doc_max_bytes=0",
+               "-c", "skills.include_instructions=false", "-c", "features.code_mode.enabled=false",
+               "-c", 'approval_policy="never"', "--enable", "fast_mode", "-c", 'service_tier="priority"',
+               "--model", model, "-c", f'model_reasoning_effort="{effort}"',
+               "--output-schema", str(folder / "Schema.json"), "--output-last-message", str(folder / "RawResponse.json"), "-"]
+    return dict(command=command, model=model, effort=effort, service_tier="priority", fast_mode=True)
+
+
 def _request(folder, request, schema, model, effort, *, host_disclosure_tracked=False, provider=None):
     if (model, effort) not in {("gpt-6.2-sol", "medium"), ("gpt-6.1-terra", "low")}:
         raise ValueError("unsupported authorized model routing")
@@ -117,18 +129,10 @@ def _request(folder, request, schema, model, effort, *, host_disclosure_tracked=
     record(folder / "Request.json", reserved)
     options = AdviceOptions("codex", "login", model, 1)
     executable = provider_path(provider) if provider is not None else "codex"
-    command = [executable, "exec", "--ignore-user-config", "--ignore-rules", "--ephemeral", "--skip-git-repo-check",
-               "--sandbox", "read-only", "--disable", "shell_tool", "--disable", "unified_exec", "--disable", "apps",
-               "--disable", "plugins", "--disable", "multi_agent", "--disable", "hooks", "--disable", "view_image",
-               "-c", 'web_search="disabled"', "-c", "mcp_servers={}", "-c", "project_doc_max_bytes=0",
-               "-c", "skills.include_instructions=false", "-c", "features.code_mode.enabled=false",
-               "-c", 'approval_policy="never"', "--enable", "fast_mode", "-c", 'service_tier="priority"',
-               "--model", model, "-c", f'model_reasoning_effort="{effort}"',
-               "--output-schema", str(folder / "Schema.json"), "--output-last-message", str(folder / "RawResponse.json"), "-"]
-    record(folder / "ProviderDispatch.json", {"command": command, "model": model, "effort": effort,
-                                             "service_tier": "priority", "fast_mode": True})
+    dispatch = provider_dispatch(folder, executable, model, effort)
+    record(folder / "ProviderDispatch.json", dispatch)
     with (folder / "Provider.log").open("xb") as log:
-        subprocess.run(command, input=(folder / "Input.json").read_text(encoding="utf-8"), encoding="utf-8",
+        subprocess.run(dispatch["command"], input=(folder / "Input.json").read_text(encoding="utf-8"), encoding="utf-8",
                        cwd=Path(folder.anchor),
                        env=provider_env(options), stdout=log, stderr=log, timeout=600, check=True)
     if provider is not None:

@@ -34,6 +34,8 @@ runtime advice counter. No recommendation schedules capture or validates a rule.
 
 ## Recovery
 
+Check the [recorded command](ProjectionDispatch.md) when a decision fails replay.
+
 Retain the settings, output and shared ledger across restarts. Completed
 supervisor entries pin the decision bytes. Unfinished entries run the
 [reconciliation check](../../Gotchas/Research/ProjectionAdviceInterruption.md).
