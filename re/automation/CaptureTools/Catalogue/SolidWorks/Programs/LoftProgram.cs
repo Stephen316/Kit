@@ -783,6 +783,42 @@ public sealed partial class SolidWorksCapture
             return null;
         } finally { Selection.ResumeSelectionList2(false); }
     }
+    void RetainBoundaryInsertionHandles(IModelDoc2 Document,BoundaryFeatureObservation[] Candidates,int ID,string ExpectedType,List<string> Attempts,List<BoundaryFeatureObservation> Recovered)
+    {
+        var Part=NativeCast<IPartDoc>(Document);
+        var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
+        var Lookups=BoundaryFeatureLookups(Part,ID,Candidates.Select(Item=>Item.Name)).ToList();
+        foreach(var Candidate in Candidates.Where(Item=>!String.IsNullOrEmpty(Item.Name))
+            .GroupBy(Item=>new { Item.Name, Item.Handle }).Select(Group=>Group.First()))
+            Lookups.Add(new KeyValuePair<string,Func<object>>("BODYFEATURE insertion reference",()=>
+                ReselectBoundaryFeature(Document,Selection,Candidate.Name,"BODYFEATURE",Candidate.Handle,ID,ClearAfter:false)));
+        foreach(var Lookup in Lookups) {
+            try {
+                var Feature=Lookup.Value() as IFeature;
+                var Observation=ObserveBoundaryFeature(Document,Feature,Attempts,true);
+                if(Observation==null || Observation.ID!=ID || Observation.Type!=ExpectedType) {
+                    Attempts.Add(Lookup.Key+": no matching pre-rebuild boundary identity");
+                    continue;
+                }
+                Recovered.Add(Observation);
+                var Resolved=ResolveBoundaryPersistentReference(Document,Observation.Reference) as IFeature;
+                if(Resolved!=null && Resolved.GetID()==ID && Resolved.GetTypeName2()==ExpectedType) {
+                    if(!ReferenceEquals(Resolved,Feature)) {
+                        var ResolvedObservation=ObserveBoundaryFeature(Document,Resolved,Attempts,true);
+                        if(ResolvedObservation!=null && ResolvedObservation.ID==ID && ResolvedObservation.Type==ExpectedType)
+                            Recovered.Add(ResolvedObservation);
+                    }
+                    Attempts.Add(Lookup.Key+": retained pre-rebuild boundary identity and verified persistent reference");
+                    return;
+                }
+                Attempts.Add(Lookup.Key+": retained pre-rebuild boundary identity without verified persistent reference");
+            } catch(COMException Error) {
+                Attempts.Add(Lookup.Key+" pre-rebuild identity: "+Error.Message+" (HRESULT="+Error.ErrorCode+")");
+            } catch(InvalidComObjectException Error) {
+                Attempts.Add(Lookup.Key+" pre-rebuild identity: "+Error.Message);
+            }
+        }
+    }
     BoundaryFeatureObservation NameInsertedBoundary(IModelDoc2 Document,BoundaryFeatureObservation[] Candidates,string ExpectedType,string Name,KeyValuePair<int,IFeature>[] RequestedProfiles,bool BeforeComplete,List<string> Attempts,List<BoundaryFeatureObservation> Recovered,bool CaptureReferences=true)
     {
         var Identities=Candidates.Select(Item=>Item.ID).Distinct().ToArray();
@@ -1132,6 +1168,8 @@ public sealed partial class SolidWorksCapture
             var Candidates=Inserted;
             if(!ReturnedID.HasValue && Named==null && !EstablishedInsertion && !UniqueDelta)
                 Named=NameInsertedBoundary(Document,Candidates,ExpectedType,FeatureName,RequestedProfiles,BeforeComplete,InventoryAttempts,Recovered);
+            if(!ReturnedID.HasValue && Named==null && InsertedID.HasValue)
+                RetainBoundaryInsertionHandles(Document,Candidates,InsertedID.Value,ExpectedType,InventoryAttempts,Recovered);
             Candidates=Candidates.Concat(Recovered).Distinct().ToArray();
             int? NamedID=Named==null?(int?)null:Named.ID;
             State+="; named_insertion_id="+(NamedID.HasValue?NamedID.Value.ToString():(ReturnedID.HasValue || EstablishedInsertion || UniqueDelta)?"deferred until rebuild":"unresolved")
@@ -1139,9 +1177,10 @@ public sealed partial class SolidWorksCapture
                 +"; insertion_name_attempts="+Json.Serialize(InventoryAttempts);
             if(NamedID.HasValue) Candidates=new[]{Named}.Concat(Candidates.Where(Item=>Item.ID==NamedID.Value && Item.Type==ExpectedType)).ToArray();
             var Observed=Candidates.GroupBy(Item=>Item.Handle).SelectMany(Group=> {
-                var Reference=Group.Select(Item=>Item.Reference).FirstOrDefault(Value=>Value!=null)
-                    ??BoundaryPersistentReference(Document,Group.Key);
-                return Group.Select(Item=>new { Item.ID, Item.Name, Reference }).Distinct();
+                var References=Group.Select(Item=>Item.Reference).Where(Value=>Value!=null)
+                    .GroupBy(Value=>Convert.ToBase64String(Value)).Select(Values=>Values.First()).ToArray();
+                if(References.Length==0) References=new[]{BoundaryPersistentReference(Document,Group.Key)};
+                return Group.SelectMany(Item=>References.Select(Reference=>new { Item.ID, Item.Name, Reference })).Distinct();
             }).ToArray();
             var RecoveryIDs=Candidates.Select(Item=>Item.ID).Distinct().ToArray();
             int? RecoveryID=RecoveryIDs.Length==1 && Candidates.All(Item=>Item.Type==ExpectedType)?(int?)RecoveryIDs[0]:null;
