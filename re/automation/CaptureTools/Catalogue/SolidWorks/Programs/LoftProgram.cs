@@ -2489,9 +2489,14 @@ public sealed partial class SolidWorksCapture
     }
     bool BoundarySegmentIDMatches(ISketchSegment Source,ISketchSegment Expected)
     {
-        if(Source.GetType()!=Expected.GetType()) return false;
-        var ID=Array(Source.GetID()); var ExpectedID=Array(Expected.GetID());
-        return ID.Length==2 && ExpectedID.Length==2 && ID.Select(Convert.ToInt32).SequenceEqual(ExpectedID.Select(Convert.ToInt32));
+        var Identity=BoundarySegmentIdentity(Source);
+        return Identity!=null && Identity.Equals(BoundarySegmentIdentity(Expected));
+    }
+    static Tuple<int,int,int> BoundarySegmentIdentity(ISketchSegment Segment)
+    {
+        int Type=Segment.GetType();
+        var ID=Array(Segment.GetID());
+        return ID.Length==2?Tuple.Create(Type,Convert.ToInt32(ID[0]),Convert.ToInt32(ID[1])):null;
     }
     bool BoundarySegmentMatches(IModelDoc2 Document,ISketchSegment Source,ISketchSegment Expected,IFeature Profile,ISketch Sketch)
     {
@@ -3447,79 +3452,101 @@ public sealed partial class SolidWorksCapture
             catch(InvalidComObjectException) { return false; }
         }).ToArray();
     }
-    bool BoundaryLiveSketchOwnerMatches(IModelDoc2 Document,ISketch Owner,IFeature Profile,ISketch Sketch)
+    bool[] BoundaryLiveSketchOwnerMatches(IModelDoc2 Document,ISketch Owner,IFeature[] Profiles,ISketch[] Sketches)
     {
-        if(Owner==null) return false;
+        if(Owner==null) return new bool[Profiles.Length];
         var Feature=Owner as IFeature;
-        if(Feature!=null) return Feature.GetID()==Profile.GetID();
-        if(ReferenceEquals(Owner,Sketch)) return true;
-        try {
-            if(app.IsSame(Owner,Sketch)==(int)swObjectEquality.swObjectSame) return true;
-        } catch(COMException) { }
-        catch(InvalidComObjectException) { }
+        if(Feature!=null) {
+            int ID=Feature.GetID();
+            return Profiles.Select(Profile=>Profile.GetID()==ID).ToArray();
+        }
+        var Identical=Sketches.Select(Sketch=>ReferenceEquals(Owner,Sketch)).ToArray();
+        if(Identical.Any(Value=>Value)) return Identical;
+        var Direct=Sketches.Select(Sketch=> {
+            try { return app.IsSame(Owner,Sketch)==(int)swObjectEquality.swObjectSame; }
+            catch(COMException) { return false; }
+            catch(InvalidComObjectException) { return false; }
+        }).ToArray();
+        if(Direct.Any(Value=>Value)) return Direct;
         var Left=BoundaryPersistentReference(Document,Owner);
         if(Left!=null) {
             try {
                 var Resolved=ResolveBoundaryPersistentReference(Document,Left) as IFeature;
-                if(Resolved!=null && Resolved.GetSpecificFeature2() is ISketch)
-                    return Resolved.GetID()==Profile.GetID() && Resolved.GetTypeName2()==Profile.GetTypeName2();
+                if(Resolved!=null && Resolved.GetSpecificFeature2() is ISketch) {
+                    int ID=Resolved.GetID();
+                    string Type=Resolved.GetTypeName2();
+                    return Profiles.Select(Profile=>Profile.GetID()==ID && Profile.GetTypeName2()==Type).ToArray();
+                }
             } catch(COMException) { }
             catch(InvalidComObjectException) { }
-            foreach(var Target in new object[]{Profile,Sketch}) {
+            var Persistent=Profiles.Select((Profile,Index)=>new object[]{Profile,Sketches[Index]}.Any(Target=> {
                 var Right=BoundaryPersistentReference(Document,Target);
-                if(Right==null) continue;
-                try {
-                    if(Document.Extension.IsSamePersistentID(Left,Right)==(int)swObjectEquality.swObjectSame) return true;
-                } catch(COMException) { }
-                catch(InvalidComObjectException) { }
-            }
+                if(Right==null) return false;
+                try { return Document.Extension.IsSamePersistentID(Left,Right)==(int)swObjectEquality.swObjectSame; }
+                catch(COMException) { return false; }
+                catch(InvalidComObjectException) { return false; }
+            })).ToArray();
+            if(Persistent.Any(Value=>Value)) return Persistent;
         }
         try {
             var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
             string Name,Type;
             int Kind;
-            if(Selection.GetSelectByIdSpecification(Owner,out Name,out Type,out Kind)
-                && BoundarySketchSpecificationMatches(Document,Name,Type,Kind,Profile)) return true;
+            if(Selection.GetSelectByIdSpecification(Owner,out Name,out Type,out Kind))
+                return Profiles.Select(Profile=>BoundarySketchSpecificationMatches(Document,Name,Type,Kind,Profile)).ToArray();
         } catch(COMException) { }
         catch(InvalidComObjectException) { }
-        return false;
+        return new bool[Profiles.Length];
     }
     bool[] BoundaryLiveSketchProfileMatches(IModelDoc2 Document,object Source,IFeature[] Profiles,ISketch[] Sketches,bool AllowRepresentative)
     {
         var Members=BoundarySourceMembers(Source);
-        return Profiles.Select((Profile,Index)=> {
-            var Sketch=Sketches[Index];
-            try {
-                if(Members.Length==1) {
-                    var Feature=Members[0] as IFeature;
-                    if(Feature!=null) return Feature.GetID()==Profile.GetID();
-                    var WholeSketch=Members[0] as ISketch;
-                    if(WholeSketch!=null) return BoundaryLiveSketchOwnerMatches(Document,WholeSketch,Profile,Sketch);
+        try {
+            if(Members.Length==1) {
+                var Feature=Members[0] as IFeature;
+                if(Feature!=null) {
+                    int ID=Feature.GetID();
+                    return Profiles.Select(Profile=>Profile.GetID()==ID).ToArray();
                 }
-                var Selected=new List<ISketchSegment>();
-                foreach(var Member in Members) {
-                    var Segment=Member as ISketchSegment;
-                    var Contour=Member as ISketchContour;
-                    var Path=Member as ISketchPath;
-                    ISketch Owner;
-                    object[] Segments;
-                    if(Segment!=null) { Owner=Segment.GetSketch(); Segments=new object[]{Segment}; }
-                    else if(Contour!=null) { Owner=Contour.Sketch; Segments=Array(Contour.GetSketchSegments()); }
-                    else if(Path!=null) { Owner=Path.GetSketch(); Segments=Array(Path.GetSketchSegments()); }
-                    else return false;
-                    if(!BoundaryLiveSketchOwnerMatches(Document,Owner,Profile,Sketch)
-                        || Segments.Length==0 || Segments.Any(Item=>!(Item is ISketchSegment))) return false;
-                    Selected.AddRange(Segments.Cast<ISketchSegment>());
+                var WholeSketch=Members[0] as ISketch;
+                if(WholeSketch!=null) return BoundaryLiveSketchOwnerMatches(Document,WholeSketch,Profiles,Sketches);
+            }
+            var Selected=new List<Tuple<int,int,int>>();
+            var Owners=new List<ISketch>();
+            foreach(var Member in Members) {
+                var Segment=Member as ISketchSegment;
+                var Contour=Member as ISketchContour;
+                var Path=Member as ISketchPath;
+                ISketch Owner;
+                object[] Segments;
+                if(Segment!=null) { Owner=Segment.GetSketch(); Segments=new object[]{Segment}; }
+                else if(Contour!=null) { Owner=Contour.Sketch; Segments=Array(Contour.GetSketchSegments()); }
+                else if(Path!=null) { Owner=Path.GetSketch(); Segments=Array(Path.GetSketchSegments()); }
+                else return new bool[Profiles.Length];
+                if(Owner==null || Segments.Length==0 || Segments.Any(Item=>!(Item is ISketchSegment))) return new bool[Profiles.Length];
+                foreach(var Item in Segments.Cast<ISketchSegment>()) {
+                    if(Item.ConstructionGeometry) return new bool[Profiles.Length];
+                    var Identity=BoundarySegmentIdentity(Item);
+                    if(Identity==null) return new bool[Profiles.Length];
+                    Selected.Add(Identity);
                 }
-                var Expected=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()
-                    .Where(Segment=>!Segment.ConstructionGeometry).ToArray();
-                if(Selected.Count==0 || Selected.Count>Expected.Length || (!AllowRepresentative && Selected.Count!=Expected.Length)
-                    || Selected.Any(Segment=>Segment.ConstructionGeometry)) return false;
-                return UniqueBoundaryAssignment(Selected.Select(Segment=>Expected.Select(Target=>
-                    BoundarySegmentIDMatches(Segment,Target)).ToArray()).ToArray())!=null;
-            } catch(COMException) { return false; }
-            catch(InvalidComObjectException) { return false; }
-        }).ToArray();
+                Owners.Add(Owner);
+            }
+            if(Selected.Count==0) return new bool[Profiles.Length];
+            var SegmentMatches=Sketches.Select(Sketch=> {
+                try {
+                    var Expected=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()
+                        .Where(Segment=>!Segment.ConstructionGeometry).Select(BoundarySegmentIdentity).ToArray();
+                    if(Selected.Count>Expected.Length || (!AllowRepresentative && Selected.Count!=Expected.Length)) return false;
+                    return UniqueBoundaryAssignment(Selected.Select(Identity=>Expected.Select(Target=>Identity.Equals(Target)).ToArray()).ToArray())!=null;
+                } catch(COMException) { return false; }
+                catch(InvalidComObjectException) { return false; }
+            }).ToArray();
+            if(!SegmentMatches.Any(Value=>Value)) return SegmentMatches;
+            var OwnerMatches=Owners.Distinct().Select(Owner=>BoundaryLiveSketchOwnerMatches(Document,Owner,Profiles,Sketches)).ToArray();
+            return SegmentMatches.Select((Match,Index)=>Match && OwnerMatches.All(Values=>Values[Index])).ToArray();
+        } catch(COMException) { return new bool[Profiles.Length]; }
+        catch(InvalidComObjectException) { return new bool[Profiles.Length]; }
     }
     bool[] BoundaryRepresentativeProfileMatches(IModelDoc2 Document,object Source,IFeature[] Profiles,ISketch[] Sketches)
     {
