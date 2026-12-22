@@ -1440,8 +1440,8 @@ public sealed partial class SolidWorksCapture
                 var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
                 string SourceName=BoundarySegmentSelectionName(Selection,SourceSegment,SourceOwner);
                 string ExpectedName=BoundarySegmentSelectionName(Selection,ExpectedSegment,ExpectedOwner);
-                if(!String.IsNullOrEmpty(SourceName) && !String.IsNullOrEmpty(ExpectedName))
-                    return String.Equals(SourceName,ExpectedName,StringComparison.Ordinal);
+                if(!String.IsNullOrEmpty(SourceName) && String.Equals(SourceName,ExpectedName,StringComparison.Ordinal))
+                    return true;
             } catch(COMException) { }
         }
         try {
@@ -1470,7 +1470,9 @@ public sealed partial class SolidWorksCapture
                 if(RightSketch!=null && LeftOwner!=null && BoundaryObjectMatches(Document,RightSketch,LeftOwner)) return true;
                 string LeftQualified=BoundarySegmentSelectionName(Selection,LeftSegment,LeftOwner);
                 string RightQualified=BoundarySegmentSelectionName(Selection,RightSegment,RightOwner);
-                return !String.IsNullOrEmpty(LeftQualified) && String.Equals(LeftQualified,RightQualified,StringComparison.Ordinal);
+                if(!String.IsNullOrEmpty(LeftQualified) && String.Equals(LeftQualified,RightQualified,StringComparison.Ordinal)) return true;
+                if(RightOwner!=null && BoundarySegmentNameMatches(Document,Selection,LeftQualified,RightSegment,RightOwner)) return true;
+                return LeftOwner!=null && BoundarySegmentNameMatches(Document,Selection,RightQualified,LeftSegment,LeftOwner);
             }
             string LeftName,LeftType,RightName,RightType;
             int LeftKind,RightKind;
@@ -1517,20 +1519,21 @@ public sealed partial class SolidWorksCapture
         } catch(COMException) { }
         return null;
     }
-    bool BoundarySegmentSpecificationMatches(IModelDoc2 Document,ISelectionMgr Selection,Tuple<string,string,int> Specification,ISketchSegment Segment,IFeature Profile)
+    bool BoundarySegmentNameMatches(IModelDoc2 Document,ISelectionMgr Selection,string Name,ISketchSegment Segment,IFeature Profile)
     {
-        if(!BoundaryQualifiedSegment(Specification.Item1,Specification.Item3)) return false;
+        if(String.IsNullOrEmpty(Name)) return false;
+        int Separator=Name.IndexOf('@');
+        if(Separator<=0 || Separator==Name.Length-1) return false;
         string NativeName=BoundarySegmentSelectionName(Selection,Segment,Profile);
-        if(String.Equals(Specification.Item1,NativeName,StringComparison.Ordinal)) return true;
-        int Separator=Specification.Item1.IndexOf('@');
+        if(String.Equals(Name,NativeName,StringComparison.Ordinal)) return true;
         string SegmentName=Segment.GetName();
         if(String.IsNullOrEmpty(SegmentName)) return false;
         int SegmentSeparator=SegmentName.IndexOf('@');
         if(SegmentSeparator>=0) SegmentName=SegmentName.Substring(0,SegmentSeparator);
-        if(!String.Equals(Specification.Item1.Substring(0,Separator),SegmentName,StringComparison.Ordinal)) return false;
+        if(!String.Equals(Name.Substring(0,Separator),SegmentName,StringComparison.Ordinal)) return false;
         string SketchType;
         Profile.GetNameForSelection(out SketchType);
-        return BoundarySketchSpecificationMatches(Document,Specification.Item1.Substring(Separator+1),SketchType,
+        return BoundarySketchSpecificationMatches(Document,Name.Substring(Separator+1),SketchType,
             (int)swSelectType_e.swSelSKETCHES,Profile);
     }
     static byte[] BoundaryPersistentReference(IModelDoc2 Document,object Source)
@@ -1646,7 +1649,7 @@ public sealed partial class SolidWorksCapture
             string ExpectedType;
             string ExpectedName=Profile.GetNameForSelection(out ExpectedType);
             if(Name==ExpectedName && Type==ExpectedType) return true;
-            if(Type==ExpectedType && Name==Profile.Name) {
+            if(Type==ExpectedType) {
                 var Part=NativeCast<IPartDoc>(Document);
                 var Named=Part.FeatureByName(Name) as IFeature;
                 if(Named!=null && Named.GetID()==Profile.GetID()
@@ -1955,7 +1958,7 @@ public sealed partial class SolidWorksCapture
                 var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().Where(Segment=>!Segment.ConstructionGeometry).ToArray();
                 if(Segments.Length<Specifications.Count || (!AllowRepresentative && Segments.Length!=Specifications.Count)) return false;
                 var Equalities=Specifications.Select(Specification=>Segments.Select(Segment=>
-                    BoundarySegmentSpecificationMatches(Document,Selection,Specification,Segment,Profiles[Index])).ToArray()).ToArray();
+                    BoundarySegmentNameMatches(Document,Selection,Specification.Item1,Segment,Profiles[Index])).ToArray()).ToArray();
                 return UniqueBoundaryAssignment(Equalities)!=null;
             } catch(COMException) { return false; }
         }).ToArray();
@@ -2472,7 +2475,7 @@ public sealed partial class SolidWorksCapture
             for(int Index=0;Index<Sketches.Length;Index++) {
                 foreach(var Segment in Array(Sketches[Index].GetSketchSegments()).Cast<ISketchSegment>()) {
                     if(Segment.ConstructionGeometry) continue;
-                    if(BoundarySegmentSpecificationMatches(Document,Selection,Specification,Segment,Profiles[Index])) Candidates.Add(Segment);
+                    if(BoundarySegmentNameMatches(Document,Selection,Specification.Item1,Segment,Profiles[Index])) Candidates.Add(Segment);
                 }
             }
         } catch(COMException) { return null; }
