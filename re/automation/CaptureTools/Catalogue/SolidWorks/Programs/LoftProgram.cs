@@ -1604,8 +1604,12 @@ public sealed partial class SolidWorksCapture
             || (!String.IsNullOrEmpty(Item.Item1)
                 && (Item.Item3==(int)swSelectType_e.swSelSKETCHSEGS || Item.Item3==(int)swSelectType_e.swSelEXTSKETCHSEGS)
                 && !BoundaryQualifiedSegment(Item.Item1,Item.Item3)))) return null;
+        bool PriorContourSelection=Selection.EnableContourSelection;
         Selection.SuspendSelectionList();
         try {
+            if(Specifications.Any(Item=>Item.Item3==(int)swSelectType_e.swSelSKETCHCONTOUR
+                || Item.Item3==(int)swSelectType_e.swSelSKETCHREGION))
+                Selection.EnableContourSelection=true;
             for(int Index=0;Index<Specifications.Length;Index++) {
                 var Specification=Specifications[Index];
                 if(!Document.Extension.SelectByID2(Specification.Item1,Specification.Item2,Specification.Item4,Specification.Item5,Specification.Item6,Index!=0,0,null,0)) return null;
@@ -1623,7 +1627,12 @@ public sealed partial class SolidWorksCapture
             return Resolved.Length==1?Resolved[0]:Resolved;
         } catch(COMException) { return null; }
         catch(InvalidComObjectException) { return null; }
-        finally { Selection.ResumeSelectionList2(false); }
+        finally {
+            try {
+                if(Selection.EnableContourSelection!=PriorContourSelection)
+                    Selection.EnableContourSelection=PriorContourSelection;
+            } finally { Selection.ResumeSelectionList2(false); }
+        }
     }
     static Tuple<string,string,int,double,double,double> BoundaryReselectionSpecification(ISelectionMgr Selection,int Slot)
     {
@@ -2143,15 +2152,16 @@ public sealed partial class SolidWorksCapture
             var Handle=BoundarySelectionHandle(Selection,Slot);
             var Specification=NetBlendSelectionSpecification(Selection,Slot);
             Tuple<string,string,int,double,double,double> Reselection=null;
-            if(Handle==null) {
+            if(Handle==null || BoundaryOpaqueSource(Handle)) {
                 try { Reselection=BoundaryReselectionSpecification(Selection,Slot); }
                 catch(COMException) { }
                 catch(InvalidComObjectException) { }
             }
             return Tuple.Create(Handle,Specification,Reselection);
         }).ToArray()).ToArray();
-        var Observations=Captured.Select(Group=>Group.Select(Item=>Tuple.Create(Item.Item1??
-            (Item.Item3==null?null:BoundaryReselectSpecifications(Document,Selection,new[]{Item.Item3})),Item.Item2)).ToArray()).ToArray();
+        var Observations=Captured.Select(Group=>Group.Select(Item=>Tuple.Create(
+            (Item.Item3==null?null:BoundaryReselectSpecifications(Document,Selection,new[]{Item.Item3}))??Item.Item1,
+            Item.Item2)).ToArray()).ToArray();
         if(!RecoverGroups)
             return Observations.Select(Group=>ReadBoundaryDirectionSelection(Document,Selection,Group,Profiles,Sketches,Direction,AllowRepresentative)).ToArray();
 
