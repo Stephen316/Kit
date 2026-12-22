@@ -1948,7 +1948,9 @@ public sealed partial class SolidWorksCapture
             return Sources;
         }
         var Members=Sources.SelectMany(BoundarySourceMembers).ToArray();
-        Check(Members.All(Member=>Member!=null),"Boundary curve array contains an empty or null member: direction="+Direction+" curves="+Count);
+        if(Members.Any(Member=>Member==null))
+            return BoundaryPartitionSources(Document,Sources,Count,ProfileIds,Direction,
+                "incomplete curve array: direction="+Direction+" curves="+Count+" array_entries="+Sources.Length);
 
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         var Groups=BoundaryDirectionSlots(Selection,Direction,Count);
@@ -2000,6 +2002,8 @@ public sealed partial class SolidWorksCapture
         var Profiles=BoundaryProfilesInRollback(Document,ProfileIds);
         var Sketches=Profiles.Select(Profile=>NativeCast<ISketch>(Profile.GetSpecificFeature2())).ToArray();
         var Selections=BoundaryDirectionSelections(Document,Direction,Count,Profiles,Sketches,AllowRepresentative:true);
+        if(Members.SelectMany(BoundarySourceMembers).Any(Member=>Member==null))
+            Check(Selections.Length==Count,"Incomplete boundary curve array without complete native direction selections: "+Context);
         var Partitions=new List<object[]>();
         BoundaryProfilePartitions(Document,Members,0,Count,Profiles,Sketches,Selections,new List<object>(),new HashSet<int>(),Partitions);
         if(Partitions.Count==0 && Members.Any(Member=>Member is System.Array))
@@ -2017,9 +2021,15 @@ public sealed partial class SolidWorksCapture
         for(int Length=1;Length<=Members.Length-Offset-Remaining+1 && Results.Count<2;Length++) {
             if(Remaining==1 && Offset+Length!=Members.Length) continue;
             object Source=Length==1?Members[Offset]:Members.Skip(Offset).Take(Length).ToArray();
-            object Resolved;
-            var Matches=BoundarySourceMatches(Document,Source,Profiles,Sketches,out Resolved);
-            Matches=BoundaryCorroboratedProfileMatches(Document,Resolved,Matches,Profiles,Sketches,Selections,Current.Count);
+            bool[] Matches;
+            if(BoundarySourceMembers(Source).Any(Member=>Member==null)) {
+                var Selected=Current.Count<Selections.Length?Selections[Current.Count]:null;
+                Matches=BoundaryIncompleteProfileMatches(Document,Source,Profiles,Sketches,Selected);
+            } else {
+                object Resolved;
+                Matches=BoundarySourceMatches(Document,Source,Profiles,Sketches,out Resolved);
+                Matches=BoundaryCorroboratedProfileMatches(Document,Resolved,Matches,Profiles,Sketches,Selections,Current.Count);
+            }
             for(int Target=0;Target<Matches.Length && Results.Count<2;Target++) {
                 if(!Matches[Target] || !UsedProfiles.Add(Target)) continue;
                 Current.Add(Source);
@@ -2472,6 +2482,19 @@ public sealed partial class SolidWorksCapture
         }
         return Matches;
     }
+    bool[] BoundaryIncompleteProfileMatches(IModelDoc2 Document,object Source,IFeature[] Profiles,ISketch[] Sketches,Tuple<object,bool[],bool> Selected)
+    {
+        if(Selected==null || Selected.Item3 || Selected.Item2.Count(Value=>Value)!=1)
+            return new bool[Profiles.Length];
+        var Members=BoundarySourceMembers(Source).Where(Member=>Member!=null).ToArray();
+        if(Members.Length==0) return Selected.Item2;
+        object Present=Members.Length==1?Members[0]:Members;
+        object Resolved;
+        var Matches=BoundarySourceMatches(Document,Present,Profiles,Sketches,out Resolved);
+        if(!Matches.Any(Value=>Value))
+            Matches=BoundaryRepresentativeProfileMatches(Document,Resolved,Profiles,Sketches);
+        return Matches.Select((Value,Target)=>Value && Selected.Item2[Target]).ToArray();
+    }
     int[][] BoundaryProfileEqualities(IModelDoc2 Document,object[] Sources,int[] ProfileIds,int Direction)
     {
         var Profiles=BoundaryProfilesInRollback(Document,ProfileIds);
@@ -2490,20 +2513,10 @@ public sealed partial class SolidWorksCapture
                 Check(Selections.Length==Sources.Length,"Missing boundary curve handles without a complete native direction selection: direction="+Direction);
                 for(int Index=0;Index<Sources.Length;Index++) {
                     if(!Incomplete[Index]) continue;
-                    var Selected=Selections[Index];
-                    Check(!Selected.Item3 && Selected.Item2.Count(Value=>Value)==1,
-                        "Missing boundary curve handle without a unique native profile selection: direction="+Direction+" curve="+Index);
-                    var Members=BoundarySourceMembers(Sources[Index]).Where(Member=>Member!=null).ToArray();
-                    if(Members.Length>0) {
-                        object Present=Members.Length==1?Members[0]:Members;
-                        object Resolved;
-                        var Matches=BoundarySourceMatches(Document,Present,Profiles,Sketches,out Resolved);
-                        if(!Matches.Any(Value=>Value))
-                            Matches=BoundaryRepresentativeProfileMatches(Document,Resolved,Profiles,Sketches);
-                        Check(Matches.Where((Value,Target)=>Value && Selected.Item2[Target]).Any(),
-                            "Remaining boundary curve members disagree with native profile selection: direction="+Direction+" curve="+Index);
-                    }
-                    Equalities[Index]=Selected.Item2;
+                    var Matches=BoundaryIncompleteProfileMatches(Document,Sources[Index],Profiles,Sketches,Selections[Index]);
+                    Check(Matches.Count(Value=>Value)==1,
+                        "Missing boundary curve handle without corroborated native profile selection: direction="+Direction+" curve="+Index);
+                    Equalities[Index]=Matches;
                 }
             }
             if(Selections.Length==0 || Selections.Length==Sources.Length) {
