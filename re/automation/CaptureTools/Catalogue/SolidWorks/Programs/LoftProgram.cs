@@ -1397,15 +1397,20 @@ public sealed partial class SolidWorksCapture
     {
         return (Surface?0:8192*(Curve+1))+Direction+1;
     }
+    static bool NetBlendProfileMarkMatches(int Actual,int Expected)
+    {
+        return Actual==Expected || (Expected>=8192 && Actual==(Expected|4096));
+    }
     static bool AddNetBlendProfileSelection(ISelectionMgr Selection,object Source,SelectData Data,int Mark)
     {
         if(Source is ISketchContour) Selection.EnableContourSelection=true;
         bool Added=false;
         Selection.SuspendSelectionList();
         try {
-            Added=Selection.AddSelectionListObject(Source,Data)
-                && Selection.GetSelectedObjectCount2(-1)==1
-                && Selection.GetSelectedObjectMark(1)==Mark;
+            if(Selection.AddSelectionListObject(Source,Data)) {
+                int Count=Selection.GetSelectedObjectCount2(-1);
+                Added=Count>0 && Enumerable.Range(1,Count).All(Slot=>NetBlendProfileMarkMatches(Selection.GetSelectedObjectMark(Slot),Mark));
+            }
             return Added;
         } finally { Selection.ResumeSelectionList2(Added); }
     }
@@ -1467,36 +1472,18 @@ public sealed partial class SolidWorksCapture
         foreach(var Attempt in Attempts) {
             bool Selected=false;
             try {
-                if(Attempt() && Selection.GetSelectedObjectCount2(-1)==Before+1
-                    && Selection.GetSelectedObjectMark(Before+1)==Mark) {
-                    var Source=BoundarySelectionHandle(Selection,Before+1);
-                    if(Sketch==null) {
-                        var Feature=Source as IFeature;
-                        var Face=Source as IFace2;
-                        Selected=BoundaryObjectMatches(Document,Source,Profile)
-                            || (Feature!=null && Feature.GetID()==Profile.GetID())
-                            || (Face!=null && Array(Profile.GetFaces()).Any(Owned=>BoundaryObjectMatches(Document,Face,Owned)));
+                if(Attempt()) {
+                    int SelectedCount=Selection.GetSelectedObjectCount2(-1);
+                    var Points=ModelPoint==null?null:Tuple.Create(ModelPoint,SketchPoint);
+                    if(SelectedCount>Before) {
+                        var Slots=Enumerable.Range(Before+1,SelectedCount-Before).ToArray();
+                        Selected=NetBlendProfileSlotsMatch(Document,Selection,Profile,Mark,Slots,Points,Diagnostics);
+                        if(Selected) PickPoint=Points;
                     }
-                    else {
-                        object Resolved;
-                        Selected=BoundarySelectionSpecification(Document,Selection,new[]{Before+1},new[]{Profile},new[]{Sketch})[0]
-                            || BoundarySourceMatches(Document,Source,new[]{Profile},new[]{Sketch},out Resolved)[0];
-                    }
-                }
-                if(Selected && ModelPoint!=null) {
-                    int Slot=Before+1;
-                    int Kind=Selection.GetSelectedObjectType3(Slot,-1);
-                    var Points=Tuple.Create(ModelPoint,SketchPoint);
-                    var Expected=NetBlendExpectedPickPoint(Selection,Slot,Points);
-                    Selected=SketchCommandPointMatches(NetBlendPickPoint(Selection,Slot),Expected)
-                        || (Selection.SetSelectionPoint2(Slot,-1,ModelPoint[0],ModelPoint[1],ModelPoint[2])
-                            && SketchCommandPointMatches(NetBlendPickPoint(Selection,Slot),Expected));
-                    if(Selected) PickPoint=Points;
-                    else Diagnostics.Add("Boundary pick point differs: mark="+Mark+" type="+Kind
-                        +" expected="+Json.Serialize(Expected)+" observed="+Json.Serialize(NetBlendPickPoint(Selection,Slot)));
                 }
                 if(Selected) return true;
             } catch(COMException) { }
+            catch(InvalidComObjectException) { }
             int Count=Selection.GetSelectedObjectCount2(-1);
             while(Count>Before) {
                 if(Selection.DeSelect2(Count,-1)!=1 || Selection.GetSelectedObjectCount2(-1)!=Count-1) return false;
@@ -1576,31 +1563,50 @@ public sealed partial class SolidWorksCapture
         }
         return true;
     }
-    bool NetBlendGroupedProfilesMatch(IModelDoc2 Document,ISelectionMgr Selection,IFeature[][] Directions,int[] Marks,Tuple<double[],double[]>[] PickPoints)
+    bool NetBlendProfileSlotsMatch(IModelDoc2 Document,ISelectionMgr Selection,IFeature Profile,int Mark,int[] Slots,Tuple<double[],double[]> Pick,List<string> Attempts)
     {
-        const int GroupFlag=4096;
+        if(Slots.Length==0 || Slots.Any(Slot=>!NetBlendProfileMarkMatches(Selection.GetSelectedObjectMark(Slot),Mark))) return false;
+        var Sketch=Profile.GetSpecificFeature2() as ISketch;
+        var Members=Slots.Select(Slot=>BoundarySelectionHandle(Selection,Slot)).ToArray();
+        if(Sketch==null) {
+            if(Members.Length!=1) return false;
+            var Feature=Members[0] as IFeature;
+            var Face=Members[0] as IFace2;
+            if(!BoundaryObjectMatches(Document,Members[0],Profile)
+                && !(Feature!=null && Feature.GetID()==Profile.GetID())
+                && !(Face!=null && Array(Profile.GetFaces()).Any(Owned=>BoundaryObjectMatches(Document,Face,Owned)))) return false;
+        } else {
+            object Source=Members.Length==1?Members[0]:Members;
+            object Resolved;
+            if(!BoundarySelectionSpecification(Document,Selection,Slots,new[]{Profile},new[]{Sketch})[0]
+                && !BoundarySourceMatches(Document,Source,new[]{Profile},new[]{Sketch},out Resolved)[0]) return false;
+        }
+        if(Pick==null || Slots.Any(Slot=>SketchCommandPointMatches(NetBlendPickPoint(Selection,Slot),NetBlendExpectedPickPoint(Selection,Slot,Pick)))) return true;
+        var PickSlots=Slots;
+        if(Slots.Length>1 && Sketch!=null) {
+            var PickSegments=Array(Sketch.GetSketchSegments()).OfType<ISketchSegment>()
+                .Where(Segment=>!Segment.ConstructionGeometry && SketchCommandPointMatches(SketchSegmentPickPoint(Segment),Pick.Item2)).ToArray();
+            PickSlots=PickSegments.Length==1?Slots.Where((Slot,Index)=>BoundaryCurveMemberMatches(Document,Members[Index],PickSegments[0])).ToArray():new int[0];
+        }
+        if(PickSlots.Length==1) {
+            int Slot=PickSlots[0];
+            var Point=Pick.Item1;
+            if(Selection.SetSelectionPoint2(Slot,-1,Point[0],Point[1],Point[2])
+                && SketchCommandPointMatches(NetBlendPickPoint(Selection,Slot),NetBlendExpectedPickPoint(Selection,Slot,Pick))) return true;
+        }
+        Attempts.Add("Boundary group pick point differs: mark="+Mark+" slots="+Json.Serialize(Slots)
+            +" expected="+Json.Serialize(Slots.Select(Slot=>NetBlendExpectedPickPoint(Selection,Slot,Pick)).ToArray())
+            +" observed="+Json.Serialize(Slots.Select(Slot=>NetBlendPickPoint(Selection,Slot)).ToArray()));
+        return false;
+    }
+    bool NetBlendGroupedProfilesMatch(IModelDoc2 Document,ISelectionMgr Selection,IFeature[][] Directions,int[] Marks,Tuple<double[],double[]>[] PickPoints,List<string> Attempts)
+    {
         var Profiles=Directions.SelectMany(Items=>Items).ToArray();
         var Groups=Directions.SelectMany((Items,Direction)=>BoundaryDirectionSlots(Selection,Direction,Items.Length)).ToArray();
         int Count=Selection.GetSelectedObjectCount2(-1);
-        if(Groups.Length!=Profiles.Length || !Groups.SelectMany(Group=>Group).SequenceEqual(Enumerable.Range(1,Count))) return false;
-        if(Count==Marks.Length && Groups.Select((Group,Index)=>Selection.GetSelectedObjectMark(Group[0])==Marks[Index]).All(Match=>Match)) return false;
-        for(int Index=0;Index<Groups.Length;Index++) {
-            var Group=Groups[Index];
-            if(Group.Any(Slot=> {
-                int Mark=Selection.GetSelectedObjectMark(Slot);
-                return Mark!=Marks[Index] && (Marks[Index]<8192 || Mark!=(Marks[Index]|GroupFlag));
-            })) return false;
-            var Profile=Profiles[Index];
-            var Sketch=Profile.GetSpecificFeature2() as ISketch;
-            if(Sketch==null) return false;
-            var Members=Group.Select(Slot=>BoundarySelectionHandle(Selection,Slot)).ToArray();
-            object Source=Members.Length==1?Members[0]:Members;
-            object Resolved;
-            if(!BoundarySelectionSpecification(Document,Selection,Group,new[]{Profile},new[]{Sketch})[0]
-                && !BoundarySourceMatches(Document,Source,new[]{Profile},new[]{Sketch},out Resolved)[0]) return false;
-            var Pick=PickPoints[Index];
-            if(Pick!=null && !Group.Any(Slot=>SketchCommandPointMatches(NetBlendPickPoint(Selection,Slot),NetBlendExpectedPickPoint(Selection,Slot,Pick)))) return false;
-        }
+        if(Groups.Length!=Profiles.Length || !Groups.SelectMany(Group=>Group).OrderBy(Slot=>Slot).SequenceEqual(Enumerable.Range(1,Count))) return false;
+        for(int Index=0;Index<Groups.Length;Index++)
+            if(!NetBlendProfileSlotsMatch(Document,Selection,Profiles[Index],Marks[Index],Groups[Index],PickPoints[Index],Attempts)) return false;
         return true;
     }
     BoundaryFeatureObservation[] SelectNetBlendProfiles(IModelDoc2 Document,IFeature[][] Directions,bool Surface,List<string> Attempts)
@@ -1620,23 +1626,29 @@ public sealed partial class SolidWorksCapture
                 Check(SelectNetBlendProfile(Document,Selection,Profiles[Index],Index!=0,Marks[Index],Attempts,out PickPoints[Index]),
                     "Select boundary direction curve: profile="+Profiles[Index].Name+" mark="+Marks[Index]+" attempts="+Json.Serialize(Attempts));
             }
-            Check(Selection.GetSelectedObjectCount2(-1)==Marks.Length
-                && Enumerable.Range(0,Marks.Length).All(Index=>Selection.GetSelectedObjectMark(Index+1)==Marks[Index]),"Boundary direction selection differs");
-            Types=Enumerable.Range(1,Marks.Length).Select(Index=>Selection.GetSelectedObjectType3(Index,-1)).ToArray();
-            Sources=Enumerable.Range(1,Marks.Length).Select(Index=>BoundarySelectionHandle(Selection,Index)).ToArray();
-            Specifications=Enumerable.Range(1,Marks.Length).Select(Index=>NetBlendSelectionSpecification(Selection,Index)).ToArray();
-            Check(RestoreNetBlendPickPoints(Selection,PickPoints,Attempts,"Initial boundary selection"),
-                "Set boundary profile pick points; attempts="+Json.Serialize(Attempts));
+            bool Flat=Selection.GetSelectedObjectCount2(-1)==Marks.Length
+                && Enumerable.Range(0,Marks.Length).All(Index=>Selection.GetSelectedObjectMark(Index+1)==Marks[Index]);
+            if(Flat) {
+                Types=Enumerable.Range(1,Marks.Length).Select(Index=>Selection.GetSelectedObjectType3(Index,-1)).ToArray();
+                Sources=Enumerable.Range(1,Marks.Length).Select(Index=>BoundarySelectionHandle(Selection,Index)).ToArray();
+                Specifications=Enumerable.Range(1,Marks.Length).Select(Index=>NetBlendSelectionSpecification(Selection,Index)).ToArray();
+                Check(RestoreNetBlendPickPoints(Selection,PickPoints,Attempts,"Initial boundary selection"),
+                    "Set boundary profile pick points; attempts="+Json.Serialize(Attempts));
+            } else {
+                Types=null; Sources=null; Specifications=null;
+                Check(NetBlendGroupedProfilesMatch(Document,Selection,Directions,Marks,PickPoints,Attempts),
+                    "Boundary direction selection differs; attempts="+Json.Serialize(Attempts));
+            }
         };
         Action<string> EnsureProfiles=Context=> {
             try {
-                if(NetBlendSelectionMatches(Document,Selection,Profiles,Marks,Types,Sources,Specifications)
+                if(Types!=null && NetBlendSelectionMatches(Document,Selection,Profiles,Marks,Types,Sources,Specifications)
                     && RestoreNetBlendPickPoints(Selection,PickPoints,Attempts,Context)) return;
-                if(NetBlendGroupedProfilesMatch(Document,Selection,Directions,Marks,PickPoints)) {
+                if(NetBlendGroupedProfilesMatch(Document,Selection,Directions,Marks,PickPoints,Attempts)) {
                     Attempts.Add(Context+": retained complete native boundary curve groups and pick points");
                     return;
                 }
-                if(NetBlendSelectionMatches(Document,Selection,Profiles,Marks,Types,Sources,Specifications,RequireMarks:false)) {
+                if(Types!=null && NetBlendSelectionMatches(Document,Selection,Profiles,Marks,Types,Sources,Specifications,RequireMarks:false)) {
                     for(int Index=0;Index<Marks.Length;Index++) {
                         int Slot=Index+1;
                         if(Selection.GetSelectedObjectMark(Slot)==Marks[Index]) continue;
