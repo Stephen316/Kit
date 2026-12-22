@@ -280,23 +280,29 @@ public sealed partial class SolidWorksCapture
         if(!AllowUnavailable) Check(Data!=null,"Boundary definition lacks IBoundaryBossFeatureData; attempts="+Json.Serialize(Attempts)+"; "+State);
         return Data;
     }
-    static void CollectBoundaryTreeFeatures(ITreeControlItem Node,List<IFeature> Result)
+    static void CollectBoundaryTreeFeatures(ITreeControlItem Node,List<IFeature> Result,List<string> Attempts)
     {
         for(var Item=Node;Item!=null;Item=Item.GetNext()) {
-            if(Item.ObjectType==(int)swTreeControlItemType_e.swFeatureManagerItem_Feature) {
-                var Feature=Item.Object as IFeature;
-                if(Feature!=null && IsBoundaryFeature(Feature)) Result.Add(Feature);
-            }
-            CollectBoundaryTreeFeatures(Item.GetFirstChild(),Result);
+            try {
+                if(Item.ObjectType==(int)swTreeControlItemType_e.swFeatureManagerItem_Feature) {
+                    var Feature=Item.Object as IFeature;
+                    if(Feature!=null) Result.Add(Feature);
+                }
+            } catch(COMException Error) { Attempts.Add("FeatureManager tree item: "+Error.Message+" (HRESULT="+Error.ErrorCode+")"); }
+            catch(InvalidComObjectException Error) { Attempts.Add("FeatureManager tree item: "+Error.Message); }
+            CollectBoundaryTreeFeatures(Item.GetFirstChild(),Result,Attempts);
         }
     }
     static IEnumerable<IFeature> BoundaryTreeFeatureHandles(IModelDoc2 Document,List<string> Attempts)
     {
         var Result=new List<IFeature>();
-        try {
-            var Root=Document.FeatureManager.GetFeatureTreeRootItem2((int)swFeatMgrPane_e.swFeatMgrPaneBottom);
-            if(Root!=null) CollectBoundaryTreeFeatures(Root.GetFirstChild(),Result);
-        } catch(COMException Error) { Attempts.Add("FeatureManager tree: "+Error.Message+" (HRESULT="+Error.ErrorCode+")"); }
+        foreach(var Pane in new[]{swFeatMgrPane_e.swFeatMgrPaneBottom,swFeatMgrPane_e.swFeatMgrPaneTop}) {
+            try {
+                var Root=Document.FeatureManager.GetFeatureTreeRootItem2((int)Pane);
+                if(Root!=null) CollectBoundaryTreeFeatures(Root.GetFirstChild(),Result,Attempts);
+            } catch(COMException Error) { Attempts.Add("FeatureManager tree "+Pane+": "+Error.Message+" (HRESULT="+Error.ErrorCode+")"); }
+            catch(InvalidComObjectException Error) { Attempts.Add("FeatureManager tree "+Pane+": "+Error.Message); }
+        }
         return Result;
     }
     static bool CollectBoundaryFeatureObservations(IModelDoc2 Document,List<BoundaryFeatureObservation> Result,List<string> Attempts,string Source,Func<IEnumerable<IFeature>> Read,bool CaptureReference=false)
@@ -560,6 +566,14 @@ public sealed partial class SolidWorksCapture
             catch(InvalidComObjectException Error) { Attempts.Add("Reverse feature identity: "+Error.Message); }
             if(ObservedID==ID)
                 yield return new KeyValuePair<string,Func<object>>("Live reverse-position feature",()=>Handle);
+        }
+        foreach(var Handle in BoundaryTreeFeatureHandles(Document,Attempts).Distinct()) {
+            int? ObservedID=null;
+            try { ObservedID=Handle.GetID(); }
+            catch(COMException Error) { Attempts.Add("FeatureManager tree feature identity: "+Error.Message); }
+            catch(InvalidComObjectException Error) { Attempts.Add("FeatureManager tree feature identity: "+Error.Message); }
+            if(ObservedID==ID)
+                yield return new KeyValuePair<string,Func<object>>("Live FeatureManager tree feature",()=>Handle);
         }
     }
     sealed class BoundaryFeatureObservation
