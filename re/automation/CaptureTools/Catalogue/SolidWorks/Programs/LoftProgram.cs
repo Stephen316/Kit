@@ -1047,21 +1047,22 @@ public sealed partial class SolidWorksCapture
                     BoundaryReverseFeatureHandles(Document,InventoryAttempts,2),true);
                 ImmediateCandidates=ImmediateReverse.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
             }
-            var Named=ReturnObservation==null
+            bool EstablishedInsertion=ImmediateUniqueDelta || CorroboratedIdentity;
+            var Named=ReturnObservation==null && !EstablishedInsertion
                 ?NameInsertedBoundary(Document,ImmediateCandidates,ExpectedType,FeatureName,RequestedProfiles,BeforeComplete,InventoryAttempts,Recovered)
                 :null;
             var ImmediateInventory=ImmediateSelectionInventory.Concat(ImmediateCandidates).Concat(Recovered)
                 .Concat(ReturnObservation==null?new BoundaryFeatureObservation[0]:new[]{ReturnObservation})
                 .Concat(Named==null?new BoundaryFeatureObservation[0]:new[]{Named}).Distinct().ToArray();
             bool AfterComplete=ImmediateUniqueDelta;
-            var After=ImmediateUniqueDelta || CorroboratedIdentity?ImmediateInventory:
+            var After=EstablishedInsertion?ImmediateInventory:
                 BoundaryFeatureSnapshot(Document,InventoryAttempts,out AfterComplete,RequireInventory:false,CaptureReferences:true,Profiles:RequestedProfiles,Immediate:ImmediateInventory);
             Added=After.Where(Item=>!Before.Contains(Item.ID)).ToArray();
             bool CompleteDelta=BeforeComplete && AfterComplete;
             var Boundaries=Added.Where(Item=>IsBoundaryType(Item.Type)).ToArray();
             bool UniqueDelta=CompleteDelta && Boundaries.Select(Item=>Item.ID).Distinct().Count()==1
                 && Boundaries.All(Item=>Item.Type==ExpectedType);
-            bool RecoverFromSelection=ReturnObservation==null && !UniqueDelta;
+            bool RecoverFromSelection=ReturnObservation==null && !UniqueDelta && !EstablishedInsertion;
             if(RecoverFromSelection) {
                 foreach(var Captured in CapturedSelections) {
                     int Index=Captured.Key;
@@ -1129,11 +1130,11 @@ public sealed partial class SolidWorksCapture
                 "Boundary insertion observed conflicting new feature identities: "+State);
             int? InsertedID=InsertedIDs.Length==1?(int?)InsertedIDs[0]:null;
             var Candidates=Inserted;
-            if(!ReturnedID.HasValue && Named==null)
+            if(!ReturnedID.HasValue && Named==null && !EstablishedInsertion && !UniqueDelta)
                 Named=NameInsertedBoundary(Document,Candidates,ExpectedType,FeatureName,RequestedProfiles,BeforeComplete,InventoryAttempts,Recovered);
             Candidates=Candidates.Concat(Recovered).Distinct().ToArray();
             int? NamedID=Named==null?(int?)null:Named.ID;
-            State+="; named_insertion_id="+(NamedID.HasValue?NamedID.Value.ToString():ReturnedID.HasValue?"deferred until rebuild":"unresolved")
+            State+="; named_insertion_id="+(NamedID.HasValue?NamedID.Value.ToString():(ReturnedID.HasValue || EstablishedInsertion || UniqueDelta)?"deferred until rebuild":"unresolved")
                 +"; recovered_insertion_features="+Json.Serialize(BoundaryFeatureInventory(Recovered.ToArray()))
                 +"; insertion_name_attempts="+Json.Serialize(InventoryAttempts);
             if(NamedID.HasValue) Candidates=new[]{Named}.Concat(Candidates.Where(Item=>Item.ID==NamedID.Value && Item.Type==ExpectedType)).ToArray();
