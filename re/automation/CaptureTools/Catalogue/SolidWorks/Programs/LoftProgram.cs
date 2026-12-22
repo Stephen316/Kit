@@ -972,6 +972,7 @@ public sealed partial class SolidWorksCapture
         string ExpectedType=Type==3?"NetBlendCut":"NetBlend";
         bool Solid=Type!=2;
         bool FeatureScope=Type==1 || Type==3;
+        const bool AutoSelect=true;
         var Manager=Document.FeatureManager;
         var RequestedProfiles=Directions.SelectMany(Profiles=>Profiles)
             .Select(Profile=>new KeyValuePair<int,IFeature>(Profile.GetID(),Profile)).ToArray();
@@ -992,10 +993,9 @@ public sealed partial class SolidWorksCapture
         try {
             var SetupBoundaries=SelectNetBlendProfiles(Document,Directions,!Solid,InventoryAttempts)
                 .Where(Item=>Item!=null && IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
-            var Arguments=new object[]{Type,PrimaryCount,SecondaryCount,false,NetBlendTessellationFactor,Solid,Solid,FeatureScope,FeatureScope,false,
+            var Arguments=new object[]{Type,PrimaryCount,SecondaryCount,false,NetBlendTessellationFactor,Solid,Solid,FeatureScope,AutoSelect,false,
                 NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendThinWallType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true};
-            Context=ProgramCall(Solid?"IFeatureManager.InsertNetBlend2":"IFeatureManager.InsertNetBlend",Context,
-                Solid?Arguments.Concat(new object[]{false}).ToArray():Arguments);
+            Context=ProgramCall("IFeatureManager.InsertNetBlend",Context,Arguments);
             var NotifiedNames=new List<string>();
             DPartDocEvents_Event Events=null;
             bool RecordingNotifications=false;
@@ -1032,11 +1032,8 @@ public sealed partial class SolidWorksCapture
             try {
                 var PreviousLast=BoundaryLastFeature(Document,InventoryAttempts,false).SingleOrDefault();
                 RecordingNotifications=true;
-                Returned=Solid
-                    ?Manager.InsertNetBlend2(Type,PrimaryCount,SecondaryCount,false,NetBlendTessellationFactor,true,true,FeatureScope,FeatureScope,false,
-                        NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendThinWallType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true,false)
-                    :Manager.InsertNetBlend(Type,PrimaryCount,SecondaryCount,false,NetBlendTessellationFactor,false,false,FeatureScope,FeatureScope,false,
-                        NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendThinWallType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true);
+                Returned=Manager.InsertNetBlend(Type,PrimaryCount,SecondaryCount,false,NetBlendTessellationFactor,Solid,Solid,FeatureScope,AutoSelect,false,
+                    NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendThinWallType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true);
                 RecordingNotifications=false;
                 ReturnObservation=ObserveBoundaryFeature(Document,Returned,InventoryAttempts,false);
                 if(ReturnObservation==null)
@@ -1638,6 +1635,7 @@ public sealed partial class SolidWorksCapture
         var Data=Selection.CreateSelectData(); Data.Mark=Mark;
         var Sketch=Profile.GetSpecificFeature2() as ISketch;
         double[] SketchPoint=null, ModelPoint=null;
+        bool CompleteContour=false;
         if(Sketch!=null) {
             var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()
                 .Where(Segment=>!Segment.ConstructionGeometry).ToArray();
@@ -1662,6 +1660,7 @@ public sealed partial class SolidWorksCapture
                     var Contours=Array(Sketch.GetSketchContours()).Select(Item=>Item as ISketchContour).ToArray();
                     if(Contours.Length==1 && Contours[0]!=null
                         && BoundaryMembersMatch(Document,Contours[0].Sketch,Contours[0].GetSketchSegments(),Profile,Sketch,Segments)) {
+                        CompleteContour=true;
                         Curve=Contours[0];
                         Attempts.Add(()=> {
                             Selection.EnableContourSelection=true;
@@ -1678,7 +1677,9 @@ public sealed partial class SolidWorksCapture
             string SelectionName=Profile.GetNameForSelection(out SelectionType);
             if(!String.IsNullOrEmpty(SelectionName) && !String.IsNullOrEmpty(SelectionType)) {
                 var NamedPoint=SketchPoint??new double[3];
-                Attempts.Add(()=>Document.Extension.SelectByID2(SelectionName,SelectionType,NamedPoint[0],NamedPoint[1],NamedPoint[2],Append,Mark,null,0));
+                Func<bool> SelectNamed=()=>Document.Extension.SelectByID2(SelectionName,SelectionType,NamedPoint[0],NamedPoint[1],NamedPoint[2],Append,Mark,null,0);
+                if(CompleteContour) Attempts.Insert(0,SelectNamed);
+                else Attempts.Add(SelectNamed);
             }
         } catch(COMException) { }
         Attempts.Add(()=>Profile.Select2(Append,Mark));
