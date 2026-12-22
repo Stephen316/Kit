@@ -3355,12 +3355,18 @@ public sealed partial class SolidWorksCapture
             return Matches.Select((Value,Target)=>Value && Selected.Item2[Target]).ToArray();
         return Matches;
     }
-    bool[] BoundarySourceMatches(IModelDoc2 Document,object Source,IFeature[] Profiles,ISketch[] Sketches,out object Resolved)
+    Tuple<bool[],bool[]> BoundaryLiveSourceEvidence(IModelDoc2 Document,object Source,IFeature[] Profiles,ISketch[] Sketches)
+    {
+        return Tuple.Create(BoundaryLiveSketchProfileMatches(Document,Source,Profiles,Sketches,false),
+            BoundaryLineProfileMatches(Source,Sketches,false));
+    }
+    bool[] BoundarySourceMatches(IModelDoc2 Document,object Source,IFeature[] Profiles,ISketch[] Sketches,out object Resolved,Tuple<bool[],bool[]> LiveEvidence=null)
     {
         Resolved=Source;
-        var Matches=BoundaryLiveSketchProfileMatches(Document,Source,Profiles,Sketches,false);
+        var Evidence=LiveEvidence??BoundaryLiveSourceEvidence(Document,Source,Profiles,Sketches);
+        var Matches=Evidence.Item1;
+        var OriginalGeometry=Evidence.Item2;
         if(!Matches.Any(Value=>Value)) Matches=BoundaryNativeProfileMatches(Document,Source,Profiles,Sketches);
-        var OriginalGeometry=BoundaryLineProfileMatches(Source,Sketches,false);
         if(Source!=null && !Matches.Any(Value=>Value))
             Matches=BoundaryReselectedProfileMatches(Document,Source,Profiles,Sketches);
         if(Source!=null && !Matches.Any(Value=>Value)) {
@@ -3423,9 +3429,11 @@ public sealed partial class SolidWorksCapture
         var Equalities=new List<bool[]>();
         var ResolvedSources=(object[])Sources.Clone();
         var Incomplete=Sources.Select(Source=>BoundarySourceMembers(Source).Any(Member=>Member==null)).ToArray();
+        var LiveEvidence=Sources.Select((Source,Index)=>Incomplete[Index]?null:
+            BoundaryLiveSourceEvidence(Document,Source,Profiles,Sketches)).ToArray();
         for(int Index=0;Index<Sources.Length;Index++) {
             Equalities.Add(Incomplete[Index]?new bool[Profiles.Length]:
-                BoundarySourceMatches(Document,Sources[Index],Profiles,Sketches,out ResolvedSources[Index]));
+                BoundarySourceMatches(Document,Sources[Index],Profiles,Sketches,out ResolvedSources[Index],LiveEvidence[Index]));
         }
         if(Equalities.Any(Values=>Values.Count(Value=>Value)!=1) || UniqueBoundaryAssignment(Equalities.ToArray())==null) {
             var Selections=BoundaryDirectionSelections(Document,Direction,Sources.Length,Profiles,Sketches,AllowRepresentative:true);
