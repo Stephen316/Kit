@@ -110,13 +110,18 @@ public sealed partial class SolidWorksCapture
     static void RetainBoundarySelectionSpecifications(ISelectionMgr Selection,Dictionary<int,Tuple<object,Tuple<string,string,int>>> Captured,
         IEnumerable<BoundaryFeatureObservation> Candidates,List<BoundaryFeatureObservation> Selected,HashSet<int> Resolved,List<string> Attempts)
     {
-        var Boundaries=Candidates.Where(Item=>IsBoundaryType(Item.Type)).GroupBy(Item=>Item.Handle).Select(Group=>Group.First()).ToArray();
+        var Boundaries=Candidates.Where(Item=>IsBoundaryType(Item.Type)).Distinct().ToArray();
         foreach(var Slot in Captured) {
             if(Resolved.Contains(Slot.Key)) continue;
             var Specification=Slot.Value.Item2;
             if(Specification==null || String.IsNullOrEmpty(Specification.Item1) || String.IsNullOrEmpty(Specification.Item2)) continue;
             var Matches=new List<BoundaryFeatureObservation>();
             foreach(var Candidate in Boundaries) {
+                if(Specification.Item3==(int)swSelectType_e.swSelBODYFEATURES && Specification.Item2=="BODYFEATURE"
+                    && Candidate.Name==Specification.Item1) {
+                    Matches.Add(Candidate);
+                    continue;
+                }
                 try {
                     if(BoundaryFeatureMatchesSpecification(Selection,Candidate.Handle,Specification.Item1,Specification.Item2,Specification.Item3))
                         Matches.Add(Candidate);
@@ -1059,8 +1064,6 @@ public sealed partial class SolidWorksCapture
                     NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendThinWallType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true);
                 RecordingNotifications=false;
                 ReturnObservation=ObserveBoundaryFeature(Document,Returned,InventoryAttempts,false);
-                if(ReturnObservation==null)
-                    ImmediateLast=BoundaryLastFeature(Document,InventoryAttempts,false).Where(Item=>!Before.Contains(Item.ID)).ToArray();
                 int SelectedCount=0;
                 try { if(ReturnObservation==null) SelectedCount=Selection.GetSelectedObjectCount2(-1); }
                 catch(COMException Error) { SelectionAttempts.Add("Selection count: "+Error.Message); }
@@ -1069,11 +1072,21 @@ public sealed partial class SolidWorksCapture
                     object Selected=null;
                     var Metadata=Row("slot",Index);
                     try {
-                        Selected=Selection.GetSelectedObject6(Index,-1);
                         Metadata["mark"]=Selection.GetSelectedObjectMark(Index);
                         Metadata["type"]=Selection.GetSelectedObjectType3(Index,-1);
                     } catch(COMException Error) { SelectionAttempts.Add("Selection "+Index+" metadata: "+Error.Message); }
                     catch(InvalidComObjectException Error) { SelectionAttempts.Add("Selection "+Index+" metadata: "+Error.Message); }
+                    var Specification=NetBlendSelectionSpecification(Selection,Index);
+                    try { Selected=Selection.GetSelectedObject6(Index,-1); }
+                    catch(COMException Error) { SelectionAttempts.Add("Selection "+Index+" object: "+Error.Message); }
+                    catch(InvalidComObjectException Error) { SelectionAttempts.Add("Selection "+Index+" object: "+Error.Message); }
+                    Metadata["specification"]=Specification==null?null:Row("name",Specification.Item1,"type",Specification.Item2,"selection_type",Specification.Item3);
+                    SelectionState.Add(Metadata);
+                    CapturedSelections[Index]=Tuple.Create(Selected,Specification);
+                }
+                foreach(var Captured in CapturedSelections) {
+                    int Index=Captured.Key;
+                    object Selected=Captured.Value.Item1;
                     try {
                         var Handle=Selected as IFeature;
                         var Face=Selected as IFace2;
@@ -1085,11 +1098,9 @@ public sealed partial class SolidWorksCapture
                         }
                     } catch(COMException Error) { SelectionAttempts.Add("Immediate selection "+Index+" identity: "+Error.Message); }
                     catch(InvalidComObjectException Error) { SelectionAttempts.Add("Immediate selection "+Index+" identity: "+Error.Message); }
-                    var Specification=NetBlendSelectionSpecification(Selection,Index);
-                    Metadata["specification"]=Specification==null?null:Row("name",Specification.Item1,"type",Specification.Item2,"selection_type",Specification.Item3);
-                    SelectionState.Add(Metadata);
-                    CapturedSelections[Index]=Tuple.Create(Selected,Specification);
                 }
+                if(ReturnObservation==null)
+                    ImmediateLast=BoundaryLastFeature(Document,InventoryAttempts,false).Where(Item=>!Before.Contains(Item.ID)).ToArray();
                 RetainBoundarySelectionSpecifications(Selection,CapturedSelections,ImmediateLast,ImmediateSelected,ResolvedSelections,SelectionAttempts);
                 if(ReturnObservation==null && PreviousLast!=null && ImmediateLast.Length==1) {
                     var Last=ImmediateLast[0];
@@ -1155,7 +1166,11 @@ public sealed partial class SolidWorksCapture
                         ExpectedType,FeatureName,RequestedProfiles,true,InventoryAttempts,Recovered,CaptureReferences:false,ImmediateOnly:true);
                 if(ReturnObservation==null && !InventoryProvesInsertion && Named==null) {
                     var InsertionInventory=ImmediateLast.Concat(NewBoundaries).ToArray();
-                    var InsertionNames=NotifiedNames.Concat(InsertionInventory.Where(Item=>Item.Type==ExpectedType).Select(Item=>Item.Name))
+                    var SelectedNames=CapturedSelections.Where(Item=>SelectionState[Item.Key-1].ContainsKey("mark")
+                        && (int)SelectionState[Item.Key-1]["mark"]==0).Select(Item=>Item.Value.Item2)
+                        .Where(Item=>Item!=null && Item.Item3==(int)swSelectType_e.swSelBODYFEATURES && Item.Item2=="BODYFEATURE")
+                        .Select(Item=>Item.Item1);
+                    var InsertionNames=SelectedNames.Concat(NotifiedNames).Concat(InsertionInventory.Where(Item=>Item.Type==ExpectedType).Select(Item=>Item.Name))
                         .Where(Name=>!String.IsNullOrEmpty(Name)).Distinct().ToArray();
                     foreach(var Name in InsertionNames) {
                         var Selected=SelectInsertedBoundaryByName(Document,Name,ExpectedType,Before,SelectionAttempts,InsertionInventory);
