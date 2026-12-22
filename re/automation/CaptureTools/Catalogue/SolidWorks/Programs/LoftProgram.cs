@@ -707,7 +707,9 @@ public sealed partial class SolidWorksCapture
         if(Original.Reference!=null) return Original;
         var Current=ObserveBoundaryFeature(Document,Original.Handle,Attempts,true);
         if(Current!=null && Current.ID==Original.ID && Current.Type==Original.Type)
-            return Current.Reference!=null?Current:Original;
+            return Current.Reference!=null || (!String.IsNullOrEmpty(Current.SelectionName)
+                && !String.IsNullOrEmpty(Current.SelectionType) && !String.IsNullOrEmpty(Current.Name)
+                && (String.IsNullOrEmpty(Original.SelectionName) || String.IsNullOrEmpty(Original.SelectionType)))?Current:Original;
         Attempts.Add("Boundary reference refresh did not retain observed identity: "+Original.ID+"; type="+Original.Type);
         return Original;
     }
@@ -966,23 +968,8 @@ public sealed partial class SolidWorksCapture
                         NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendThinWallType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true);
                 RecordingNotifications=false;
                 ReturnObservation=ObserveBoundaryFeature(Document,Returned,InventoryAttempts,true);
-                EnumeratedImmediately=CollectBoundaryFeatureObservations(Document,ImmediateEnumeration,InventoryAttempts,"Immediate GetFeatures",()=>
-                    Array(Manager.GetFeatures(false)).Select(Item=>Item as IFeature),false);
-                var NewBoundaries=ImmediateEnumeration.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
-                if(BeforeComplete && EnumeratedImmediately) {
-                    try {
-                        ImmediateInventoryComplete=CompleteBoundaryInventory(ImmediateEnumeration,RequestedProfiles,Manager.GetFeatureCount(false))
-                            && Before.IsSubsetOf(ImmediateEnumeration.Select(Item=>Item.ID));
-                    } catch(COMException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
-                    catch(InvalidComObjectException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
-                }
-                bool InventoryProvesInsertion=Returned==null && ImmediateInventoryComplete && NewBoundaries.Select(Item=>Item.ID).Distinct().Count()==1
-                    && NewBoundaries.All(Item=>Item.Type==ExpectedType)
-                    && SetupBoundaries.All(Item=>NewBoundaries.Any(Candidate=>Candidate.ID==Item.ID && Candidate.Type==Item.Type));
-                if(InventoryProvesInsertion)
-                    InventoryAttempts.Add("Null insertion return: count-confirmed new boundary identity in immediate feature inventory");
                 int SelectedCount=0;
-                try { if(ReturnObservation==null && !InventoryProvesInsertion) SelectedCount=Selection.GetSelectedObjectCount2(-1); }
+                try { if(ReturnObservation==null) SelectedCount=Selection.GetSelectedObjectCount2(-1); }
                 catch(COMException Error) { SelectionAttempts.Add("Selection count: "+Error.Message); }
                 catch(InvalidComObjectException Error) { SelectionAttempts.Add("Selection count: "+Error.Message); }
                 for(int Index=1;Index<=SelectedCount;Index++) {
@@ -1004,12 +991,31 @@ public sealed partial class SolidWorksCapture
                         var Handle=Captured.Value.Item1 as IFeature;
                         var Face=Captured.Value.Item1 as IFace2;
                         if(Handle==null && Face!=null) Handle=Face.GetFeature() as IFeature;
-                        var Selected=ObserveBoundaryFeature(Document,Handle,SelectionAttempts,true);
+                        var Selected=ObserveBoundaryFeature(Document,Handle,SelectionAttempts,false);
                         if(Selected==null || !IsBoundaryType(Selected.Type) || Before.Contains(Selected.ID)) continue;
                         ImmediateSelected.Add(Selected);
                         ResolvedSelections.Add(Captured.Key);
                     } catch(COMException Error) { SelectionAttempts.Add("Immediate selection "+Captured.Key+" identity: "+Error.Message); }
                     catch(InvalidComObjectException Error) { SelectionAttempts.Add("Immediate selection "+Captured.Key+" identity: "+Error.Message); }
+                }
+                EnumeratedImmediately=CollectBoundaryFeatureObservations(Document,ImmediateEnumeration,InventoryAttempts,"Immediate GetFeatures",()=>
+                    Array(Manager.GetFeatures(false)).Select(Item=>Item as IFeature),false);
+                var NewBoundaries=ImmediateEnumeration.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
+                if(BeforeComplete && EnumeratedImmediately) {
+                    try {
+                        ImmediateInventoryComplete=CompleteBoundaryInventory(ImmediateEnumeration,RequestedProfiles,Manager.GetFeatureCount(false))
+                            && Before.IsSubsetOf(ImmediateEnumeration.Select(Item=>Item.ID));
+                    } catch(COMException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
+                    catch(InvalidComObjectException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
+                }
+                bool InventoryProvesInsertion=Returned==null && ImmediateInventoryComplete && NewBoundaries.Select(Item=>Item.ID).Distinct().Count()==1
+                    && NewBoundaries.All(Item=>Item.Type==ExpectedType)
+                    && SetupBoundaries.All(Item=>NewBoundaries.Any(Candidate=>Candidate.ID==Item.ID && Candidate.Type==Item.Type));
+                if(InventoryProvesInsertion)
+                    InventoryAttempts.Add("Null insertion return: count-confirmed new boundary identity in immediate feature inventory");
+                if(!InventoryProvesInsertion) {
+                    for(int Index=0;Index<ImmediateSelected.Count;Index++)
+                        ImmediateSelected[Index]=RefreshBoundaryReference(Document,ImmediateSelected[Index],SelectionAttempts);
                 }
                 ImmediateLast=ReturnObservation==null && !InventoryProvesInsertion
                     ?BoundaryLastFeature(Document,InventoryAttempts,true).Where(Item=>!Before.Contains(Item.ID)).ToArray()
