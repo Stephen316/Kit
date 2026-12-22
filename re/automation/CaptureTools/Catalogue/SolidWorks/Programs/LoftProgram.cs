@@ -722,6 +722,12 @@ public sealed partial class SolidWorksCapture
                 CapturedSelections[Index]=Tuple.Create(Selected,Specification);
             }
             var ReturnObservation=ObserveBoundaryFeature(Document,Returned,InventoryAttempts,true);
+            var ImmediateEnumeration=new List<BoundaryFeatureObservation>();
+            if(ReturnObservation==null) {
+                CollectBoundaryFeatureObservations(Document,ImmediateEnumeration,InventoryAttempts,"Immediate GetFeatures",()=>
+                    Array(Manager.GetFeatures(false)).Select(Item=>Item as IFeature),true);
+            }
+            var EnumeratedBoundaries=ImmediateEnumeration.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
             if(ReturnObservation==null) {
                 foreach(var Captured in CapturedSelections) {
                     try {
@@ -735,7 +741,7 @@ public sealed partial class SolidWorksCapture
                 }
             }
             var Recovered=new List<BoundaryFeatureObservation>();
-            var ImmediateCandidates=ImmediateLast.Where(Item=>IsBoundaryType(Item.Type)).Concat(ImmediateSelected).ToArray();
+            var ImmediateCandidates=ImmediateLast.Where(Item=>IsBoundaryType(Item.Type)).Concat(EnumeratedBoundaries).Concat(ImmediateSelected).ToArray();
             var ImmediateDependencies=new BoundaryFeatureObservation[0];
             if(ReturnObservation==null && ImmediateCandidates.Length==0) {
                 ImmediateDependencies=BoundaryProfileDependencies(Document,RequestedProfiles.Select(Profile=>Profile.Value),InventoryAttempts,true)
@@ -810,6 +816,7 @@ public sealed partial class SolidWorksCapture
                 +"; immediate_selected_features="+Json.Serialize(BoundaryFeatureInventory(ImmediateSelected.ToArray()))
                 +"; selected_ids="+Json.Serialize(SelectedIDs)
                 +"; immediate_last_added="+Json.Serialize(BoundaryFeatureInventory(ImmediateLast))
+                +"; immediate_enumerated_boundaries="+Json.Serialize(BoundaryFeatureInventory(EnumeratedBoundaries))
                 +"; immediate_reverse_features="+Json.Serialize(BoundaryFeatureInventory(ImmediateReverse.ToArray()))
                 +"; immediate_profile_dependencies="+Json.Serialize(BoundaryFeatureInventory(ImmediateDependencies))
                 +"; setup_features="+Json.Serialize(BoundaryFeatureInventory(SetupBoundaries))
