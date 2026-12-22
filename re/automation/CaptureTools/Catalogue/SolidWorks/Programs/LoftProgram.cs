@@ -1537,6 +1537,33 @@ public sealed partial class SolidWorksCapture
         }
         return true;
     }
+    bool NetBlendGroupedProfilesMatch(IModelDoc2 Document,ISelectionMgr Selection,IFeature[][] Directions,int[] Marks,Tuple<double[],double[]>[] PickPoints)
+    {
+        const int GroupFlag=4096;
+        var Profiles=Directions.SelectMany(Items=>Items).ToArray();
+        var Groups=Directions.SelectMany((Items,Direction)=>BoundaryDirectionSlots(Selection,Direction,Items.Length)).ToArray();
+        int Count=Selection.GetSelectedObjectCount2(-1);
+        if(Groups.Length!=Profiles.Length || !Groups.SelectMany(Group=>Group).SequenceEqual(Enumerable.Range(1,Count))) return false;
+        if(Count==Marks.Length && Groups.Select((Group,Index)=>Selection.GetSelectedObjectMark(Group[0])==Marks[Index]).All(Match=>Match)) return false;
+        for(int Index=0;Index<Groups.Length;Index++) {
+            var Group=Groups[Index];
+            if(Group.Any(Slot=> {
+                int Mark=Selection.GetSelectedObjectMark(Slot);
+                return Mark!=Marks[Index] && (Marks[Index]<8192 || Mark!=(Marks[Index]|GroupFlag));
+            })) return false;
+            var Profile=Profiles[Index];
+            var Sketch=Profile.GetSpecificFeature2() as ISketch;
+            if(Sketch==null) return false;
+            var Members=Group.Select(Slot=>BoundarySelectionHandle(Selection,Slot)).ToArray();
+            object Source=Members.Length==1?Members[0]:Members;
+            object Resolved;
+            if(!BoundarySelectionSpecification(Document,Selection,Group,new[]{Profile},new[]{Sketch})[0]
+                && !BoundarySourceMatches(Document,Source,new[]{Profile},new[]{Sketch},out Resolved)[0]) return false;
+            var Pick=PickPoints[Index];
+            if(Pick!=null && !Group.Any(Slot=>SketchCommandPointMatches(NetBlendPickPoint(Selection,Slot),NetBlendExpectedPickPoint(Selection,Slot,Pick)))) return false;
+        }
+        return true;
+    }
     BoundaryFeatureObservation[] SelectNetBlendProfiles(IModelDoc2 Document,IFeature[][] Directions,bool Surface,List<string> Attempts)
     {
         Check(Directions.Length==2,"Boundary requires two direction sets");
@@ -1566,6 +1593,10 @@ public sealed partial class SolidWorksCapture
             try {
                 if(NetBlendSelectionMatches(Document,Selection,Profiles,Marks,Types,Sources,Specifications)
                     && RestoreNetBlendPickPoints(Selection,PickPoints,Attempts,Context)) return;
+                if(NetBlendGroupedProfilesMatch(Document,Selection,Directions,Marks,PickPoints)) {
+                    Attempts.Add(Context+": retained complete native boundary curve groups and pick points");
+                    return;
+                }
                 if(NetBlendSelectionMatches(Document,Selection,Profiles,Marks,Types,Sources,Specifications,RequireMarks:false)) {
                     for(int Index=0;Index<Marks.Length;Index++) {
                         int Slot=Index+1;
