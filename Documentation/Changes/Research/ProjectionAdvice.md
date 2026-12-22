@@ -45,3 +45,5 @@ live deployment were outside the replay.
 
 Use a limited authorization for model decisions. Keep the original journal and
 [reservation binding](AdviceCharge.md) for restart.
+
+See [working curve comparisons](CurveComparisonScope.md) for related training sources.

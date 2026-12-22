@@ -69,6 +69,38 @@ def cap_summary(challenge, exclusion):
     return summary
 
 
+def comparison_scope(documents, gaps, projection, challenge):
+    """Find comparison controls without inferring an operation from an input edge."""
+    fields = projection["candidate_rules"]["fields"]
+    if not all(fields[key]["status"] == "candidate" for key in ("support", "curve_source")):
+        return None
+    unresolved = gaps["curve_suffix"].intersection(gaps.get("curve_operation", ()))
+    sources = set()
+    for path, entry in documents.items():
+        if not path.lower().endswith(".sldprt") or not entry.get("strict") or entry["sha256"] not in unresolved:
+            continue
+        row = entry.get("relationships") or {}
+        replay = row.get("neutral_replay") or {}
+        if (replay.get("status") != "validated_copy" or replay.get("operation") != "unverified"
+                or replay.get("curve_suffix") != "unread" or row.get("support_hold")
+                or row.get("curve_hold") or row.get("plane_parent_hold")):
+            continue
+        edges = row["edges"]
+        owners = [edge["evidence"]["source_id"] for edge in edges
+                  if edge["field"] == "input_feature_ids" and edge["evidence"].get("suffix") == "unread"]
+        if len(owners) == 1 and type(owners[0]) is int and sum(
+                edge["field"] == "support_plane_id" and edge["evidence"]["profile_id"] == owners[0]
+                for edge in edges) == 1:
+            sources.add(entry["sha256"])
+    if not sources:
+        return None
+    same = sources.intersection(challenge["sources"])
+    return dict(basis="same_archive" if same == sources else "mixed" if same else "typed_edge_only",
+                sources=sorted(sources), same_archive=sorted(same), typed_edge_only=sorted(sources - same),
+                training_recipe=challenge["source_recipe"], operation="unverified",
+                purpose="compare_target_selection", dispatch=False, capture_authorized=False)
+
+
 def working_route(spec, revision, report, exclusion):
     from InferenceGrid.Authoring.WorkingFiles import Hash
     from InferenceGrid.Authoring.WorkingResume import Recover
@@ -104,10 +136,17 @@ def working_route(spec, revision, report, exclusion):
         gaps.setdefault(row["stage"], set()).update(row["sources"])
     summary = dict(index_sha256=spec["sha256"], stages={k: len(v) for k, v in gaps.items()})
     if "curve_suffix" in gaps:
-        from ParentContrasts import face_challenge, projection_review
-        challenge = face_challenge(report["cases"], projection_review(report["cases"], report["pair_scores"]))
+        from ParentContrasts import face_challenge, projection_review, projection_scores
+        Require(report["support_rule_sha256"] == review["rule_sha256"], "working support rule differs")
+        scores = projection_scores(report["cases"], list(contrasts(report["cases"])))
+        Require(digest(scores) == digest(report["pair_scores"]), "working projection scores differ")
+        projection = projection_review(report["cases"], scores)
+        challenge = face_challenge(report["cases"], projection)
         Require(digest(challenge) == digest(report["face_challenge"]), "working face challenge differs")
-        if challenge and gaps["curve_suffix"].intersection(challenge["sources"]):
+        scope = comparison_scope(documents, gaps, projection, challenge) if challenge else None
+        if scope:
+            summary["comparison_scope"] = scope
+        if challenge and (scope or gaps["curve_suffix"].intersection(challenge["sources"])):
             summary["held_experiment"] = cap_summary(challenge, exclusion)
     return gaps, summary
 
