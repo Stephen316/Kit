@@ -1591,6 +1591,7 @@ public sealed partial class SolidWorksCapture
             var Point=Selection.GetSelectionPoint2(Slot,-1) as double[];
             return Point!=null && Point.Length==3 && Point.All(CurveFinite)?Point:null;
         } catch(COMException) { return null; }
+        catch(InvalidComObjectException) { return null; }
     }
     bool RestoreNetBlendPickPoints(ISelectionMgr Selection,Tuple<double[],double[]>[] PickPoints,List<string> Attempts,string Context)
     {
@@ -2027,7 +2028,10 @@ public sealed partial class SolidWorksCapture
         var Segment=Source as ISketchSegment;
         if(Segment!=null) {
             var QualifiedName=BoundarySegmentSelectionName(Selection,Segment,null);
-            return QualifiedName!=null && Document.Extension.SelectByID2(QualifiedName,"EXTSKETCHSEGMENT",0,0,0,Append,0,null,0);
+            if(QualifiedName==null) return false;
+            var Point=SketchSegmentPickPoint(Segment)??new double[3];
+            return Point.Length==3 && Point.All(CurveFinite)
+                && Document.Extension.SelectByID2(QualifiedName,"EXTSKETCHSEGMENT",Point[0],Point[1],Point[2],Append,0,null,0);
         }
         try {
             string Name,Type;
@@ -2158,7 +2162,8 @@ public sealed partial class SolidWorksCapture
                 var Expected=Specifications[Index];
                 var Actual=BoundaryReselectionSpecification(Selection,Index+1);
                 if(Actual==null || Actual.Item1!=Expected.Item1 || Actual.Item2!=Expected.Item2 || Actual.Item3!=Expected.Item3
-                    || !BoundaryPointMatches(new[]{Actual.Item4,Actual.Item5,Actual.Item6},new[]{Expected.Item4,Expected.Item5,Expected.Item6})) return null;
+                    || (String.IsNullOrEmpty(Expected.Item1)
+                        && !BoundaryPointMatches(new[]{Actual.Item4,Actual.Item5,Actual.Item6},new[]{Expected.Item4,Expected.Item5,Expected.Item6}))) return null;
                 Resolved[Index]=BoundarySelectionHandle(Selection,Index+1);
                 if(BoundarySourceMembers(Resolved[Index]).Any(Member=>Member==null || BoundaryOpaqueSource(Member))) return null;
             }
@@ -2175,8 +2180,14 @@ public sealed partial class SolidWorksCapture
     static Tuple<string,string,int,double,double,double> BoundaryReselectionSpecification(ISelectionMgr Selection,int Slot)
     {
         var Named=BoundarySelectedSpecification(Selection,Slot);
-        if(!String.IsNullOrEmpty(Named.Item1) && !String.IsNullOrEmpty(Named.Item2))
+        if(!String.IsNullOrEmpty(Named.Item1) && !String.IsNullOrEmpty(Named.Item2)) {
+            if(Named.Item3==(int)swSelectType_e.swSelSKETCHSEGS || Named.Item3==(int)swSelectType_e.swSelEXTSKETCHSEGS
+                || Named.Item3==(int)swSelectType_e.swSelSKETCHCONTOUR || Named.Item3==(int)swSelectType_e.swSelSKETCHREGION) {
+                var Point=NetBlendPickPoint(Selection,Slot);
+                if(Point!=null) return Tuple.Create(Named.Item1,Named.Item2,Named.Item3,Point[0],Point[1],Point[2]);
+            }
             return Tuple.Create(Named.Item1,Named.Item2,Named.Item3,0d,0d,0d);
+        }
         string Name,Type;
         int Kind;
         double X,Y,Z;
