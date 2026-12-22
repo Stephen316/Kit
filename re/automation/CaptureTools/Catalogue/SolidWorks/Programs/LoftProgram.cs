@@ -361,6 +361,30 @@ public sealed partial class SolidWorksCapture
         },CaptureReferences);
         return Last.ToArray();
     }
+    BoundaryFeatureObservation[] BoundaryNotifiedFeatures(IModelDoc2 Document,IEnumerable<string> Names,HashSet<int> Before,List<string> Attempts)
+    {
+        var Part=NativeCast<IPartDoc>(Document);
+        var Result=new List<BoundaryFeatureObservation>();
+        foreach(var Name in Names.Distinct()) {
+            var Observed=new List<BoundaryFeatureObservation>();
+            CollectBoundaryFeatureObservations(Document,Observed,Attempts,"Notified feature (typed): "+Name,()=>new[]{Part.IFeatureByName(Name)},true);
+            CollectBoundaryFeatureObservations(Document,Observed,Attempts,"Notified feature (automation): "+Name,()=>new[]{Part.FeatureByName(Name) as IFeature},true);
+            if(!Observed.Any(Item=>Item.Name==Name)) {
+                try {
+                    var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
+                    if(Document.Extension.SelectByID2(Name,"BODYFEATURE",0,0,0,false,0,null,0)
+                        && Selection.GetSelectedObjectCount2(-1)==1) {
+                        var Feature=SelectedBoundaryFeature(Document,Selection,1,Attempts);
+                        var Observation=ObserveBoundaryFeature(Document,Feature,Attempts,true);
+                        if(Observation!=null) Observed.Add(Observation);
+                    }
+                } catch(COMException Error) { Attempts.Add("Notified feature selection: "+Error.Message); }
+                catch(InvalidComObjectException Error) { Attempts.Add("Notified feature selection: "+Error.Message); }
+            }
+            Result.AddRange(Observed.Where(Item=>Item.Name==Name && IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)));
+        }
+        return Result.ToArray();
+    }
     static BoundaryFeatureObservation[] BoundaryProfileDependencies(IModelDoc2 Document,IEnumerable<IFeature> Profiles,List<string> Attempts,bool CaptureReferences)
     {
         var Result=new List<BoundaryFeatureObservation>();
@@ -769,11 +793,39 @@ public sealed partial class SolidWorksCapture
                 NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendThinWallType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true};
             Context=ProgramCall(Solid?"IFeatureManager.InsertNetBlend2":"IFeatureManager.InsertNetBlend",Context,
                 Solid?Arguments.Concat(new object[]{false}).ToArray():Arguments);
-            Returned=Solid
-                ?Manager.InsertNetBlend2(Type,PrimaryCount,SecondaryCount,false,NetBlendTessellationFactor,true,true,FeatureScope,FeatureScope,false,
-                    NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendThinWallType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true,false)
-                :Manager.InsertNetBlend(Type,PrimaryCount,SecondaryCount,false,NetBlendTessellationFactor,false,false,FeatureScope,FeatureScope,false,
-                    NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendThinWallType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true);
+            var NotifiedNames=new List<string>();
+            DPartDocEvents_Event Events=null;
+            bool RecordingNotifications=true;
+            DPartDocEvents_AddItemNotifyEventHandler OnAdded=(EntityType,Name)=> {
+                if(RecordingNotifications && EntityType==(int)swNotifyEntityType_e.swNotifyFeature && !String.IsNullOrEmpty(Name))
+                    NotifiedNames.Add(Name);
+                return 0;
+            };
+            try {
+                Events=Document as DPartDocEvents_Event;
+                if(Events!=null) Events.AddItemNotify+=OnAdded;
+                else InventoryAttempts.Add("Boundary add-item notification interface unavailable");
+            } catch(COMException Error) {
+                InventoryAttempts.Add("Boundary add-item subscription: "+Error.Message);
+                Events=null;
+            } catch(InvalidComObjectException Error) {
+                InventoryAttempts.Add("Boundary add-item subscription: "+Error.Message);
+                Events=null;
+            }
+            try {
+                Returned=Solid
+                    ?Manager.InsertNetBlend2(Type,PrimaryCount,SecondaryCount,false,NetBlendTessellationFactor,true,true,FeatureScope,FeatureScope,false,
+                        NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendThinWallType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true,false)
+                    :Manager.InsertNetBlend(Type,PrimaryCount,SecondaryCount,false,NetBlendTessellationFactor,false,false,FeatureScope,FeatureScope,false,
+                        NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendThinWallType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true);
+            } finally {
+                RecordingNotifications=false;
+                if(Events!=null) {
+                    try { Events.AddItemNotify-=OnAdded; }
+                    catch(COMException Error) { InventoryAttempts.Add("Boundary add-item unsubscribe: "+Error.Message); }
+                    catch(InvalidComObjectException Error) { InventoryAttempts.Add("Boundary add-item unsubscribe: "+Error.Message); }
+                }
+            }
             var ReturnObservation=ObserveBoundaryFeature(Document,Returned,InventoryAttempts,true);
             var ImmediateLast=ReturnObservation==null
                 ?BoundaryLastFeature(Document,InventoryAttempts,true).Where(Item=>!Before.Contains(Item.ID)).ToArray()
@@ -813,6 +865,9 @@ public sealed partial class SolidWorksCapture
                 } catch(COMException Error) { SelectionAttempts.Add("Immediate selection "+Captured.Key+" identity: "+Error.Message); }
                 catch(InvalidComObjectException Error) { SelectionAttempts.Add("Immediate selection "+Captured.Key+" identity: "+Error.Message); }
             }
+            var NotifiedBoundaries=ReturnObservation==null
+                ?BoundaryNotifiedFeatures(Document,NotifiedNames,Before,InventoryAttempts)
+                :new BoundaryFeatureObservation[0];
             var ImmediateEnumeration=new List<BoundaryFeatureObservation>();
             bool EnumeratedImmediately=CollectBoundaryFeatureObservations(Document,ImmediateEnumeration,InventoryAttempts,"Immediate GetFeatures",()=>
                 Array(Manager.GetFeatures(false)).Select(Item=>Item as IFeature),false);
@@ -821,7 +876,7 @@ public sealed partial class SolidWorksCapture
                 && EnumeratedBoundaries.All(Item=>Item.Type==ExpectedType)
                 && (Returned==null || (ReturnObservation!=null && EnumeratedBoundaries.Any(Item=>Item.ID==ReturnObservation.ID && Item.Type==ReturnObservation.Type)))
                 && ImmediateLast.Where(Item=>IsBoundaryType(Item.Type)).All(Item=>EnumeratedBoundaries.Any(Candidate=>Candidate.ID==Item.ID && Candidate.Type==Item.Type))
-                && SetupBoundaries.Concat(ImmediateSelected).All(Item=>EnumeratedBoundaries.Any(Candidate=>Candidate.ID==Item.ID && Candidate.Type==Item.Type));
+                && SetupBoundaries.Concat(ImmediateSelected).Concat(NotifiedBoundaries).All(Item=>EnumeratedBoundaries.Any(Candidate=>Candidate.ID==Item.ID && Candidate.Type==Item.Type));
             bool ImmediateUniqueDelta=false;
             if(BeforeComplete && EnumeratedImmediately) {
                 try {
@@ -833,7 +888,7 @@ public sealed partial class SolidWorksCapture
             }
             bool CorroboratedIdentity=BeforeComplete && EnumeratedImmediately && Returned==null && ConsistentBoundaryDelta
                 && Before.IsSubsetOf(ImmediateEnumeration.Select(Item=>Item.ID))
-                && ImmediateLast.Concat(ImmediateSelected).Any(Item=>Item.Type==ExpectedType);
+                && ImmediateLast.Concat(ImmediateSelected).Concat(NotifiedBoundaries).Any(Item=>Item.Type==ExpectedType);
             bool RecoverImmediateSelection=!ImmediateUniqueDelta && !CorroboratedIdentity;
             if(RecoverImmediateSelection) {
                 if(ImmediateLast.Length==0)
@@ -862,7 +917,7 @@ public sealed partial class SolidWorksCapture
             }
             var Recovered=new List<BoundaryFeatureObservation>();
             var ImmediateCandidates=ImmediateLast.Where(Item=>IsBoundaryType(Item.Type)).Concat(EnumeratedBoundaries)
-                .Concat(ImmediateSelected).Concat(SetupBoundaries).ToArray();
+                .Concat(ImmediateSelected).Concat(SetupBoundaries).Concat(NotifiedBoundaries).ToArray();
             var ImmediateDependencies=new BoundaryFeatureObservation[0];
             if(ReturnObservation==null && ImmediateCandidates.Length==0) {
                 ImmediateDependencies=BoundaryProfileDependencies(Document,RequestedProfiles.Select(Profile=>Profile.Value),InventoryAttempts,true)
@@ -943,6 +998,8 @@ public sealed partial class SolidWorksCapture
                 +"; immediate_enumerated_boundaries="+Json.Serialize(BoundaryFeatureInventory(EnumeratedBoundaries))
                 +"; immediate_reverse_features="+Json.Serialize(BoundaryFeatureInventory(ImmediateReverse.ToArray()))
                 +"; immediate_profile_dependencies="+Json.Serialize(BoundaryFeatureInventory(ImmediateDependencies))
+                +"; notified_feature_names="+Json.Serialize(NotifiedNames.ToArray())
+                +"; notified_boundary_features="+Json.Serialize(BoundaryFeatureInventory(NotifiedBoundaries))
                 +"; setup_features="+Json.Serialize(BoundaryFeatureInventory(SetupBoundaries))
                 +"; added_features="+Json.Serialize(BoundaryFeatureInventory(Added));
             Check(!ReturnedID.HasValue || (ReturnObservation.Type==ExpectedType && !Before.Contains(ReturnedID.Value)),
@@ -1002,8 +1059,10 @@ public sealed partial class SolidWorksCapture
                     }
                 }
             }
+            if(RebuiltIdentities.Count==0 && NotifiedNames.Count!=0)
+                RebuiltIdentities.AddRange(BoundaryNotifiedFeatures(Document,NotifiedNames,Before,InventoryAttempts));
             bool RebuiltInventoryComplete;
-            var RebuiltAdded=BoundaryFeatureSnapshot(Document,InventoryAttempts,out RebuiltInventoryComplete,RequireInventory:!RecoveryID.HasValue,
+            var RebuiltAdded=BoundaryFeatureSnapshot(Document,InventoryAttempts,out RebuiltInventoryComplete,RequireInventory:!RecoveryID.HasValue && RebuiltIdentities.Count==0,
                 Profiles:RequestedProfiles,Immediate:RebuiltIdentities.ToArray())
                 .Concat(RebuiltIdentities).Where(Item=>!Before.Contains(Item.ID)).Distinct().ToArray();
             var Rebuilt=RebuiltAdded.Where(Item=>IsBoundaryType(Item.Type)).ToArray();
