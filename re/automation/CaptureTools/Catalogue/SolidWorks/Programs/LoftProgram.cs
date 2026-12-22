@@ -107,6 +107,29 @@ public sealed partial class SolidWorksCapture
         CandidateName=Feature.GetNameForSelection(out CandidateType);
         return CandidateName==Name && CandidateType==Type;
     }
+    static void RetainBoundarySelectionSpecifications(ISelectionMgr Selection,Dictionary<int,Tuple<object,Tuple<string,string,int>>> Captured,
+        IEnumerable<BoundaryFeatureObservation> Candidates,List<BoundaryFeatureObservation> Selected,HashSet<int> Resolved,List<string> Attempts)
+    {
+        var Boundaries=Candidates.Where(Item=>IsBoundaryType(Item.Type)).GroupBy(Item=>Item.Handle).Select(Group=>Group.First()).ToArray();
+        foreach(var Slot in Captured) {
+            if(Resolved.Contains(Slot.Key)) continue;
+            var Specification=Slot.Value.Item2;
+            if(Specification==null || String.IsNullOrEmpty(Specification.Item1) || String.IsNullOrEmpty(Specification.Item2)) continue;
+            var Matches=new List<BoundaryFeatureObservation>();
+            foreach(var Candidate in Boundaries) {
+                try {
+                    if(BoundaryFeatureMatchesSpecification(Selection,Candidate.Handle,Specification.Item1,Specification.Item2,Specification.Item3))
+                        Matches.Add(Candidate);
+                } catch(COMException Error) { Attempts.Add("Immediate boundary selection specification: "+Error.Message); }
+                catch(InvalidComObjectException Error) { Attempts.Add("Immediate boundary selection specification: "+Error.Message); }
+            }
+            var Identities=Matches.Select(Item=>Item.ID).Distinct().ToArray();
+            if(Identities.Length!=1) continue;
+            Selected.Add(Matches[0]);
+            Resolved.Add(Slot.Key);
+            Attempts.Add("Immediate selection "+Slot.Key+" specification corroborated boundary identity: "+Identities[0]);
+        }
+    }
     static IFeature SelectedBoundaryFeature(IModelDoc2 Document,ISelectionMgr Selection,int Index,List<string> Attempts=null,Tuple<object,Tuple<string,string,int>> CapturedSelection=null,BoundaryFeatureObservation[] Inventory=null)
     {
         Attempts=Attempts??new List<string>();
@@ -1067,6 +1090,7 @@ public sealed partial class SolidWorksCapture
                     SelectionState.Add(Metadata);
                     CapturedSelections[Index]=Tuple.Create(Selected,Specification);
                 }
+                RetainBoundarySelectionSpecifications(Selection,CapturedSelections,ImmediateLast,ImmediateSelected,ResolvedSelections,SelectionAttempts);
                 if(ReturnObservation==null && PreviousLast!=null && ImmediateLast.Length==1) {
                     var Last=ImmediateLast[0];
                     bool UnmarkedSelection=SelectedCount==1 && SelectionState.Count==1
@@ -1119,6 +1143,8 @@ public sealed partial class SolidWorksCapture
                     ImmediateEnumeration.AddRange(AfterTopLevel);
                     NewBoundaries=ImmediateEnumeration.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
                 }
+                if(Named==null)
+                    RetainBoundarySelectionSpecifications(Selection,CapturedSelections,NewBoundaries,ImmediateSelected,ResolvedSelections,SelectionAttempts);
                 bool InventoryProvesInsertion=ReturnObservation==null && (ImmediateInventoryComplete || TopLevelProvesInsertion) && NewBoundaries.Select(Item=>Item.ID).Distinct().Count()==1
                     && NewBoundaries.All(Item=>Item.Type==ExpectedType)
                     && SetupBoundaries.Concat(ImmediateSelected).Concat(ImmediateLast.Where(Item=>IsBoundaryType(Item.Type)))
