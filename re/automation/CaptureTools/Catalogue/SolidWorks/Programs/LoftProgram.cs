@@ -1185,7 +1185,7 @@ public sealed partial class SolidWorksCapture
             var Candidates=Inserted;
             if(!ReturnedID.HasValue && Named==null && !EstablishedInsertion && !UniqueDelta)
                 Named=NameInsertedBoundary(Document,Candidates,ExpectedType,FeatureName,RequestedProfiles,BeforeComplete,InventoryAttempts,Recovered);
-            if(!ReturnedID.HasValue && Named==null && InsertedID.HasValue)
+            if(!ReturnedID.HasValue && Named==null && InsertedID.HasValue && !EstablishedInsertion && !UniqueDelta)
                 RetainBoundaryInsertionHandles(Document,Candidates,InsertedID.Value,ExpectedType,InventoryAttempts,Recovered);
             Candidates=Candidates.Concat(Recovered).Distinct().ToArray();
             int? NamedID=Named==null?(int?)null:Named.ID;
@@ -1206,7 +1206,19 @@ public sealed partial class SolidWorksCapture
             Rebuild(Document);
             var Part=NativeCast<IPartDoc>(Document);
             var RebuiltIdentities=new List<BoundaryFeatureObservation>();
+            var RebuiltInventory=new List<BoundaryFeatureObservation>();
+            bool RebuiltInventoryComplete=false;
+            if(CollectBoundaryFeatureObservations(Document,RebuiltInventory,InventoryAttempts,"Rebuilt GetFeatures",()=>
+                Array(Manager.GetFeatures(false)).Select(Item=>Item as IFeature))) {
+                try {
+                    RebuiltInventoryComplete=CompleteBoundaryInventory(RebuiltInventory,RequestedProfiles,Manager.GetFeatureCount(false));
+                } catch(COMException Error) { InventoryAttempts.Add("Rebuilt inventory count: "+Error.Message); }
+                catch(InvalidComObjectException Error) { InventoryAttempts.Add("Rebuilt inventory count: "+Error.Message); }
+            }
             if(RecoveryID.HasValue) {
+                RebuiltIdentities.AddRange(RebuiltInventory.Where(Item=>Item.ID==RecoveryID.Value && Item.Type==ExpectedType));
+            }
+            if(RecoveryID.HasValue && RebuiltIdentities.Count==0) {
                 var RecoveryNames=Observed.Where(Item=>Item.ID==RecoveryID.Value).Select(Item=>Item.Name);
                 if(NamedID==RecoveryID) RecoveryNames=new[]{FeatureName}.Concat(RecoveryNames);
                 var RebuildLookups=Observed.Where(Item=>Item.ID==RecoveryID.Value && Item.Reference!=null)
@@ -1242,9 +1254,9 @@ public sealed partial class SolidWorksCapture
             }
             if(RebuiltIdentities.Count==0 && NotifiedNames.Count!=0)
                 RebuiltIdentities.AddRange(BoundaryNotifiedFeatures(Document,NotifiedNames,Before,InventoryAttempts));
-            bool RebuiltInventoryComplete;
-            var RebuiltAdded=BoundaryFeatureSnapshot(Document,InventoryAttempts,out RebuiltInventoryComplete,RequireInventory:!RecoveryID.HasValue && RebuiltIdentities.Count==0,
-                Profiles:RequestedProfiles,Immediate:RebuiltIdentities.ToArray())
+            var RebuiltAdded=(RebuiltInventoryComplete?RebuiltInventory.ToArray():
+                BoundaryFeatureSnapshot(Document,InventoryAttempts,out RebuiltInventoryComplete,RequireInventory:!RecoveryID.HasValue && RebuiltIdentities.Count==0,
+                    Profiles:RequestedProfiles,Immediate:RebuiltIdentities.ToArray()).Concat(RebuiltInventory).ToArray())
                 .Concat(RebuiltIdentities).Where(Item=>!Before.Contains(Item.ID)).Distinct().ToArray();
             var Rebuilt=RebuiltAdded.Where(Item=>IsBoundaryType(Item.Type)).ToArray();
             var RebuiltIDs=Rebuilt.Select(Item=>Item.ID).Distinct().ToArray();
