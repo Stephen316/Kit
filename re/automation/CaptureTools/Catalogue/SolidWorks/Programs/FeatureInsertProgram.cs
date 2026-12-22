@@ -208,6 +208,22 @@ public sealed partial class SolidWorksCapture
         return Entities.Select(Entity=>new DispatchWrapper(Entity)).ToArray();
     }
 
+    static IEdge FillPatternBoundaryDirection(object[] Boundary)
+    {
+        return Boundary.OfType<IFace2>()
+            .SelectMany(Face=>Array(Face.GetEdges()).Cast<IEdge>())
+            .Select(Edge=>new {Edge,Points=FilletEndpoints(Edge)})
+            .Where(Item=>Item.Points!=null)
+            .OrderByDescending(Item=>Item.Points[0].Zip(Item.Points[1],(A,B)=>(A-B)*(A-B)).Sum())
+            .ThenBy(Item=>Math.Min(Item.Points[0][0],Item.Points[1][0]))
+            .ThenBy(Item=>Math.Min(Item.Points[0][1],Item.Points[1][1]))
+            .ThenBy(Item=>Math.Min(Item.Points[0][2],Item.Points[1][2]))
+            .ThenBy(Item=>Math.Max(Item.Points[0][0],Item.Points[1][0]))
+            .ThenBy(Item=>Math.Max(Item.Points[0][1],Item.Points[1][1]))
+            .ThenBy(Item=>Math.Max(Item.Points[0][2],Item.Points[1][2]))
+            .Select(Item=>Item.Edge).FirstOrDefault();
+    }
+
     void SelectFillPatternReference(IModelDoc2 Document,object Entity,bool Append,int Mark)
     {
         ReferenceSelect(Document,Entity,Append,Mark);
@@ -244,6 +260,20 @@ public sealed partial class SolidWorksCapture
             "Fill pattern boundary selection differs from the requested roster: expected "+ExpectedBoundary
             +", selected "+Boundary.Length);
         Check(Direction.Length<=1 && Center.Length<=1,"Fill pattern direction and seed center require single references");
+        if(Direction.Length==0) {
+            var Edge=FillPatternBoundaryDirection(Boundary);
+            if(Edge!=null) {
+                ReferenceSelect(Document,Edge,true,1);
+                Direction=FillPatternSelections(Selection,1);
+                Check(Direction.Length==1 && app.IsSame(Direction[0],Edge)==(int)swObjectEquality.swObjectSame,
+                    "Select derived fill pattern direction edge");
+                var SelectedBoundary=FillPatternSelections(Selection,16384);
+                Check(SelectedBoundary.Length==Boundary.Length && Boundary.All(Entity=>SelectedBoundary.Any(
+                    Selected=>app.IsSame(Entity,Selected)==(int)swObjectEquality.swObjectSame)),
+                    "Fill pattern direction selection changed the boundary roster");
+                programCalls.Add(Row("method","IEntity.Select4","mark",1,"boundary_direction_m",FilletEndpoints(Edge)));
+            }
+        }
         var Data=Manager.CreateDefinition((int)swFeatureNameID_e.swFmFillPattern) as IFillPatternFeatureData;
         Check(Data!=null,"Create fill pattern definition");
         programCalls.Add(Row("method","IFeatureManager.CreateDefinition","arguments",new[]{(int)swFeatureNameID_e.swFmFillPattern}));
