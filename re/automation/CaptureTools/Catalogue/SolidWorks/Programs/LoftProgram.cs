@@ -910,13 +910,36 @@ public sealed partial class SolidWorksCapture
             State+="; recovery_id="+(RecoveryID.HasValue?RecoveryID.Value.ToString():"unresolved");
             Document.ClearSelection2(true);
             Rebuild(Document);
-            var RebuiltAdded=BoundaryFeatureSnapshot(Document,InventoryAttempts,RequireInventory:!RecoveryID.HasValue,
-                Profiles:RequestedProfiles).Where(Item=>!Before.Contains(Item.ID)).ToArray();
+            var Part=NativeCast<IPartDoc>(Document);
+            var RebuiltIdentities=new List<BoundaryFeatureObservation>();
+            if(RecoveryID.HasValue) {
+                foreach(var Lookup in BoundaryFeatureLookups(Part,RecoveryID.Value,new string[0])) {
+                    try {
+                        var Feature=Lookup.Value() as IFeature;
+                        var Observation=ObserveBoundaryFeature(Document,Feature,InventoryAttempts,false);
+                        if(Observation==null || Observation.ID!=RecoveryID.Value || Observation.Type!=ExpectedType) {
+                            InventoryAttempts.Add(Lookup.Key+": no matching rebuilt boundary identity");
+                            continue;
+                        }
+                        RebuiltIdentities.Add(Observation);
+                        break;
+                    } catch(COMException Error) {
+                        InventoryAttempts.Add(Lookup.Key+" rebuilt identity: "+Error.Message+" (HRESULT="+Error.ErrorCode+")");
+                    } catch(InvalidComObjectException Error) {
+                        InventoryAttempts.Add(Lookup.Key+" rebuilt identity: "+Error.Message);
+                    }
+                }
+            }
+            bool RebuiltInventoryComplete;
+            var RebuiltAdded=BoundaryFeatureSnapshot(Document,InventoryAttempts,out RebuiltInventoryComplete,RequireInventory:!RecoveryID.HasValue,
+                Profiles:RequestedProfiles,Immediate:RebuiltIdentities.ToArray())
+                .Concat(RebuiltIdentities).Where(Item=>!Before.Contains(Item.ID)).Distinct().ToArray();
             var Rebuilt=RebuiltAdded.Where(Item=>IsBoundaryType(Item.Type)).ToArray();
             var RebuiltIDs=Rebuilt.Select(Item=>Item.ID).Distinct().ToArray();
             State+="; rebuilt_added_features="+Json.Serialize(BoundaryFeatureInventory(RebuiltAdded));
+            State+="; rebuilt_inventory_complete="+RebuiltInventoryComplete;
+            State+="; rebuilt_id_lookups="+Json.Serialize(BoundaryFeatureInventory(RebuiltIdentities.ToArray()));
             State+="; rebuilt_inventory_attempts="+Json.Serialize(InventoryAttempts);
-            var Part=NativeCast<IPartDoc>(Document);
             var LiveLookupAttempts=new List<string>();
             var Resolved=new List<BoundaryFeatureObservation>();
             foreach(var Group in Candidates.GroupBy(Item=>Item.ID)) {
