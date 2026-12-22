@@ -12,3 +12,13 @@ new reservations. Preserve previously frozen jobs.
 All 34 exposed saves at 1e17e4b matched this relationship across one, two
 and three segments. The previous probe accepted all 136 altered words.
 See [the coverage limit](../../Gotchas/Research/WireCountAmbiguity.md).
+
+At 21ff6cc the Windows offline archive replay preserved all 34 original
+geometry and source results and rejected 136 changed words and 68 shifted
+frame boundaries. All files were previously exposed. No native capture,
+new independent trial or subtype classification was performed.
+
+Five exposed comparison files covered a composite curve, helix, spiral,
+reference points and XYZ coordinates. None supplied a matching reference
+curve class declaration. The helix, spiral and XYZ typed walks also hit
+unsupported loader paths. These files cannot establish a discriminator.
