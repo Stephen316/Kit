@@ -2703,6 +2703,15 @@ public sealed partial class SolidWorksCapture
         var Matches=BoundarySourceMatches(Document,Present,Profiles,Sketches,out Resolved);
         if(!Matches.Any(Value=>Value))
             Matches=BoundaryRepresentativeProfileMatches(Document,Resolved,Profiles,Sketches);
+        if(!Matches.Any(Value=>Value) && BoundarySourceMembers(Resolved).Any(BoundaryOpaqueSource)) {
+            var Available=BoundarySourceMembers(BoundaryRepresentativeSource(Document,Resolved))
+                .Where(Member=>Member!=null && !BoundaryOpaqueSource(Member)).ToArray();
+            if(Available.Length==0) return Selected.Item2;
+            Present=Available.Length==1?Available[0]:Available;
+            Matches=BoundarySourceMatches(Document,Present,Profiles,Sketches,out Resolved);
+            if(!Matches.Any(Value=>Value))
+                Matches=BoundaryRepresentativeProfileMatches(Document,Resolved,Profiles,Sketches);
+        }
         return Matches.Select((Value,Target)=>Value && Selected.Item2[Target]).ToArray();
     }
     int[][] BoundaryProfileEqualities(IModelDoc2 Document,object[] Sources,int[] ProfileIds,int Direction,bool AllowRegroup=true)
