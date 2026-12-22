@@ -15,7 +15,7 @@ using SolidWorks.Interop.swconst;
 
 public sealed partial class SolidWorksCapture
 {
-    const short NetBlendGlobalInfluence=0;
+    const short NetBlendGlobalInfluence=(short)swBoundaryBossCurveInfluenceType_e.swBoundaryBossCurve_GlobalInfluence;
     const double NetBlendInactiveLength=-1;
     const double NetBlendTessellationFactor=0.0001;
     const short NetBlendThinWallType=(short)swThinWallType_e.swThinWallOneDirection;
@@ -2070,6 +2070,11 @@ public sealed partial class SolidWorksCapture
     object[] BoundaryDirectionSources(IModelDoc2 Document,IBoundaryBossFeatureData Data,int Direction,int[] ProfileIds)
     {
         int Count=Data.GetCurvesCount(Direction);
+        if(Count>1) {
+            int Influence=Direction==0?Data.D1CurveInfluence:Data.D2CurveInfluence;
+            Check(Influence==NetBlendGlobalInfluence,"Boundary direction influence differs: direction="+Direction
+                +" curves="+Count+" expected="+NetBlendGlobalInfluence+" observed="+Influence);
+        }
         var Sources=CurveItems(Direction==0?Data.D1Curves:Data.D2Curves);
         while(Sources.Length!=Count && Sources.Length==1 && Sources[0] is System.Array)
             Sources=Array(Sources[0]);
