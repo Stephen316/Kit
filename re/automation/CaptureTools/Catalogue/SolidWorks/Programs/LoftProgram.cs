@@ -2533,8 +2533,8 @@ public sealed partial class SolidWorksCapture
         if(Matches.Count(Value=>Value)>1 && Selected!=null && Selected.Item2.Count(Value=>Value)==1) {
             var Groups=Selections.Select(Item=>BoundaryReadbackGroupMatches(Document,Source,Item.Item1)
                 || BoundarySelectionRepresentativeMatches(Document,Source,Item.Item1)).ToArray();
-            if(Groups[Index] && Groups.Count(Value=>Value)==1)
-                return Matches.Select((Value,Target)=>Value && Selected.Item2[Target]).ToArray();
+            if(Groups.Any(Value=>Value) && !Groups[Index])
+                return new bool[Profiles.Length];
         }
         if(!Matches.Any(Value=>Value)) {
             var Representative=BoundaryRepresentativeSource(Document,Source);
@@ -2552,9 +2552,8 @@ public sealed partial class SolidWorksCapture
                 && Selected.Item2.Count(Value=>Value)==1 && BoundaryOpaqueSource(Representative))
                 Matches=Selected.Item2;
         }
-        if(Selected!=null && Selected.Item2.Any(Value=>Value)
-            && Matches.Where((Value,Target)=>Value && !Selected.Item2[Target]).Any())
-            return new bool[Profiles.Length];
+        if(Selected!=null && Selected.Item2.Any(Value=>Value))
+            return Matches.Select((Value,Target)=>Value && Selected.Item2[Target]).ToArray();
         return Matches;
     }
     bool[] BoundarySourceMatches(IModelDoc2 Document,object Source,IFeature[] Profiles,ISketch[] Sketches,out object Resolved)
@@ -2640,13 +2639,17 @@ public sealed partial class SolidWorksCapture
                     var Regrouped=BoundaryPartitionSources(Document,Sources,Sources.Length,ProfileIds,Direction,
                         "curve entries do not identify distinct profiles: direction="+Direction);
                     return BoundaryProfileEqualities(Document,Regrouped,ProfileIds,Direction,AllowRegroup:false);
-                } else Check(!MissingSources,
-                    "Boundary curve handles and native direction selections do not identify distinct profiles: direction="+Direction);
+                } else {
+                    Check(!MissingSources,
+                        "Boundary curve handles and native direction selections do not identify distinct profiles: direction="+Direction);
+                    Equalities=Representatives.ToList();
+                }
             }
         }
-        Check(Equalities.All(Values=>Values.Count(Value=>Value)==1) && UniqueBoundaryAssignment(Equalities.ToArray())!=null,
+        var Result=UniqueBoundaryAssignment(Equalities.ToArray());
+        Check(Result!=null,
             "Boundary curves do not identify distinct profiles: direction="+Direction+" matches="+Json.Serialize(Equalities));
-        return Equalities.Select(Values=>Values.Select(Value=>Value?(int)swObjectEquality.swObjectSame:(int)swObjectEquality.swObjectNotSame).ToArray()).ToArray();
+        return Result.Select(Values=>Values.Select(Value=>Value?(int)swObjectEquality.swObjectSame:(int)swObjectEquality.swObjectNotSame).ToArray()).ToArray();
     }
     IFeature InsertSolidBoundary(IModelDoc2 Document,IFeature First,IFeature Second,bool Cut,string Name)
     {
