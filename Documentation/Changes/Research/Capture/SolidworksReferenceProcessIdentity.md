@@ -18,7 +18,7 @@ Source receipts from earlier revisions do not match the changed files. Prepare a
 
 ## Verification
 
-These checks ran on Windows at `83e8e115c477dfe9aa7149fb83c9b1aa31e041ca`:
+These checks ran on Windows at `9ac5cf9ab8efe8bd2809f0abfa822452050ad2e0`:
 
 - `RunReference.py prepare` followed by `RunReference.ps1 -CompileOnly` verified the source pins and compiled all 113 C# sources.
 - Nineteen checks passed against real `PING.EXE` and `sleep.exe` processes that used the compiled collector.
