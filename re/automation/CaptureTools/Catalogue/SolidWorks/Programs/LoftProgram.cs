@@ -693,6 +693,11 @@ public sealed partial class SolidWorksCapture
                     catch(InvalidComObjectException Error) { SelectionAttempts.Add("Immediate selection "+Captured.Key+" owner: "+Error.Message); }
                 }
             }
+            var Recovered=new List<BoundaryFeatureObservation>();
+            var ImmediateCandidates=ImmediateLast.Where(Item=>IsBoundaryType(Item.Type)).Concat(ImmediateSelected).ToArray();
+            var Named=ReturnObservation==null
+                ?NameInsertedBoundary(Document,ImmediateCandidates,ExpectedType,FeatureName,InventoryAttempts,Recovered)
+                :null;
             bool AfterComplete;
             var After=BoundaryFeatureSnapshot(Document,InventoryAttempts,out AfterComplete,RequireInventory:false,CaptureReferences:true,Profiles:RequestedProfiles);
             Added=ImmediateLast.Concat(After).Where(Item=>!Before.Contains(Item.ID)).ToArray();
@@ -754,7 +759,8 @@ public sealed partial class SolidWorksCapture
             Check(!ReturnedID.HasValue || (ReturnObservation.Type==ExpectedType && !Before.Contains(ReturnedID.Value)),
                 "Boundary insertion returned a different feature: "+State);
             var Inserted=(ReturnObservation==null?new BoundaryFeatureObservation[0]:new[]{ReturnObservation})
-                .Concat(SelectedBoundaries).Concat(Boundaries).ToArray();
+                .Concat(SelectedBoundaries).Concat(Boundaries).Concat(ImmediateCandidates)
+                .Concat(Recovered).Concat(Named==null?new BoundaryFeatureObservation[0]:new[]{Named}).Distinct().ToArray();
             var InsertedIDs=Inserted.Select(Item=>Item.ID).Distinct().ToArray();
             Check(InsertedIDs.Length<=1 && Inserted.All(Item=>Item.Type==ExpectedType),
                 "Boundary insertion observed conflicting new feature identities: "+State);
@@ -763,9 +769,9 @@ public sealed partial class SolidWorksCapture
                 || (Item.ID==InsertedID.Value && Item.Type==ExpectedType))).ToArray();
             if(Selection.EnableContourSelection!=PriorContourSelection)
                 Selection.EnableContourSelection=PriorContourSelection;
-            var Recovered=new List<BoundaryFeatureObservation>();
-            var Named=ReturnedID.HasValue?null:NameInsertedBoundary(Document,Candidates,ExpectedType,FeatureName,InventoryAttempts,Recovered);
-            Candidates=Candidates.Concat(Recovered).ToArray();
+            if(!ReturnedID.HasValue && Named==null)
+                Named=NameInsertedBoundary(Document,Candidates,ExpectedType,FeatureName,InventoryAttempts,Recovered);
+            Candidates=Candidates.Concat(Recovered).Distinct().ToArray();
             int? NamedID=Named==null?(int?)null:Named.ID;
             State+="; named_insertion_id="+(NamedID.HasValue?NamedID.Value.ToString():ReturnedID.HasValue?"deferred until rebuild":"unresolved")
                 +"; recovered_insertion_features="+Json.Serialize(BoundaryFeatureInventory(Recovered.ToArray()))
