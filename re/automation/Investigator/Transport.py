@@ -1,3 +1,4 @@
+from contextlib import nullcontext
 from hashlib import file_digest
 import json
 import os
@@ -6,6 +7,7 @@ from pathlib import Path
 
 from CodexAdvice.AdviceOptions import AdviceOptions
 from CodexAdvice.ProviderEnv import provider_env
+from InferenceInputs import parse_metadata, read_file
 from Investigator.Actions import SCHEMA, TOOLS, validate, obj
 from Investigator.Privacy import check_public
 from Investigator.Storage import record, read, digest
@@ -107,8 +109,35 @@ def provider_dispatch(folder, executable, model, effort, *, projection):
                "--model", model, "-c", f'model_reasoning_effort="{effort}"',
                "--output-schema", str(folder / "Schema.json"), "--output-last-message", str(folder / "RawResponse.json"), "-"]
     if projection:
-        command[-1:-1] = ["--no-subagents", "--disable", "multi_agent_v2", "--disable", "sleep_tool"]
+        command[-1:-1] = ["--json", "--no-subagents", "--disable", "multi_agent_v2", "--disable", "sleep_tool"]
     return dict(command=command, model=model, effort=effort, service_tier="priority", fast_mode=True)
+
+
+def projection_events(folder, response):
+    """Admit only the recorded single-message protocol, without inferring host isolation."""
+    raw = read_file(folder / "ProviderEvents.jsonl", 1024 * 1024)
+    lines = raw.decode("utf-8").split("\n")
+    if len(lines) != 5 or lines.pop() != "":
+        raise ValueError("expected one complete projection advice turn")
+    thread, turn, message, done = map(parse_metadata, lines)
+    if (set(thread) != {"type", "thread_id"} or thread["type"] != "thread.started"
+            or not isinstance(thread["thread_id"], str) or not thread["thread_id"].strip()
+            or turn != {"type": "turn.started"}
+            or set(message) != {"type", "item"} or message["type"] != "item.completed"
+            or set(done) != {"type", "usage"} or done["type"] != "turn.completed"):
+        raise ValueError("unsupported projection advice event sequence")
+    item = message["item"]
+    if (not isinstance(item, dict) or set(item) != {"type", "id", "text"}
+            or item["type"] != "agent_message" or not isinstance(item["id"], str)
+            or not item["id"].strip() or not isinstance(item["text"], str)
+            or digest(parse_metadata(item["text"])) != digest(response)):
+        raise ValueError("projection advice message differs")
+    usage = done["usage"]
+    if (not isinstance(usage, dict) or not {"input_tokens", "output_tokens"} <= usage.keys()
+            or any(type(n) is not int or n < 0 for n in usage.values())
+            or usage.get("cached_input_tokens", 0) > usage["input_tokens"]):
+        raise ValueError("invalid projection advice usage")
+    return dict(schema=1, sha256=digest(raw), usage=usage)
 
 
 def _request(folder, request, schema, model, effort, *, host_disclosure_tracked=False, provider=None):
@@ -135,12 +164,16 @@ def _request(folder, request, schema, model, effort, *, host_disclosure_tracked=
     dispatch = provider_dispatch(folder, executable, model, effort, projection=provider is not None)
     record(folder / "ProviderDispatch.json", dispatch)
     with (folder / "Provider.log").open("xb") as log:
-        subprocess.run(dispatch["command"], input=(folder / "Input.json").read_text(encoding="utf-8"), encoding="utf-8",
-                       cwd=Path(folder.anchor),
-                       env=provider_env(options), stdout=log, stderr=log, timeout=600, check=True)
+        with ((folder / "ProviderEvents.jsonl").open("xb") if provider is not None else nullcontext(log)) as events:
+            subprocess.run(dispatch["command"], input=(folder / "Input.json").read_text(encoding="utf-8"), encoding="utf-8",
+                           cwd=Path(folder.anchor),
+                           env=provider_env(options), stdout=events, stderr=log, timeout=600, check=True)
     if provider is not None:
         provider_path(provider)
     response = validate(read(folder / "RawResponse.json", 1024 * 1024), schema)
     check_public(response)
+    if provider is not None:
+        reserved["events"] = projection_events(folder, response)
+        record(folder / "Request.json", reserved)
     record(folder / "Response.json", response)
     return response

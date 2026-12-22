@@ -57,3 +57,5 @@ No live Terra availability, native capture or independent acceptance was tested.
 
 Use a limited authorization for model decisions. Keep the original journal and
 [reservation binding](AdviceCharge.md) for restart.
+
+Retain the [projection event transcript](AdviceEvents.md) for admission and restart.

@@ -11,7 +11,7 @@ sys.path[:0] = [str(AUTOMATION), str(AUTOMATION / "InferenceGrid/Authoring/Indep
 from InferenceInputs import parse_metadata, read_file
 from Investigator.Actions import validate
 from Investigator.Storage import digest, read, record, reserve
-from Investigator.Transport import provider_dispatch, provider_path, recommend, recommendation_request
+from Investigator.Transport import projection_events, provider_dispatch, provider_path, recommend, recommendation_request
 from ParentContrasts import challenges, contrasts, rule_pins, score_pairs
 from RegistryQualification import Clean, Require, WriteNew
 from Supervisor import lock
@@ -314,6 +314,8 @@ def run(args):
                 "saved advice request differs")
         response = validate(read(folder / "Response.json"), schema)
         Require(response == read(folder / "RawResponse.json", 1024 * 1024), "saved advice changed")
+        Require(digest(charge.get("events")) == digest(projection_events(folder, response)),
+                "saved projection events changed")
         choice = response["choice"]
         Require(response["reason"] in ({"insufficient_evidence"} if choice == "hold" else
                 {"separate_creation_order", "isolate_" + context["choices"][choice]["edge"]}),
