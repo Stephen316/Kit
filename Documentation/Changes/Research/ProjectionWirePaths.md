@@ -28,3 +28,5 @@ All 232 altered ordinal or component reads failed. On all 16 paths,
 reversal preserved the comparison while moving an interior point or
 switching the expected cap lost the match. No new blind trial, native
 measurement or conversion qualification was performed.
+
+See [frame boundary checks](WireFrameBoundary.md) for conditional count evidence.

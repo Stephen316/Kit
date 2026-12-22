@@ -99,6 +99,10 @@ def carrier_error(curve, endpoints, xyz):
     return max(residuals)
 
 
+def inter_frame_size(segments):
+    return 38 + 100 * segments
+
+
 def inspect(data, bounds):
     from convert.Geometry.ParaFraming import KWrapperMagic
 
@@ -107,16 +111,19 @@ def inspect(data, bounds):
         raise ValueError("invalid curve tail bounds")
     tail = data[start:end]
     first = frame(tail, 0)
-    marker = tail.find(KWrapperMagic, first.End)
-    if marker < first.End + 10:
-        raise ValueError("missing second curve frame")
-    offset = marker - 10
+    wire = line(first.Data)
+    vertices = len(wire["vertices"])
+    if first.End + 14 > len(tail) or unpack_from("<I", tail, first.End + 10)[0] != vertices:
+        raise ValueError("inter-frame word differs from open wire vertex count")
+    offset = first.End + inter_frame_size(vertices - 1)
+    if tail.find(KWrapperMagic, first.End) != offset + 10:
+        raise ValueError("second curve frame differs from wire roster boundary")
     second = frame(tail, offset)
     if tail.find(KWrapperMagic, second.End) != -1 or first.Data != second.Data:
         raise ValueError("ambiguous or conflicting curve frames")
     return dict(status="held", owner_binding="unverified", expanded_sha256=sha256(first.Data).hexdigest(),
                 expanded_bytes=len(first.Data), frames=[[start, start + first.End], [start + offset, start + second.End]],
-                gaps=[[start + first.End, start + offset], [start + second.End, end]], **line(first.Data))
+                gaps=[[start + first.End, start + offset], [start + second.End, end]], **wire)
 
 
 def repeated_face(data, maps, part, face, geometry):
@@ -143,7 +150,7 @@ def repeated_face(data, maps, part, face, geometry):
         raise ValueError("component array boundary differs")
     left, right = geometry["gaps"][0]
     count = len(geometry.get("segments", [None]))
-    if not 1 <= count <= 256 or right - left != 38 + 100 * count:
+    if not 1 <= count <= 256 or right - left != inter_frame_size(count):
         raise ValueError("unsupported inter-frame span")
     alias = ArchiveCursor(data[:right], left + 18, cursor.NextIndex, classes, objects)
 
