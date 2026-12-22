@@ -2166,7 +2166,8 @@ public sealed partial class SolidWorksCapture
             } else {
                 object Resolved;
                 Matches=BoundarySourceMatches(Document,Source,Profiles,Sketches,out Resolved);
-                Matches=BoundaryCorroboratedProfileMatches(Document,Resolved,Matches,Profiles,Sketches,Selections,Current.Count);
+                if(Selections.Length>Current.Count)
+                    Matches=BoundaryCorroboratedProfileMatches(Document,Resolved,Matches,Profiles,Sketches,Selections,Current.Count);
             }
             for(int Target=0;Target<Matches.Length && Results.Count<2;Target++) {
                 if(!Matches[Target] || !UsedProfiles.Add(Target)) continue;
@@ -2681,11 +2682,15 @@ public sealed partial class SolidWorksCapture
                     BoundaryCorroboratedProfileMatches(Document,ResolvedSources[Index],Values,Profiles,Sketches,Selections,Index,AllowOpaque)).ToArray();
                 var Assignment=UniqueBoundaryAssignment(Representatives);
                 if(Assignment!=null) Equalities=Assignment.ToList();
-                else if(AllowRegroup && Selections.Length==Sources.Length
-                    && Selections.All(Item=>!Item.Item3 && Item.Item2.Count(Value=>Value)==1)
-                    && UniqueBoundaryAssignment(Selections.Select(Item=>Item.Item2).ToArray())!=null) {
+                else if(AllowRegroup && ((!MissingSources && Selections.Length==0
+                    && Sources.Any(Source=>Source is System.Array))
+                    || (Selections.Length==Sources.Length
+                        && Selections.All(Item=>!Item.Item3 && Item.Item2.Count(Value=>Value)==1)
+                        && UniqueBoundaryAssignment(Selections.Select(Item=>Item.Item2).ToArray())!=null))) {
                     var Regrouped=BoundaryPartitionSources(Document,Sources,Sources.Length,ProfileIds,Direction,
-                        "curve entries do not identify distinct profiles: direction="+Direction);
+                        "curve entries do not identify distinct profiles: direction="+Direction
+                        +"; source_group_sizes="+Json.Serialize(Sources.Select(Source=>BoundarySourceMembers(Source).Length).ToArray())
+                        +"; direction_selection_groups="+Selections.Length);
                     return BoundaryProfileEqualities(Document,Regrouped,ProfileIds,Direction,AllowRegroup:false);
                 } else {
                     Check(!MissingSources,
