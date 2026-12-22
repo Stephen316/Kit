@@ -190,13 +190,22 @@ public sealed partial class SolidWorksCapture
         Rebuild(Document);
     }
 
-    IFeature CreateFillPattern(IFeatureManager Manager,Dictionary<string,object> Op)
+    IFeature CreateFillPattern(IModelDoc2 Document,Dictionary<string,object> Op)
     {
+        var Manager=Document.FeatureManager;
         var Arguments=MapValue(Op["arguments"]);
         var Layout=(swPatternLayoutType_e)(int)Arguments["PatternLayoutType"];
         var Spacing=(swPatternLayoutSpacingType_e)(int)Arguments["LayoutSpacingType"];
         var Pattern=(swFeaturesToPatternType_e)(int)Arguments["FeaturesToPatternType"];
         var Cut=(swCreateSeedCutType_e)(int)Arguments["CreateSeedCutType"];
+        var Selection=(ISelectionMgr)Document.SelectionManager;
+        var Boundary=Enumerable.Range(1,Selection.GetSelectedObjectCount2(16384))
+            .Select(Index=>Selection.GetSelectedObject6(Index,16384)).ToArray();
+        int ExpectedBoundary=Array(Op["selections"]).Select(MapValue)
+            .Count(Spec=>(int)Spec["mark"]==1 || (int)Spec["mark"]==16384);
+        Check(Boundary.Length>0 && Boundary.Length==ExpectedBoundary && Boundary.All(Entity=>Entity!=null),
+            "Fill pattern boundary selection differs from the requested roster: expected "+ExpectedBoundary
+            +", selected "+Boundary.Length);
         var Data=Manager.CreateDefinition((int)swFeatureNameID_e.swFmFillPattern) as IFillPatternFeatureData;
         Check(Data!=null,"Create fill pattern definition");
         programCalls.Add(Row("method","IFeatureManager.CreateDefinition","arguments",new[]{(int)swFeatureNameID_e.swFmFillPattern}));
@@ -234,6 +243,8 @@ public sealed partial class SolidWorksCapture
             Property.SetValue(Data,Value,null);
             programCalls.Add(Row("method","IFillPatternFeatureData."+PropertyName,"arguments",new[]{Value}));
         }
+        Data.PatternFillBoundaryArray=Boundary;
+        programCalls.Add(Row("method","IFillPatternFeatureData.PatternFillBoundaryArray","boundary_count",Boundary.Length));
         programCalls.Add(Row("method","IFeatureManager.CreateFeature","arguments",new[]{"IFillPatternFeatureData"}));
         return Manager.CreateFeature(Data) as IFeature;
     }
@@ -268,7 +279,7 @@ public sealed partial class SolidWorksCapture
         var Values=Method.GetParameters().Select(Parameter=>InsertArgument(Arguments[Parameter.Name],Parameter.ParameterType)).ToArray();
         object Receiver=Method.DeclaringType==typeof(IModelDoc2)?(object)Document:Document.FeatureManager;
         IFeature Result;
-        if(FillPattern) Result=CreateFillPattern(Document.FeatureManager,Op);
+        if(FillPattern) Result=CreateFillPattern(Document,Op);
         else {
             programCalls.Add(Row("method",Method.DeclaringType.Name+"."+Method.Name,"arguments",Values));
             Result=Method.Invoke(Receiver,Values) as IFeature;
@@ -282,7 +293,8 @@ public sealed partial class SolidWorksCapture
         Check(Matches.Length==1,"Inserted feature resolution requires one new "+TextValue(Op,"type")
             +" with definition "+Definition.Name+"; found "+Matches.Length
             +"; returned "+(Result==null?"null":Result.GetTypeName2())
-            +"; created "+string.Join(",",Created.Select(Feature=>Feature.Name+":"+Feature.GetTypeName2())));
+            +"; created "+string.Join(",",Created.Select(Feature=>Feature.Name+":"+Feature.GetTypeName2()))
+            +(FillPattern && Matches.Length!=1?"; calls "+Json.Serialize(programCalls):""));
         Result=Matches[0];
         Result.Name="RecipeFeature";
     }
