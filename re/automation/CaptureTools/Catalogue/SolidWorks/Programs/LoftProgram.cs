@@ -337,7 +337,7 @@ public sealed partial class SolidWorksCapture
             return false;
         }
     }
-    static IEnumerable<IFeature> BoundaryModelFeatureHandles(IFeature First,bool SubFeatures,HashSet<int> Seen,bool Typed)
+    static IEnumerable<IFeature> BoundaryModelFeatureHandles(IFeature First,bool SubFeatures,HashSet<int> Seen,bool Typed,bool IncludeChildren=true)
     {
         var Siblings=new HashSet<int>();
         for(var Feature=First;Feature!=null;Feature=Typed
@@ -347,6 +347,7 @@ public sealed partial class SolidWorksCapture
             if(!Siblings.Add(ID)) throw new InvalidOperationException("Repeated native feature ID in boundary inventory traversal: "+ID);
             if(!Seen.Add(ID)) continue;
             yield return Feature;
+            if(!IncludeChildren) continue;
             var FirstChild=Typed?Feature.IGetFirstSubFeature():(IFeature)Feature.GetFirstSubFeature();
             foreach(var Child in BoundaryModelFeatureHandles(FirstChild,true,Seen,Typed))
                 yield return Child;
@@ -493,9 +494,20 @@ public sealed partial class SolidWorksCapture
     {
         try {
             var Manager=Document.FeatureManager;
-            if(!CollectBoundaryFeatureObservations(Document,Result,Attempts,"Top-level GetFeatures",()=>
-                Array(Manager.GetFeatures(true)).Select(Item=>Item as IFeature),false)) return false;
-            return CompleteBoundaryInventory(Result,null,Manager.GetFeatureCount(true));
+            int Count=Manager.GetFeatureCount(true);
+            foreach(var Lookup in new[]{
+                new KeyValuePair<string,Func<IEnumerable<IFeature>>>("Top-level GetFeatures",()=>
+                    Array(Manager.GetFeatures(true)).Select(Item=>Item as IFeature)),
+                new KeyValuePair<string,Func<IEnumerable<IFeature>>>("Top-level typed traversal",()=>
+                    BoundaryModelFeatureHandles(Document.IFirstFeature(),false,new HashSet<int>(),true,IncludeChildren:false)),
+                new KeyValuePair<string,Func<IEnumerable<IFeature>>>("Top-level automation traversal",()=>
+                    BoundaryModelFeatureHandles(Document.FirstFeature() as IFeature,false,new HashSet<int>(),false,IncludeChildren:false))}) {
+                var Inventory=new List<BoundaryFeatureObservation>();
+                bool Read=CollectBoundaryFeatureObservations(Document,Inventory,Attempts,Lookup.Key,Lookup.Value,false);
+                Result.AddRange(Inventory);
+                if(Read && CompleteBoundaryInventory(Inventory,null,Count)
+                    && CompleteBoundaryInventory(Result,null,Count)) return true;
+            }
         } catch(COMException Error) { Attempts.Add("Top-level inventory count: "+Error.Message); }
         catch(InvalidComObjectException Error) { Attempts.Add("Top-level inventory count: "+Error.Message); }
         return false;
@@ -937,9 +949,10 @@ public sealed partial class SolidWorksCapture
             .Select(Profile=>new KeyValuePair<int,IFeature>(Profile.GetID(),Profile)).ToArray();
         var InventoryAttempts=new List<string>();
         bool BeforeComplete;
-        var Before=new HashSet<int>(BoundaryFeatureSnapshot(Document,InventoryAttempts,out BeforeComplete,Profiles:RequestedProfiles).Select(Item=>Item.ID));
         var BeforeTopLevel=new List<BoundaryFeatureObservation>();
         bool BeforeTopLevelComplete=CollectTopLevelBoundaryInventory(Document,BeforeTopLevel,InventoryAttempts);
+        var Before=new HashSet<int>(BoundaryFeatureSnapshot(Document,InventoryAttempts,out BeforeComplete,
+            RequireInventory:!BeforeTopLevelComplete,Profiles:RequestedProfiles).Select(Item=>Item.ID));
         BeforeComplete=BeforeComplete && BeforeTopLevel.All(Item=>Before.Contains(Item.ID));
         Before.UnionWith(BeforeTopLevel.Select(Item=>Item.ID));
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
@@ -1006,7 +1019,8 @@ public sealed partial class SolidWorksCapture
                 if(Returned==null && !ImmediateInventoryComplete && BeforeTopLevelComplete) {
                     var AfterTopLevel=new List<BoundaryFeatureObservation>();
                     bool AfterTopLevelComplete=CollectTopLevelBoundaryInventory(Document,AfterTopLevel,InventoryAttempts);
-                    var TopLevelAdded=AfterTopLevel.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
+                    var TopLevelAdded=AfterTopLevel.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID))
+                        .GroupBy(Item=>new { Item.ID,Item.Type }).Select(Group=>Group.Last()).ToArray();
                     if(AfterTopLevelComplete && TopLevelAdded.Length==1 && TopLevelAdded[0].Type==ExpectedType
                         && BeforeTopLevel.Where(Item=>IsBoundaryType(Item.Type)).All(Item=>AfterTopLevel.Any(Current=>Current.ID==Item.ID && Current.Type==Item.Type))) {
                         var Candidate=TopLevelAdded[0];
@@ -1272,6 +1286,7 @@ public sealed partial class SolidWorksCapture
             var RebuiltIdentities=new List<BoundaryFeatureObservation>();
             var RebuiltInventory=new List<BoundaryFeatureObservation>();
             bool RebuiltInventoryComplete=false;
+            bool RebuiltTopLevelProvesInsertion=false;
             if(CollectBoundaryFeatureObservations(Document,RebuiltInventory,InventoryAttempts,"Rebuilt GetFeatures",()=>
                 Array(Manager.GetFeatures(false)).Select(Item=>Item as IFeature))) {
                 try {
@@ -1281,7 +1296,13 @@ public sealed partial class SolidWorksCapture
             }
             if(TopLevelProvesInsertion && !RebuiltInventoryComplete) {
                 var RebuiltTopLevel=new List<BoundaryFeatureObservation>();
-                CollectTopLevelBoundaryInventory(Document,RebuiltTopLevel,InventoryAttempts);
+                bool RebuiltTopLevelComplete=CollectTopLevelBoundaryInventory(Document,RebuiltTopLevel,InventoryAttempts);
+                var RebuiltTopLevelAdded=RebuiltTopLevel.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
+                RebuiltTopLevelProvesInsertion=RebuiltTopLevelComplete && RecoveryID.HasValue && RebuiltTopLevelAdded.Length!=0
+                    && RebuiltTopLevelAdded.All(Item=>Item.ID==RecoveryID.Value && Item.Type==ExpectedType)
+                    && BeforeTopLevel.Where(Item=>IsBoundaryType(Item.Type)).All(Item=>RebuiltTopLevel.Any(Current=>Current.ID==Item.ID && Current.Type==Item.Type))
+                    && RebuiltInventory.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID))
+                        .All(Item=>Item.ID==RecoveryID.Value && Item.Type==ExpectedType);
                 RebuiltInventory.AddRange(RebuiltTopLevel);
             }
             if(RecoveryID.HasValue) {
@@ -1323,7 +1344,7 @@ public sealed partial class SolidWorksCapture
             }
             if(RebuiltIdentities.Count==0 && NotifiedNames.Count!=0)
                 RebuiltIdentities.AddRange(BoundaryNotifiedFeatures(Document,NotifiedNames,Before,InventoryAttempts));
-            var RebuiltAdded=(RebuiltInventoryComplete?RebuiltInventory.ToArray():
+            var RebuiltAdded=(RebuiltInventoryComplete || RebuiltTopLevelProvesInsertion?RebuiltInventory.ToArray():
                 BoundaryFeatureSnapshot(Document,InventoryAttempts,out RebuiltInventoryComplete,RequireInventory:!RecoveryID.HasValue && RebuiltIdentities.Count==0,
                     Profiles:RequestedProfiles,Immediate:RebuiltIdentities.ToArray()).Concat(RebuiltInventory).ToArray())
                 .Concat(RebuiltIdentities).Where(Item=>!Before.Contains(Item.ID)).Distinct().ToArray();
@@ -1331,6 +1352,7 @@ public sealed partial class SolidWorksCapture
             var RebuiltIDs=Rebuilt.Select(Item=>Item.ID).Distinct().ToArray();
             State+="; rebuilt_added_features="+Json.Serialize(BoundaryFeatureInventory(RebuiltAdded));
             State+="; rebuilt_inventory_complete="+RebuiltInventoryComplete;
+            State+="; rebuilt_top_level_inventory_delta="+RebuiltTopLevelProvesInsertion;
             State+="; rebuilt_id_lookups="+Json.Serialize(BoundaryFeatureInventory(RebuiltIdentities.ToArray()));
             State+="; rebuilt_inventory_attempts="+Json.Serialize(InventoryAttempts);
             var LiveLookupAttempts=new List<string>();
