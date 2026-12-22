@@ -47,7 +47,8 @@ public sealed partial class SolidWorksCapture
         if(!Program.TryGetValue("operation",out Value)) return false;
         var Operation=MapValue(Value);
         string Kind=TextValue(Operation,"kind");
-        return Kind=="boundary_pair" || (Kind=="square_patch" && TextValue(Operation,"method")=="boundary");
+        return Kind=="boundary_pair" || (Kind=="square_patch" && TextValue(Operation,"method")=="boundary")
+            || (Kind=="feature_insert" && TextValue(Operation,"member")=="FeatureFillPattern");
     }
 
     void RunProgramPhase(Action Phase)

@@ -16,16 +16,22 @@ public sealed partial class SolidWorksCapture
 {
     static void EditDefinition<T>(IModelDoc2 doc, IFeature feature, string label,
         Func<T, IModelDoc2, object, bool> access, Action<T> release, Action<T> write,
-        Func<T, object[]> read, object[] requested, object component = null, Action editDriver = null) where T : class
+        Func<T, object[]> read, object[] requested, object component = null, Action editDriver = null,
+        bool readScalarWithoutSelections = false) where T : class
     {
         var data = NativeCast<T>(feature.GetDefinition());
         bool committed = false;
+        bool accessed = false;
         try
         {
-            Check(access(data, doc, component), label + ": access selections");
-            write(data);
-            committed = feature.ModifyDefinition(data, doc, component);
-            Check(committed, label + ": ModifyDefinition failed for " + Json.Serialize(requested));
+            accessed = access(data, doc, component);
+            if (accessed)
+            {
+                write(data);
+                committed = feature.ModifyDefinition(data, doc, component);
+                Check(committed, label + ": ModifyDefinition failed for " + Json.Serialize(requested));
+            }
+            else Check(readScalarWithoutSelections && editDriver != null, label + ": access selections");
         }
         finally
         {
@@ -34,11 +40,14 @@ public sealed partial class SolidWorksCapture
 
         doc.ClearSelection2(true);
         Rebuild(doc);
-        object[] actual = ReadDefinition(feature, doc, component, label, access, release, read);
+        Func<object[]> readCurrent = () => readScalarWithoutSelections
+            ? read(NativeCast<T>(feature.GetDefinition()))
+            : ReadDefinition(feature, doc, component, label, access, release, read);
+        object[] actual = readCurrent();
         if (editDriver != null && !DefinitionValuesMatch(requested, actual))
         {
             editDriver();
-            actual = ReadDefinition(feature, doc, component, label, access, release, read);
+            actual = readCurrent();
         }
         VerifyDefinitionValues(label, requested, actual);
         bool warning;

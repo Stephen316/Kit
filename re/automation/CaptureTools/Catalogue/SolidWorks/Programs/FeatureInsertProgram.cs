@@ -277,7 +277,20 @@ public sealed partial class SolidWorksCapture
         var Data=Manager.CreateDefinition((int)swFeatureNameID_e.swFmFillPattern) as IFillPatternFeatureData;
         Check(Data!=null,"Create fill pattern definition");
         programCalls.Add(Row("method","IFeatureManager.CreateDefinition","arguments",new[]{(int)swFeatureNameID_e.swFmFillPattern}));
-        var Properties=new List<string>{"PatternLayoutType","LayoutSpacingType","FeaturesToPatternType","Margins"};
+        var Readback=MapValue(Op["readback"]);
+        Action<string> SetProperty=Name=> {
+            string PropertyName=Name=="FlipShapeDirection"?"SeedCutFlipShapeDirection":Name;
+            var Property=typeof(IFillPatternFeatureData).GetProperty(PropertyName);
+            object Value=InsertArgument(Arguments[Name],Property.PropertyType);
+            if(Name=="StaggerAngle" && (double)Value==0 && !Readback.ContainsKey(Name) && !Readback.Values.Contains(Name)) {
+                double Default=Data.StaggerAngle;
+                Value=Default>0?Default:Math.PI/3;
+            }
+            Property.SetValue(Data,Value,null);
+            programCalls.Add(Row("method","IFillPatternFeatureData."+PropertyName,"arguments",new[]{Value}));
+        };
+        foreach(string Name in new[]{"PatternLayoutType","LayoutSpacingType","FeaturesToPatternType"}) SetProperty(Name);
+        var Properties=new List<string>{"Margins"};
         if(Layout==swPatternLayoutType_e.swPatternLayoutPerforation) {
             Properties.Add("InstanceSpacing");
             Properties.Add("StaggerAngle");
@@ -297,18 +310,6 @@ public sealed partial class SolidWorksCapture
                 Properties.AddRange(new[]{"CreateSeedCutPolygonSides","OuterRadius","InnerRadius"});
             if(Cut!=swCreateSeedCutType_e.swCreateSeedCutCircle && Cut!=swCreateSeedCutType_e.swCreateSeedCutNone)
                 Properties.Add("Rotation");
-        }
-        var Readback=MapValue(Op["readback"]);
-        foreach(string Name in Properties) {
-            string PropertyName=Name=="FlipShapeDirection"?"SeedCutFlipShapeDirection":Name;
-            var Property=typeof(IFillPatternFeatureData).GetProperty(PropertyName);
-            object Value=InsertArgument(Arguments[Name],Property.PropertyType);
-            if(Name=="StaggerAngle" && (double)Value==0 && !Readback.ContainsKey(Name) && !Readback.Values.Contains(Name)) {
-                double Default=Data.StaggerAngle;
-                Value=Default>0?Default:Math.PI/3;
-            }
-            Property.SetValue(Data,Value,null);
-            programCalls.Add(Row("method","IFillPatternFeatureData."+PropertyName,"arguments",new[]{Value}));
         }
         Data.PatternFillBoundaryArray=FillPatternDispatchArray(Boundary);
         programCalls.Add(Row("method","IFillPatternFeatureData.PatternFillBoundaryArray","boundary_count",Boundary.Length));
@@ -341,6 +342,7 @@ public sealed partial class SolidWorksCapture
                 Data.GeometryPattern=(bool)Arguments["GeometryPattern"];
             }
         }
+        foreach(string Name in Properties) SetProperty(Name);
         programCalls.Add(Row("method","IFeatureManager.CreateFeature","arguments",new[]{"IFillPatternFeatureData"}));
         return Manager.CreateFeature(Data) as IFeature;
     }
@@ -395,6 +397,16 @@ public sealed partial class SolidWorksCapture
             +(FillPattern && Matches.Length!=1?"; calls "+Json.Serialize(programCalls):""));
         Result=Matches[0];
         Result.Name="RecipeFeature";
+        if(FillPattern) {
+            var Readback=MapValue(Op["readback"]);
+            foreach(var Control in MapValue(Op["controls"])) {
+                var Property=Definition.GetProperty((string)Control.Value);
+                var Expected=Readback[Property.Name];
+                double Requested=Convert.ToDouble(Expected is string?Arguments[(string)Expected]:Expected,CultureInfo.InvariantCulture);
+                if(!DefinitionValueMatches(Requested,Property.GetValue(Result.GetDefinition(),null)))
+                    FeatureInsertEdit(Document,Program,Control.Key,Requested*1000);
+            }
+        }
     }
 
     static IFeature InsertOwner(IModelDoc2 Document,Dictionary<string,object> Op)
@@ -422,10 +434,8 @@ public sealed partial class SolidWorksCapture
             Data=>Release.Invoke(Data,null), Data=>Property.SetValue(Data,Requested,null),
             Data=>new[]{Property.GetValue(Data,null)},new object[]{Requested},
             editDriver:()=>EditDefinitionDimension(Document,new[]{Owner},"Edit inserted feature "+Property.Name,
-                ()=>Convert.ToDouble(ReadDefinition<object>(Owner,Document,null,"Read inserted feature "+Property.Name,
-                    (Data,Model,Component)=>(bool)Access.Invoke(Data,new object[]{Model,Component}),
-                    Data=>Release.Invoke(Data,null),Data=>new[]{Property.GetValue(Data,null)})[0],CultureInfo.InvariantCulture),
-                Requested,Property.Name));
+                ()=>Convert.ToDouble(Property.GetValue(Owner.GetDefinition(),null),CultureInfo.InvariantCulture),
+                Requested,Property.Name),readScalarWithoutSelections:true);
     }
 
     Dictionary<string,object> ProjectionOperands(IModelDoc2 doc,IProjectionCurveFeatureData data,

@@ -21,6 +21,8 @@ public sealed partial class SolidWorksCapture
         if(IsSketchBlockProgram(Program)) return BuildVisiblePart(SketchPart=>SketchBlockBuild(SketchPart,Program));
         if(IsSquarePatchProgram(Program)) return BuildVisiblePart(Part=>SquarePatchBuild(Part,Program));
         if(IsLoftPairProgram(Program)) return BuildVisiblePart(Part=>LoftPairBuild(Part,Program));
+        if(IsFeatureInsertProgram(Program) && UsesBoundarySelections(Program))
+            return BuildVisiblePart(Part=>FeatureInsertBuild(Part,Program));
         var Document=(IModelDoc2)app.INewDocument2(template,0,0,0);
         Check(Document!=null,"Create typed recipe part");
         try {
