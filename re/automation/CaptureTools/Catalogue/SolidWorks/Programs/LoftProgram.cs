@@ -1473,7 +1473,7 @@ public sealed partial class SolidWorksCapture
         catch(COMException) { return null; }
         catch(InvalidComObjectException) { return null; }
     }
-    bool NetBlendSelectionMatches(IModelDoc2 Document,ISelectionMgr Selection,int[] Marks,int[] Types,object[] Sources,Tuple<string,string,int>[] Specifications,bool RequireMarks=true)
+    bool NetBlendSelectionMatches(IModelDoc2 Document,ISelectionMgr Selection,IFeature[] Profiles,int[] Marks,int[] Types,object[] Sources,Tuple<string,string,int>[] Specifications,bool RequireMarks=true)
     {
         if(Selection.GetSelectedObjectCount2(-1)!=Marks.Length) return false;
         for(int Index=0;Index<Marks.Length;Index++) {
@@ -1484,7 +1484,12 @@ public sealed partial class SolidWorksCapture
             if(Specification!=null && !String.IsNullOrEmpty(Specification.Item1) && !String.IsNullOrEmpty(Specification.Item2)
                 && Specification.Equals(Specifications[Index])) continue;
             var Current=BoundarySelectionHandle(Selection,Slot);
-            if(Current==null || Sources[Index]==null || !BoundaryObjectMatches(Document,Current,Sources[Index])) return false;
+            if(Current==null || Sources[Index]==null) return false;
+            if(BoundaryObjectMatches(Document,Current,Sources[Index])) continue;
+            var Profile=Profiles[Index];
+            var Sketch=Profile.GetSpecificFeature2() as ISketch;
+            if(Sketch==null || !BoundaryProfileMatches(Document,Sources[Index],Profile,Sketch)
+                || !BoundaryProfileMatches(Document,Current,Profile,Sketch)) return false;
         }
         return true;
     }
@@ -1542,15 +1547,15 @@ public sealed partial class SolidWorksCapture
         };
         Action<string> EnsureProfiles=Context=> {
             try {
-                if(NetBlendSelectionMatches(Document,Selection,Marks,Types,Sources,Specifications)
+                if(NetBlendSelectionMatches(Document,Selection,Profiles,Marks,Types,Sources,Specifications)
                     && RestoreNetBlendPickPoints(Selection,PickPoints,Attempts,Context)) return;
-                if(NetBlendSelectionMatches(Document,Selection,Marks,Types,Sources,Specifications,RequireMarks:false)) {
+                if(NetBlendSelectionMatches(Document,Selection,Profiles,Marks,Types,Sources,Specifications,RequireMarks:false)) {
                     for(int Index=0;Index<Marks.Length;Index++) {
                         int Slot=Index+1;
                         if(Selection.GetSelectedObjectMark(Slot)==Marks[Index]) continue;
                         if(!Selection.SetSelectedObjectMark(Slot,Marks[Index],(int)swSelectionMarkAction_e.swSelectionMarkSet)) break;
                     }
-                    if(NetBlendSelectionMatches(Document,Selection,Marks,Types,Sources,Specifications)
+                    if(NetBlendSelectionMatches(Document,Selection,Profiles,Marks,Types,Sources,Specifications)
                         && RestoreNetBlendPickPoints(Selection,PickPoints,Attempts,Context)) {
                         Attempts.Add(Context+": restored boundary profile marks and pick points in place");
                         return;
