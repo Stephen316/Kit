@@ -3178,32 +3178,47 @@ public sealed partial class SolidWorksCapture
         if(Source is System.Array) return Array(Source).Select(Member=>BoundaryRepresentativeSource(Document,Member)).ToArray();
         return BoundaryOpaqueSource(Source)?BoundarySelectedObject(Document,Source,AllowGroup:true)??Source:Source;
     }
-    bool[] BoundaryRepresentativeProfileMatches(IModelDoc2 Document,object Source,IFeature[] Profiles,ISketch[] Sketches)
+    bool[] BoundaryNativeRepresentativeMatches(IModelDoc2 Document,object Source,IFeature[] Profiles,ISketch[] Sketches)
     {
         var Resolved=BoundarySourceMembers(Source);
-        var Matches=Profiles.Select((Profile,Index)=> {
+        return Profiles.Select((Profile,Index)=> {
             var Sketch=Sketches[Index];
-            if(BoundarySelectionRepresentativeMatches(Document,Resolved,Sketch)) return true;
-            if(Resolved.Length==0 || Resolved.Any(Member=>!(Member is ISketchSegment))) return false;
             try {
+                if(BoundarySelectionRepresentativeMatches(Document,Resolved,Sketch)) return true;
+                if(Resolved.Length==0 || Resolved.Any(Member=>!(Member is ISketchSegment))) return false;
                 var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().Where(Segment=>!Segment.ConstructionGeometry).ToArray();
                 var Equalities=Resolved.Cast<ISketchSegment>().Select(Member=>Segments.Select(Segment=>
                     BoundarySegmentMatches(Document,Member,Segment,Profile,Sketch)).ToArray()).ToArray();
                 return UniqueBoundaryAssignment(Equalities)!=null;
             } catch(COMException) { return false; }
+            catch(InvalidComObjectException) { return false; }
         }).ToArray();
+    }
+    bool[] BoundaryRepresentativeProfileMatches(IModelDoc2 Document,object Source,IFeature[] Profiles,ISketch[] Sketches)
+    {
+        var Matches=BoundaryNativeRepresentativeMatches(Document,Source,Profiles,Sketches);
         if(Matches.Any(Value=>Value)) return Matches;
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         var SpecificationMatches=BoundarySourceSpecificationMatches(Document,Selection,Source,Profiles,Sketches,AllowRepresentative:true);
         if(SpecificationMatches.Any(Value=>Value)) return SpecificationMatches;
+        object SelectedSource=null;
+        bool[] SelectedGeometry=null;
         if(BoundaryReadSourceSelection(Document,Selection,Source,Current=> {
             int Count=Current.GetSelectedObjectCount2(-1);
             Matches=BoundarySelectionSpecification(Document,Current,Enumerable.Range(1,Count).ToArray(),Profiles,Sketches,AllowRepresentative:true);
-            if(!Matches.Any(Value=>Value)) {
-                var Members=Enumerable.Range(1,Count).Select(Index=>BoundarySelectionHandle(Current,Index)).ToArray();
-                if(Members.Any(Member=>Member==null)) return false;
-                Matches=BoundaryLineProfileMatches(Members.Length==1?Members[0]:Members,Sketches,true);
-            }
+            if(Matches.Any(Value=>Value)) return true;
+            var Members=Enumerable.Range(1,Count).Select(Index=>BoundarySelectionHandle(Current,Index)).ToArray();
+            if(Members.Length==0 || Members.SelectMany(BoundarySourceMembers).Any(Member=>Member==null)) return false;
+            SelectedSource=Members.Length==1?Members[0]:Members;
+            SelectedGeometry=BoundaryLineProfileMatches(SelectedSource,Sketches,true);
+            return true;
+        },()=> {
+            if(Matches.Any(Value=>Value)) return true;
+            Matches=BoundaryNativeProfileMatches(Document,SelectedSource,Profiles,Sketches);
+            if(!Matches.Any(Value=>Value))
+                Matches=BoundaryNativeRepresentativeMatches(Document,SelectedSource,Profiles,Sketches);
+            if(SelectedGeometry.Any(Value=>Value))
+                Matches=Matches.Any(Value=>Value)?Matches.Select((Value,Index)=>Value && SelectedGeometry[Index]).ToArray():SelectedGeometry;
             return Matches.Any(Value=>Value);
         })) return Matches;
         return BoundaryLineProfileMatches(Source,Sketches,true);
