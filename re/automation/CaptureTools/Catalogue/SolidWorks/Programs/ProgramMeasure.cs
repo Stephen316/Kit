@@ -10,11 +10,23 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using SolidWorks.Interop.sldworks;
+using SolidWorks.Interop.swconst;
 
 public sealed partial class SolidWorksCapture
 {
     Dictionary<string,object> ProgramMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)
     {
+        if(UsesBoundarySelections(Program)) {
+            if(!Object.ReferenceEquals(app.IActiveDoc2,Document)) {
+                int Error=0;
+                var Activated=app.ActivateDoc3(Document.GetTitle(),false,(int)swRebuildOnActivation_e.swDontRebuildActiveDoc,ref Error);
+                Check(Object.ReferenceEquals(Activated,Document) && (Error==0 || Error==(int)swActivateDocError_e.swDocNeedsRebuildWarning),
+                    "Activate boundary measurement document without rebuilding: error="+Error);
+            }
+            var Frame=app.Frame() as IFrame;
+            Check(Frame!=null && app.Visible && Document.Visible,"Boundary measurement requires a visible model document");
+            ActivateVisiblePartModelWindow(Frame,Document);
+        }
         var Reading=ProgramMeasureCore(Document,Label,Program);
         if(!Reading.ContainsKey("parameter_bindings")) {
             var Bindings=new Dictionary<string,object>();

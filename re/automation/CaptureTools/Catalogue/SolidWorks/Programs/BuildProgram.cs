@@ -112,7 +112,7 @@ public sealed partial class SolidWorksCapture
         } catch(Exception failure) { CloseAfterFailure(Document,failure); throw; }
     }
 
-    IModelDoc2 BuildVisiblePart(Action<IModelDoc2> Build)
+    void WithVisiblePartContext(Action<IFrame> Action)
     {
         const int Part=(int)swDocumentTypes_e.swDocPART;
         bool ApplicationVisible=app.Visible;
@@ -120,59 +120,58 @@ public sealed partial class SolidWorksCapture
         bool Background=app.UserControlBackground;
         bool UserControl=app.UserControl;
         var Frame=app.Frame() as IFrame;
-        Check(Frame!=null,"Visible part authoring requires a main application frame");
+        Check(Frame!=null,"Visible part operation requires a main application frame");
         bool KeepInvisible=Frame.KeepInvisible;
         int FrameState=app.FrameState;
+        try {
+            Frame.KeepInvisible=false;
+            app.UserControlBackground=false;
+            app.UserControl=true;
+            app.Visible=true;
+            if(app.FrameState==(int)swWindowState_e.swWindowMinimized)
+                app.FrameState=(int)swWindowState_e.swWindowNormal;
+            app.DocumentVisible(true,Part);
+            Action(Frame);
+        } finally {
+            try { app.DocumentVisible(PartVisible,Part); }
+            finally {
+                try {
+                    if(app.FrameState!=FrameState) app.FrameState=FrameState;
+                    if(app.UserControl!=UserControl) app.UserControl=UserControl;
+                    if(app.UserControlBackground!=Background) app.UserControlBackground=Background;
+                    if(app.Visible!=ApplicationVisible) app.Visible=ApplicationVisible;
+                } finally { Frame.KeepInvisible=KeepInvisible; }
+            }
+        }
+        Check(app.Visible==ApplicationVisible && app.GetDocumentVisible(Part)==PartVisible
+            && app.UserControlBackground==Background && app.UserControl==UserControl
+            && Frame.KeepInvisible==KeepInvisible,
+            "Restore part operation visibility and background lifetime");
+    }
+
+    IModelDoc2 BuildVisiblePart(Action<IModelDoc2> Build)
+    {
+        bool HideAfterBuild=!app.Visible || !app.GetDocumentVisible((int)swDocumentTypes_e.swDocPART);
         IModelDoc2 Document=null;
         try {
-            try {
-                Frame.KeepInvisible=false;
-                app.UserControlBackground=false;
-                app.UserControl=true;
-                app.Visible=true;
-                if(app.FrameState==(int)swWindowState_e.swWindowMinimized)
-                    app.FrameState=(int)swWindowState_e.swWindowNormal;
-                app.DocumentVisible(true,Part);
-                Document=app.INewDocument2(template,0,0,0);
-                Check(Document!=null,"Create typed visible part");
-                ActivateVisiblePartModelWindow(Frame,Document);
-                bool ActualUserControl=app.UserControl;
-                bool ActualBackground=app.UserControlBackground;
-                bool ActualKeepInvisible=Frame.KeepInvisible;
-                bool ActualApplicationVisible=app.Visible;
-                bool ActualDocumentVisible=Document.Visible;
-                bool ActualActive=Object.ReferenceEquals(app.IActiveDoc2,Document);
-                Check(ActualUserControl && !ActualKeepInvisible
-                    && ActualApplicationVisible && ActualDocumentVisible && ActualActive,
-                    "Selection-driven authoring requires a foreground active part created with a graphics window"
-                    + ": UserControl="+ActualUserControl+", UserControlBackground="+ActualBackground
-                    + ", KeepInvisible="+ActualKeepInvisible+", application Visible="+ActualApplicationVisible
-                    + ", document Visible="+ActualDocumentVisible+", active document reference matches="+ActualActive);
-                Units(Document,5);
-                Build(Document);
-                Rebuild(Document);
-            } finally {
+            WithVisiblePartContext(Frame=> {
                 try {
-                    if(Document!=null && (!ApplicationVisible || !PartVisible)) {
-                        Document.Visible=false;
-                        if(Document.Visible) throw new InvalidOperationException("Restore hidden part document after authoring");
-                    }
+                    Document=app.INewDocument2(template,0,0,0);
+                    Check(Document!=null,"Create typed visible part");
+                    ActivateVisiblePartModelWindow(Frame,Document);
+                    Check(app.UserControl && !Frame.KeepInvisible && app.Visible && Document.Visible
+                        && Object.ReferenceEquals(app.IActiveDoc2,Document),
+                        "Selection-driven authoring requires a foreground active part created with a graphics window");
+                    Units(Document,5);
+                    Build(Document);
+                    Rebuild(Document);
                 } finally {
-                    try { app.DocumentVisible(PartVisible,Part); }
-                    finally {
-                        try {
-                            if(app.FrameState!=FrameState) app.FrameState=FrameState;
-                            if(app.UserControl!=UserControl) app.UserControl=UserControl;
-                            if(app.UserControlBackground!=Background) app.UserControlBackground=Background;
-                            if(app.Visible!=ApplicationVisible) app.Visible=ApplicationVisible;
-                        } finally { Frame.KeepInvisible=KeepInvisible; }
+                    if(Document!=null && HideAfterBuild) {
+                        Document.Visible=false;
+                        Check(!Document.Visible,"Restore hidden part document after authoring");
                     }
                 }
-            }
-            Check(app.Visible==ApplicationVisible && app.GetDocumentVisible(Part)==PartVisible
-                && app.UserControlBackground==Background && app.UserControl==UserControl
-                && Frame.KeepInvisible==KeepInvisible,
-                "Restore part authoring visibility and background lifetime");
+            });
             return Document;
         } catch(Exception failure) {
             if(Document!=null) CloseAfterFailure(Document,failure);
