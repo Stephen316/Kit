@@ -1937,8 +1937,11 @@ public sealed partial class SolidWorksCapture
         if(SourceSegment!=null && ExpectedSegment!=null) {
             try {
                 if(!BoundarySegmentIDMatches(SourceSegment,ExpectedSegment)) return false;
-                var SourceOwner=BoundarySketchOwner(Document,SourceSegment.GetSketch());
-                var ExpectedOwner=ExpectedSketchOwner??BoundarySketchOwner(Document,ExpectedSegment.GetSketch());
+                var SourceSketch=SourceSegment.GetSketch();
+                var ExpectedSketch=ExpectedSegment.GetSketch();
+                if(BoundaryObjectMatches(Document,SourceSketch,ExpectedSketch)) return true;
+                var SourceOwner=BoundarySketchOwner(Document,SourceSketch);
+                var ExpectedOwner=ExpectedSketchOwner??BoundarySketchOwner(Document,ExpectedSketch);
                 if(SourceOwner!=null && ExpectedOwner!=null) return SourceOwner.GetID()==ExpectedOwner.GetID();
                 var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
                 string SourceName=BoundarySegmentSelectionName(Selection,SourceSegment,SourceOwner);
@@ -2120,10 +2123,12 @@ public sealed partial class SolidWorksCapture
     bool BoundarySketchMatches(IModelDoc2 Document,ISketch Source,IFeature Profile,ISketch Sketch)
     {
         if(Source==null) return false;
+        var DirectOwner=Source as IFeature;
+        if(DirectOwner!=null) return DirectOwner.GetID()==Profile.GetID();
+        if(BoundaryObjectMatches(Document,Source,Sketch)) return true;
         var Owner=BoundarySketchOwner(Document,Source);
         if(Owner!=null) return Owner.GetID()==Profile.GetID();
-        if(BoundaryObjectMatches(Document,Source,Sketch) || BoundaryObjectMatches(Document,Source,Profile)
-            || BoundarySketchSelectionMatches(Document,Source,Profile)) return true;
+        if(BoundaryObjectMatches(Document,Source,Profile) || BoundarySketchSelectionMatches(Document,Source,Profile)) return true;
         var Selected=BoundarySelectedObject(Document,Source);
         var SelectedFeature=Selected as IFeature;
         if(SelectedFeature!=null) return SelectedFeature.GetID()==Profile.GetID();
@@ -2514,11 +2519,16 @@ public sealed partial class SolidWorksCapture
     bool BoundarySegmentMatches(IModelDoc2 Document,ISketchSegment Source,ISketchSegment Expected,IFeature Profile,ISketch Sketch)
     {
         if(Source.GetType()!=Expected.GetType()) return false;
-        var Owner=BoundarySketchOwner(Document,Source.GetSketch());
-        if(Owner!=null) return Owner.GetID()==Profile.GetID() && BoundarySegmentIDMatches(Source,Expected);
+        var SourceID=BoundarySegmentIdentity(Source);
+        var ExpectedID=BoundarySegmentIdentity(Expected);
+        bool SameID=SourceID!=null && SourceID.Equals(ExpectedID);
+        if(SourceID!=null && ExpectedID!=null && !SameID) return false;
+        var SourceSketch=Source.GetSketch();
+        if(SameID && BoundaryObjectMatches(Document,SourceSketch,Sketch)) return true;
+        var Owner=BoundarySketchOwner(Document,SourceSketch);
+        if(Owner!=null) return Owner.GetID()==Profile.GetID() && SameID;
         if(BoundaryObjectMatches(Document,Source,Expected,Profile)) return true;
-        return BoundarySegmentIDMatches(Source,Expected)
-            && BoundarySketchMatches(Document,Source.GetSketch(),Profile,Sketch);
+        return SameID && BoundarySketchMatches(Document,SourceSketch,Profile,Sketch);
     }
     bool BoundaryMembersMatch(IModelDoc2 Document,ISketch Owner,object MembersValue,IFeature Profile,ISketch Sketch,ISketchSegment[] Segments)
     {
@@ -2543,8 +2553,14 @@ public sealed partial class SolidWorksCapture
         }
         if(Resolved.Count!=Segments.Length) return false;
         bool SameOwner=BoundarySketchMatches(Document,Owner,Profile,Sketch);
+        if(SameOwner) {
+            var ActualIDs=Resolved.Select(BoundarySegmentIdentity).ToArray();
+            var ExpectedIDs=Segments.Select(BoundarySegmentIdentity).ToArray();
+            if(ActualIDs.All(ID=>ID!=null) && ExpectedIDs.All(ID=>ID!=null))
+                return UniqueBoundaryAssignment(ActualIDs.Select(ID=>ExpectedIDs.Select(Expected=>ID.Equals(Expected)).ToArray()).ToArray())!=null;
+        }
         Func<ISketchSegment,ISketchSegment,bool> Matches=(Member,Expected)=>SameOwner
-            ?(BoundaryObjectMatches(Document,Member,Expected) || BoundarySegmentIDMatches(Member,Expected)):BoundarySegmentMatches(Document,Member,Expected,Profile,Sketch);
+            ?(BoundarySegmentIDMatches(Member,Expected) || BoundaryObjectMatches(Document,Member,Expected)):BoundarySegmentMatches(Document,Member,Expected,Profile,Sketch);
         return UniqueBoundaryAssignment(Resolved.Select(Member=>Segments.Select(Expected=>Matches(Member,Expected)).ToArray()).ToArray())!=null;
     }
     bool BoundaryRegionMatches(IModelDoc2 Document,ISketchRegion Region,IFeature Profile,ISketch Sketch,ISketchSegment[] Segments)
