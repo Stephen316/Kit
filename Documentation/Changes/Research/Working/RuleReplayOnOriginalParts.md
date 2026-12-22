@@ -12,7 +12,9 @@ separate process, where every repository module it loads must be pinned. All of 
 rule's fields must come from the source record of one feature. That feature's
 container version, archive generation, class and schema are read from the original
 part and must satisfy the rule's conditions. The replay then writes a separate
-overlay. The original
+overlay. Only the records that give the reported fields are bound this way. The
+midplane rule also reads the feature's sketch profile, which belongs to another
+feature; the rule's own code checks that link and the overlay does not list it. The original
 document, the pinned reader and `src` are not changed. Each field is reported as:
 
 - `added`, when the reader had no value;

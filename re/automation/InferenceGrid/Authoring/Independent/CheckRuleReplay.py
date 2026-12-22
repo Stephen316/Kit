@@ -155,6 +155,11 @@ def main():
     (root / 'Baseline-overlay.partial').mkdir(exist_ok=True)
     require(replay('Baseline', 'Baseline').returncode == 0 and replay('Baseline', 'Baseline').returncode == 0, 'leftovers of an earlier run block a rerun')
     print('leftovers and earlier output do not block a rerun', flush=True)
+    note = next((root / 'Baseline-overlay/Before').iterdir()) / 'note.txt'
+    note.write_text('kept')
+    refused(replay('Baseline', 'Baseline'), 'Baseline', 'output folder holds other files')
+    require(note.read_text() == 'kept', 'cleanup removed a file the replay did not write')
+    print('a foreign file in the output folder is kept and stops the rerun', flush=True)
     print(json.dumps(dict(result='PASS', evidence_level='disclosed_disjoint, not blind', gaps_closed=0, native_acceptance='not_established')))
 
 

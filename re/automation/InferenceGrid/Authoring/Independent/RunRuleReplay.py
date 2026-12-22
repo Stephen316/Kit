@@ -24,7 +24,7 @@ from WorkingFiles import Hash
 
 BINDINGS = HERE / 'Bindings'
 ENTRY = {'path', 'function', 'input'}
-OUTPUTS = {'Overlay.json', 'BeforeRanking.json', 'AfterRanking.json', 'Before', 'After'}
+OUTPUTS = {'Overlay.json', 'BeforeRanking.json', 'AfterRanking.json'}
 
 
 def bound(rule):
@@ -75,10 +75,19 @@ def neutral(spec, value):
             'unit': spec['document_unit'], 'value': value * spec['scale']}
 
 
+def written(path):
+    """True for the exact files a replay writes, at the exact depth it writes them."""
+    parts = path.parts
+    return (len(parts) == 1 and parts[0] in OUTPUTS
+            or len(parts) == 3 and parts[0] in ('Before', 'After') and parts[2] in ('document.json', 'receipt.json'))
+
+
 def clear(folder):
     """Remove an earlier overlay, but never a folder that holds anything else."""
     if folder.exists():
-        require(folder.is_dir() and not folder.is_symlink() and {p.name for p in folder.iterdir()} <= OUTPUTS, 'output folder holds other files: ' + str(folder))
+        require(folder.is_dir() and not folder.is_symlink()
+                and all(written(p.relative_to(folder)) for p in folder.rglob('*') if p.is_symlink() or not p.is_dir()),
+                'output folder holds other files: ' + str(folder))
         shutil.rmtree(folder)
 
 
