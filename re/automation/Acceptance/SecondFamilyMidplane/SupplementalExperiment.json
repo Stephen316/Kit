@@ -1,0 +1,159 @@
+{
+  "differential_matches": [
+    {
+      "edit": "edit-depth_mm-16",
+      "encoding": "float64le",
+      "offset": 34,
+      "parameter": "depth_mm",
+      "timeline_index": 0,
+      "transform": "metres"
+    }
+  ],
+  "execution_order": "after disclosed validation; candidate and validation are unchanged",
+  "measurement_sha256": "5208f5f7575808e6e7b66849599b2229dca2a19f5f86f4dbdca20536df6394f9",
+  "note": "owner-relative record comparison; equal numerical copies elsewhere are not ownership proof",
+  "observations": {
+    "extrude-midplane-solidworks-baseline-a.SLDPRT": {
+      "depth_m": 0.01,
+      "depth_provenance": {
+        "display_end": 14890,
+        "display_offset": 13095,
+        "encoding": "f64le",
+        "field": "f58",
+        "length": 8,
+        "offset": 13856,
+        "owner_slot": "f818.f18",
+        "parameter_class": "moLengthParameter_c",
+        "parameter_end": 13865,
+        "parameter_offset": 13822,
+        "stream": "Contents/Config-0-ResolvedFeatures"
+      },
+      "end_condition": 6,
+      "end_provenance": {
+        "encoding": "i32le",
+        "field": "f0c",
+        "length": 4,
+        "offset": 13087,
+        "record_class": "moEndSpec_c",
+        "record_end": 15011,
+        "record_offset": 13054,
+        "stream": "Contents/Config-0-ResolvedFeatures"
+      },
+      "matching_depth_byte_sequences": 7
+    },
+    "extrude-midplane-solidworks-baseline-b.SLDPRT": {
+      "depth_m": 0.01,
+      "depth_provenance": {
+        "display_end": 15386,
+        "display_offset": 13591,
+        "encoding": "f64le",
+        "field": "f58",
+        "length": 8,
+        "offset": 14352,
+        "owner_slot": "f818.f18",
+        "parameter_class": "moLengthParameter_c",
+        "parameter_end": 14361,
+        "parameter_offset": 14318,
+        "stream": "Contents/Config-0-ResolvedFeatures"
+      },
+      "end_condition": 6,
+      "end_provenance": {
+        "encoding": "i32le",
+        "field": "f0c",
+        "length": 4,
+        "offset": 13583,
+        "record_class": "moEndSpec_c",
+        "record_end": 15507,
+        "record_offset": 13550,
+        "stream": "Contents/Config-0-ResolvedFeatures"
+      },
+      "matching_depth_byte_sequences": 7
+    },
+    "extrude-midplane-solidworks-edit-depth_mm-16.SLDPRT": {
+      "depth_m": 0.016,
+      "depth_provenance": {
+        "display_end": 15386,
+        "display_offset": 13591,
+        "encoding": "f64le",
+        "field": "f58",
+        "length": 8,
+        "offset": 14352,
+        "owner_slot": "f818.f18",
+        "parameter_class": "moLengthParameter_c",
+        "parameter_end": 14361,
+        "parameter_offset": 14318,
+        "stream": "Contents/Config-0-ResolvedFeatures"
+      },
+      "end_condition": 6,
+      "end_provenance": {
+        "encoding": "i32le",
+        "field": "f0c",
+        "length": 4,
+        "offset": 13583,
+        "record_class": "moEndSpec_c",
+        "record_end": 15507,
+        "record_offset": 13550,
+        "stream": "Contents/Config-0-ResolvedFeatures"
+      },
+      "matching_depth_byte_sequences": 3
+    },
+    "extrude-midplane-solidworks-edit-width_mm-42.SLDPRT": {
+      "depth_m": 0.01,
+      "depth_provenance": {
+        "display_end": 15386,
+        "display_offset": 13591,
+        "encoding": "f64le",
+        "field": "f58",
+        "length": 8,
+        "offset": 14352,
+        "owner_slot": "f818.f18",
+        "parameter_class": "moLengthParameter_c",
+        "parameter_end": 14361,
+        "parameter_offset": 14318,
+        "stream": "Contents/Config-0-ResolvedFeatures"
+      },
+      "end_condition": 6,
+      "end_provenance": {
+        "encoding": "i32le",
+        "field": "f0c",
+        "length": 4,
+        "offset": 13583,
+        "record_class": "moEndSpec_c",
+        "record_end": 15507,
+        "record_offset": 13550,
+        "stream": "Contents/Config-0-ResolvedFeatures"
+      },
+      "matching_depth_byte_sequences": 7
+    },
+    "extrude-midplane-solidworks-units-inch.SLDPRT": {
+      "depth_m": 0.01,
+      "depth_provenance": {
+        "display_end": 14892,
+        "display_offset": 13097,
+        "encoding": "f64le",
+        "field": "f58",
+        "length": 8,
+        "offset": 13858,
+        "owner_slot": "f818.f18",
+        "parameter_class": "moLengthParameter_c",
+        "parameter_end": 13867,
+        "parameter_offset": 13824,
+        "stream": "Contents/Config-0-ResolvedFeatures"
+      },
+      "end_condition": 6,
+      "end_provenance": {
+        "encoding": "i32le",
+        "field": "f0c",
+        "length": 4,
+        "offset": 13089,
+        "record_class": "moEndSpec_c",
+        "record_end": 15013,
+        "record_offset": 13056,
+        "stream": "Contents/Config-0-ResolvedFeatures"
+      },
+      "matching_depth_byte_sequences": 7
+    }
+  },
+  "receipt_sha256": "ae3c576be1e80f012286de13574ce03c8ab93d2f1033c59f6d19756eb27b7c21",
+  "tar_sha256": "288ece2ced0bd6a2ba25925e1f9855ebd0a0289de3b55b0d4f968bd08ff5809d"
+}

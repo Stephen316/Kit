@@ -1,0 +1,143 @@
+{
+  "freeze_commit": "b8d4ef5592cf40c41f3843efed57af61b301f422",
+  "helper_sha256": {
+    "BossDirectionState.py": "a26c27b099fd44d0fcf68b713d39dd2887a5f6b6ff09cdcdf5e07920327c5844",
+    "BossMidplaneDepth.py": "492d26a3216131b4295cb58dc75eda9ecc6910972c3f3af68e1f9f1b76ce0e1d",
+    "BossTwoDirectionDepth.py": "0fe313a7bbdd53ca857687e058bed79bf9618c08553bcf6cd1395327af96f495"
+  },
+  "limitations": [
+    "initial fixture training lacks repeat and edit archives; supplemental controls were analyzed after validation",
+    "validation values and fixture are previously disclosed",
+    "the validation report and bundle bytes are not in git",
+    "byte copies alone do not identify an authored owner"
+  ],
+  "measurement_source": "Fixtures/Evidence.json",
+  "observations": {
+    "Baseline.SLDPRT": {
+      "matching_depth_byte_sequences": 7,
+      "result": {
+        "depth_m": 0.01,
+        "depth_provenance": {
+          "display_end": 14892,
+          "display_offset": 13097,
+          "encoding": "f64le",
+          "field": "f58",
+          "length": 8,
+          "offset": 13858,
+          "owner_slot": "f818.f18",
+          "parameter_class": "moLengthParameter_c",
+          "parameter_end": 13867,
+          "parameter_offset": 13824,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        },
+        "end_condition": 6,
+        "end_provenance": {
+          "encoding": "i32le",
+          "field": "f0c",
+          "length": 4,
+          "offset": 13089,
+          "record_class": "moEndSpec_c",
+          "record_end": 15013,
+          "record_offset": 13056,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      }
+    },
+    "HeldDepth.SLDPRT": {
+      "matching_depth_byte_sequences": 3,
+      "result": {
+        "depth_m": 0.00735,
+        "depth_provenance": {
+          "display_end": 15392,
+          "display_offset": 13597,
+          "encoding": "f64le",
+          "field": "f58",
+          "length": 8,
+          "offset": 14358,
+          "owner_slot": "f818.f18",
+          "parameter_class": "moLengthParameter_c",
+          "parameter_end": 14367,
+          "parameter_offset": 14324,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        },
+        "end_condition": 6,
+        "end_provenance": {
+          "encoding": "i32le",
+          "field": "f0c",
+          "length": 4,
+          "offset": 13589,
+          "record_class": "moEndSpec_c",
+          "record_end": 15513,
+          "record_offset": 13556,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      }
+    },
+    "Inches.SLDPRT": {
+      "matching_depth_byte_sequences": 7,
+      "result": {
+        "depth_m": 0.01,
+        "depth_provenance": {
+          "display_end": 14892,
+          "display_offset": 13097,
+          "encoding": "f64le",
+          "field": "f58",
+          "length": 8,
+          "offset": 13858,
+          "owner_slot": "f818.f18",
+          "parameter_class": "moLengthParameter_c",
+          "parameter_end": 13867,
+          "parameter_offset": 13824,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        },
+        "end_condition": 6,
+        "end_provenance": {
+          "encoding": "i32le",
+          "field": "f0c",
+          "length": 4,
+          "offset": 13089,
+          "record_class": "moEndSpec_c",
+          "record_end": 15013,
+          "record_offset": 13056,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      }
+    },
+    "Inclined.SLDPRT": {
+      "matching_depth_byte_sequences": 9,
+      "result": {
+        "depth_m": 0.01,
+        "depth_provenance": {
+          "display_end": 14892,
+          "display_offset": 13169,
+          "encoding": "f64le",
+          "field": "f58",
+          "length": 8,
+          "offset": 13930,
+          "owner_slot": "f818.f18",
+          "parameter_class": "moLengthParameter_c",
+          "parameter_end": 13939,
+          "parameter_offset": 13896,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        },
+        "end_condition": 6,
+        "end_provenance": {
+          "encoding": "i32le",
+          "field": "f0c",
+          "length": 4,
+          "offset": 13161,
+          "record_class": "moEndSpec_c",
+          "record_end": 15013,
+          "record_offset": 13128,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      }
+    }
+  },
+  "replay": {
+    "identical": true,
+    "source_sha256": "47121befd9e321eda523fdc8697ee0587fe909d98ea6ded87b38f4476527bb84"
+  },
+  "validation_blind": false,
+  "validation_disclosed": true
+}
