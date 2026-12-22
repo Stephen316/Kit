@@ -17,10 +17,28 @@ sys.path.insert(0, str(AUTOMATION))
 from Ledger import Ledger
 from Processes import finish_process, group_running, process_start, start_process, stop_orphan
 from Records import StaleLease, canonical, digest
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import GapIntake
 
 OFFLINE = frozenset({'retained_controls', 'investigate_reader', 'repair_tool', 'identify_class',
                      'design_decision', 'missing_primitive', 'incomplete_controls', 'irrelevant_contrast',
                      'retry_infrastructure'})
+# A frozen rule can be evaluated on retained evidence while the capture for the same gap still waits for its owner.
+RULE = 'offline_rule'
+CAPTURE = frozenset({'executable', 'exposure_held'})
+
+
+def gap_identity(decision, ranking, experiments, phase=None, worker=None):
+    """Identify work by what it depends on, so an unrelated new part does not repeat finished attempts."""
+    recipe = decision.get('recipe')
+    return {'gap': decision['gap'], 'decision': decision['decision'], 'recipe': recipe, 'phase': phase,
+            'reader_revision': ranking['reader_revision'], 'rule_sha256': ranking.get('rule_sha256'),
+            'sources': sorted(decision['sources']), 'experiment': digest((experiments or {}).get(recipe) or {}),
+            'worker': worker, 'evidence': digest({k: decision.get(k) for k in ('stage', 'reason', 'owner', 'field', 'usable_sources')})}
+
+
+class EmptyIntake(ValueError):
+    pass
 
 
 def read(path):
@@ -67,15 +85,22 @@ def job_directory(parent, job, *, create=False, fresh=False):
         return legacy
     short = parent / job[:24]
     created = False
-    if create:
+    # An interrupted creation can only leave an empty folder, which carries no evidence.
+    if short.is_dir() and not any(short.iterdir()):
+        short.rmdir()
+    if create and not short.exists():
         parent.mkdir(parents=True, exist_ok=True)
+        staging = parent / ('.' + job[:24] + '.' + str(os.getpid()))
+        staging.mkdir(exist_ok=True)
+        (staging / 'identity.json').write_text(json.dumps({'job': job}) + '\n', encoding='utf-8')
         try:
-            short.mkdir()
-        except FileExistsError:
-            pass
-        else:
+            os.rename(staging, short)
             created = True
-            (short / 'identity.json').write_text(json.dumps({'job': job}) + '\n', encoding='utf-8')
+        except OSError:
+            (staging / 'identity.json').unlink()
+            staging.rmdir()
+            if not short.exists():
+                raise
     if short.exists() and read(short / 'identity.json') != {'job': job}:
         raise ValueError(f'job directory identity collision: {short}')
     if fresh and not created:
@@ -83,24 +108,51 @@ def job_directory(parent, job, *, create=False, fresh=False):
     return short
 
 
+def worker_pins(cfg):
+    """A changed command, script or argument file is different work, even for the same gap."""
+    named = [(k, v) for k, v in cfg['workers'].items()] + [((RULE, k), v) for k, v in cfg.get('rule_workers', {}).items()]
+    return {k: GapIntake.fingerprint(v, folders=False) for k, v in named}
+
+
+def reported(config_path):
+    """Inputs for a report. A failed intake must not present the batch before it as current."""
+    result = inputs(config_path)
+    if 'intake' in result[0]:
+        failure = GapIntake.load(GapIntake.settings(result[0]['intake'])[1] / 'Failure.json')
+        if failure:
+            raise EmptyIntake('intake step failed: ' + failure['reason'])
+    return result
+
+
 def inputs(config_path):
     config_path = Path(config_path).resolve(strict=True)
     cfg = read(config_path)
-    required = {'selection', 'ranking', 'store', 'stop_marker', 'workers'}
-    if not isinstance(cfg, dict) or not required <= cfg.keys() or cfg.keys() - required - {'timeout_seconds'}:
+    required = {'store', 'stop_marker', 'workers'}
+    sources = {'intake'} if isinstance(cfg, dict) and 'intake' in cfg else {'selection', 'ranking'}
+    if (not isinstance(cfg, dict) or not required | sources <= cfg.keys()
+            or cfg.keys() - required - sources - {'timeout_seconds', 'rule_workers'}):
         raise ValueError('invalid gap progress configuration')
-    if any(not isinstance(cfg[k], str) or not Path(cfg[k]).is_absolute()
-           for k in ('selection', 'ranking', 'store', 'stop_marker')):
+    given = ('store', 'stop_marker') + (() if 'intake' in cfg else ('selection', 'ranking'))
+    if any(not isinstance(cfg[k], str) or not Path(cfg[k]).is_absolute() for k in given):
         raise ValueError('all configured paths must be absolute')
-    paths = {k: Path(cfg[k]).resolve() for k in ('selection', 'ranking', 'store', 'stop_marker')}
+    paths = {k: Path(cfg[k]).resolve() for k in given}
+    if 'intake' in cfg:
+        batch = GapIntake.current(GapIntake.settings(cfg['intake'])[1])
+        if batch is None:
+            raise EmptyIntake('intake has no ranked batch yet')
+        paths.update(selection=batch / 'Selection.json', ranking=batch / 'Ranking.json')
     workers = cfg['workers']
     if not isinstance(workers, dict) or not set(workers) <= OFFLINE:
         raise ValueError('workers must name offline decisions only')
-    for argv in workers.values():
+    rules = cfg.get('rule_workers', {})
+    if not isinstance(rules, dict) or any(not isinstance(k, str) or not k for k in rules):
+        raise ValueError('rule_workers must map a recipe to an offline command')
+    for argv in (*workers.values(), *rules.values()):
         if not isinstance(argv, list) or not argv or any(not isinstance(v, str) or not v for v in argv):
             raise ValueError('each configured worker must be a nonempty argv')
         if not Path(argv[0]).is_absolute():
             raise ValueError('worker executable must be an absolute path')
+    pins = worker_pins(cfg)
     timeout = cfg.get('timeout_seconds', 300)
     if type(timeout) is not int or not 1 <= timeout <= 3600:
         raise ValueError('timeout_seconds must be between 1 and 3600')
@@ -117,6 +169,8 @@ def inputs(config_path):
     revision = ranking.get('reader_revision')
     if not isinstance(revision, str) or not revision:
         raise ValueError('ranking lacks a reader revision')
+    if 'intake' in cfg and revision != cfg['intake']['reader']['revision']:
+        raise EmptyIntake('intake batch predates the configured reader')
     decisions, ranked = selection['decisions'], ranking['ranked']
     if len(decisions) != len(ranked):
         raise ValueError('selection and ranking lengths differ')
@@ -130,14 +184,19 @@ def inputs(config_path):
                 or any(decision.get(k) != gap.get(k) for k in ('stage', 'reason', 'owner', 'files', 'designs', 'blocked'))
                 or any(not isinstance(s, str) or len(s) != 64 or set(s) - set('0123456789abcdef') for s in sources)):
             raise ValueError('decision does not match its ranked gap and source hashes')
-        basis = {'gap': decision['gap'], 'ranking_sha256': ranking_hash,
-                 'reader_revision': revision, 'sources': sorted(sources), 'selection_sha256': selection_hash}
-        identity = digest(basis)
-        if identity in seen:
-            raise ValueError('duplicate gap identity')
-        seen.add(identity)
-        items.append({'id': 'gap-' + identity, 'rank': index, 'gap': decision['gap'],
-                      'decision': decision['decision'], 'next': decision['next'], 'snapshot': snapshot, 'identity': basis})
+        phases = [(None, decision['decision'], decision['next'], pins.get(decision['decision']))]
+        if decision['decision'] in CAPTURE and decision.get('recipe') in rules:
+            phases.append((RULE, RULE, 'evaluate the frozen rule on retained evidence; capture stays with its owner',
+                           pins[RULE, decision['recipe']]))
+        for phase, kind, following, worker in phases:
+            basis = gap_identity(decision, ranking, selection.get('experiments'), phase, worker)
+            identity = digest(basis)
+            if identity in seen:
+                raise ValueError('duplicate gap identity')
+            seen.add(identity)
+            items.append({'id': 'gap-' + identity, 'rank': index, 'gap': decision['gap'], 'recipe': decision.get('recipe'),
+                          'decision': kind, 'next': following, 'snapshot': snapshot, 'identity': basis,
+                          'pins': {'ranking_sha256': ranking_hash, 'selection_sha256': selection_hash, 'reader_revision': revision}})
     pin = {'selection': selection_hash, 'ranking': ranking_hash,
            'config': hash_file(config_path), 'reader_revision': revision}
     return cfg, paths, items, pin, config_path
@@ -146,17 +205,17 @@ def inputs(config_path):
 def initialize(ledger, items):
     ledger.db.execute('CREATE TABLE IF NOT EXISTS gap_items (id TEXT PRIMARY KEY, snapshot TEXT NOT NULL, '
                       'rank INTEGER NOT NULL, decision TEXT NOT NULL, identity TEXT NOT NULL)')
-    ledger.db.executemany('INSERT OR IGNORE INTO gap_items VALUES (?,?,?,?,?)',
+    ledger.db.executemany('INSERT OR REPLACE INTO gap_items VALUES (?,?,?,?,?)',
                           [(item['id'], item['snapshot'], item['rank'], item['decision'], canonical(item['identity']))
                            for item in items])
     ledger.db.execute('CREATE TABLE IF NOT EXISTS gap_sessions (job TEXT PRIMARY KEY, owner_pid INTEGER NOT NULL, '
                       'owner_start TEXT NOT NULL, token TEXT NOT NULL, phase TEXT NOT NULL, '
                       'pid INTEGER, process_start TEXT, job_object TEXT, result TEXT, pin TEXT NOT NULL)')
-    specs = [{'id': item['id'], 'kind': 'gap.' + item['snapshot'] + '.' + str(item['rank']) + '.' + item['decision'], 'inputs': {},
-              'rule_version': 'gap-progress-v1', 'tool_version': 'gap-progress-v1',
-              'options': {'rank': item['rank']}, 'max_attempts': 1,
+    specs = [{'id': item['id'], 'kind': 'gap.' + item['id'][4:36] + '.' + item['decision'], 'inputs': {},
+              'rule_version': 'gap-progress-v2', 'tool_version': 'gap-progress-v2',
+              'options': {}, 'max_attempts': 1,
               'lease_seconds': 3600, 'timeout_seconds': 3600}
-             for item in items if item['decision'] in OFFLINE]
+             for item in items if item['decision'] in OFFLINE | {RULE}]
     if specs:
         ledger.submit_many(specs)
 
@@ -230,13 +289,13 @@ def recover(store, pin):
 
 def reason(item, row, workers):
     decision = item['decision']
-    if decision == 'executable':
+    if decision in CAPTURE:
         return 'native owner admission and capture required; selection does not authorize capture'
-    if decision not in OFFLINE:
+    if decision not in OFFLINE | {RULE}:
         return 'decision requires new evidence or an owner: ' + item['next']
     if row and row['state'] in ('waiting_evidence', 'rejected', 'failed'):
         return row['reason'] or 'attempt held for inspection'
-    if decision not in workers:
+    if decision != RULE and decision not in workers:
         return 'configure an allowlisted offline worker for ' + decision
     return None
 
@@ -255,7 +314,7 @@ def status(store, items, workers, stop_marker, busy=None):
             if row and row['state'] == 'queued' and why:
                 state = 'waiting_configuration'
             counts[item['decision']] += 1
-            entry = dict({k: v for k, v in item.items() if k != 'identity'},
+            entry = dict({k: v for k, v in item.items() if k not in ('identity', 'pins')},
                          state=state, attempts=row['attempts'] if row else 0)
             attempt_dir = job_directory(Path(store) / 'gap-attempts', item['id'])
             entry['evidence_paths'] = [str(p) for p in (attempt_dir / 'worker.log', attempt_dir / 'result.json') if p.is_file()]
@@ -269,8 +328,9 @@ def status(store, items, workers, stop_marker, busy=None):
             elif row and row['state'] == 'completed':
                 try:
                     ledger.verify_job(row)
-                    ledger.verify_object(item['identity']['selection_sha256'])
-                    ledger.verify_object(item['identity']['ranking_sha256'])
+                    attempt = json.loads(session['pin'])
+                    ledger.verify_object(attempt['selection'])
+                    ledger.verify_object(attempt['ranking'])
                     data = read(ledger.objects.path(row['result']))
                     verify_result(data, item['id'])
                     completed.append((ended.get(item['id']) or 0, entry))
@@ -302,9 +362,8 @@ def status(store, items, workers, stop_marker, busy=None):
         else:
             wait = {'condition': 'offline work is finished but no capability is qualified',
                     'resume': 'import a new ranking or provide independent qualification evidence'}
-        identity = items[0]['identity'] if items else None
         return {'status': 'stopped' if stopped else 'waiting' if wait else 'ready',
-                'snapshot': {k: identity[k] for k in ('ranking_sha256', 'selection_sha256', 'reader_revision')} if identity else None,
+                'snapshot': items[0]['pins'] if items else None,
                 'wait': wait, 'running': running, 'last_verified_progress': max(completed, key=lambda value: value[0])[1] if completed else None,
                 'counts_by_decision': dict(counts), 'counts_by_state': dict(states), 'blocked': blocked,
                 'next_action': next_item, 'discovery': {'verified_results': len(completed)},
@@ -320,14 +379,51 @@ def publish(store, items, workers, marker, busy=None):
 
 
 def wake(config_path, checkpoint_dir=None):
-    cfg, paths, items, pin, config_path = inputs(config_path)
-    store = paths['store']
+    raw = read(config_path)
+    if not isinstance(raw, dict) or 'intake' not in raw:
+        return advance(config_path, checkpoint_dir)
+    state = GapIntake.settings(raw['intake'])[1]
+    store, marker = Path(raw['store']).resolve(), Path(raw['stop_marker']).resolve()
+    waiting = lambda condition, resume: {'condition': condition, 'resume': resume}
+    try:
+        with GapIntake.owner(state):
+            try:
+                cfg, paths, items, pin, _ = inputs(config_path)
+            except EmptyIntake:
+                items = []
+                with Ledger(store, create=True, max_running=1) as ledger:
+                    initialize(ledger, items)
+            else:
+                # Settle an interrupted attempt against the batch it used before a new batch replaces it.
+                busy = prepare(store, paths, items, pin)
+                if busy:
+                    return publish(store, items, cfg['workers'], marker, busy)
+            if marker.exists():
+                return publish(store, items, raw['workers'], marker)
+            try:
+                batch = GapIntake.refresh(raw['intake'], atomic)
+            except GapIntake.IntakeHeld as error:
+                return publish(store, [], raw['workers'], marker, waiting('intake step failed: ' + str(error), 'fix the cause and change the intake, or remove Failure.json from its state folder'))
+            if batch is None:
+                return publish(store, [], raw['workers'], marker, waiting('intake folder holds no readable part', 'add a part to the intake folder'))
+            return advance(config_path, checkpoint_dir)
+    except BlockingIOError as error:
+        raise ValueError(str(error)) from error
+
+
+def prepare(store, paths, items, pin):
     with Ledger(store, create=True, max_running=1) as ledger:
         for name in ('selection', 'ranking'):
             if ledger.objects.put_file(paths[name]) != pin[name]:
                 raise ValueError(name + ' changed during import')
         initialize(ledger, items)
-    busy = recover(store, pin)
+    return recover(store, pin)
+
+
+def advance(config_path, checkpoint_dir=None):
+    cfg, paths, items, pin, config_path = inputs(config_path)
+    store = paths['store']
+    busy = prepare(store, paths, items, pin)
     if busy or paths['stop_marker'].exists():
         return publish(store, items, cfg['workers'], paths['stop_marker'], busy)
     publish(store, items, cfg['workers'], paths['stop_marker'])
@@ -343,7 +439,7 @@ def wake(config_path, checkpoint_dir=None):
             rows = {row['id']: row for row in ledger.db.execute(
                 "SELECT id,kind,state FROM jobs WHERE kind LIKE 'gap.%'")}
             chosen = next((rows[item['id']] for item in items
-                           if item['decision'] in cfg['workers'] and item['id'] in rows
+                           if (item['decision'] in cfg['workers'] or item['decision'] == RULE) and item['id'] in rows
                            and rows[item['id']]['state'] == 'queued'), None)
             if chosen is None:
                 claim = None
@@ -365,13 +461,14 @@ def wake(config_path, checkpoint_dir=None):
         return publish(store, items, cfg['workers'], paths['stop_marker'], busy)
     checkpoint(checkpoint_dir, 'claim')
     job = claim['job']['id']
-    decision = claim['job']['kind'].rsplit('.', 1)[-1]
+    item = next(i for i in items if i['id'] == job)
+    argv = cfg['rule_workers'][item['recipe']] if item['decision'] == RULE else cfg['workers'][item['decision']]
     folder = job_directory(store / 'gap-attempts', job, create=True)
     result_path = folder / 'result.json'
     result_path.unlink(missing_ok=True)
     from Artifacts import Artifacts
     objects = Artifacts(store)
-    env = dict(os.environ, GAP_JOB=job, GAP_INDEX=str(claim['job']['options']['rank']),
+    env = dict(os.environ, PYTHONUTF8='1', GAP_JOB=job, GAP_INDEX=str(item['rank']), GAP_PHASE=item['identity']['phase'] or '', GAP_WORKER=item['identity']['worker'] or '',
                GAP_SELECTION=str(objects.path(pin['selection'])), GAP_RANKING=str(objects.path(pin['ranking'])),
                GAP_RESULT=str(result_path))
     process = None
@@ -381,7 +478,7 @@ def wake(config_path, checkpoint_dir=None):
         if paths['stop_marker'].exists():
             raise ValueError('stop marker appeared before worker launch')
         with (folder / 'worker.log').open('ab') as log:
-            process, gate = start_process(cfg['workers'][decision], str(config_path.parent), env, log, log)
+            process, gate = start_process(argv, str(config_path.parent), env, log, log)
             started = process_start(process.pid, live=True)
             if not started:
                 raise OSError('cannot establish worker process identity')
@@ -446,10 +543,17 @@ def main():
         if args.command == 'wake':
             report = wake(args.config, args.checkpoint_dir)
         else:
-            cfg, paths, items, _, _ = inputs(args.config)
+            why = None
+            try:
+                cfg, paths, items, _, _ = reported(args.config)
+            except EmptyIntake as error:
+                why = str(error)
+                cfg, items = read(args.config), []
+                paths = {k: Path(cfg[k]).resolve() for k in ('store', 'stop_marker')}
             with Ledger(paths['store'], create=True, max_running=1) as ledger:
                 initialize(ledger, items)
-            report = status(paths['store'], items, cfg['workers'], paths['stop_marker'])
+            report = status(paths['store'], items, cfg['workers'], paths['stop_marker'],
+                            {'condition': why, 'resume': 'fix the cause if one is named, then wake the controller'} if why else None)
         print(json.dumps(report, ensure_ascii=False))
         return 0
     except (OSError, ValueError, KeyError, TypeError, sqlite3.Error) as error:

@@ -22,7 +22,8 @@ def write(path, value):
 
 
 def worker(mapping_path):
-    mapping = json.loads(Path(mapping_path).read_bytes())
+    # The folder is named instead of the file: an edited argument file would count as another worker.
+    mapping = json.loads((Path(mapping_path) / 'worker.json').read_bytes())
     job = os.environ['GAP_JOB']
     with Path(mapping['log']).open('a', encoding='utf-8') as output:
         output.write(job + '\n')
@@ -56,7 +57,7 @@ def fixture(root, ranking, selection, count=4):
     write(selection_path, subset_selection)
     config = {'selection': str(selection_path), 'ranking': str(ranking_path), 'store': str(root / 'store'),
               'stop_marker': str(root / 'Stop.json'), 'timeout_seconds': 60,
-              'workers': {'investigate_reader': [sys.executable, '-B', str(Path(__file__).resolve()), '--worker', str(root / 'worker.json')]}}
+              'workers': {'investigate_reader': [sys.executable, '-B', str(Path(__file__).resolve()), '--worker', str(root)]}}
     path = root / 'config.json'
     write(path, config)
     items = inputs(path)[2]

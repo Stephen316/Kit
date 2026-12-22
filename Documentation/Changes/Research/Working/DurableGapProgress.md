@@ -3,10 +3,10 @@
 `GapProgress.py` turns a matched `Selection.json` and `Ranking.json` into a
 one-shot controller wake. It records every decision and uses the existing
 controller ledger for eligible offline claims, one bounded attempt per
-identity, receipts and settlement. The identity includes the gap, ranking
-and selection hashes, reader revision and sorted source hashes. A changed
-snapshot is a new identity; older results and queued jobs do not count or run
-in its place. A failed or interrupted item is held independently rather than
+identity, receipts and settlement. The identity includes the gap, decision, recipe,
+experiment, reader revision, ranking rule and sorted source hashes. When one of
+these changes the work is new; older results and queued jobs do not count or run
+in its place. Other changes to the ranking keep finished work. A failed or interrupted item is held independently rather than
 retried automatically. No capture is authorized by the selection.
 
 ## Configuration and use

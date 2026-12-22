@@ -605,8 +605,17 @@ def GapProgress(spec, guard, output, children, attempts, rechecks):
     raw = ReadBytes(config)
     Require(sha256(raw).hexdigest() == spec["sha256"], "gap settings changed")
     policy = json.loads(raw)
+    intake = policy.get("intake") if isinstance(policy, dict) else None
+    needed = ("store", "stop_marker") if intake else ("selection", "ranking", "store", "stop_marker")
     Require(isinstance(policy, dict) and all(isinstance(policy.get(k), str) and Path(policy[k]).is_absolute()
-            for k in ("selection", "ranking", "store", "stop_marker")), "invalid gap paths")
+            for k in needed), "invalid gap paths")
+    seen = None
+    if intake:
+        from Independent import GapIntake
+        folder, intake_state = GapIntake.settings(intake)
+        seen = GapIntake.listing(folder)
+        batch = GapIntake.current(intake_state)
+        policy.update({k: str((batch or intake_state) / (k.capitalize() + ".json")) for k in ("selection", "ranking")})
     Require(Path(policy["stop_marker"]).resolve() == (guard / "Stop.json").resolve(), "different gap stop marker")
     store = Path(policy["store"]).resolve()
     report_path = store / "GapProgress.json"
@@ -647,7 +656,15 @@ def GapProgress(spec, guard, output, children, attempts, rechecks):
         record.update(finished=True, trigger=trigger, report_sha256=report_hash, wait=report.get("wait"))
         attempts["gap_progress"] = record
         Publish(output / "Attempts.json", attempts)
-    changed = record.get("trigger") != trigger or record.get("report_sha256") != report_hash
+    # Compared with the listing before the last wake started, so a part that arrives during a wake is not missed.
+    changed = (record.get("trigger") != trigger or record.get("report_sha256") != report_hash
+               or record.get("intake_seen") != seen)
+    from Independent.GapProgress import worker_pins
+    workers = record.get("workers")
+    if not changed and time.monotonic() >= rechecks.get("intake", 0):
+        # Sizes and times can stay equal while content, a ranking input or a worker changes, and a locked part can become readable.
+        rechecks["intake"] = time.monotonic() + GAP_RECHECK_SECONDS
+        changed = digest(sorted(worker_pins(policy).values())) != workers or bool(intake and GapIntake.pending(intake))
     if (not changed and record.get("exit") == 0 and report.get("status") == "waiting"
             and (report.get("discovery", {}).get("verified_results", 0)
                  or any(row.get("state") == "evidence_changed" for row in report.get("blocked", [])))):
@@ -689,7 +706,8 @@ def GapProgress(spec, guard, output, children, attempts, rechecks):
             record = dict(pid=process.pid, start=start, job_object=getattr(process, "job_name", None),
                           store=str(store), trigger=trigger, before_sha256=report_hash,
                           report_sha256=report_hash, wait=report.get("wait"), exit=record.get("exit"),
-                          recoveries=recovery_count, finished=False)
+                          recoveries=recovery_count, finished=False, intake_seen=seen,
+                          workers=digest(sorted(worker_pins(policy).values())))
             attempts["gap_progress"] = record
             Publish(output / "Attempts.json", attempts)
             Require(sha256(ReadBytes(config)).hexdigest() == spec["sha256"]

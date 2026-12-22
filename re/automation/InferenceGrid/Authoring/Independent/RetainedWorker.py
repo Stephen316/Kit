@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
 sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parents[2])]
 from Records import digest
-from GapProgress import job_directory
+from GapProgress import gap_identity, job_directory
 from WorkingFiles import CheckedReader, Hash, Run
 import RetainedExtrusion
 
@@ -75,8 +75,7 @@ def execute(args, job, index, selection_path, ranking_path):
     require(all(decision.get(k) == gap.get(k) for k in ('gap', 'stage', 'reason', 'owner', 'files', 'designs', 'blocked')) and sorted(decision['sources']) == sorted(gap['sources']), 'decision differs from ranking')
     revision = ranking['reader_revision']
     require(revision == args.reader_revision, 'reader revision differs from ranking')
-    basis = {'gap': decision['gap'], 'ranking_sha256': ranking_hash, 'reader_revision': revision,
-             'sources': sorted(decision['sources']), 'selection_sha256': selection_hash}
+    basis = gap_identity(decision, ranking, selection.get('experiments'), worker=os.environ.get('GAP_WORKER') or None)
     require(job == 'gap-' + digest(basis), 'job identity does not match selected decision')
     recipe = decision['recipe']
     experiment = selection['experiments'][recipe]

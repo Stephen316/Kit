@@ -128,17 +128,13 @@ def current_running(report, session_rows):
 
 
 def queue_depth(store, selection, snapshot, blocked, uncertain):
-    selection_hash, ranking_hash = snapshot['selection_sha256'], snapshot['ranking_sha256']
-    revision = snapshot['reader_revision']
-    by_id = {}
-    for decision in selection['decisions']:
-        identity = {'gap': decision['gap'], 'ranking_sha256': ranking_hash,
-                    'reader_revision': revision, 'sources': sorted(decision['sources']),
-                    'selection_sha256': selection_hash}
-        by_id['gap-' + digest(identity)] = decision.get('stage') or 'unknown'
+    stages = {decision['gap']: decision.get('stage') or 'unknown' for decision in selection['decisions']}
+    pin = digest({'ranking': snapshot['ranking_sha256'], 'selection': snapshot['selection_sha256']})
     database = (store / 'ledger.sqlite3').resolve()
     with sqlite3.connect(database.as_uri() + '?mode=ro', uri=True, timeout=.25) as db:
         jobs = dict(db.execute("SELECT id, state FROM jobs WHERE kind LIKE 'gap.%'"))
+        by_id = {job: GapProgress.RULE if decision == GapProgress.RULE else stages.get(json.loads(identity)['gap'], 'unknown')
+                 for job, decision, identity in db.execute('SELECT id, decision, identity FROM gap_items WHERE snapshot=?', (pin,))}
     stale = {row['id'] for row in uncertain}
     blocked_states = {row['id']: row.get('state') for row in blocked}
     counts = {}
@@ -176,7 +172,10 @@ def collect(config, store, supervisor, exposure):
             'exposure': 'unknown (no exposure report supplied)', 'native_acceptance': 'not_established'}
     selection = None
     if config:
-        cfg, paths, items, _, _ = GapProgress.inputs(config)
+        try:
+            cfg, paths, items, _, _ = GapProgress.reported(config)
+        except GapProgress.EmptyIntake as exc:
+            return dict(info, reason=str(exc), work_state='waiting', complete=False)
         store = paths['store']
         selection = load_json(paths['selection'])
         if not (store / 'ledger.sqlite3').is_file():
@@ -186,6 +185,11 @@ def collect(config, store, supervisor, exposure):
             report = GapProgress.status(store, items, cfg['workers'], paths['stop_marker'])
             info.update(report)
             info['source'] = 'current controller verification'
+        raw = load_json(config)
+        if 'intake' in raw:
+            state = Path(raw['intake']['state'])
+            info['intake'] = {'held': GapProgress.GapIntake.load(state / 'Current.json').get('held', {}),
+                              'failure': GapProgress.GapIntake.load(state / 'Failure.json') or None}
     elif store:
         store = Path(store)
         session_rows = sessions(store)
@@ -225,6 +229,21 @@ def collect(config, store, supervisor, exposure):
                                       'note': 'ledger states, including held and completed; not all queued items are eligible'}
     info['accepted_capabilities'] = 0
     info['accepted_note'] = 'no capability acceptance gate verified; independent rule qualification is not native acceptance'
+    if info.get('source') == 'current controller verification':
+        if info.get('status') == 'stopped':
+            info['work_state'] = 'stopped'
+        elif info.get('running') or info.get('status') == 'ready':
+            info['work_state'] = 'eligible_or_running'
+        elif info.get('status') == 'waiting':
+            condition = (info.get('wait') or {}).get('condition', '')
+            info['work_state'] = ('no_eligible_work' if condition.startswith(('no eligible offline action',
+                                      'offline work is finished')) else 'waiting')
+        else:
+            info['work_state'] = 'unknown'
+    else:
+        info['work_state'] = 'unknown'
+    info['complete'] = False
+    info['completion_reason'] = 'no pipeline completion or native acceptance gate has been established'
     try:
         info['supervisor'] = supervisor_status(supervisor)
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
@@ -272,6 +291,7 @@ def main():
             for problem in problems:
                 print('  ERROR:', problem)
             print('Status:', info.get('status', 'unknown'), '|', info.get('reason') or info.get('source', 'unknown'))
+            print('Work state:', info.get('work_state', 'unknown'), '| complete:', info.get('complete', False))
             print('Running:', json.dumps(info.get('running', []), ensure_ascii=False))
             print('Last verified progress:', json.dumps(info.get('last_verified_progress'), ensure_ascii=False))
             print('Queue by stage:', json.dumps(info.get('queue_by_stage', 'unknown'), ensure_ascii=False))
