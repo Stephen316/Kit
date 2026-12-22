@@ -405,7 +405,8 @@ public sealed partial class SolidWorksCapture
         var SeenBoundaries=new HashSet<IFeature>();
         foreach(var Profile in Profiles) {
             var Lookups=new[]{new KeyValuePair<string,Func<object>>("Retained profile handle",()=>Profile.Value)}
-                .Concat(BoundaryFeatureLookups(Part,Profile.Key,new string[0]));
+                .Concat(BoundaryFeatureLookups(Part,Profile.Key,new string[0]))
+                .Concat(BoundaryLiveFeatureLookups(Document,Profile.Key,Attempts));
             foreach(var Lookup in Lookups) {
                 IFeature Handle;
                 try {
@@ -528,14 +529,8 @@ public sealed partial class SolidWorksCapture
                 return Result.ToArray();
             }
         }
-        var Part=NativeCast<IPartDoc>(Document);
-        var Traversals=new[]{
-            new KeyValuePair<string,Func<IEnumerable<IFeature>>>("Typed feature traversal",()=>BoundaryModelFeatureHandles(Document.IFirstFeature(),false,new HashSet<int>(),true)),
-            new KeyValuePair<string,Func<IEnumerable<IFeature>>>("Automation feature traversal",()=>BoundaryModelFeatureHandles((IFeature)Document.FirstFeature(),false,new HashSet<int>(),false)),
-            new KeyValuePair<string,Func<IEnumerable<IFeature>>>("Typed part feature traversal",()=>BoundaryModelFeatureHandles(Part.IFirstFeature(),false,new HashSet<int>(),true)),
-            new KeyValuePair<string,Func<IEnumerable<IFeature>>>("Automation part feature traversal",()=>BoundaryModelFeatureHandles((IFeature)Part.FirstFeature(),false,new HashSet<int>(),false))};
         bool Traversed=false;
-        foreach(var Traversal in Traversals) {
+        foreach(var Traversal in BoundaryFeatureTraversals(Document)) {
             bool Read=CollectBoundaryFeatureObservations(Document,Result,Attempts,Traversal.Key,Traversal.Value,CaptureReferences);
             Traversed|=Read;
             if(CompleteBoundaryInventory(Result,Profiles,AllCount)) {
@@ -647,6 +642,12 @@ public sealed partial class SolidWorksCapture
             if(ObservedID==ID)
                 yield return new KeyValuePair<string,Func<object>>("Live reverse-position feature",()=>Handle);
         }
+        foreach(var Traversal in BoundaryFeatureTraversals(Document)) {
+            var Observations=new List<BoundaryFeatureObservation>();
+            CollectBoundaryFeatureObservations(Document,Observations,Attempts,Traversal.Key,Traversal.Value);
+            foreach(var Observation in Observations.Where(Item=>Item.ID==ID))
+                yield return new KeyValuePair<string,Func<object>>(Traversal.Key,()=>Observation.Handle);
+        }
         foreach(var Handle in BoundaryTreeFeatureHandles(Document,Attempts).Distinct()) {
             int? ObservedID=null;
             try { ObservedID=Handle.GetID(); }
@@ -655,6 +656,15 @@ public sealed partial class SolidWorksCapture
             if(ObservedID==ID)
                 yield return new KeyValuePair<string,Func<object>>("Live FeatureManager tree feature",()=>Handle);
         }
+    }
+    static KeyValuePair<string,Func<IEnumerable<IFeature>>>[] BoundaryFeatureTraversals(IModelDoc2 Document)
+    {
+        var Part=NativeCast<IPartDoc>(Document);
+        return new[]{
+            new KeyValuePair<string,Func<IEnumerable<IFeature>>>("Typed feature traversal",()=>BoundaryModelFeatureHandles(Document.IFirstFeature(),false,new HashSet<int>(),true)),
+            new KeyValuePair<string,Func<IEnumerable<IFeature>>>("Automation feature traversal",()=>BoundaryModelFeatureHandles((IFeature)Document.FirstFeature(),false,new HashSet<int>(),false)),
+            new KeyValuePair<string,Func<IEnumerable<IFeature>>>("Typed part feature traversal",()=>BoundaryModelFeatureHandles(Part.IFirstFeature(),false,new HashSet<int>(),true)),
+            new KeyValuePair<string,Func<IEnumerable<IFeature>>>("Automation part feature traversal",()=>BoundaryModelFeatureHandles((IFeature)Part.FirstFeature(),false,new HashSet<int>(),false))};
     }
     sealed class BoundaryFeatureObservation
     {
