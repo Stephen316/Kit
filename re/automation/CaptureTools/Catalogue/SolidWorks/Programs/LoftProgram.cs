@@ -3693,6 +3693,14 @@ public sealed partial class SolidWorksCapture
         var Incomplete=Sources.Select(Source=>BoundarySourceMembers(Source).Any(Member=>Member==null)).ToArray();
         var LiveEvidence=Sources.Select((Source,Index)=>Incomplete[Index]?null:
             BoundaryLiveSourceEvidence(Document,Source,Profiles,Sketches)).ToArray();
+        var LiveEqualities=LiveEvidence.Select(Evidence=> {
+            if(Evidence==null) return new bool[Profiles.Length];
+            bool HasGeometry=Evidence.Item2.Any(Value=>Value);
+            return Evidence.Item1.Select((Value,Target)=>Value && (!HasGeometry || Evidence.Item2[Target])).ToArray();
+        }).ToArray();
+        var Result=UniqueBoundaryAssignment(LiveEqualities);
+        if(Result!=null)
+            return Result.Select(Values=>Values.Select(Value=>Value?(int)swObjectEquality.swObjectSame:(int)swObjectEquality.swObjectNotSame).ToArray()).ToArray();
         Func<Tuple<object,bool[],bool>[]> ResolveSelections=null;
         if(RetainedSelections==null) {
             try { ResolveSelections=CaptureBoundaryDirectionSelections(Document,Direction,Sources.Length,Profiles,Sketches,true); }
@@ -3703,7 +3711,7 @@ public sealed partial class SolidWorksCapture
             Equalities.Add(Incomplete[Index]?new bool[Profiles.Length]:
                 BoundarySourceMatches(Document,Sources[Index],Profiles,Sketches,out ResolvedSources[Index],LiveEvidence[Index]));
         }
-        if(Equalities.Any(Values=>Values.Count(Value=>Value)!=1) || UniqueBoundaryAssignment(Equalities.ToArray())==null) {
+        if(UniqueBoundaryAssignment(Equalities.ToArray())==null) {
             var Selections=RetainedSelections??(ResolveSelections==null
                 ?BoundaryDirectionSelections(Document,Direction,Sources.Length,Profiles,Sketches,AllowRepresentative:true):ResolveSelections());
             bool MissingSources=Incomplete.Any(Value=>Value);
@@ -3737,7 +3745,7 @@ public sealed partial class SolidWorksCapture
                 }
             }
         }
-        var Result=UniqueBoundaryAssignment(Equalities.ToArray());
+        Result=UniqueBoundaryAssignment(Equalities.ToArray());
         Check(Result!=null,
             "Boundary curves do not identify distinct profiles: direction="+Direction+" matches="+Json.Serialize(Equalities));
         return Result.Select(Values=>Values.Select(Value=>Value?(int)swObjectEquality.swObjectSame:(int)swObjectEquality.swObjectNotSame).ToArray()).ToArray();
