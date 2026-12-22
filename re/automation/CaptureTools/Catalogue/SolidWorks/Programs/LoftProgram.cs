@@ -3290,6 +3290,15 @@ public sealed partial class SolidWorksCapture
         try {
             if(app.IsSame(Owner,Sketch)==(int)swObjectEquality.swObjectSame) return true;
         } catch(COMException) { }
+        catch(InvalidComObjectException) { }
+        try {
+            var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
+            string Name,Type;
+            int Kind;
+            if(Selection.GetSelectByIdSpecification(Owner,out Name,out Type,out Kind)
+                && BoundarySketchSpecificationMatches(Document,Name,Type,Kind,Profile)) return true;
+        } catch(COMException) { }
+        catch(InvalidComObjectException) { }
         var Left=BoundaryPersistentReference(Document,Owner);
         var Right=BoundaryPersistentReference(Document,Sketch);
         return Left!=null && Right!=null
@@ -3436,8 +3445,15 @@ public sealed partial class SolidWorksCapture
     }
     Tuple<bool[],bool[]> BoundaryLiveSourceEvidence(IModelDoc2 Document,object Source,IFeature[] Profiles,ISketch[] Sketches)
     {
-        return Tuple.Create(BoundaryLiveSketchProfileMatches(Document,Source,Profiles,Sketches,false),
-            BoundaryLineProfileMatches(Source,Sketches,false));
+        var Identity=BoundaryLiveSketchProfileMatches(Document,Source,Profiles,Sketches,false);
+        if(!Identity.Any(Value=>Value)) {
+            try {
+                var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
+                Identity=BoundarySourceSpecificationMatches(Document,Selection,Source,Profiles,Sketches);
+            } catch(COMException) { }
+            catch(InvalidComObjectException) { }
+        }
+        return Tuple.Create(Identity,BoundaryLineProfileMatches(Source,Sketches,false));
     }
     bool[] BoundarySourceMatches(IModelDoc2 Document,object Source,IFeature[] Profiles,ISketch[] Sketches,out object Resolved,Tuple<bool[],bool[]> LiveEvidence=null)
     {
