@@ -2011,7 +2011,6 @@ public sealed partial class SolidWorksCapture
         }
         var Indexed=Slots.GroupBy(Slot=>Slot.Mark>>CurveIndexShift).OrderBy(Group=>Group.Key).ToArray();
         if(Indexed.Length!=Count || Indexed.Any(Group=>Group.Key==0)) return new int[0][];
-        if(Indexed.Any(Group=>Group.Count()>1 && Group.Any(Slot=>(Slot.Mark&GroupFlag)==0))) return new int[0][];
         return Indexed.Select(Group=>Group.Select(Slot=>Slot.Index).ToArray()).ToArray();
     }
     void BoundarySelectedSourcePartitions(IModelDoc2 Document,object[] Members,object[][] Selected,int Offset,List<object> Current,List<object[]> Results)
@@ -2180,7 +2179,8 @@ public sealed partial class SolidWorksCapture
             (Item.Item3==null?null:BoundaryReselectSpecifications(Document,Selection,new[]{Item.Item3}))??Item.Item1,
             Item.Item2)).ToArray()).ToArray();
         if(!RecoverGroups)
-            return Observations.Select(Group=>ReadBoundaryDirectionSelection(Document,Selection,Group,Profiles,Sketches,Direction,AllowRepresentative)).ToArray();
+            return Observations.Select(Group=>ReadBoundaryDirectionSelection(Document,Selection,Group,Profiles,Sketches,Direction,
+                AllowRepresentative && Group.Length==1)).ToArray();
 
         var Runs=new List<List<Tuple<object,Tuple<string,string,int>>>>();
         var Targets=new List<int>();
