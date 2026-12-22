@@ -198,6 +198,44 @@ public sealed partial class SolidWorksCapture
                 Attempts.Add("Existing selection: "+SelectionError.Message+" (HRESULT="+SelectionError.ErrorCode+")");
             }
         }
+        var Original=Feature;
+        foreach(var Select in new[]{
+            new { Silent=false, Apply=(Func<bool>)(()=> {
+                string SelectionType;
+                string SelectionName=Original.GetNameForSelection(out SelectionType);
+                return !String.IsNullOrEmpty(SelectionName) && !String.IsNullOrEmpty(SelectionType)
+                    && Document.Extension.SelectByID2(SelectionName,SelectionType,0,0,0,false,0,null,0);
+            }) },
+            new { Silent=false, Apply=(Func<bool>)(()=>Document.Extension.SelectByID2(Original.Name,"BODYFEATURE",0,0,0,false,0,null,0)) },
+            new { Silent=false, Apply=(Func<bool>)(()=>Original.Select2(false,0)) },
+            new { Silent=true, Apply=(Func<bool>)(()=>Manager.AddSelectionListObject(Original,Manager.CreateSelectData())) }}) {
+            if(Select.Silent) Manager.SuspendSelectionList();
+            else Document.ClearSelection2(true);
+            try {
+                if(!Select.Apply() || Manager.GetSelectedObjectCount2(-1)!=1) {
+                    Attempts.Add("Boundary reselection did not produce one selected object");
+                    continue;
+                }
+                var Selected=ResolveReselectedBoundary(Document,Manager,Original,ID,Attempts);
+                if(Selected==null) {
+                    Attempts.Add("Boundary reselection returned no boundary feature or face owner");
+                    continue;
+                }
+                if(Selected.GetID()!=ID || Selected.GetTypeName2()!=FeatureType) {
+                    Attempts.Add("Boundary reselection returned a different native feature identity");
+                    continue;
+                }
+                Data=ReadBoundaryDefinition(Selected,Attempts);
+                if(Data!=null) { Feature=Selected; return Data; }
+            } catch(COMException SelectionError) {
+                Attempts.Add(SelectionError.Message+" (HRESULT="+SelectionError.ErrorCode+")");
+            } catch(InvalidComObjectException SelectionError) {
+                Attempts.Add(SelectionError.Message);
+            } finally {
+                if(Select.Silent) Manager.ResumeSelectionList2(false);
+                else Document.ClearSelection2(true);
+            }
+        }
         try {
             foreach(var Observation in BoundaryFeatureSnapshot(Document,Attempts,RequireInventory:false)) {
                 try {
@@ -237,44 +275,6 @@ public sealed partial class SolidWorksCapture
                 Attempts.Add(Lookup.Key+": "+LookupError.Message+" (HRESULT="+LookupError.ErrorCode+")");
             } catch(InvalidComObjectException LookupError) {
                 Attempts.Add(Lookup.Key+": "+LookupError.Message);
-            }
-        }
-        var Original=Feature;
-        foreach(var Select in new[]{
-            new { Silent=false, Apply=(Func<bool>)(()=>Document.Extension.SelectByID2(Original.Name,"BODYFEATURE",0,0,0,false,0,null,0)) },
-            new { Silent=false, Apply=(Func<bool>)(()=> {
-                string SelectionType;
-                string SelectionName=Original.GetNameForSelection(out SelectionType);
-                return !String.IsNullOrEmpty(SelectionName) && !String.IsNullOrEmpty(SelectionType)
-                    && Document.Extension.SelectByID2(SelectionName,SelectionType,0,0,0,false,0,null,0);
-            }) },
-            new { Silent=false, Apply=(Func<bool>)(()=>Original.Select2(false,0)) },
-            new { Silent=true, Apply=(Func<bool>)(()=>Manager.AddSelectionListObject(Original,Manager.CreateSelectData())) }}) {
-            if(Select.Silent) Manager.SuspendSelectionList();
-            else Document.ClearSelection2(true);
-            try {
-                if(!Select.Apply() || Manager.GetSelectedObjectCount2(-1)!=1) {
-                    Attempts.Add("Boundary reselection did not produce one selected object");
-                    continue;
-                }
-                var Selected=SelectedBoundaryFeature(Document,Manager,1,Attempts);
-                if((Selected==null || Selected.GetID()!=ID) && BoundarySelectionMatchesFeature(Document,Manager,Original,ID))
-                    Selected=Original;
-                if(Selected==null) {
-                    Attempts.Add("Boundary reselection returned no boundary feature or face owner");
-                    continue;
-                }
-                if(Selected.GetID()!=ID || Selected.GetTypeName2()!=FeatureType) {
-                    Attempts.Add("Boundary reselection returned a different native feature identity");
-                    continue;
-                }
-                Data=ReadBoundaryDefinition(Selected,Attempts);
-                if(Data!=null) { Feature=Selected; return Data; }
-            } catch(COMException SelectionError) {
-                Attempts.Add(SelectionError.Message+" (HRESULT="+SelectionError.ErrorCode+")");
-            } finally {
-                if(Select.Silent) Manager.ResumeSelectionList2(false);
-                else Document.ClearSelection2(true);
             }
         }
         if(!AllowUnavailable) Check(Data!=null,"Boundary definition lacks IBoundaryBossFeatureData; attempts="+Json.Serialize(Attempts)+"; "+State);
@@ -761,10 +761,14 @@ public sealed partial class SolidWorksCapture
             }
         }
     }
-    IFeature ResolveReselectedBoundary(IModelDoc2 Document,ISelectionMgr Selection,IFeature Expected,int ExpectedID)
+    IFeature ResolveReselectedBoundary(IModelDoc2 Document,ISelectionMgr Selection,IFeature Expected,int ExpectedID,List<string> Attempts=null)
     {
-        var Selected=SelectedBoundaryFeature(Document,Selection,1);
+        var Raw=Selection.GetSelectedObject6(1,-1);
+        var Direct=Raw as IFeature;
+        if(Direct!=null) return Direct.GetID()==ExpectedID && IsBoundaryFeature(Direct)?Direct:null;
+        var Selected=SelectedBoundaryFeature(Document,Selection,1,Attempts);
         if(Selected!=null && Selected.GetID()==ExpectedID && IsBoundaryFeature(Selected)) return Selected;
+        if(Selected!=null && !(Raw is IFace2)) return null;
         if(BoundarySelectionMatchesFeature(Document,Selection,Expected,ExpectedID)) return Expected;
         return null;
     }
@@ -1208,7 +1212,16 @@ public sealed partial class SolidWorksCapture
                 var RebuildLookups=Observed.Where(Item=>Item.ID==RecoveryID.Value && Item.Reference!=null)
                     .Select(Item=>Item.Reference).Distinct()
                     .Select(Reference=>new KeyValuePair<string,Func<object>>("Persistent rebuilt boundary reference",()=>ResolveBoundaryPersistentReference(Document,Reference)))
-                    .Concat(BoundaryFeatureLookups(Part,RecoveryID.Value,RecoveryNames));
+                    .Concat(BoundaryFeatureLookups(Part,RecoveryID.Value,RecoveryNames)).ToList();
+                foreach(var Candidate in Candidates.Where(Item=>Item.ID==RecoveryID.Value && Item.Type==ExpectedType)
+                    .GroupBy(Item=>new { Item.SelectionName, Item.SelectionType, Item.Name }).Select(Group=>Group.First())) {
+                    if(!String.IsNullOrEmpty(Candidate.SelectionName) && !String.IsNullOrEmpty(Candidate.SelectionType))
+                        RebuildLookups.Add(new KeyValuePair<string,Func<object>>("Qualified rebuilt boundary reselection",()=>
+                            ReselectBoundaryFeature(Document,Selection,Candidate.SelectionName,Candidate.SelectionType,Candidate.Handle,RecoveryID.Value)));
+                    if(!String.IsNullOrEmpty(Candidate.Name))
+                        RebuildLookups.Add(new KeyValuePair<string,Func<object>>("BODYFEATURE rebuilt boundary reselection",()=>
+                            ReselectBoundaryFeature(Document,Selection,Candidate.Name,"BODYFEATURE",Candidate.Handle,RecoveryID.Value)));
+                }
                 foreach(var Lookup in RebuildLookups.Concat(BoundaryDependencyLookups(Document,RequestedProfiles,RecoveryID.Value,ExpectedType,InventoryAttempts))
                     .Concat(BoundaryLiveFeatureLookups(Document,RecoveryID.Value,InventoryAttempts))) {
                     try {
