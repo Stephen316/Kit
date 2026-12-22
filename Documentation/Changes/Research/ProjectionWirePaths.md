@@ -30,3 +30,5 @@ switching the expected cap lost the match. No new blind trial, native
 measurement or conversion qualification was performed.
 
 See [frame boundary checks](WireFrameBoundary.md) for conditional count evidence.
+
+See [wire identifier checks](WireRoster.md) for the conditional ordinal comparison.

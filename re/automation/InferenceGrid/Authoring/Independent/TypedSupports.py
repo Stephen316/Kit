@@ -660,11 +660,15 @@ def archive_supports(archive, *, inventory=False, independent_origin=False):
                         reader, following, feature, result["curve_face_probe"])
                     geometry = result["curve_geometry_probe"]
                     if "gaps" in geometry:
-                        roster = result["curve_atom_probe"].get("wires")
-                        if (len(roster) if roster else 1) != len(geometry.get("segments", [None])):
+                        atom = result["curve_atom_probe"]
+                        roster = atom.get("wires", [atom])
+                        count = len(geometry.get("segments", [None]))
+                        if len(roster) != count:
                             raise ValueError("wire count differs from geometry")
                         from CurveGeometry import repeated_face
                         try:
+                            if sorted(wire["f38"] for wire in roster) != list(range(1, count + 1)):
+                                raise ValueError("wire identifiers differ from expected inter-frame ordinals")
                             geometry["face_alias"] = repeated_face(
                                 data, atom_map, link.ConfigValue.RootValue.IndexValue, result["curve_face_probe"], geometry)
                         except (ArchiveError, ValueError, TypeError, KeyError, AttributeError, IndexError, StructError) as exc:
