@@ -41,7 +41,6 @@ LITERAL_DOMAINS = {
     ("IFeatureManager", "InsertNetBlend2", "Type"): {0, 1, 2, 3},
     ("IFeatureManager", "InsertNetBlend", "ThinSolidType"): {0, 1, 2, 3},
     ("IFeatureManager", "InsertNetBlend2", "ThinSolidType"): {0, 1, 2, 3},
-    ("IFeatureManager", "SetNetBlendDirectionData", "InfluenceType"): {0, 1, 2, 3, 32},
     ("IFeatureManager", "InsertSheetMetalBaseFlange2", "DirToUse"): {0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11},
     ("IFeatureManager", "InsertSheetMetalBaseFlange2", "ReliefType"): {1, 2, 3, 4, 5},
     ("IFeatureManager", "InsertProtrusionBlend2", "StartMatchingType"): {0, 1, 2, 3, 4},
@@ -54,6 +53,9 @@ LITERAL_DOMAINS = {
     ("ISketchManager", "FullyDefineSketch", "VerticalDimPlacement"): {0, 1},
     ("ISketchSegment", "EqualSegment", "SegmentPoints"): set(range(2, 101)),
     ("ISketchSegment", "EqualSegment", "SketchType"): {1, 2},
+}
+REFLECTED_DOMAINS = {
+    ("IFeatureManager", "SetNetBlendDirectionData", "InfluenceType"): "swBoundaryBossCurveInfluenceType_e",
 }
 EXAMPLE_DOMAINS = {
     ("IPartDoc", "GetBodies2", "BodyType"): {0, 1},
@@ -604,10 +606,13 @@ def check_call(path, code, i, name, spans, candidates, enums, typed, emit):
         for (method, ordered), parameter in zip(positional, params):
             key = (method["owner"], member, parameter["name"])
             domain = LITERAL_DOMAINS.get(key)
+            if key in REFLECTED_DOMAINS:
+                domain = set(enums[REFLECTED_DOMAINS[key]]["members"].values())
             literal_domains.append(domain)
-        if number is not None and typed and all(domain is not None for domain in literal_domains):
-            if all(number not in domain for domain in literal_domains):
-                emit(path, code.lines[i], name, "error", "argument-domain", number,
+        actual = literal(raw, enums)
+        if actual is not None and actual[0] == "number" and typed and all(domain is not None for domain in literal_domains):
+            if all(actual[1] not in domain for domain in literal_domains):
+                emit(path, code.lines[i], name, "error", "argument-domain", raw if number is None else number,
                      sorted(set().union(*literal_domains)), pages, member=member, parameter=params[0]["name"])
         if number is not None and len(domains) == 1:
             enum = next(iter(domains))
@@ -636,10 +641,12 @@ def check_call(path, code, i, name, spans, candidates, enums, typed, emit):
                 continue
             key = (method["owner"], member, method["params"][index]["name"])
             domain = LITERAL_DOMAINS.get(key) or EXAMPLE_DOMAINS.get(key)
+            if key in REFLECTED_DOMAINS:
+                domain = set(enums[REFLECTED_DOMAINS[key]]["members"].values())
             if typed and key in ARBITRARY_EXAMPLES:
                 continue
             if typed and domain is not None and actual[0] == "number" and (
-                    key in LITERAL_DOMAINS or actual[1] in domain):
+                    key in LITERAL_DOMAINS or key in REFLECTED_DOMAINS or actual[1] in domain):
                 continue
             for example_page, example in method["examples"]:
                 if len(example) == len(method["params"]):

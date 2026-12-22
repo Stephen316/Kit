@@ -1478,7 +1478,8 @@ public sealed partial class SolidWorksCapture
             }
             string DirectionCall=ProgramCall("IFeatureManager.SetNetBlendDirectionData","boundary direction setup",Direction,NetBlendGlobalInfluence,(short)0,false,false);
             Attempts.Add(DirectionCall);
-            var DirectionFeature=Document.FeatureManager.SetNetBlendDirectionData(Direction,NetBlendGlobalInfluence,0,false,false);
+            var DirectionFeature=Document.FeatureManager.SetNetBlendDirectionData(Direction,
+                (short)swBoundaryBossCurveInfluenceType_e.swBoundaryBossCurve_GlobalInfluence,0,false,false);
             SetupFeatures.Add(ObserveBoundaryFeature(Document,DirectionFeature,Attempts,true));
             EnsureProfiles(DirectionCall);
         }
