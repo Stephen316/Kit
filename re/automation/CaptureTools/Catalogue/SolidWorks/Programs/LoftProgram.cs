@@ -2739,12 +2739,14 @@ public sealed partial class SolidWorksCapture
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         var Groups=BoundaryDirectionSlots(Selection,Direction,Count);
         bool RecoverGroups=Groups.Length==0 && Count>0;
+        int[] RecoveryIndices=null;
         if(RecoverGroups) {
-            const int DirectionMask=4095;
+            const int DirectionMask=4095, CurveIndexShift=13;
             var Slots=Enumerable.Range(1,Selection.GetSelectedObjectCount2(-1))
                 .Select(Index=>new {Index,Mark=Selection.GetSelectedObjectMark(Index)})
                 .Where(Slot=>Slot.Mark>0 && (Slot.Mark&DirectionMask)==Direction+1).ToArray();
-            if(Slots.Length<=Count || Slots.Any(Slot=>Slot.Mark!=Direction+1)) return new Tuple<object,bool[],bool>[0];
+            if(Slots.Length<Count) return new Tuple<object,bool[],bool>[0];
+            RecoveryIndices=Slots.Select(Slot=>Slot.Mark>>CurveIndexShift).ToArray();
             Groups=Slots.Select(Slot=>new[]{Slot.Index}).ToArray();
         }
         var Captured=Groups.Select(Group=>Group.Select(Slot=> {
@@ -2774,7 +2776,8 @@ public sealed partial class SolidWorksCapture
 
         var Runs=new List<List<Tuple<object,Tuple<string,string,int>>>>();
         var Targets=new List<int>();
-        foreach(var Observation in Observations) {
+        for(int Index=0;Index<Observations.Length;Index++) {
+            var Observation=Observations[Index];
             var Member=ReadBoundaryDirectionSelection(Document,Selection,Observation,Profiles,Sketches,Direction,true);
             if(Member.Item2.Count(Value=>Value)!=1) return new Tuple<object,bool[],bool>[0];
             int Target=System.Array.IndexOf(Member.Item2,true);
@@ -2783,6 +2786,8 @@ public sealed partial class SolidWorksCapture
                 Targets.Add(Target);
                 Runs.Add(new List<Tuple<object,Tuple<string,string,int>>>());
             }
+            int CurveIndex=RecoveryIndices[Index];
+            if(CurveIndex!=0 && CurveIndex!=Runs.Count) return new Tuple<object,bool[],bool>[0];
             Runs[Runs.Count-1].AddRange(Observation);
         }
         if(Runs.Count!=Count) return new Tuple<object,bool[],bool>[0];
