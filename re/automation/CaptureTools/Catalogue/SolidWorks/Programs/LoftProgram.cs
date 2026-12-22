@@ -2101,6 +2101,7 @@ public sealed partial class SolidWorksCapture
                     && Named.GetSpecificFeature2() is ISketch) return true;
             }
         } catch(COMException) { }
+        catch(InvalidComObjectException) { }
         try {
             var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
             var Specific=Profile.GetSpecificFeature2() as ISketch;
@@ -2109,6 +2110,7 @@ public sealed partial class SolidWorksCapture
             return Specific!=null && Selection.GetSelectByIdSpecification(Specific,out ExpectedName,out ExpectedType,out ExpectedKind)
                 && Name==ExpectedName && Type==ExpectedType && SelectionType==ExpectedKind;
         } catch(COMException) { return false; }
+        catch(InvalidComObjectException) { return false; }
     }
     bool BoundarySelectSource(IModelDoc2 Document,ISelectionMgr Selection,object Source,bool Append)
     {
@@ -2425,6 +2427,7 @@ public sealed partial class SolidWorksCapture
                     BoundarySegmentNameMatches(Document,Selection,Specification.Item1,Segment,Profiles[Index])).ToArray()).ToArray();
                 return UniqueBoundaryAssignment(Equalities)!=null;
             } catch(COMException) { return false; }
+            catch(InvalidComObjectException) { return false; }
         }).ToArray();
     }
     bool BoundarySegmentIDMatches(ISketchSegment Source,ISketchSegment Expected)
@@ -2901,14 +2904,13 @@ public sealed partial class SolidWorksCapture
             catch(InvalidComObjectException) { }
             return Tuple.Create(Handle,Specification,Reselection);
         }).ToArray()).ToArray();
-        var LiveEvidence=Captured.Select(Group=>BoundaryLiveSourceEvidence(Document,
-            Group.Length==1?Group[0].Item1:Group.Select(Item=>Item.Item1).ToArray(),Profiles,Sketches)).ToArray();
+        var LiveEvidence=Captured.Select(Group=>BoundaryCapturedDirectionEvidence(Document,Selection,Group,Profiles,Sketches)).ToArray();
         return ()=>ResolveBoundaryDirectionSelections(Document,Selection,Direction,Count,Profiles,Sketches,AllowRepresentative,
             RecoverGroups,RecoveryIndices,Captured,LiveEvidence);
     }
     Tuple<object,bool[],bool>[] ResolveBoundaryDirectionSelections(IModelDoc2 Document,ISelectionMgr Selection,int Direction,int Count,
         IFeature[] Profiles,ISketch[] Sketches,bool AllowRepresentative,bool RecoverGroups,int[] RecoveryIndices,
-        Tuple<object,Tuple<string,string,int>,Tuple<string,string,int,double,double,double>>[][] Captured,Tuple<bool[],bool[]>[] LiveEvidence)
+        Tuple<object,Tuple<string,string,int>,Tuple<string,string,int,double,double,double>>[][] Captured,Tuple<bool[],bool[],bool[]>[] LiveEvidence)
     {
         if(!RecoverGroups) {
             var Selections=Captured.Select((Group,Index)=>ReadCapturedBoundaryDirectionSelection(Document,Selection,Group,Profiles,Sketches,Direction,
@@ -2943,13 +2945,34 @@ public sealed partial class SolidWorksCapture
             return new Tuple<object,bool[],bool>[0];
         return Recovered;
     }
+    Tuple<bool[],bool[],bool[]> BoundaryCapturedDirectionEvidence(IModelDoc2 Document,ISelectionMgr Selection,
+        Tuple<object,Tuple<string,string,int>,Tuple<string,string,int,double,double,double>>[] Group,
+        IFeature[] Profiles,ISketch[] Sketches)
+    {
+        object Source=Group.Length==1?Group[0].Item1:Group.Select(Item=>Item.Item1).ToArray();
+        var Evidence=BoundaryLiveSourceEvidence(Document,Source,Profiles,Sketches);
+        var Specifications=Group.Select(Item=>Item.Item2).ToList();
+        var Matches=Specifications.All(Item=>Item!=null)
+            ?BoundaryProfileSpecificationMatches(Document,Selection,Specifications,Profiles,Sketches,false):new bool[Profiles.Length];
+        return Tuple.Create(Evidence.Item1,Evidence.Item2,Matches);
+    }
     Tuple<object,bool[],bool> ReadCapturedBoundaryDirectionSelection(IModelDoc2 Document,ISelectionMgr Selection,
         Tuple<object,Tuple<string,string,int>,Tuple<string,string,int,double,double,double>>[] Group,
-        IFeature[] Profiles,ISketch[] Sketches,int Direction,bool AllowRepresentative,Tuple<bool[],bool[]> LiveEvidence=null)
+        IFeature[] Profiles,ISketch[] Sketches,int Direction,bool AllowRepresentative,Tuple<bool[],bool[],bool[]> CapturedEvidence=null)
     {
         var Observations=Group.Select(Item=>Tuple.Create(Item.Item1,Item.Item2)).ToArray();
-        object Original=Group.Length==1?Group[0].Item1:Group.Select(Item=>Item.Item1).ToArray();
-        LiveEvidence=LiveEvidence??BoundaryLiveSourceEvidence(Document,Original,Profiles,Sketches);
+        CapturedEvidence=CapturedEvidence??BoundaryCapturedDirectionEvidence(Document,Selection,Group,Profiles,Sketches);
+        var LiveEvidence=Tuple.Create(CapturedEvidence.Item1,CapturedEvidence.Item2);
+        var Specification=CapturedEvidence.Item3;
+        if(Specification.Any(Value=>Value)) {
+            var Matches=Specification;
+            if(LiveEvidence.Item1.Any(Value=>Value))
+                Matches=Matches.Select((Value,Index)=>Value && LiveEvidence.Item1[Index]).ToArray();
+            if(LiveEvidence.Item2.Any(Value=>Value))
+                Matches=Matches.Select((Value,Index)=>Value && LiveEvidence.Item2[Index]).ToArray();
+            Check(Matches.Any(Value=>Value),"Boundary captured selection specification conflicts with live curve evidence: direction="+Direction);
+            LiveEvidence=Tuple.Create(Matches,LiveEvidence.Item2);
+        }
         if(!LiveEvidence.Item1.Any(Value=>Value)) {
             Tuple<bool[],bool[]> RecoveredEvidence=null;
             var Recovered=BoundaryReselectSpecifications(Document,Selection,Group.Select(Item=>Item.Item3).ToArray(),
@@ -2971,15 +2994,15 @@ public sealed partial class SolidWorksCapture
                         ?BoundaryReselectSpecifications(Document,Selection,new[]{Item.Item3}):null)??Item.Item1,Item.Item2)).ToArray();
             }
         }
-        return ReadBoundaryDirectionSelection(Document,Selection,Observations,Profiles,Sketches,Direction,AllowRepresentative,LiveEvidence);
+        return ReadBoundaryDirectionSelection(Document,Selection,Observations,Profiles,Sketches,Direction,AllowRepresentative,LiveEvidence,Specification);
     }
-    Tuple<object,bool[],bool> ReadBoundaryDirectionSelection(IModelDoc2 Document,ISelectionMgr Selection,Tuple<object,Tuple<string,string,int>>[] Group,IFeature[] Profiles,ISketch[] Sketches,int Direction,bool AllowRepresentative,Tuple<bool[],bool[]> LiveEvidence=null)
+    Tuple<object,bool[],bool> ReadBoundaryDirectionSelection(IModelDoc2 Document,ISelectionMgr Selection,Tuple<object,Tuple<string,string,int>>[] Group,IFeature[] Profiles,ISketch[] Sketches,int Direction,bool AllowRepresentative,Tuple<bool[],bool[]> LiveEvidence,bool[] CapturedSpecification)
     {
         var Specifications=Group.Select(Item=>Item.Item2).ToList();
         bool CompleteSpecification=Specifications.All(Item=>Item!=null);
-        var Specification=CompleteSpecification
+        var Specification=CapturedSpecification.Any(Value=>Value)?CapturedSpecification:CompleteSpecification
             ?BoundaryProfileSpecificationMatches(Document,Selection,Specifications,Profiles,Sketches,false):new bool[Profiles.Length];
-        var RepresentativeSpecification=AllowRepresentative && CompleteSpecification
+        var RepresentativeSpecification=AllowRepresentative && CompleteSpecification && !Specification.Any(Value=>Value)
             ?BoundaryProfileSpecificationMatches(Document,Selection,Specifications,Profiles,Sketches,true):new bool[Profiles.Length];
         var Handles=Group.Select(Item=>Item.Item1).ToArray();
         object Source=Handles.Length==1?Handles[0]:Handles;
