@@ -72,6 +72,13 @@ public sealed partial class SolidWorksCapture
         Check(Readback.Count>0,"Feature insert requires definition readback");
         foreach(var Parameter in InsertMethod(Op).GetParameters())
             InsertArgument(Arguments[Parameter.Name],Parameter.ParameterType);
+        if(TextValue(Op,"member")=="FeatureFillPattern") {
+            Check(Enum.IsDefined(typeof(swPatternLayoutType_e),Arguments["PatternLayoutType"])
+                && Enum.IsDefined(typeof(swPatternLayoutSpacingType_e),Arguments["LayoutSpacingType"])
+                && Enum.IsDefined(typeof(swFeaturesToPatternType_e),Arguments["FeaturesToPatternType"])
+                && Enum.IsDefined(typeof(swCreateSeedCutType_e),Arguments["CreateSeedCutType"]),
+                "Invalid fill pattern enum value");
+        }
         foreach(var Read in Readback) {
             var Property=Definition.GetProperty(Read.Key);
             Check(Property!=null && Property.CanRead,"Unknown feature insert readback");
@@ -183,6 +190,54 @@ public sealed partial class SolidWorksCapture
         Rebuild(Document);
     }
 
+    IFeature CreateFillPattern(IFeatureManager Manager,Dictionary<string,object> Op)
+    {
+        var Arguments=MapValue(Op["arguments"]);
+        var Layout=(swPatternLayoutType_e)(int)Arguments["PatternLayoutType"];
+        var Spacing=(swPatternLayoutSpacingType_e)(int)Arguments["LayoutSpacingType"];
+        var Pattern=(swFeaturesToPatternType_e)(int)Arguments["FeaturesToPatternType"];
+        var Cut=(swCreateSeedCutType_e)(int)Arguments["CreateSeedCutType"];
+        var Data=Manager.CreateDefinition((int)swFeatureNameID_e.swFmFillPattern) as IFillPatternFeatureData;
+        Check(Data!=null,"Create fill pattern definition");
+        programCalls.Add(Row("method","IFeatureManager.CreateDefinition","arguments",new[]{(int)swFeatureNameID_e.swFmFillPattern}));
+        var Properties=new List<string>{"PatternLayoutType","LayoutSpacingType","FeaturesToPatternType","Margins"};
+        if(Layout==swPatternLayoutType_e.swPatternLayoutPerforation) {
+            Properties.Add("InstanceSpacing");
+            Properties.Add("StaggerAngle");
+        } else {
+            Properties.Add(Spacing==swPatternLayoutSpacingType_e.swPatternLayoutInstances?"NoOfInstances":"InstanceSpacing");
+            Properties.Add("LoopSpacing");
+            if(Layout==swPatternLayoutType_e.swPatternLayoutPolygon) Properties.Add("PatternLayoutPolygonSides");
+        }
+        if(Pattern==swFeaturesToPatternType_e.swFeaturesToPatternCreateSeedCut) {
+            Properties.Add("CreateSeedCutType");
+            Properties.Add("FlipShapeDirection");
+            if(Cut==swCreateSeedCutType_e.swCreateSeedCutCircle) Properties.Add("Diameter");
+            if(Cut==swCreateSeedCutType_e.swCreateSeedCutSquare || Cut==swCreateSeedCutType_e.swCreateSeedCutDiamond)
+                Properties.Add("Dimension");
+            if(Cut==swCreateSeedCutType_e.swCreateSeedCutDiamond) Properties.Add("Diagonal");
+            if(Cut==swCreateSeedCutType_e.swCreateSeedCutPolygon)
+                Properties.AddRange(new[]{"CreateSeedCutPolygonSides","OuterRadius","InnerRadius"});
+            if(Cut!=swCreateSeedCutType_e.swCreateSeedCutCircle && Cut!=swCreateSeedCutType_e.swCreateSeedCutNone)
+                Properties.Add("Rotation");
+        } else if(Array(Op["selections"]).Select(MapValue).Any(Spec=>(int)Spec["mark"]==4 || (int)Spec["mark"]==5))
+            Properties.Add("GeometryPattern");
+        var Readback=MapValue(Op["readback"]);
+        foreach(string Name in Properties) {
+            string PropertyName=Name=="FlipShapeDirection"?"SeedCutFlipShapeDirection":Name;
+            var Property=typeof(IFillPatternFeatureData).GetProperty(PropertyName);
+            object Value=InsertArgument(Arguments[Name],Property.PropertyType);
+            if(Name=="StaggerAngle" && (double)Value==0 && !Readback.ContainsKey(Name) && !Readback.Values.Contains(Name)) {
+                double Default=Data.StaggerAngle;
+                Value=Default>0?Default:Math.PI/3;
+            }
+            Property.SetValue(Data,Value,null);
+            programCalls.Add(Row("method","IFillPatternFeatureData."+PropertyName,"arguments",new[]{Value}));
+        }
+        programCalls.Add(Row("method","IFeatureManager.CreateFeature","arguments",new[]{"IFillPatternFeatureData"}));
+        return Manager.CreateFeature(Data) as IFeature;
+    }
+
     void FeatureInsertBuild(IModelDoc2 Document,Dictionary<string,object> Program)
     {
         var Seed=Program["seed"] as Dictionary<string,object>; var Op=MapValue(Program["operation"]);
@@ -199,19 +254,25 @@ public sealed partial class SolidWorksCapture
         var Before=new HashSet<string>(Features(Document).Select(Feature=>Feature.Name));
         Document.ClearSelection2(true);
         var Selections=Array(Op["selections"]).Select(MapValue).ToArray();
+        bool FillPattern=TextValue(Op,"member")=="FeatureFillPattern";
         for(int Index=0;Index<Selections.Length;Index++) {
             var Spec=Selections[Index];
             var Entity=InsertSelection(Document,Spec);
             var Body=Entity as IBody2;
             int Mark=(int)Spec["mark"];
+            if(FillPattern) Mark=Mark==1?16384:Mark==2?1:Mark;
             if(Body!=null) Check(Body.Select(Index>0,Mark),"Select feature insert body");
             else ReferenceSelect(Document,Entity,Index>0,Mark);
         }
         var Method=InsertMethod(Op); var Arguments=MapValue(Op["arguments"]);
         var Values=Method.GetParameters().Select(Parameter=>InsertArgument(Arguments[Parameter.Name],Parameter.ParameterType)).ToArray();
         object Receiver=Method.DeclaringType==typeof(IModelDoc2)?(object)Document:Document.FeatureManager;
-        programCalls.Add(Row("method",Method.DeclaringType.Name+"."+Method.Name,"arguments",Values));
-        var Result=Method.Invoke(Receiver,Values) as IFeature;
+        IFeature Result;
+        if(FillPattern) Result=CreateFillPattern(Document.FeatureManager,Op);
+        else {
+            programCalls.Add(Row("method",Method.DeclaringType.Name+"."+Method.Name,"arguments",Values));
+            Result=Method.Invoke(Receiver,Values) as IFeature;
+        }
         Document.ClearSelection2(true);
         Rebuild(Document);
         var Definition=InsertDefinition(Op);
