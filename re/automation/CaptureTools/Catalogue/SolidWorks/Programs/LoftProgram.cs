@@ -870,6 +870,11 @@ public sealed partial class SolidWorksCapture
             bool EnumeratedImmediately;
             BoundaryFeatureObservation ReturnObservation;
             BoundaryFeatureObservation[] ImmediateLast;
+            var SelectionState=new List<Dictionary<string,object>>();
+            var ImmediateSelected=new List<BoundaryFeatureObservation>();
+            var SelectionAttempts=new List<string>();
+            var CapturedSelections=new Dictionary<int,Tuple<object,Tuple<string,string,int>>>();
+            var ResolvedSelections=new HashSet<int>();
             try {
                 Returned=Solid
                     ?Manager.InsertNetBlend2(Type,PrimaryCount,SecondaryCount,false,NetBlendTessellationFactor,true,true,FeatureScope,FeatureScope,false,
@@ -878,9 +883,43 @@ public sealed partial class SolidWorksCapture
                         NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendThinWallType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true);
                 RecordingNotifications=false;
                 ReturnObservation=ObserveBoundaryFeature(Document,Returned,InventoryAttempts,true);
+                int SelectedCount=0;
+                try { if(ReturnObservation==null) SelectedCount=Selection.GetSelectedObjectCount2(-1); }
+                catch(COMException Error) { SelectionAttempts.Add("Selection count: "+Error.Message); }
+                catch(InvalidComObjectException Error) { SelectionAttempts.Add("Selection count: "+Error.Message); }
+                for(int Index=1;Index<=SelectedCount;Index++) {
+                    object Selected=null;
+                    var Metadata=Row("slot",Index);
+                    try {
+                        Selected=Selection.GetSelectedObject6(Index,-1);
+                        Metadata["mark"]=Selection.GetSelectedObjectMark(Index);
+                        Metadata["type"]=Selection.GetSelectedObjectType3(Index,-1);
+                    } catch(COMException Error) { SelectionAttempts.Add("Selection "+Index+" metadata: "+Error.Message); }
+                    catch(InvalidComObjectException Error) { SelectionAttempts.Add("Selection "+Index+" metadata: "+Error.Message); }
+                    var Specification=NetBlendSelectionSpecification(Selection,Index);
+                    Metadata["specification"]=Specification==null?null:Row("name",Specification.Item1,"type",Specification.Item2,"selection_type",Specification.Item3);
+                    SelectionState.Add(Metadata);
+                    CapturedSelections[Index]=Tuple.Create(Selected,Specification);
+                }
                 ImmediateLast=ReturnObservation==null
-                    ?BoundaryLastFeature(Document,InventoryAttempts,true).Where(Item=>!Before.Contains(Item.ID)).ToArray()
+                    ?BoundaryLastFeature(Document,InventoryAttempts,false).Where(Item=>!Before.Contains(Item.ID)).ToArray()
                     :new BoundaryFeatureObservation[0];
+                foreach(var Captured in CapturedSelections) {
+                    try {
+                        var Handle=Captured.Value.Item1 as IFeature;
+                        var Face=Captured.Value.Item1 as IFace2;
+                        if(Handle==null && Face!=null) Handle=Face.GetFeature() as IFeature;
+                        var Selected=ObserveBoundaryFeature(Document,Handle,SelectionAttempts,true);
+                        if(Selected==null || !IsBoundaryType(Selected.Type) || Before.Contains(Selected.ID)) continue;
+                        ImmediateSelected.Add(Selected);
+                        ResolvedSelections.Add(Captured.Key);
+                    } catch(COMException Error) { SelectionAttempts.Add("Immediate selection "+Captured.Key+" identity: "+Error.Message); }
+                    catch(InvalidComObjectException Error) { SelectionAttempts.Add("Immediate selection "+Captured.Key+" identity: "+Error.Message); }
+                }
+                ImmediateLast=ImmediateLast.Select(Item=> {
+                    var Referenced=ObserveBoundaryFeature(Document,Item.Handle,InventoryAttempts,true);
+                    return Referenced!=null && Referenced.ID==Item.ID && Referenced.Type==Item.Type?Referenced:Item;
+                }).ToArray();
                 EnumeratedImmediately=CollectBoundaryFeatureObservations(Document,ImmediateEnumeration,InventoryAttempts,"Immediate GetFeatures",()=>
                     Array(Manager.GetFeatures(false)).Select(Item=>Item as IFeature),false);
                 var NewBoundaries=ImmediateEnumeration.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
@@ -897,42 +936,21 @@ public sealed partial class SolidWorksCapture
                     catch(InvalidComObjectException Error) { InventoryAttempts.Add("Boundary add-item unsubscribe: "+Error.Message); }
                 }
             }
-            var SelectionState=new List<Dictionary<string,object>>();
-            var ImmediateSelected=new List<BoundaryFeatureObservation>();
-            var SelectionAttempts=new List<string>();
-            var CapturedSelections=new Dictionary<int,Tuple<object,Tuple<string,string,int>>>();
-            var ResolvedSelections=new HashSet<int>();
-            int SelectedCount=0;
-            try { if(ReturnObservation==null) SelectedCount=Selection.GetSelectedObjectCount2(-1); }
-            catch(COMException Error) { SelectionAttempts.Add("Selection count: "+Error.Message); }
-            catch(InvalidComObjectException Error) { SelectionAttempts.Add("Selection count: "+Error.Message); }
-            for(int Index=1;Index<=SelectedCount;Index++) {
-                object Selected=null;
-                var Metadata=Row("slot",Index);
-                try {
-                    Selected=Selection.GetSelectedObject6(Index,-1);
-                    Metadata["mark"]=Selection.GetSelectedObjectMark(Index);
-                    Metadata["type"]=Selection.GetSelectedObjectType3(Index,-1);
-                } catch(COMException Error) { SelectionAttempts.Add("Selection "+Index+" metadata: "+Error.Message); }
-                catch(InvalidComObjectException Error) { SelectionAttempts.Add("Selection "+Index+" metadata: "+Error.Message); }
-                var Specification=NetBlendSelectionSpecification(Selection,Index);
-                Metadata["specification"]=Specification==null?null:Row("name",Specification.Item1,"type",Specification.Item2,"selection_type",Specification.Item3);
-                SelectionState.Add(Metadata);
-                CapturedSelections[Index]=Tuple.Create(Selected,Specification);
-            }
-            foreach(var Captured in CapturedSelections) {
-                try {
-                    var Handle=Captured.Value.Item1 as IFeature;
-                    var Face=Captured.Value.Item1 as IFace2;
-                    if(Handle==null && Face!=null) Handle=Face.GetFeature() as IFeature;
-                    var Selected=ObserveBoundaryFeature(Document,Handle,SelectionAttempts,true);
-                    if(Selected==null || !IsBoundaryType(Selected.Type) || Before.Contains(Selected.ID)) continue;
-                    ImmediateSelected.Add(Selected);
-                    ResolvedSelections.Add(Captured.Key);
-                } catch(COMException Error) { SelectionAttempts.Add("Immediate selection "+Captured.Key+" identity: "+Error.Message); }
-                catch(InvalidComObjectException Error) { SelectionAttempts.Add("Immediate selection "+Captured.Key+" identity: "+Error.Message); }
-            }
             var EnumeratedBoundaries=ImmediateEnumeration.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
+            foreach(var Captured in CapturedSelections) {
+                if(ResolvedSelections.Contains(Captured.Key)) continue;
+                var Face=Captured.Value.Item1 as IFace2;
+                if(Face==null) continue;
+                foreach(var Candidate in ImmediateLast.Concat(EnumeratedBoundaries).Where(Item=>Item.Type==ExpectedType)
+                    .GroupBy(Item=>Item.Handle).Select(Group=>Group.First())) {
+                    try {
+                        if(!BoundaryFaceBelongsTo(Document,Face,Candidate.Handle)) continue;
+                        ImmediateSelected.Add(Candidate);
+                        SelectionAttempts.Add("Immediate selection "+Captured.Key+" belongs to faces of observed boundary: "+Candidate.ID);
+                    } catch(COMException Error) { SelectionAttempts.Add("Immediate selected face ownership: "+Error.Message); }
+                    catch(InvalidComObjectException Error) { SelectionAttempts.Add("Immediate selected face ownership: "+Error.Message); }
+                }
+            }
             var NotifiedBoundaries=new BoundaryFeatureObservation[0];
             if(ReturnObservation==null) {
                 var NamedObservations=ImmediateLast.Concat(EnumeratedBoundaries).Concat(ImmediateSelected)
