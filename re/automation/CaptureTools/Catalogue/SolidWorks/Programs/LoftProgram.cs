@@ -785,9 +785,22 @@ public sealed partial class SolidWorksCapture
     }
     void RetainBoundaryInsertionHandles(IModelDoc2 Document,BoundaryFeatureObservation[] Candidates,int ID,string ExpectedType,List<string> Attempts,List<BoundaryFeatureObservation> Recovered)
     {
+        foreach(var Candidate in Candidates.Where(Item=>Item.ID==ID && Item.Type==ExpectedType && Item.Reference!=null)) {
+            try {
+                var Feature=ResolveBoundaryPersistentReference(Document,Candidate.Reference) as IFeature;
+                if(Feature==null || Feature.GetID()!=ID || Feature.GetTypeName2()!=ExpectedType) continue;
+                var Observation=ObserveBoundaryFeature(Document,Feature,Attempts,true);
+                if(Observation!=null && Observation.ID==ID && Observation.Type==ExpectedType) Recovered.Add(Observation);
+                Attempts.Add("Observed insertion reference retains the native boundary identity");
+                return;
+            } catch(COMException Error) { Attempts.Add("Observed insertion reference: "+Error.Message); }
+            catch(InvalidComObjectException Error) { Attempts.Add("Observed insertion reference: "+Error.Message); }
+        }
         var Part=NativeCast<IPartDoc>(Document);
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
-        var Lookups=BoundaryFeatureLookups(Part,ID,Candidates.Select(Item=>Item.Name)).ToList();
+        var Lookups=Candidates.Where(Item=>Item.ID==ID && Item.Type==ExpectedType).Select(Item=>Item.Handle).Distinct()
+            .Select(Handle=>new KeyValuePair<string,Func<object>>("Observed insertion handle",()=>Handle))
+            .Concat(BoundaryFeatureLookups(Part,ID,Candidates.Select(Item=>Item.Name))).ToList();
         foreach(var Candidate in Candidates.Where(Item=>!String.IsNullOrEmpty(Item.Name))
             .GroupBy(Item=>new { Item.Name, Item.Handle }).Select(Group=>Group.First()))
             Lookups.Add(new KeyValuePair<string,Func<object>>("BODYFEATURE insertion reference",()=>
@@ -945,10 +958,7 @@ public sealed partial class SolidWorksCapture
                     :Manager.InsertNetBlend(Type,PrimaryCount,SecondaryCount,false,NetBlendTessellationFactor,false,false,FeatureScope,FeatureScope,false,
                         NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendThinWallType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true);
                 RecordingNotifications=false;
-                ReturnObservation=ObserveBoundaryFeature(Document,Returned,InventoryAttempts,false);
-                ImmediateLast=ReturnObservation==null
-                    ?BoundaryLastFeature(Document,InventoryAttempts,false).Where(Item=>!Before.Contains(Item.ID)).ToArray()
-                    :new BoundaryFeatureObservation[0];
+                ReturnObservation=ObserveBoundaryFeature(Document,Returned,InventoryAttempts,true);
                 int SelectedCount=0;
                 try { if(ReturnObservation==null) SelectedCount=Selection.GetSelectedObjectCount2(-1); }
                 catch(COMException Error) { SelectionAttempts.Add("Selection count: "+Error.Message); }
@@ -967,8 +977,6 @@ public sealed partial class SolidWorksCapture
                     SelectionState.Add(Metadata);
                     CapturedSelections[Index]=Tuple.Create(Selected,Specification);
                 }
-                EnumeratedImmediately=CollectBoundaryFeatureObservations(Document,ImmediateEnumeration,InventoryAttempts,"Immediate GetFeatures",()=>
-                    Array(Manager.GetFeatures(false)).Select(Item=>Item as IFeature),false);
                 foreach(var Captured in CapturedSelections) {
                     try {
                         var Handle=Captured.Value.Item1 as IFeature;
@@ -981,6 +989,11 @@ public sealed partial class SolidWorksCapture
                     } catch(COMException Error) { SelectionAttempts.Add("Immediate selection "+Captured.Key+" identity: "+Error.Message); }
                     catch(InvalidComObjectException Error) { SelectionAttempts.Add("Immediate selection "+Captured.Key+" identity: "+Error.Message); }
                 }
+                ImmediateLast=ReturnObservation==null
+                    ?BoundaryLastFeature(Document,InventoryAttempts,true).Where(Item=>!Before.Contains(Item.ID)).ToArray()
+                    :new BoundaryFeatureObservation[0];
+                EnumeratedImmediately=CollectBoundaryFeatureObservations(Document,ImmediateEnumeration,InventoryAttempts,"Immediate GetFeatures",()=>
+                    Array(Manager.GetFeatures(false)).Select(Item=>Item as IFeature),false);
                 if(ReturnObservation!=null)
                     ReturnObservation=RefreshBoundaryReference(Document,ReturnObservation,InventoryAttempts);
                 ImmediateLast=ImmediateLast.Select(Item=>RefreshBoundaryReference(Document,Item,InventoryAttempts)).ToArray();
