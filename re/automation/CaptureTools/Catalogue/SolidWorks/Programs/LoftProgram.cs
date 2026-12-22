@@ -735,7 +735,16 @@ public sealed partial class SolidWorksCapture
             }
             var EnumeratedBoundaries=ImmediateEnumeration.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
             var ImmediateSelectionInventory=ImmediateLast.Concat(ImmediateEnumeration).ToArray();
-            if(ReturnObservation==null) {
+            bool ImmediateUniqueDelta=false;
+            if(ReturnObservation==null && BeforeComplete) {
+                try {
+                    var Delta=ImmediateSelectionInventory.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
+                    ImmediateUniqueDelta=CompleteBoundaryInventory(ImmediateSelectionInventory.ToList(),RequestedProfiles,Manager.GetFeatureCount(false))
+                        && Delta.Select(Item=>Item.ID).Distinct().Count()==1 && Delta.All(Item=>Item.Type==ExpectedType);
+                } catch(COMException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
+                catch(InvalidComObjectException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
+            }
+            if(ReturnObservation==null && !ImmediateUniqueDelta) {
                 foreach(var Captured in CapturedSelections) {
                     try {
                         var Handle=SelectedBoundaryFeature(Document,Selection,Captured.Key,SelectionAttempts,Captured.Value,ImmediateSelectionInventory);
@@ -774,13 +783,13 @@ public sealed partial class SolidWorksCapture
             var Boundaries=Added.Where(Item=>IsBoundaryType(Item.Type)).ToArray();
             bool UniqueDelta=CompleteDelta && Boundaries.Select(Item=>Item.ID).Distinct().Count()==1
                 && Boundaries.All(Item=>Item.Type==ExpectedType);
-            bool RecoverFromSelection=ReturnObservation==null;
+            bool RecoverFromSelection=ReturnObservation==null && !UniqueDelta;
             if(RecoverFromSelection) {
                 foreach(var Captured in CapturedSelections) {
                     int Index=Captured.Key;
                     if(ResolvedSelections.Contains(Index)) continue;
                     try {
-                        var Handle=SelectedBoundaryFeature(Document,Selection,Index,SelectionAttempts,Captured.Value,UniqueDelta?Boundaries:After);
+                        var Handle=SelectedBoundaryFeature(Document,Selection,Index,SelectionAttempts,Captured.Value,After);
                         var Selected=ObserveBoundaryFeature(Document,Handle,SelectionAttempts,true);
                         if(Selected!=null && IsBoundaryType(Selected.Type) && !Before.Contains(Selected.ID)) {
                             ImmediateSelected.Add(Selected);
@@ -789,7 +798,7 @@ public sealed partial class SolidWorksCapture
                     catch(InvalidComObjectException Error) { SelectionAttempts.Add("Selection "+Index+" owner: "+Error.Message); }
                 }
             }
-            if(RecoverFromSelection && !UniqueDelta) {
+            if(RecoverFromSelection) {
                 foreach(var Captured in CapturedSelections) {
                     var Face=Captured.Value.Item1 as IFace2;
                     if(Face==null) continue;
@@ -815,6 +824,7 @@ public sealed partial class SolidWorksCapture
             var SelectedIDs=SelectedBoundaries.Select(Item=>Item.ID).Distinct().ToArray();
             string State=Context+"; expected_type="+ExpectedType+"; returned_id="+(ReturnedID.HasValue?ReturnedID.Value.ToString():Returned==null?"null":"unreadable")
                 +"; complete_inventory_delta="+CompleteDelta
+                +"; immediate_unique_inventory_delta="+ImmediateUniqueDelta
                 +"; unique_inventory_delta="+UniqueDelta
                 +"; selection_recovery="+RecoverFromSelection
                 +"; selections="+Json.Serialize(SelectionState)
