@@ -2187,7 +2187,10 @@ public sealed partial class SolidWorksCapture
                 object Resolved;
                 Matches=BoundarySourceMatches(Document,Source,Profiles,Sketches,out Resolved);
                 if(Selections.Length>Current.Count)
-                    Matches=BoundaryCorroboratedProfileMatches(Document,Resolved,Matches,Profiles,Sketches,Selections,Current.Count);
+                    Matches=BoundaryCorroboratedProfileMatches(Document,Resolved,Matches,Profiles,Sketches,Selections,Current.Count,
+                        AllowOpaque:Selections.Length==Current.Count+Remaining
+                            && Selections.All(Item=>!Item.Item3 && Item.Item2.Count(Value=>Value)==1)
+                            && UniqueBoundaryAssignment(Selections.Select(Item=>Item.Item2).ToArray())!=null);
             }
             for(int Target=0;Target<Matches.Length && Results.Count<2;Target++) {
                 if(!Matches[Target] || !UsedProfiles.Add(Target)) continue;
@@ -2618,8 +2621,13 @@ public sealed partial class SolidWorksCapture
             }
             Matches=BoundaryRepresentativeProfileMatches(Document,Representative,Profiles,Sketches);
             if(AllowOpaque && !AmbiguousGroup && !Matches.Any(Value=>Value) && Selected!=null && !Selected.Item3
-                && Selected.Item2.Count(Value=>Value)==1 && BoundaryOpaqueSource(Representative))
-                Matches=Selected.Item2;
+                && Selected.Item2.Count(Value=>Value)==1) {
+                var Members=BoundarySourceMembers(Representative);
+                if(Members.Any(BoundaryOpaqueSource)) {
+                    var Available=Members.Select(Member=>BoundaryOpaqueSource(Member)?null:Member).ToArray();
+                    Matches=BoundaryIncompleteProfileMatches(Document,Available,Profiles,Sketches,Selected);
+                }
+            }
         }
         if(Selected!=null && Selected.Item2.Any(Value=>Value))
             return Matches.Select((Value,Target)=>Value && Selected.Item2[Target]).ToArray();
