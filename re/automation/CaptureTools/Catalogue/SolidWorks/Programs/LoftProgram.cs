@@ -711,39 +711,14 @@ public sealed partial class SolidWorksCapture
                     NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendThinWallType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true,false)
                 :Manager.InsertNetBlend(Type,PrimaryCount,SecondaryCount,false,NetBlendTessellationFactor,false,false,FeatureScope,FeatureScope,false,
                     NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendThinWallType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true);
-            var ImmediateLast=Returned==null
-                ?BoundaryLastFeature(Document,InventoryAttempts,false).Where(Item=>!Before.Contains(Item.ID)).ToArray()
-                :new BoundaryFeatureObservation[0];
-            var ImmediateEnumeration=new List<BoundaryFeatureObservation>();
-            bool EnumeratedImmediately=CollectBoundaryFeatureObservations(Document,ImmediateEnumeration,InventoryAttempts,"Immediate GetFeatures",()=>
-                Array(Manager.GetFeatures(false)).Select(Item=>Item as IFeature),false);
-            var EnumeratedBoundaries=ImmediateEnumeration.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
             var ReturnObservation=ObserveBoundaryFeature(Document,Returned,InventoryAttempts,false);
-            bool ConsistentBoundaryDelta=EnumeratedBoundaries.Select(Item=>Item.ID).Distinct().Count()==1
-                && EnumeratedBoundaries.All(Item=>Item.Type==ExpectedType)
-                && (Returned==null || (ReturnObservation!=null && EnumeratedBoundaries.Any(Item=>Item.ID==ReturnObservation.ID && Item.Type==ReturnObservation.Type)))
-                && ImmediateLast.Where(Item=>IsBoundaryType(Item.Type)).All(Item=>EnumeratedBoundaries.Any(Candidate=>Candidate.ID==Item.ID && Candidate.Type==Item.Type))
-                && SetupBoundaries.All(Item=>EnumeratedBoundaries.Any(Candidate=>Candidate.ID==Item.ID && Candidate.Type==Item.Type));
-            bool ImmediateUniqueDelta=false;
-            if(BeforeComplete && EnumeratedImmediately) {
-                try {
-                    ImmediateUniqueDelta=CompleteBoundaryInventory(ImmediateEnumeration,RequestedProfiles,Manager.GetFeatureCount(false))
-                        && Before.IsSubsetOf(ImmediateEnumeration.Select(Item=>Item.ID))
-                        && ConsistentBoundaryDelta;
-                } catch(COMException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
-                catch(InvalidComObjectException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
-            }
-            bool CorroboratedIdentity=BeforeComplete && EnumeratedImmediately && Returned==null && ConsistentBoundaryDelta
-                && Before.IsSubsetOf(ImmediateEnumeration.Select(Item=>Item.ID))
-                && ImmediateLast.Any(Item=>Item.Type==ExpectedType);
-            bool RecoverImmediateSelection=!ImmediateUniqueDelta && !CorroboratedIdentity;
             var SelectionState=new List<Dictionary<string,object>>();
             var ImmediateSelected=new List<BoundaryFeatureObservation>();
             var SelectionAttempts=new List<string>();
             var CapturedSelections=new Dictionary<int,Tuple<object,Tuple<string,string,int>>>();
             var ResolvedSelections=new HashSet<int>();
             int SelectedCount=0;
-            try { if(RecoverImmediateSelection) SelectedCount=Selection.GetSelectedObjectCount2(-1); }
+            try { if(ReturnObservation==null) SelectedCount=Selection.GetSelectedObjectCount2(-1); }
             catch(COMException Error) { SelectionAttempts.Add("Selection count: "+Error.Message); }
             catch(InvalidComObjectException Error) { SelectionAttempts.Add("Selection count: "+Error.Message); }
             for(int Index=1;Index<=SelectedCount;Index++) {
@@ -760,6 +735,43 @@ public sealed partial class SolidWorksCapture
                 SelectionState.Add(Metadata);
                 CapturedSelections[Index]=Tuple.Create(Selected,Specification);
             }
+            var ImmediateLast=ReturnObservation==null
+                ?BoundaryLastFeature(Document,InventoryAttempts,false).Where(Item=>!Before.Contains(Item.ID)).ToArray()
+                :new BoundaryFeatureObservation[0];
+            foreach(var Captured in CapturedSelections) {
+                try {
+                    var Handle=Captured.Value.Item1 as IFeature;
+                    var Face=Captured.Value.Item1 as IFace2;
+                    if(Handle==null && Face!=null) Handle=Face.GetFeature() as IFeature;
+                    var Selected=ObserveBoundaryFeature(Document,Handle,SelectionAttempts,false);
+                    if(Selected==null || !IsBoundaryType(Selected.Type) || Before.Contains(Selected.ID)) continue;
+                    ImmediateSelected.Add(Selected);
+                    ResolvedSelections.Add(Captured.Key);
+                } catch(COMException Error) { SelectionAttempts.Add("Immediate selection "+Captured.Key+" identity: "+Error.Message); }
+                catch(InvalidComObjectException Error) { SelectionAttempts.Add("Immediate selection "+Captured.Key+" identity: "+Error.Message); }
+            }
+            var ImmediateEnumeration=new List<BoundaryFeatureObservation>();
+            bool EnumeratedImmediately=CollectBoundaryFeatureObservations(Document,ImmediateEnumeration,InventoryAttempts,"Immediate GetFeatures",()=>
+                Array(Manager.GetFeatures(false)).Select(Item=>Item as IFeature),false);
+            var EnumeratedBoundaries=ImmediateEnumeration.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
+            bool ConsistentBoundaryDelta=EnumeratedBoundaries.Select(Item=>Item.ID).Distinct().Count()==1
+                && EnumeratedBoundaries.All(Item=>Item.Type==ExpectedType)
+                && (Returned==null || (ReturnObservation!=null && EnumeratedBoundaries.Any(Item=>Item.ID==ReturnObservation.ID && Item.Type==ReturnObservation.Type)))
+                && ImmediateLast.Where(Item=>IsBoundaryType(Item.Type)).All(Item=>EnumeratedBoundaries.Any(Candidate=>Candidate.ID==Item.ID && Candidate.Type==Item.Type))
+                && SetupBoundaries.Concat(ImmediateSelected).All(Item=>EnumeratedBoundaries.Any(Candidate=>Candidate.ID==Item.ID && Candidate.Type==Item.Type));
+            bool ImmediateUniqueDelta=false;
+            if(BeforeComplete && EnumeratedImmediately) {
+                try {
+                    ImmediateUniqueDelta=CompleteBoundaryInventory(ImmediateEnumeration,RequestedProfiles,Manager.GetFeatureCount(false))
+                        && Before.IsSubsetOf(ImmediateEnumeration.Select(Item=>Item.ID))
+                        && ConsistentBoundaryDelta;
+                } catch(COMException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
+                catch(InvalidComObjectException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
+            }
+            bool CorroboratedIdentity=BeforeComplete && EnumeratedImmediately && Returned==null && ConsistentBoundaryDelta
+                && Before.IsSubsetOf(ImmediateEnumeration.Select(Item=>Item.ID))
+                && ImmediateLast.Concat(ImmediateSelected).Any(Item=>Item.Type==ExpectedType);
+            bool RecoverImmediateSelection=!ImmediateUniqueDelta && !CorroboratedIdentity;
             if(RecoverImmediateSelection) {
                 if(ImmediateLast.Length==0)
                     ImmediateLast=BoundaryLastFeature(Document,InventoryAttempts,true).Where(Item=>!Before.Contains(Item.ID)).ToArray();
@@ -772,6 +784,7 @@ public sealed partial class SolidWorksCapture
             var ImmediateSelectionInventory=ImmediateLast.Concat(ImmediateEnumeration).ToArray();
             if(ReturnObservation==null && RecoverImmediateSelection) {
                 foreach(var Captured in CapturedSelections) {
+                    if(ResolvedSelections.Contains(Captured.Key)) continue;
                     try {
                         var Handle=SelectedBoundaryFeature(Document,Selection,Captured.Key,SelectionAttempts,Captured.Value,ImmediateSelectionInventory);
                         var Selected=ObserveBoundaryFeature(Document,Handle,SelectionAttempts,true);
