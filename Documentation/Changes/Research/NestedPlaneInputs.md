@@ -10,4 +10,17 @@ The original four-case comparison on SOLIDWORKS 34.4.1, generation 19000, matche
 
 After inspecting these cases, an offline replay through controller custody and the fresh-process receipt verifier matched all eight exposed saves in the registry and working comparisons. The copy verifier refused 32 changes covering removed, self, root and dangling inputs. The 18 prior saves still matched their frozen control digest, with 48 preserved and 22 recovered input lists.
 
-These results cover exposed projection relationships only. A new independent cohort must test deeper chains and coincident alternatives. Keep the original reservation and score unchanged. Direct plane ownership on the curve, general plane construction, writing and conversion acceptance remain unresolved.
+## Independent nested controls
+
+The frozen research runner `a8be2fa4fff8a0c0098a7af27463054bf7e52447` and reader `2db4199026dc3fbc68c81fa218b1bed62eab7e1e` were evaluated with private capture revision `25a0535aa9a7cdc2d18c8072ee6d9d6ad94520f9`. The [reserved comparison](ProjectionScoring.md) used two disjoint pairs. One switched sketch support between nested branches with a later coincident datum. The other switched the curve source among identical sketches on a nested plane.
+
+One supervised batch completed all four cases without retries. Both SOLIDWORKS 34.4.1 processes exited normally. Eight saves represent four designs. Their hashes were disjoint from the 2,576 recorded training sources and the eight previously exposed saves. Each configured plane parent, sketch support and selected curve source matched on both saves of every case. The scorer replayed all 18 original controls with the same 48 preserved and 22 recovered input lists. Fresh and resumed working-file comparisons reproduced the scored research copies for all eight new files after normalizing only source paths. All eight strict reads were reused on resume.
+
+| Record | SHA-256 |
+| --- | --- |
+| Frozen baseline | `9b1ff85aa1d330badfce7b35722c063d0480d35bb89ff592181c5e553bdf632a` |
+| Owner receipt file | `b85350b4108f6bf91ab4a26eccdee89d5d5a522e3702dd8c2507b46c6e8efdb9` |
+| Independent comparison | `ab17c9fd00a3045407ee4d314e65b56b2fdb1fe6fc221ff4d59256cffd72fcf3` |
+| Working-file comparison | `fabcf8666e2c41a4dbda55aa063c48b47dd36d36e53c50c6273c41e9e9cb8bb4` |
+
+This establishes the tested parent relationships for format 4, generation 19000. The scorer retains candidate status and disables publication. The remaining graph differences concern the exploded-view inventory, origin, seed profile and seed feature. The plane link inferred via sketch support does not prove a separate direct reference on the curve. General plane construction, full curve operation and suffix decoding, writing and conversion acceptance remain unresolved.
