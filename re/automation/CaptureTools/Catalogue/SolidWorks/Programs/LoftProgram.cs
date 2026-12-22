@@ -2530,7 +2530,7 @@ public sealed partial class SolidWorksCapture
             Matches=BoundaryRepresentativeProfileMatches(Document,Resolved,Profiles,Sketches);
         return Matches.Select((Value,Target)=>Value && Selected.Item2[Target]).ToArray();
     }
-    int[][] BoundaryProfileEqualities(IModelDoc2 Document,object[] Sources,int[] ProfileIds,int Direction)
+    int[][] BoundaryProfileEqualities(IModelDoc2 Document,object[] Sources,int[] ProfileIds,int Direction,bool AllowRegroup=true)
     {
         var Profiles=BoundaryProfilesInRollback(Document,ProfileIds);
         var Sketches=Profiles.Select(Profile=>NativeCast<ISketch>(Profile.GetSpecificFeature2())).ToArray();
@@ -2541,7 +2541,7 @@ public sealed partial class SolidWorksCapture
             Equalities.Add(Incomplete[Index]?new bool[Profiles.Length]:
                 BoundarySourceMatches(Document,Sources[Index],Profiles,Sketches,out ResolvedSources[Index]));
         }
-        if(Equalities.Any(Values=>Values.Count(Value=>Value)!=1)) {
+        if(Equalities.Any(Values=>Values.Count(Value=>Value)!=1) || UniqueBoundaryAssignment(Equalities.ToArray())==null) {
             var Selections=BoundaryDirectionSelections(Document,Direction,Sources.Length,Profiles,Sketches,AllowRepresentative:true);
             bool MissingSources=Incomplete.Any(Value=>Value);
             if(MissingSources) {
@@ -2549,8 +2549,6 @@ public sealed partial class SolidWorksCapture
                 for(int Index=0;Index<Sources.Length;Index++) {
                     if(!Incomplete[Index]) continue;
                     var Matches=BoundaryIncompleteProfileMatches(Document,Sources[Index],Profiles,Sketches,Selections[Index]);
-                    Check(Matches.Count(Value=>Value)==1,
-                        "Missing boundary curve handle without corroborated native profile selection: direction="+Direction+" curve="+Index);
                     Equalities[Index]=Matches;
                 }
             }
@@ -2559,11 +2557,19 @@ public sealed partial class SolidWorksCapture
                 var Representatives=Equalities.Select((Values,Index)=>Incomplete[Index]?Values:
                     BoundaryCorroboratedProfileMatches(Document,ResolvedSources[Index],Values,Profiles,Sketches,Selections,Index,AllowOpaque)).ToArray();
                 var Assignment=UniqueBoundaryAssignment(Representatives);
-                Check(!MissingSources || Assignment!=null,
-                    "Boundary curve handles and native direction selections do not identify distinct profiles: direction="+Direction);
                 if(Assignment!=null) Equalities=Assignment.ToList();
+                else if(AllowRegroup && Selections.Length==Sources.Length
+                    && Selections.All(Item=>!Item.Item3 && Item.Item2.Count(Value=>Value)==1)
+                    && UniqueBoundaryAssignment(Selections.Select(Item=>Item.Item2).ToArray())!=null) {
+                    var Regrouped=BoundaryPartitionSources(Document,Sources,Sources.Length,ProfileIds,Direction,
+                        "curve entries do not identify distinct profiles: direction="+Direction);
+                    return BoundaryProfileEqualities(Document,Regrouped,ProfileIds,Direction,AllowRegroup:false);
+                } else Check(!MissingSources,
+                    "Boundary curve handles and native direction selections do not identify distinct profiles: direction="+Direction);
             }
         }
+        Check(Equalities.All(Values=>Values.Count(Value=>Value)==1) && UniqueBoundaryAssignment(Equalities.ToArray())!=null,
+            "Boundary curves do not identify distinct profiles: direction="+Direction+" matches="+Json.Serialize(Equalities));
         return Equalities.Select(Values=>Values.Select(Value=>Value?(int)swObjectEquality.swObjectSame:(int)swObjectEquality.swObjectNotSame).ToArray()).ToArray();
     }
     IFeature InsertSolidBoundary(IModelDoc2 Document,IFeature First,IFeature Second,bool Cut,string Name)
