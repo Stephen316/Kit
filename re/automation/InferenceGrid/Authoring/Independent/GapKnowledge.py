@@ -11,7 +11,29 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[5]
 HERE = Path(__file__).resolve().parent
-from RuleContract import CONDITIONS, HEX, REV, NAME, require, sha, load, text, scalar, pins, record, verdict, evaluation, pinned_bytes, reader_check
+from RuleContract import unresolved, CONDITIONS, HEX, REV, NAME, require, sha, load, text, scalar, pins, record, verdict, evaluation, pinned_bytes, reader_check
+
+
+def enforce_gate(raw, decision):
+    """A stored verdict is only a claim, so repeat every gate check on the candidate's own evidence."""
+    from RuleGate import assess
+    candidate = load(raw)
+    key = lambda items: {(e['path'], e['sha256'], e['role']) for e in items}
+    require(key(candidate['evaluations']) == key(decision['evaluations']), 'verdict evaluations differ from the candidate')
+    result = assess(None, None, None, [], lambda *_: None, record_bytes=raw)
+    require(result['status'] == 'validated', 'gate checks refuse this rule: ' + '; '.join(result['reasons'])[:600])
+    require(result['evidence_level'] == decision['evidence_level'], 'verdict evidence level differs from the gate')
+
+
+def enforce_current(history, decision):
+    """A verdict counts only while it is still the gate's latest published answer."""
+    from RuleGate import versions
+    require(history is not None, 'verdict has no recorded gate history; rerun the rule chain')
+    try:
+        published = versions(Path(history))
+    except (OSError, sqlite3.Error) as exc:
+        raise ValueError('gate history unavailable: ' + str(exc)) from exc
+    require(published and published[-1].get('exchange') == decision, 'verdict is not the latest gate result')
 
 
 def path_for(base, path):
@@ -62,9 +84,15 @@ class Store:
         self.db.execute('PRAGMA synchronous=FULL')
         self.db.executescript('''CREATE TABLE IF NOT EXISTS objects (hash TEXT PRIMARY KEY, raw BLOB NOT NULL);
             CREATE TABLE IF NOT EXISTS candidates (hash TEXT PRIMARY KEY REFERENCES objects(hash), rule_id TEXT NOT NULL, family TEXT NOT NULL);
-            CREATE TABLE IF NOT EXISTS verdicts (hash TEXT PRIMARY KEY REFERENCES objects(hash), knowledge_hash TEXT NOT NULL REFERENCES candidates(hash), decision TEXT NOT NULL);''')
+            CREATE TABLE IF NOT EXISTS verdicts (hash TEXT PRIMARY KEY REFERENCES objects(hash), knowledge_hash TEXT NOT NULL REFERENCES candidates(hash), decision TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS pending (rule_id TEXT PRIMARY KEY, operation TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS gates (rule_id TEXT PRIMARY KEY, history TEXT NOT NULL);''')
 
-    def put(self, raw, kind):
+    def suspend(self, rule_id, operation):
+        """Refuse lookups of a rule from before its new evaluation starts until that verdict is stored."""
+        self.db.execute('INSERT OR REPLACE INTO pending VALUES (?, ?)', (rule_id, operation))
+
+    def put(self, raw, kind, operation=None, gate=None):
         data = record(load(raw)) if kind == 'candidate' else verdict(load(raw))
         identity = sha(raw)
         self.db.execute('BEGIN IMMEDIATE')
@@ -77,23 +105,31 @@ class Store:
                     required = {(e['path'], e['sha256'], e['role']) for e in candidate['evaluations']}
                     require(required <= {(e['path'], e['sha256'], e['role']) for e in data['evaluations']}, 'verdict omits candidate evaluation')
                     check_evaluations(data['evaluations'], data['evidence_level'])
+                    enforce_gate(self.raw(data['knowledge_sha256']), data)
+                    history = str((gate / 'GateHistory.sqlite3').resolve()) if gate else None
+                    enforce_current(history, data)
+                    self.db.execute('INSERT OR REPLACE INTO gates VALUES (?, ?)', (data['rule_id'], history))
             self.db.execute('INSERT OR IGNORE INTO objects VALUES (?, ?)', (identity, raw))
             require(self.db.execute('SELECT raw FROM objects WHERE hash=?', (identity,)).fetchone()[0] == raw, 'object hash collision')
             if kind == 'candidate':
                 self.db.execute('INSERT OR IGNORE INTO candidates VALUES (?, ?, ?)', (identity, data['rule_id'], data['family']))
             else:
                 self.db.execute('INSERT OR IGNORE INTO verdicts VALUES (?, ?, ?)', (identity, data['knowledge_sha256'], data['verdict']))
+                self.db.execute('DELETE FROM pending WHERE rule_id=? AND operation=?', (data['rule_id'], operation))
             self.db.execute('COMMIT')
         except BaseException:
             self.db.execute('ROLLBACK')
             raise
         return identity
 
-    def object(self, identity):
+    def raw(self, identity):
         row = self.db.execute('SELECT raw FROM objects WHERE hash=?', (identity,)).fetchone()
         require(row is not None, 'missing knowledge object: ' + identity)
         require(sha(row[0]) == identity, 'corrupt knowledge object: ' + identity)
-        return load(row[0])
+        return row[0]
+
+    def object(self, identity):
+        return load(self.raw(identity))
 
     def verify(self, identity, active=None, evidence_level="blind"):
         active = set() if active is None else active
@@ -103,6 +139,8 @@ class Store:
         require(row is not None, 'missing dependency: ' + identity)
         rule = record(self.object(identity))
         require(row == (rule['rule_id'], rule['family']), 'candidate index does not match object')
+        require(self.db.execute('SELECT 1 FROM pending WHERE rule_id=?', (rule['rule_id'],)).fetchone() is None,
+                'unfinished evaluation for rule: ' + rule['rule_id'])
         siblings = self.db.execute('SELECT hash FROM candidates WHERE rule_id=?', (rule['rule_id'],)).fetchall()
         require(len(siblings) == 1, 'contradictory records for rule_id: ' + rule['rule_id'])
         decisions = self.db.execute('SELECT hash, decision FROM verdicts WHERE knowledge_hash=?', (identity,)).fetchall()
@@ -124,10 +162,15 @@ class Store:
             check_evaluations(v['evaluations'], v['evidence_level'])
         require(not rule['counterexamples'], 'recorded counterexamples for rule: ' + rule['rule_id'])
         for key, value in rule['conditions'].items():
-            require(not isinstance(value, str) or value.strip().lower() not in ('unknown', 'unresolved', 'unsupported', '*'), 'unresolved condition: ' + key)
+            require(not unresolved(value), 'unresolved condition: ' + key)
         check_pins(rule['implementation'], ROOT, 'implementation')
         check_pins(rule['evaluations'], ROOT, 'evaluation')
         reader_check(rule)
+        for v in decisions:
+            enforce_gate(self.raw(identity), v)
+        history = self.db.execute('SELECT history FROM gates WHERE rule_id=?', (rule['rule_id'],)).fetchone()
+        for v in decisions:
+            enforce_current(history[0] if history else None, v)
         for dep in rule.get('dependencies', []):
             try:
                 child = self.verify(dep['knowledge_sha256'], active, evidence_level)
@@ -151,7 +194,10 @@ class Store:
         differences = []
         for identity in self.family(family):
             rule = record(self.object(identity))
-            mismatches = [k for k, v in rule['conditions'].items() if k not in conditions or type(conditions[k]) is not type(v) or conditions[k] != v]
+            # A listed condition also admits one of its values, which is what a real part shows.
+            same = lambda a, b: type(a) is type(b) and a == b
+            mismatches = [k for k, v in rule['conditions'].items() if k not in conditions or not (
+                same(conditions[k], v) or isinstance(v, list) and any(same(conditions[k], x) for x in v))]
             if not mismatches:
                 matches.append(identity)
             else:
@@ -171,7 +217,7 @@ def use(store, family, folder, feature_id, evidence_level="blind"):
     rule = store.verify(ids[0], evidence_level=evidence_level)
     require(set(rule['conditions']) == CONDITIONS, 'use cannot derive extra conditions from a finished read')
     require('entry_point' in rule, 'no declared read entry point')
-    resolver = str(HERE.relative_to(ROOT) / 'ClassIdentity.py')
+    resolver = (HERE.relative_to(ROOT) / 'ClassIdentity.py').as_posix()
     require(resolver in {p['path'] for p in rule['implementation']}, 'class resolver is not pinned')
     receipt_raw = (folder / 'receipt.json').read_bytes()
     receipt = load(receipt_raw)
@@ -211,7 +257,7 @@ def use(store, family, folder, feature_id, evidence_level="blind"):
             continue
         module_path = Path(module_file).resolve()
         if module_path.is_relative_to(ROOT):
-            relative = str(module_path.relative_to(ROOT))
+            relative = module_path.relative_to(ROOT).as_posix()
             require(relative in implementation_pins, 'un-pinned imported implementation: ' + relative)
     store.lookup(family, conditions, evidence_level=evidence_level)
     require((folder / 'receipt.json').read_bytes() == receipt_raw and (folder / 'document.json').read_bytes() == doc_raw and source.read_bytes() == raw, 'finished read changed during use')
@@ -223,7 +269,10 @@ def main():
     p.add_argument('--store', required=True, type=Path)
     sub = p.add_subparsers(dest='command', required=True)
     for name in ('add', 'apply'):
-        sub.add_parser(name).add_argument('file', type=Path)
+        command = sub.add_parser(name)
+        command.add_argument('file', type=Path)
+        if name == 'apply':
+            command.add_argument('--gate-store', type=Path, help='gate store that published this verdict, required for a validated one')
     lookup = sub.add_parser('lookup'); lookup.add_argument('family'); lookup.add_argument('conditions', type=Path); lookup.add_argument('--purpose', choices=('read', 'write'), default='read')
     lookup.add_argument('--evidence-level', choices=('blind', 'disclosed_disjoint'), default='blind')
     show = sub.add_parser('show'); show.add_argument('knowledge_sha256')
@@ -236,13 +285,15 @@ def main():
         if args.command not in ('add', 'apply'):
             store.db.execute('BEGIN IMMEDIATE')
         if args.command in ('add', 'apply'):
-            result = {'sha256': store.put(args.file.read_bytes(), 'candidate' if args.command == 'add' else 'verdict')}
+            result = {'sha256': store.put(args.file.read_bytes(), 'candidate' if args.command == 'add' else 'verdict', gate=getattr(args, 'gate_store', None))}
         elif args.command == 'show':
             require(store.db.execute('SELECT 1 FROM candidates WHERE hash=?', (args.knowledge_sha256,)).fetchone() is not None, 'unknown candidate')
             result = {'knowledge_sha256': args.knowledge_sha256, 'record': store.object(args.knowledge_sha256), 'verdicts': [store.object(r[0]) for r in store.db.execute('SELECT hash FROM verdicts WHERE knowledge_hash=? ORDER BY hash', (args.knowledge_sha256,))]}
         elif args.command == 'lookup':
             identity, rule = store.lookup(args.family, load(args.conditions.read_bytes()), args.purpose, args.evidence_level)
             result = {'knowledge_sha256': identity, 'record': rule, 'effective_status': 'validated'}
+            if rule.get('claimed_repairs'):
+                result['repair_credit'] = 'not established by lookup; see the gate history'
         elif args.command == 'use':
             result = use(store, args.family, args.read, args.feature_id, args.evidence_level)
         else:

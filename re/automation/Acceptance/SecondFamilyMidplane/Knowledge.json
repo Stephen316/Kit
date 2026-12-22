@@ -14,27 +14,27 @@
     {
       "path": "re/automation/Acceptance/SecondFamilyMidplane/Training.json",
       "role": "training",
-      "sha256": "d1c6070e22e17393c41064d4c305f4ccdb3c269dd418b2166de32a464415f6d4"
+      "sha256": "699fff4d22c64223d9a115cbc3c6953b49d94a2873db75a00ee322fba54eaad0"
     },
     {
       "path": "re/automation/Acceptance/SecondFamilyMidplane/Negative.json",
       "role": "negative",
-      "sha256": "7ef7e4ab13b6f5f938d8e478fb2eab8518fe3ce9d86e78d010e6ad1246c60124"
+      "sha256": "b78e353523fb7b600fe79e3da7c249859d0309f9ae1194f723257a3d47f06c01"
     },
     {
       "path": "re/automation/Acceptance/SecondFamilyMidplane/Regression.json",
       "role": "regression",
-      "sha256": "46e973d81c04d313749e7402891996a4a48896203314705f53c99030fa3bfac3"
+      "sha256": "d87f56779a739f0bcb62ca6fd95f350fc57c392334eaf92f1625c7859cb63864"
     },
     {
       "path": "re/automation/Acceptance/SecondFamilyMidplane/Validation.json",
       "role": "validation",
-      "sha256": "ddf5991631a32a3fcb84d126bb4717e783c59f466f38eb2698ef3030889d27e8"
+      "sha256": "bd1e7ab6f4a2e3a08588ac905f14b8196ef9a41ea5954395e4b6945b4b0015c8"
     },
     {
       "path": "re/automation/Acceptance/SecondFamilyMidplane/SupplementalRegression.json",
       "role": "regression",
-      "sha256": "8235d890d1bf23baf193f9a50ebf71c80504469299854face37a1284ac2fce52"
+      "sha256": "7bb32610137f9be6016657c2118ae3bee1fd58183599facca9ed4a2ba2302186"
     }
   ],
   "family": "midplane-extrusion",

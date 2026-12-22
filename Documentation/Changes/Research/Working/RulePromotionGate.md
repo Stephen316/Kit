@@ -20,7 +20,12 @@ implementation are nonempty arrays of `{path, sha256}` relative to their
 respective roots. Evaluation references are `{path, sha256, role}`, with
 repository-relative or absolute paths. Conditions include `container_version`,
 `generation`, `native_class` and `schema`; additional conditions are exact
-matches. A schema can be a nonempty list of scalar values. Optional keys are
+matches. A schema can be a nonempty list of scalar values. The gate reads the four
+named conditions from every training and validation original and holds the rule when
+one does not show them. `schema` matches either the typed class schema or the
+operation schema code of the same record. This shows that the part holds such a
+record, not that the rule's value came from it. `RunRuleReplay.py` and
+`GapKnowledge.py use` check the owning record on each part. Optional keys are
 `dependencies`, `entry_point` and `claimed_repairs`.
 
 The gate emits an `exchange` verdict with exactly `schema_version`, `rule_id`,
@@ -162,3 +167,34 @@ changed copied validation file caused lookup to refuse. The copied/mutated
 fixtures are not real independent validation. Windows process locking, forced
 termination and recovery still require execution on Windows; no vendor process
 or native acceptance was run.
+
+## What the gate recomputes
+
+- Each row's `matched` value must agree with its own `predicted` and `measured`
+  values, using the shared neutral comparison. Curve inventories are unordered.
+  Metre values are compared in millimetres, so the tolerance keeps its meaning.
+  Empty or null values, at any depth, never support an outcome.
+  A `negative` row must disagree. A row that contradicts itself is held.
+- Validation sources must not appear in training or regression evidence, or in
+  negative evidence from another campaign. Wrong hypotheses may be scored on the
+  validation cohort itself when they name the same lineage.
+- Sources of a failed validation stay retired for that rule even if the campaign
+  is renamed. Training and regression sources stay disclosed.
+- The knowledge store repeats these checks when it stores a `validated` verdict
+  and on every lookup. A verdict file alone never validates a rule.
+- `RunRuleChain.py` withdraws a rule before evaluating it again. An interrupted
+  attempt stays refused until the same command finishes.
+
+- A stored `validated` verdict names the gate history that published it. Every
+  lookup requires it to be that history's latest result, so an old verdict file,
+  a later failed attempt, or a store from before this rule refuses. Rerun the
+  chain to record the history again, also after moving a store.
+- Each attempt records the sources it read before it concludes. The chain also
+  passes the other rules' gate folders: a cohort that failed for one rule of a
+  family cannot validate another, and cohorts disclosed to one cannot be `blind`
+  for another. A different family name or store folder is outside this check.
+
+Retired cohorts are enforced by the gate, not by a lookup. Stores and workers are trusted local
+processes; none of this authenticates a hostile writer. Repair credit is decided
+by the gate from both rankings and is not repeated at lookup, which says so for
+any rule that claims repairs.

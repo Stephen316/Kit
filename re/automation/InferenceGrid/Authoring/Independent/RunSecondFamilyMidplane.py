@@ -46,6 +46,11 @@ def write(path, data):
         f.write('\n')
 
 
+def named(path):
+    """Committed evidence stays repository relative; a worker's output elsewhere keeps its absolute path."""
+    return path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else str(path)
+
+
 def loaded_implementation():
     """Pin every repository module the frozen rule loaded, so a helper change invalidates the evidence."""
     base = ROOT / 're/automation'
@@ -53,6 +58,14 @@ def loaded_implementation():
     names = sorted(p.relative_to(ROOT).as_posix() for p in paths
                    if p.is_relative_to(base) and p != Path(__file__).resolve())
     return [dict(path=name, sha256=digest((ROOT / name).read_bytes())) for name in names]
+
+
+def harness(implementation):
+    """Pin the producer and every other repository module loaded by the time evidence is written."""
+    known = {item['path'] for item in implementation}
+    runner = Path(__file__).resolve()
+    return ([dict(path=runner.relative_to(ROOT).as_posix(), sha256=digest(runner.read_bytes()))]
+            + [item for item in loaded_implementation() if item['path'] not in known])
 
 
 def supplemental(output, observe, archive_type, implementation, rule_hash):
@@ -113,7 +126,7 @@ def supplemental(output, observe, archive_type, implementation, rule_hash):
         series = [('depth_mm', 'metres', names[-1], struct.pack('<d', rows[1]['measured']), struct.pack('<d', rows[-1]['measured']))]
         matches = list(NumericMatches(records, names, series, 0))
         evaluation = dict(schema_version=1, rule_id='source-owned-midplane', family='midplane-extrusion',
-                          rule_sha256=rule_hash, implementation=implementation,
+                          rule_sha256=rule_hash, implementation=implementation, harness_and_dependencies=harness(implementation),
                           reader_revision=READER_REV, role='regression', lineage='FreshFull/18ede19031c0593c-4353a57d/Case21f4a83016045dc1',
                           rows=rows, roster=roster, publication=False, native_acceptance='not_established')
         write(output / 'SupplementalRegression.json', evaluation)
@@ -121,7 +134,7 @@ def supplemental(output, observe, archive_type, implementation, rule_hash):
               measurement_sha256=digest(mraw), observations=observations, differential_matches=matches,
               execution_order='after disclosed validation; candidate and validation are unchanged',
               note='owner-relative record comparison; equal numerical copies elsewhere are not ownership proof'))
-    knowledge['evaluations'].append(dict(path=str((output / 'SupplementalRegression.json').relative_to(ROOT)),
+    knowledge['evaluations'].append(dict(path=named(output / 'SupplementalRegression.json'),
                                          sha256=digest((output / 'SupplementalRegression.json').read_bytes()), role='regression'))
     knowledge['uncertainty'] = ['the additional repeat/edit controls were analyzed after the disclosed validation',
                                 'validation was disclosed before this experiment; not blind',
@@ -172,8 +185,6 @@ def main():
     if {r['file']: r['sha256'] for r in native['saves']} != {name: r['sha256'] for name, r in saves.items()}:
         raise ValueError('P03 source pins differ from native measurements')
     args.output = args.output.resolve()
-    if not args.output.is_relative_to(ROOT):
-        raise ValueError('output must be within the repository')
     args.output.mkdir(parents=True, exist_ok=False)
     common = dict(schema_version=1, rule_id='source-owned-midplane', family='midplane-extrusion',
                   rule_sha256=rule_hash, implementation=implementation, reader_revision=READER_REV,
@@ -182,12 +193,12 @@ def main():
     def emit(role, lineage, rows, roster):
         if set(roster) != {r['source_sha256'] for r in rows}:
             raise ValueError('incomplete roster')
-        record = dict(common, role=role, lineage=lineage, rows=rows, roster=roster)
+        record = dict(common, role=role, lineage=lineage, rows=rows, roster=roster, harness_and_dependencies=harness(implementation))
         if role == 'validation':
             record['validation_evidence'] = 'disclosed_disjoint'
         path = args.output / (role.capitalize() + '.json')
         write(path, record)
-        evaluations.append(dict(path=str(path.relative_to(ROOT)), sha256=digest(path.read_bytes()), role=role))
+        evaluations.append(dict(path=named(path), sha256=digest(path.read_bytes()), role=role))
         return record
     def row(source, measured_hash, field, predicted, measured, matched, reason=None):
         source_paths = {f['source_sha256']: str((FIXTURES / name).relative_to(ROOT)) for name, f in fixtures.items()}

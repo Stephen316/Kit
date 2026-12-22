@@ -57,6 +57,23 @@ def pins(items, *, role=False, relative=False, nonempty=False):
             require(item['role'] in ROLES, 'invalid evaluation role')
 
 
+def unresolved(value):
+    if isinstance(value, dict):
+        return any(unresolved(item) for item in value.values())
+    if isinstance(value, (list, tuple)):
+        return any(unresolved(item) for item in value)
+    return isinstance(value, str) and value.strip().lower() in ('unknown', 'unresolved', 'unsupported', '*')
+
+
+def rule_hashes(implementation, reader_revision):
+    """Accepted identities of one implementation list; each covers every listed file hash."""
+    compact = dict(sort_keys=True, separators=(',', ':'))
+    if len(implementation) == 1:
+        return {implementation[0]['sha256']}
+    return {sha(json.dumps(implementation, **compact).encode()),
+            sha(json.dumps(dict(implementation=implementation, reader_revision=reader_revision), **compact).encode())}
+
+
 def record(value):
     required = {'schema_version', 'rule_id', 'family', 'statement', 'status', 'fields', 'conditions', 'implementation', 'reader_revision', 'evaluations', 'counterexamples', 'uncertainty', 'write_rule'}
     optional = {'reader_root', 'reader_files', 'dependencies', 'entry_point', 'claimed_repairs'}

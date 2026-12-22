@@ -1,5 +1,11 @@
 {
   "family": "midplane-extrusion",
+  "harness_and_dependencies": [
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/RunSecondFamilyMidplane.py",
+      "sha256": "b6bf9895c83d0b938c2001319479d39d75ce78e814b9230b4bd335fd80cca9f2"
+    }
+  ],
   "implementation": [
     {
       "path": "re/automation/InferenceGrid/Authoring/DecodeCapture.py",

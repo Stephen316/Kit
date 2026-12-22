@@ -14,7 +14,9 @@ import tarfile
 import time
 
 from GapRanking import Compare
-from RuleContract import record as validate_record, verdict as validate_verdict, evaluation as validate_evaluation, pinned_bytes, reader_check
+from NativeAcceptance.CompareDocument import SameValues, UnorderedEqual
+from SourceConditions import mismatch, survey
+from RuleContract import rule_hashes, unresolved, record as validate_record, verdict as validate_verdict, evaluation as validate_evaluation, pinned_bytes, reader_check
 
 ROOT = Path(__file__).resolve().parents[5]
 HEX = re.compile(r'^[0-9a-f]{64}$')
@@ -73,6 +75,44 @@ def pin(path, expected, tracked):
 
 def text(value):
     return isinstance(value, str) and bool(value.strip())
+
+
+def absent(value):
+    if isinstance(value, dict):
+        return not value or any(absent(item) for item in value.values())
+    if isinstance(value, (list, tuple)):
+        return not value or any(absent(item) for item in value)
+    return value is None or isinstance(value, str) and not value.strip()
+
+
+UNITS = {'m': 1e3, 'm2': 1e6, 'm3': 1e9, 'mm': 1, 'mm2': 1, 'mm3': 1}
+
+
+def millimetres(value, factor):
+    if isinstance(value, dict):
+        # A nested name that states its own unit overrides the inherited one.
+        return {key: millimetres(item, UNITS.get(key.rsplit('_', 1)[-1], factor)) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [millimetres(item, factor) for item in value]
+    return value * factor if type(value) in (int, float) else value
+
+
+def agrees(field, predicted, measured, unit=None):
+    """Recompute a row outcome; only curve inventories are unordered."""
+    # The shared absolute tolerance is stated in millimetres, so metre values must be scaled before comparison.
+    suffix = field.rsplit('_', 1)[-1]
+    unit = suffix if unit not in UNITS and suffix in UNITS else unit
+    if field.rsplit('.', 1)[-1] == 'world_curves':
+        factor = UNITS.get(unit, 1)
+        return UnorderedEqual(millimetres(predicted, factor), millimetres(measured, factor), unique=True)
+    if isinstance(predicted, dict) and isinstance(measured, dict):
+        # A nested name that states its own unit overrides the inherited one.
+        return predicted.keys() == measured.keys() and all(
+            agrees(k, predicted[k], measured[k], None if k.rsplit('_', 1)[-1] in UNITS else unit) for k in predicted)
+    if isinstance(predicted, (list, tuple)) and isinstance(measured, (list, tuple)):
+        return len(predicted) == len(measured) and all(agrees('', p, m, unit) for p, m in zip(predicted, measured))
+    factor = UNITS.get(unit, 1)
+    return SameValues(millimetres(predicted, factor), millimetres(measured, factor))
 
 
 def convert(report_path, output, reader_root):
@@ -137,7 +177,8 @@ def convert(report_path, output, reader_root):
     atomic(output / 'Knowledge.json', record)
 
 
-def assess(record_path, baseline_path, candidate_path, previous, on_validation):
+def assess(record_path, baseline_path, candidate_path, previous, on_sources, record_bytes=None, related=()):
+    """Apply every evidence check. With record_bytes, recheck stored evidence without ranking repair credit."""
     reasons, contradictions, tracked = [], [], {}
     def problem(message):
         reasons.append(message)
@@ -145,15 +186,17 @@ def assess(record_path, baseline_path, candidate_path, previous, on_validation):
         raw = path.read_bytes()
         tracked[path] = digest(raw)
         return parse_json(raw)
-    record = read_tracked(record_path)
+    record = read_tracked(record_path) if record_bytes is None else parse_json(record_bytes)
     if not isinstance(record, dict):
         raise ValueError('knowledge record must be an object')
     try:
         validate_record(record)
     except (ValueError, TypeError, KeyError) as error:
         problem('knowledge schema: ' + str(error))
+    readable = False
     try:
         reader_check(record)
+        readable = True
     except (OSError, ValueError, TypeError, KeyError) as error:
         problem('reader: ' + str(error))
     rule_id = record.get('rule_id')
@@ -165,7 +208,7 @@ def assess(record_path, baseline_path, candidate_path, previous, on_validation):
         problem('write_rule must be false')
     if not isinstance(record.get('conditions'), dict) or not record['conditions'] or not isinstance(record.get('uncertainty'), list) or not isinstance(record.get('counterexamples'), list):
         problem('missing knowledge conditions, counterexamples or uncertainty')
-    elif any(isinstance(value, str) and value.strip().lower() in ('unknown', 'unresolved', 'unsupported', '*') for value in record['conditions'].values()):
+    elif unresolved(record['conditions']):
         problem('unresolved knowledge condition')
     if record.get('counterexamples'):
         contradictions.append('knowledge record contains counterexamples')
@@ -177,6 +220,7 @@ def assess(record_path, baseline_path, candidate_path, previous, on_validation):
         problem('empty or invalid fields')
         fields = []
     names = [f['name'] for f in fields]
+    units = {f['name']: f['unit'] for f in fields}
     if len(names) != len(set(names)):
         problem('duplicate fields')
     implementation = record.get('implementation')
@@ -193,8 +237,7 @@ def assess(record_path, baseline_path, candidate_path, previous, on_validation):
             impl_hashes.append(entry['sha256'])
         except (OSError, KeyError, TypeError, ValueError) as e:
             problem('implementation: ' + str(e))
-    # One file uses its digest directly; multiple files use a deterministic ordered manifest.
-    rule_sha = impl_hashes[0] if len(impl_hashes) == 1 else digest(json.dumps(implementation, sort_keys=True, separators=(',', ':')).encode())
+    rule_shas = rule_hashes(implementation, revision) if impl_hashes and len(impl_hashes) == len(implementation) else set()
     evaluations = {}
     evidence_level = 'none'
     refs = record.get('evaluations')
@@ -220,7 +263,7 @@ def assess(record_path, baseline_path, candidate_path, previous, on_validation):
                     problem(role + ': producer dependency: ' + str(error))
             evaluations.setdefault(role, []).append(ev)
             if (ev['schema_version'] != 1 or ev['role'] != role or ev['rule_id'] != rule_id or ev['family'] != record.get('family')
-                    or ev['implementation'] != implementation or ev['rule_sha256'] != rule_sha):
+                    or ev['implementation'] != implementation or ev['rule_sha256'] not in rule_shas):
                 problem(role + ': rule identity or implementation mismatch')
             if ev['reader_revision'] != revision:
                 problem(role + ': mismatched reader revision')
@@ -234,8 +277,7 @@ def assess(record_path, baseline_path, candidate_path, previous, on_validation):
                     problem('validation: missing or invalid evidence level')
                 elif evidence_level == 'none' or level == 'disclosed_disjoint':
                     evidence_level = level
-            if role == 'validation' and text(ev.get('lineage')):
-                on_validation(rule_id, ev.get('rule_id'), ev['lineage'])
+            on_sources(role, rule_id, ev.get('rule_id'), record.get('family'), ev.get('lineage'), ev.get('roster'))
             roster, rows = ev['roster'], ev['rows']
             if not isinstance(roster, list) or not roster or any(not isinstance(x, str) or not HEX.fullmatch(x) for x in roster) or len(set(roster)) != len(roster):
                 problem(role + ': empty or invalid roster')
@@ -284,6 +326,10 @@ def assess(record_path, baseline_path, candidate_path, previous, on_validation):
                             contradictions.append(role + ': measured contradiction at ' + source + '/' + field)
                     if 'predicted' not in row or 'measured' not in row:
                         problem(role + ': incomplete row values')
+                    elif type(matched) is bool and (absent(row['predicted']) or absent(row['measured'])):
+                        problem(role + ': outcome claimed without a value at ' + source + '/' + field)
+                    elif type(matched) is bool and matched is not (agrees(field, row['predicted'], row['measured'], units.get(field)) is (role != 'negative')):
+                        problem(role + ': reported outcome disagrees with its values at ' + source + '/' + field)
                 except (KeyError, TypeError, ValueError) as error:
                     problem(role + ': invalid row: ' + str(error))
             if set(roster) != seen_sources:
@@ -292,6 +338,22 @@ def assess(record_path, baseline_path, candidate_path, previous, on_validation):
                 problem(role + ': dropped field control')
         except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError) as e:
             problem('evaluation: ' + str(e))
+    claimed = record.get('conditions')
+    if readable and isinstance(claimed, dict) and all(k in claimed for k in ('container_version', 'generation', 'native_class', 'schema')) and not unresolved(claimed):
+        # Conditions are claims until every training and validation original is shown to have them.
+        sources = {}
+        for ev in evaluations.get('training', []) + evaluations.get('validation', []):
+            for row in ev.get('rows', []):
+                if isinstance(row, dict) and text(row.get('source_path')) and isinstance(row.get('source_sha256'), str):
+                    sources[row['source_sha256']] = row['source_path']
+        try:
+            pairs = [[path, source] for source, path in sorted(sources.items())]
+            for (path, source), part in zip(pairs, survey(record['reader_root'], pairs), strict=True):
+                why = mismatch(claimed, part)
+                if why:
+                    problem('conditions are not shown by ' + source + ': ' + why)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            problem('conditions: ' + str(error))
     for role in ('training', 'validation', 'negative'):
         if role not in evaluations:
             problem('missing ' + role + ' evaluation')
@@ -301,15 +363,41 @@ def assess(record_path, baseline_path, candidate_path, previous, on_validation):
                 problem('training and validation source overlap')
             if train.get('lineage') == val.get('lineage'):
                 problem('training and validation lineage overlap')
+    disclosed = set()
+    for role in ('training', 'regression', 'negative'):
+        for other in evaluations.get(role, []):
+            sources = {x for x in other.get('roster', []) if isinstance(x, str)}
+            # Wrong hypotheses may be scored on the validation cohort itself, in the same campaign.
+            same = [val for val in evaluations.get('validation', []) if role == 'negative' and val.get('lineage') == other.get('lineage')]
+            if not same:
+                disclosed |= sources
+            for val in evaluations.get('validation', []):
+                if role != 'training' and val not in same:
+                    if sources & set(val.get('roster', [])):
+                        problem(role + ' and validation source overlap')
+                    if role == 'regression' and other.get('lineage') == val.get('lineage'):
+                        problem('regression and validation lineage overlap')
     for val in evaluations.get('validation', []):
         if any((p.get('rule_id') == rule_id or rule_id in p.get('validation_rule_ids', [])) and p.get('status') != 'validated' and val.get('lineage') in p.get('validation_lineages', []) for p in previous):
             problem('validation lineage retired by an earlier failed version')
+        for p in previous:
+            used = set(p.get('disclosed_sources', [])) | (set() if p.get('status') == 'validated' else set(p.get('validation_sources', [])))
+            if (p.get('rule_id') == rule_id or rule_id in p.get('validation_rule_ids', [])) and used & set(val.get('roster', [])):
+                problem('validation source already used by an earlier version')
+        for p in related:
+            if p.get('family', record.get('family')) != record.get('family'):
+                continue
+            cohort = set(val.get('roster', []))
+            if p.get('status') != 'validated' and cohort & set(p.get('validation_sources', [])):
+                problem('validation source already failed for another rule of this family')
+            if val.get('validation_evidence') == 'blind' and cohort & set(p.get('disclosed_sources', [])):
+                problem('blind validation source was disclosed to another rule of this family')
     comparison = None
     credited = []
     if bool(baseline_path) != bool(candidate_path):
         problem('both rankings must be supplied together')
     elif baseline_path is None:
-        if record.get('claimed_repairs'):
+        if record.get('claimed_repairs') and record_bytes is None:
             problem('claimed repairs require both rankings')
     else:
         try:
@@ -338,14 +426,31 @@ def assess(record_path, baseline_path, candidate_path, previous, on_validation):
         except (OSError, ValueError) as e:
             problem('input changed during evaluation: ' + str(e))
     status = 'held' if reasons else 'contradicted' if contradictions else 'validated'
-    return dict(status=status, evidence_level=evidence_level if status == 'validated' else 'none', rule_id=rule_id, reasons=reasons + contradictions, input_sha256={str(k): v for k, v in tracked.items()},
+    return dict(status=status, disclosed_sources=sorted(disclosed), evidence_level=evidence_level if status == 'validated' else 'none', rule_id=rule_id, reasons=reasons + contradictions, input_sha256={str(k): v for k, v in tracked.items()},
                 ranking_comparison=comparison, credited_repairs=credited if status == 'validated' else [],
                 acceptance={'field': status, 'feature': 'not_established', 'recipe': 'not_established',
                             'document': 'not_established', 'product': 'not_established'},
                 write_rule=False, native_acceptance='not_established')
 
 
-def run(record, baseline, candidate, store, operation_key=None):
+def versions(history):
+    """Read published gate versions without changing the gate's store."""
+    db = sqlite3.connect(history.resolve().as_uri() + '?mode=ro', uri=True, timeout=30)
+    try:
+        row = db.execute('SELECT state FROM history WHERE id=1').fetchone()
+    except sqlite3.OperationalError as error:
+        if 'no such table' in str(error):
+            return []
+        raise
+    finally:
+        db.close()
+    state = parse_json(row[0]) if row else dict(versions=[])
+    if not isinstance(state.get('versions'), list) or (row and not state['versions']):
+        raise ValueError('invalid gate history: ' + str(history))
+    return state['versions']
+
+
+def run(record, baseline, candidate, store, operation_key=None, related=None):
     if operation_key is not None and not HEX.fullmatch(operation_key):
         raise ValueError("invalid operation key")
     store.mkdir(parents=True, exist_ok=True)
@@ -377,21 +482,29 @@ def run(record, baseline, candidate, store, operation_key=None):
                 raise
         prior = list(state['versions'])
         current = dict(version=len(prior) + 1, operation_key=operation_key, status='held', reasons=['evaluation interrupted or not completed'],
-                       rule_id=None, validation_lineages=[], validation_rule_ids=[], write_rule=False, native_acceptance='not_established',
+                       rule_id=None, validation_lineages=[], validation_sources=[], disclosed_sources=[], validation_rule_ids=[], write_rule=False, native_acceptance='not_established',
                        acceptance=dict(field='held', feature='not_established', recipe='not_established', document='not_established', product='not_established'))
         state['versions'].append(current)
         publish()
-        def validation(rule_id, evidence_rule_id, lineage):
-            current['rule_id'] = rule_id
+        def sources(role, rule_id, evidence_rule_id, family, lineage, roster):
+            # Published before any conclusion, so an interrupted attempt still retires what it read.
+            current['rule_id'], current['family'] = rule_id, family
+            listed = {x for x in roster if isinstance(x, str)} if isinstance(roster, list) else set()
+            kind = 'validation_sources' if role == 'validation' else 'disclosed_sources'
+            current[kind] = sorted(set(current[kind]) | listed)
+            if role != 'validation':
+                return publish()
             for identity in (rule_id, evidence_rule_id):
                 if text(identity) and identity not in current['validation_rule_ids']:
                     current['validation_rule_ids'].append(identity)
-            if lineage not in current['validation_lineages']:
+            if text(lineage) and lineage not in current['validation_lineages']:
                 current['validation_lineages'].append(lineage)
             publish()
         try:
-            result = assess(record, baseline, candidate, prior, validation)
-        except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError) as e:
+            others = [v for path in sorted(related.glob('*/GateHistory.sqlite3')) if path.parent.resolve() != store.resolve()
+                      for v in versions(path)] if related else []
+            result = assess(record, baseline, candidate, prior, sources, related=others)
+        except (OSError, KeyError, TypeError, ValueError, sqlite3.Error) as e:
             result = dict(status='held', reasons=['invalid or missing input: ' + str(e)], write_rule=False,
                           native_acceptance='not_established', acceptance=dict(field='held', feature='not_established', recipe='not_established', document='not_established', product='not_established'))
         current.update(result)
@@ -444,13 +557,14 @@ def main():
     for key in ('baseline', 'candidate'):
         g.add_argument('--' + key, type=Path)
     g.add_argument('--operation-key')
+    g.add_argument('--related', type=Path, help='folder of gate stores whose used validation cohorts also count')
     args = parser.parse_args()
     try:
         if args.command == 'convert-retained':
             convert(args.report, args.output, args.reader_root)
             print('training contract created')
             return 0
-        return run(args.record.resolve(), args.baseline.resolve() if args.baseline else None, args.candidate.resolve() if args.candidate else None, args.store.resolve(), args.operation_key)
+        return run(args.record.resolve(), args.baseline.resolve() if args.baseline else None, args.candidate.resolve() if args.candidate else None, args.store.resolve(), args.operation_key, args.related.resolve() if args.related else None)
     except (OSError, ValueError, KeyError, TypeError, sqlite3.Error, subprocess.SubprocessError) as e:
         print('rule gate refused: ' + str(e), file=sys.stderr)
         return 1

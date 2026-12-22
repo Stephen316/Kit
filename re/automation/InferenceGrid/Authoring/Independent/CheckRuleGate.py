@@ -47,7 +47,7 @@ def require(ok, message):
 def build(folder, template):
     folder.mkdir()
     record = copy.deepcopy(load(template / 'Knowledge.json'))
-    record['conditions'] = {'container_version': 1, 'generation': 1, 'native_class': 'synthetic', 'schema': 1}
+    record['conditions'] = {'container_version': 4, 'generation': 19000, 'native_class': 'moExtrusion_c', 'schema': [64, 192]}
     train = copy.deepcopy(load(template / 'Training.json'))
     val = copy.deepcopy(train)
     val['role'], val['lineage'] = 'validation', 'independent-validation'
@@ -71,9 +71,10 @@ def build(folder, template):
         row['measurement_path'] = evidence_paths[row['measurement_sha256']]
         row['measurement_sha256'] = remap[row['measurement_sha256']]
     neg = copy.deepcopy(val)
-    neg['role'], neg['lineage'] = 'negative', 'negative-mutation'
+    neg['role'], neg['lineage'] = 'negative', val['lineage']
+    neg.pop('validation_evidence')
     neg['rows'] = [neg['rows'][0]]
-    neg['rows'][0]['matched'] = True
+    neg['rows'][0]['matched'], neg['rows'][0]['predicted'] = True, 'deliberately wrong'
     neg['roster'] = [neg['rows'][0]['source_sha256']]
     record['evaluations'] = []
     for name, ev in [('training', train), ('validation', val), ('negative', neg)]:
@@ -135,7 +136,7 @@ def mutation(folder, case):
     elif case == 'missing negative':
         record['evaluations'] = [r for r in record['evaluations'] if r['role'] != 'negative']
     elif case == 'negative survived':
-        neg['rows'][0]['matched'] = False
+        neg['rows'][0]['matched'], neg['rows'][0]['predicted'] = False, neg['rows'][0]['measured']
     elif case == 'held row':
         val['rows'][0]['matched'] = None
         val['rows'][0]['reason'] = 'unresolved'
@@ -148,7 +149,48 @@ def mutation(folder, case):
     elif case == 'ranking dropped control':
         candidate['parts'][next(iter(candidate['parts']))]['roster'] = []
     elif case == 'contradiction':
-        val['rows'][-1]['matched'] = False
+        val['rows'][-1]['matched'], val['rows'][-1]['predicted'] = False, 'deliberately wrong'
+    elif case == 'false match':
+        val['rows'][-1]['predicted'] = 'deliberately wrong'
+    elif case == 'metre tolerance':
+        for item in record['fields']:
+            item['unit'] = 'm'
+        row = next(r for r in val['rows'] if type(r['measured']) is float)
+        row['predicted'] = row['measured'] + 5e-7
+    elif case == 'nested metre tolerance':
+        for item in record['fields']:
+            item['unit'] = 'm'
+        row = next(r for r in val['rows'] if type(r['measured']) is float)
+        row['measured'], row['predicted'] = {'value': [0.0]}, {'value': [5e-7]}
+    elif case == 'curve metre tolerance':
+        old, curve = record['fields'][0]['name'], [{'start_m': [0.0, 0.0, 0.0], 'end_m': [1.0, 0.0, 0.0]}]
+        record['fields'][0].update(name='world_curves', unit='mm')
+        for evidence in (train, val, neg):
+            for row in evidence['rows']:
+                if row['field'] == old:
+                    row.update(field='world_curves', predicted=curve, measured=curve)
+        for item in [record['claimed_repairs'][0], *baseline['ranked']]:
+            if item['field'] == old:
+                item['field'] = 'world_curves'
+        next(r for r in val['rows'] if r['field'] == 'world_curves')['predicted'] = [{'start_m': [5e-7, 0.0, 0.0], 'end_m': [1.0, 0.0, 0.0]}]
+    elif case == 'generation not shown':
+        record['conditions']['generation'] = 19001
+    elif case == 'class not shown':
+        record['conditions']['native_class'] = 'moCut_c'
+    elif case == 'unresolved list':
+        record['conditions']['schema'] = ['unresolved']
+    elif case == 'empty values':
+        val['rows'][-1]['predicted'] = val['rows'][-1]['measured'] = None
+    elif case == 'negative agrees':
+        neg['rows'][0]['predicted'] = neg['rows'][0]['measured']
+    elif case == 'regression reuse':
+        reuse = copy.deepcopy(val)
+        reuse['role'], reuse['lineage'] = 'regression', 'already-disclosed'
+        reuse.pop('validation_evidence')
+        save(folder / 'regression.json', reuse)
+        record['evaluations'].append(dict(path=str((folder / 'regression.json').resolve()), sha256='', role='regression'))
+    elif case == 'negative reuse':
+        neg['lineage'] = 'already-disclosed'
     elif case == 'write rule':
         record['write_rule'] = True
     elif case == 'ranking revision':
@@ -189,7 +231,8 @@ def main():
     cases = ['missing evaluation', 'empty roster', 'row missing', 'dropped field', 'changed implementation', 'changed evaluation',
              'changed evidence', 'source overlap', 'lineage overlap', 'missing negative', 'negative survived', 'held row',
              'unrelated repair', 'reader revision', 'ranking roster', 'ranking dropped control', 'write rule', 'ranking revision',
-             'missing source evidence', 'contradiction']
+             'missing source evidence', 'contradiction', 'false match', 'metre tolerance', 'nested metre tolerance', 'unresolved list', 'empty values', 'negative agrees', 'regression reuse', 'negative reuse',
+             'curve metre tolerance', 'generation not shown', 'class not shown']
     valid = out / 'valid'
     build(valid, templates[0])
     actual = run(valid)
@@ -209,7 +252,12 @@ def main():
                         'training and validation lineage overlap', 'missing negative evaluation', 'negative hypothesis was not rejected',
                         'held row', 'claimed repair', 'mismatched reader revision', 'same nonempty source roster',
                         'ranking comparison refused', 'write_rule must be false', 'ranking reader revision mismatch',
-                        'missing source or measurement evidence file', 'measured contradiction']
+                        'missing source or measurement evidence file', 'measured contradiction',
+                        'validation: reported outcome disagrees', 'validation: reported outcome disagrees',
+                        'validation: reported outcome disagrees', 'unresolved knowledge condition',
+                        'validation: outcome claimed without a value', 'negative: reported outcome disagrees',
+                        'regression and validation source overlap', 'negative and validation source overlap',
+                        'validation: reported outcome disagrees', 'conditions are not shown by', 'no record has class']
     for index, case in enumerate(cases):
         folder = out / ('case-%02d' % index)
         build(folder, templates[0])
@@ -241,6 +289,14 @@ def main():
     state = gate_history(history / 'store')
     require(again.returncode == 3 and 'validation lineage retired' in ' '.join(state['versions'][-1]['reasons']), 'retired lineage reused')
     print('failed validation lineage in a changed rule version: retired')
+    for role in ('validation', 'negative'):
+        evidence = load(history / (role + '.json'))
+        evidence['lineage'] = 'renamed-campaign'
+        save(history / (role + '.json'), evidence)
+    repin(history, 'validation')
+    require(run(history).returncode == 3, 'renamed failed cohort reused')
+    require('validation source already used by an earlier version' in ' '.join(gate_history(history / 'store')['versions'][-1]['reasons']), 'renamed cohort lacks its reason')
+    print('failed validation sources under a new campaign name: retired')
     # A new attempt replaces the old visible success before any evidence is examined.
     marker = out / 'before-publish'
     env = os.environ.copy()
@@ -265,6 +321,28 @@ def main():
     require(state['versions'][-1]['status'] == 'held', 'SIGKILL left success current')
     require(run(valid).returncode == 3, 'interrupted validation lineage reused')
     print('SIGKILL before publication: held; interrupted lineage retired')
+    # The killed attempt read these training sources, so they cannot return as validation under new names.
+    train, val, neg = [load(valid / (r + '.json')) for r in ('training', 'validation', 'negative')]
+    versions = [v for v in state['versions'] if v['reasons'] == ['evaluation interrupted or not completed']]
+    require(versions and set(train['roster']) <= set(versions[-1]['disclosed_sources']), 'interrupted attempt lost its disclosed sources')
+    print('SIGKILL before publication: training sources stay disclosed')
+    # A rule renamed after its cohort failed is still the same family on the same cohort.
+    renamed = out / 'renamed'
+    build(renamed, templates[0])
+    record = load(renamed / 'record.json'); record['rule_id'] = 'renamed-rule'; save(renamed / 'record.json', record)
+    for role in ('training', 'validation', 'negative'):
+        evidence = load(renamed / (role + '.json')); evidence['rule_id'] = 'renamed-rule'; save(renamed / (role + '.json'), evidence)
+    repin(renamed, 'validation')
+    gates = out / 'gates'
+    failed = out / 'failed'
+    build(failed, templates[0])
+    mutation(failed, 'held row')
+    require(run(failed, gates / 'first').returncode == 3, 'first rule did not fail')
+    arguments = ('evaluate', '--record', renamed / 'record.json', '--baseline', renamed / 'baseline.json', '--candidate', renamed / 'candidate.json')
+    require(execute(*arguments, '--store', gates / 'alone').returncode == 0, 'renamed fixture is not valid by itself')
+    require(execute(*arguments, '--store', gates / 'second', '--related', gates).returncode == 3, 'renamed rule reused a failed cohort')
+    require('already failed for another rule' in ' '.join(gate_history(gates / 'second')['versions'][-1]['reasons']), 'renamed rule lacks its reason')
+    print('failed cohort under a new rule name: held')
     race = out / 'race'
     build(race, templates[0])
     marker = out / 'mutation-barrier'

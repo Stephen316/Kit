@@ -12,7 +12,7 @@ import tempfile
 import time
 
 from GapKnowledge import Store
-from RuleContract import load, record, verdict
+from RuleContract import REV, load, record, rule_hashes, verdict
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
@@ -33,11 +33,13 @@ def prepare(raw, directory, reader_root):
     for key, expected in (('publication', False), ('native_acceptance', 'not_established')):
         if key in data and data.pop(key) != expected:
             raise ValueError('invalid producer metadata: ' + key)
+    # Provenance only: patch delivery rewrites commit ids, so the hashes carry the freeze.
+    freeze = data.pop('freeze_commit', None)
+    if freeze is not None and (not isinstance(freeze, str) or not REV.fullmatch(freeze)):
+        raise ValueError('invalid producer metadata: freeze_commit')
     if 'rule_sha256' in data:
         implementations = data.get('implementation', [])
-        expected = (implementations[0]['sha256'] if len(implementations) == 1 else
-                    hashlib.sha256(json.dumps(implementations, sort_keys=True, separators=(',', ':')).encode()).hexdigest())
-        if data.pop('rule_sha256') != expected:
+        if not implementations or data.pop('rule_sha256') not in rule_hashes(implementations, data.get('reader_revision')):
             raise ValueError('producer rule hash differs from implementation')
     if not isinstance(data.get('conditions'), dict):
         raise ValueError('missing conditions')
@@ -116,6 +118,11 @@ def main():
         lock.execute('PRAGMA synchronous=FULL')
         lock.execute('CREATE TABLE IF NOT EXISTS chain_lock (id INTEGER PRIMARY KEY)')
         lock.execute('BEGIN IMMEDIATE')
+        store = Store(args.store / 'Knowledge')
+        try:
+            store.suspend(rule['rule_id'], key)
+        finally:
+            store.db.close()
         gate = args.store / 'Gate' / rule['rule_id']
         history = gate / 'GateHistory.sqlite3'
         current = None
@@ -129,7 +136,7 @@ def main():
                         raise ValueError('empty gate history')
                     current = versions[-1] if versions[-1].get('operation_key') == key else None
         if current is None:
-            cmd = [sys.executable, '-B', str(HERE / 'RuleGate.py'), 'evaluate', '--record', str(source), '--store', str(gate), '--operation-key', key]
+            cmd = [sys.executable, '-B', str(HERE / 'RuleGate.py'), 'evaluate', '--record', str(source), '--store', str(gate), '--operation-key', key, '--related', str(gate.parent)]
             if args.before:
                 cmd += ['--baseline', str(args.before.resolve()), '--candidate', str(args.after.resolve())]
             result = subprocess.run(cmd, capture_output=True, text=True)
@@ -152,7 +159,7 @@ def main():
         store = Store(args.store / 'Knowledge')
         try:
             identity = store.put(raw, 'candidate')
-            store.put((json.dumps(exchange, sort_keys=True, allow_nan=False) + '\n').encode(), 'verdict')
+            store.put((json.dumps(exchange, sort_keys=True, allow_nan=False) + '\n').encode(), 'verdict', operation=key, gate=gate)
             pause('apply')
             try:
                 found, _ = store.lookup(rule['family'], rule['conditions'], evidence_level=args.evidence_level)

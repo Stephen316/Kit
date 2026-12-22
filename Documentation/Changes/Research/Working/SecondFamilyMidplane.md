@@ -8,7 +8,7 @@ other end modes. It was frozen in commit
 `8090343a5f969c9d7f8405d3a3e38b9fe74befbb4760ec8c7a63d0170fea9b49`.
 That commit id belongs to the original research branch; the hash identifies the
 rule after patch delivery. The evaluations were later regenerated to pin every
-repository module the rule loads. The rule file and all result rows were unchanged.
+repository module the rule loads, with the producing script pinned separately. The rule file and all result rows were unchanged.
 The reader revision is `1a79a30326a9d241f4a913b9d3ac23ccf77114a8`.
 This is not a new public reader or a writer.
 

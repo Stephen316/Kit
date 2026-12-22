@@ -69,9 +69,8 @@ previously unseen validation cohort; this result is not a reason to reuse the
 opened window as validation.
 
 The v2 evidence hashes its implementation list together with the reader
-revision, while the shared gate hashes the implementation list alone. The rule
-chain therefore refuses this record instead of returning `held`. The record is
-kept as published; a successor rule must use the gate's hash.
+revision. The gate accepts that identity as well as the hash of the list alone,
+so the rule chain records this unchanged evidence as `held`.
 Its pins also name `GapRanking.py` and `WorkingFiles.py` as they were at the
 freeze; both later changed for ranking only, so replaying this evidence needs
 the frozen revisions of those files.
