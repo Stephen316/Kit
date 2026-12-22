@@ -438,11 +438,32 @@ public sealed partial class SolidWorksCapture
             }
         } catch(COMException Error) { Attempts.Add("Boundary parent inventory: "+Error.Message); }
         catch(InvalidComObjectException Error) { Attempts.Add("Boundary parent inventory: "+Error.Message); }
+        var OwnedProfiles=new HashSet<int>();
+        if(Profiles.Any(Profile=>!Parents.Contains(Profile.Key))) {
+            foreach(bool Typed in new[]{true,false}) {
+                try {
+                    var Seen=new HashSet<int>();
+                    for(var Child=Typed?Feature.IGetFirstSubFeature():Feature.GetFirstSubFeature() as IFeature;
+                        Child!=null;Child=Typed?Child.IGetNextSubFeature():Child.GetNextSubFeature() as IFeature) {
+                        int ChildID=Child.GetID();
+                        if(!Seen.Add(ChildID)) {
+                            Attempts.Add("Repeated native boundary subfeature ID: "+ChildID);
+                            break;
+                        }
+                        if(Profiles.Any(Profile=>Profile.Key==ChildID) && OwnedProfiles.Add(ChildID))
+                            Attempts.Add("Boundary owns requested native profile subfeature: "+ChildID);
+                    }
+                } catch(COMException Error) { Attempts.Add("Boundary subfeature inventory: "+Error.Message); }
+                catch(InvalidComObjectException Error) { Attempts.Add("Boundary subfeature inventory: "+Error.Message); }
+                if(Profiles.All(Profile=>Parents.Contains(Profile.Key) || OwnedProfiles.Contains(Profile.Key))) break;
+            }
+        }
         foreach(var Profile in Profiles) {
-            if(Parents.Contains(Profile.Key)) continue;
+            if(Parents.Contains(Profile.Key) || OwnedProfiles.Contains(Profile.Key)) continue;
             var Dependency=BoundaryDependencyLookups(Document,new[]{Profile},ID,Type,Attempts).FirstOrDefault();
             if(Dependency.Value==null) {
-                Attempts.Add("Missing native boundary profile dependency: "+Profile.Key+"; direct parents="+Json.Serialize(Parents.ToArray()));
+                Attempts.Add("Missing native boundary profile dependency: "+Profile.Key+"; direct parents="+Json.Serialize(Parents.ToArray())
+                    +"; owned profiles="+Json.Serialize(OwnedProfiles.ToArray()));
                 return false;
             }
             Attempts.Add(Dependency.Key+": corroborated boundary profile dependency for feature "+ID);
@@ -887,13 +908,17 @@ public sealed partial class SolidWorksCapture
             var ImmediateLast=ReturnObservation==null
                 ?BoundaryLastFeature(Document,InventoryAttempts,true).Where(Item=>!Before.Contains(Item.ID)).ToArray()
                 :new BoundaryFeatureObservation[0];
-            var NotifiedBoundaries=ReturnObservation==null
-                ?BoundaryNotifiedFeatures(Document,NotifiedNames,Before,InventoryAttempts)
-                :new BoundaryFeatureObservation[0];
             var ImmediateEnumeration=new List<BoundaryFeatureObservation>();
             bool EnumeratedImmediately=CollectBoundaryFeatureObservations(Document,ImmediateEnumeration,InventoryAttempts,"Immediate GetFeatures",()=>
                 Array(Manager.GetFeatures(false)).Select(Item=>Item as IFeature),false);
             var EnumeratedBoundaries=ImmediateEnumeration.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
+            var NotifiedBoundaries=new BoundaryFeatureObservation[0];
+            if(ReturnObservation==null) {
+                var NamedObservations=ImmediateLast.Concat(EnumeratedBoundaries).Concat(ImmediateSelected)
+                    .Where(Item=>IsBoundaryType(Item.Type) && NotifiedNames.Contains(Item.Name)).ToArray();
+                var UnresolvedNames=NotifiedNames.Except(NamedObservations.Select(Item=>Item.Name)).ToArray();
+                NotifiedBoundaries=NamedObservations.Concat(BoundaryNotifiedFeatures(Document,UnresolvedNames,Before,InventoryAttempts)).ToArray();
+            }
             bool ConsistentBoundaryDelta=EnumeratedBoundaries.Select(Item=>Item.ID).Distinct().Count()==1
                 && EnumeratedBoundaries.All(Item=>Item.Type==ExpectedType)
                 && (Returned==null || (ReturnObservation!=null && EnumeratedBoundaries.Any(Item=>Item.ID==ReturnObservation.ID && Item.Type==ReturnObservation.Type)))
