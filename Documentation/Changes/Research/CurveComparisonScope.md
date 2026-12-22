@@ -15,3 +15,11 @@ archive route remains available independently.
 
 At 21c4c38 the working command reproduced the [missing comparison](../../Gotchas/Research/CurveComparisonSource.md)
 on the starting part and eight reverse-order saves.
+
+At 7c6fc72 fresh and resumed Windows reads agreed on relationship evidence
+for both starting saves, eight reverse-order saves and two matching controls.
+The advice process distinguished ten related files from two exact matches
+in a combined checkpoint replay. Six synthetic changes to the joined edge,
+copy or open findings suppressed the comparison. Altered scores, checkpoint,
+index pin, rank and incomplete run state were refused. All evidence was
+already exposed. No model or native application ran.
