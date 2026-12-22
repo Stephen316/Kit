@@ -199,13 +199,11 @@ public sealed partial class SolidWorksCapture
         var Before=new HashSet<string>(Features(Document).Select(Feature=>Feature.Name));
         Document.ClearSelection2(true);
         var Selections=Array(Op["selections"]).Select(MapValue).ToArray();
-        bool FillPattern=TextValue(Op,"member")=="FeatureFillPattern";
         for(int Index=0;Index<Selections.Length;Index++) {
             var Spec=Selections[Index];
             var Entity=InsertSelection(Document,Spec);
             var Body=Entity as IBody2;
             int Mark=(int)Spec["mark"];
-            if(FillPattern) Mark=Mark==1?16384:Mark==2?1:Mark;
             if(Body!=null) Check(Body.Select(Index>0,Mark),"Select feature insert body");
             else ReferenceSelect(Document,Entity,Index>0,Mark);
         }
@@ -213,17 +211,7 @@ public sealed partial class SolidWorksCapture
         var Values=Method.GetParameters().Select(Parameter=>InsertArgument(Arguments[Parameter.Name],Parameter.ParameterType)).ToArray();
         object Receiver=Method.DeclaringType==typeof(IModelDoc2)?(object)Document:Document.FeatureManager;
         programCalls.Add(Row("method",Method.DeclaringType.Name+"."+Method.Name,"arguments",Values));
-        IFeature Result;
-        if(FillPattern) {
-            var Data=Document.FeatureManager.CreateDefinition((int)swFeatureNameID_e.swFmFillPattern) as IFillPatternFeatureData;
-            Check(Data!=null,"Create fill pattern definition");
-            var Parameters=Method.GetParameters();
-            for(int Index=0;Index<Parameters.Length;Index++) {
-                string Name=Parameters[Index].Name=="FlipShapeDirection"?"SeedCutFlipShapeDirection":Parameters[Index].Name;
-                typeof(IFillPatternFeatureData).GetProperty(Name).SetValue(Data,Values[Index],null);
-            }
-            Result=Document.FeatureManager.CreateFeature(Data) as IFeature;
-        } else Result=Method.Invoke(Receiver,Values) as IFeature;
+        var Result=Method.Invoke(Receiver,Values) as IFeature;
         Document.ClearSelection2(true);
         Rebuild(Document);
         var Definition=InsertDefinition(Op);
