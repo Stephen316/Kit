@@ -19,6 +19,9 @@ Then choose experiments from the finished run directory.
 python -B re/automation/InferenceGrid/Authoring/Independent/RankGaps.py --run RUN --output NEW_DIRECTORY
 ```
 
+Without exposure history every executable case is held. Supply it as described
+in [GapExposureHistory](GapExposureHistory.md), or add `--exposure-unchecked`
+for an offline preview.
 Pass each earlier `Selection.json` with `--reserved` to exclude its cases.
 Pass an earlier `Ranking.json` with `--baseline` to compare the same
 original files after a reader change. Exit `0` names a next action. Exit
@@ -68,7 +71,9 @@ only and do not qualify a rule.
 ## Verification
 
 [Evidence](../../../../re/automation/Acceptance/GapRanking/Evidence.json)
-records the revisions and counts. `CheckGaps.py` runs the command as a
+records the historical revisions and counts for the original ranking rules,
+not counts under later rules. See [record associations](HonestPlaneAndSketchGaps.md)
+for the later non-reserved cohort and its limitations. `CheckGaps.py` runs the command as a
 separate process against a finished run and against damaged, interrupted
 and reduced copies.
 

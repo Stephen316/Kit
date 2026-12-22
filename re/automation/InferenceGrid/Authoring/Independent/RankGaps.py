@@ -12,6 +12,7 @@ ROOT = HERE.parents[4]
 sys.path[:0] = [str(HERE.parent), str(HERE), str(HERE.parents[2]), str(ROOT / "src")]
 
 from GapExperiments import Select
+from GapExposure import Gather
 from GapRanking import Compare, Rank
 from InferenceGrid.Authoring.BuildAuthorPlan import BuildAuthorPlan
 from InferenceGrid.FeatureCatalogue import ReadCatalogue
@@ -52,6 +53,14 @@ def Main():
     parser.add_argument("--output", type=Path, required=True, help="unused directory")
     parser.add_argument("--reserved", type=Path, action="append", default=[], help="earlier Selection.json, repeatable")
     parser.add_argument("--baseline", type=Path, help="earlier Ranking.json for the same source files")
+    parser.add_argument("--exposure-store", type=Path, help="existing exposure database")
+    parser.add_argument("--exposure-baseline", help="frozen exposure baseline SHA-256")
+    parser.add_argument("--exposure-snapshot", type=Path, help="owner status snapshot")
+    parser.add_argument("--exposure-snapshot-sha256", help="owner status snapshot SHA-256")
+    parser.add_argument("--claim-root", type=Path, action="append", default=[], help="complete claim roots, repeatable")
+    parser.add_argument("--archive-root", type=Path, action="append", default=[], help="complete archive roots, repeatable")
+    parser.add_argument("--exposure-unchecked", action="store_true",
+                        help="offline preview: propose cases without checking exposure history")
     args = parser.parse_args()
     if args.output.exists() or args.output.is_symlink():
         parser.error("use an unused output directory")
@@ -64,10 +73,27 @@ def Main():
         ranking = Rank(report["documents"], report["holds"], args.run / "Output", report["reader"]["revision"], Hash)
         if not ranking["parts"]:
             raise ValueError("no part evidence is available")
-        reserved = {t for path in args.reserved for batch in json.loads(path.read_bytes())["batches"].values()
-                    for case in batch.values() for t in case["tokens"]}
+        exposure_requested = any((args.exposure_store, args.exposure_baseline, args.exposure_snapshot,
+                                  args.exposure_snapshot_sha256, args.claim_root, args.archive_root))
+        if exposure_requested and args.exposure_unchecked:
+            raise ValueError("--exposure-unchecked cannot be combined with exposure history")
+        history = None
+        if exposure_requested:
+            history = Gather(args.exposure_store, args.exposure_baseline, args.exposure_snapshot,
+                             args.exposure_snapshot_sha256, capture_roots=args.claim_root,
+                             archive_roots=args.archive_root, selections=args.reserved)
+            reserved = set(history["tokens"] or ())
+        else:
+            reserved = {t for path in args.reserved for batch in json.loads(path.read_bytes())["batches"].values()
+                        for case in batch.values() for t in case["tokens"]}
         catalogue = ReadCatalogue(ROOT / "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json", None)
-        selection = Select(ranking, catalogue, reserved)
+        if history is not None:
+            hold = history["reason"] if history["status"] == "held" else None
+        else:
+            hold = None if args.exposure_unchecked else "exposure history was not supplied"
+        selection = Select(ranking, catalogue, reserved, exposure_hold=hold)
+        selection["exposure"] = (history if history is not None else
+                                 dict(status="not_checked", reason="executable cases require the owner's exposure check"))
         comparison = Compare(json.loads(args.baseline.read_bytes()), ranking) if args.baseline else None
         revision = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
         if index.read_bytes() != raw:

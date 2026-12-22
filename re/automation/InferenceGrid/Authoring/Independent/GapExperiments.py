@@ -89,9 +89,11 @@ def RetainedControls(recipe):
             path = receipt.parent / item["file"]
             seen = observed.get(item["file"]) or {}
             if (seen.get("open_status") != {"errors": 0, "warnings": 0} or not seen.get("body_count")
-                    or not seen.get("volume_mm3") or not seen.get("feature_tree")):
+                    or not seen.get("volume_mm3") or not seen.get("feature_tree")
+                    or any(f.get("error_code") != 0 or f.get("warning") not in (False, 0)
+                           for f in seen["feature_tree"])):
                 raise ValueError("retained control lacks a healthy measurement: " + item["file"])
-            if (record["errors"] or item["save_errors"] or not path.is_file()
+            if (record["errors"] or item["save_errors"] or item["save_warnings"] or not path.is_file()
                     or sha256(path.read_bytes()).hexdigest() != item["sha256"]):
                 raise ValueError("retained control differs from its receipt: " + item["file"])
             roles[item["file"].removeprefix(prefix).rsplit(".", 1)[0]] = item["sha256"]
@@ -209,12 +211,19 @@ def Decide(gap, experiments, catalogue, reserved):
     return dict(result, decision=experiment["status"])
 
 
-def Select(ranking, catalogue, reserved=()):
+def Select(ranking, catalogue, reserved=(), exposure_hold=None):
     """Decide every gap. Gaps that share a recipe share one experiment."""
     if ranking.get("schema_version") != 1 or ranking["capture_authorized"] is not False:
         raise ValueError("unsupported ranking")
     experiments = {}
     decisions = [Decide(gap, experiments, catalogue, frozenset(reserved)) for gap in ranking["ranked"]]
+    if exposure_hold is not None:
+        for decision in decisions:
+            if decision["decision"] == "executable":
+                decision.update(decision="exposure_held", next=exposure_hold, exposure_reason=exposure_hold)
+        for experiment in experiments.values():
+            if experiment["status"] == "executable":
+                experiment.update(status="exposure_held", reason=exposure_hold)
     wanted = {d["recipe"] for d in decisions if d["decision"] == "executable"}
     batches = {}
     for recipe in sorted(wanted):

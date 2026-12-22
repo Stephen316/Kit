@@ -4,6 +4,7 @@ from collections import Counter
 from hashlib import sha256
 import json
 from pathlib import Path
+from struct import error as StructError
 import re
 import sys
 
@@ -39,14 +40,20 @@ def rows(value):
     return value["$tuple"] if isinstance(value, dict) and isinstance(value.get("$tuple"), list) else []
 
 
-def signature(step):
+def is_tuple(value):
+    return isinstance(value, dict) and set(value) == {"$tuple"} and isinstance(value["$tuple"], list)
+
+
+def signature(step, identities=None):
     """Name the typed owner without its label, identity or dimensions."""
     attrs = step.get("attributes") or {}
     definition = step.get("definition") or {}
     kind = step.get("kind")
+    identity = (identities or {}).get(step.get("id")) or {}
     return dict(kind=kind.get("value") if isinstance(kind, dict) else kind,
                 native_type=attrs.get("native_type"), definition=definition.get("$type"),
-                native_class=(definition.get("object_data") or {}).get("native_class") or None,
+                native_class=(definition.get("object_data") or {}).get("native_class") or
+                             (identity.get("native_class") if identity.get("status") == "identified" else None),
                 family_code=attrs.get("family_code"), operation_code=attrs.get("operation_code"),
                 termination_code=attrs.get("termination_code"), start_condition=attrs.get("start_condition"))
 
@@ -62,9 +69,9 @@ def normalize(reason):
     return re.sub(CODES + r"(?<![\w.])-?\d+(?:\.\d+)?(?![\w.])", "#", text)[:240]
 
 
-def design(document):
+def design(document, identities=None):
     """Structure without names or values. Similar parts merge, which can only understate independence."""
-    steps = [signature(s) for s in rows(document.get("feature_timeline"))]
+    steps = [signature(s, identities) for s in rows(document.get("feature_timeline"))]
     sketches = [sorted(Counter((e.get("geometry") or {}).get("$type") for e in rows(s.get("entities"))).items(),
                        key=str) for s in rows(document.get("sketches"))]
     return digest([[s for s in steps if not housekeeping(s)], sketches])
@@ -110,12 +117,141 @@ def held(value):
                 yield item
 
 
-def issues(document, entry):
+def span(row, role):
+    provenance = row.get("provenance") or {}
+    spans = [s for s in rows(provenance.get("spans")) if s.get("record_kind") == role]
+    if provenance.get("adapter") != "solidworks.sldprt" or len(spans) != 1:
+        return None
+    value = spans[0]
+    if (not isinstance(value.get("stream"), str) or type(value.get("offset")) is not int
+            or type(value.get("length")) is not int or value["offset"] < 0 or value["length"] <= 0):
+        return None
+    return value
+
+
+def class_identities(path, pin, steps, cache):
+    from ClassIdentity import identify_class, _source
+    results = {}
+    pending = []
+    for step in steps:
+        definition = step.get("definition") or {}
+        data = definition.get("object_data") or {}
+        if definition.get("$type") != "NativeFeatureDefinition" or data.get("native_class"):
+            continue
+        native = (step.get("attributes") or {}).get("native_object_id")
+        proof = span(step, "feature-record")
+        key = (pin, native, json.dumps(proof, sort_keys=True))
+        if (sum((s.get("attributes") or {}).get("native_object_id") == native for s in steps) != 1
+                or sum(s.get("id") == step.get("id") for s in steps) != 1):
+            cache[key] = dict(status="held", native_class=None, schema=None, evidence=None, reason="ambiguous_neutral_owner")
+        elif key not in cache:
+            pending.append((key, native, proof))
+        results[step["id"]] = key
+    if pending:
+        raw = Path(path).read_bytes()
+        if sha256(raw).hexdigest() != pin:
+            raise ValueError("original source changed")
+        failed = cache.get(("source_failed", pin), False)
+        if not failed and any(type(native) is int and native > 0 and proof for _, native, proof in pending):
+            try:
+                _source(raw)
+            except (ValueError, TypeError, KeyError, IndexError, AttributeError, StructError, OverflowError):
+                failed = cache[("source_failed", pin)] = True
+        for key, native, proof in pending:
+            if key not in cache:
+                cache[key] = (dict(status="held", native_class=None, schema=None, evidence=None,
+                                   reason="source_or_map_unavailable") if failed and type(native) is int
+                              and native > 0 and proof else identify_class(raw, native, proof or {}))
+    return {identity: cache[key] for identity, key in results.items()}
+
+
+def representation(document):
+    """Link records only through unique source-owned IDs and compatible provenance."""
+    steps = rows(document.get("feature_timeline"))
+    sketches = rows(document.get("sketches"))
+    planes = rows(document.get("support_planes"))
+    result = {}
+    for index, step in enumerate(steps):
+        attrs = step.get("attributes") or {}
+        kind, native = attrs.get("native_type"), attrs.get("native_object_id")
+        if kind not in ("Plane", "Sketch") or (step.get("definition") or {}).get("$type") not in (None, "NativeFeatureDefinition"):
+            continue
+        feature_span = span(step, "feature-record")
+        proof = step.get("provenance") or {}
+        unique = (type(native) is int and native > 0 and step.get("id") == f"sldprt:feature:{native}"
+                  and proof.get("native_id") == str(native) and feature_span is not None
+                  and sum((s.get("attributes") or {}).get("native_object_id") == native for s in steps) == 1)
+        outcome, reason, target, candidate = "undecoded", "feature record has no verified decoded owner", None, None
+        if ((step.get("definition") or {}).get("object_data") or {}).get("native_class") == "moOriginProfileFeature_c":
+            reason = "origin class reported; origin identity and placement unverified"
+        if kind == "Plane" and unique:
+            matches = [(i, p) for i, p in enumerate(planes) if p.get("id") == f"sldprt:plane:{native}"]
+            if len(matches) == 1 and sum((p.get("attributes") or {}).get("native_object_id") == native for p in planes) == 1:
+                i, plane = matches[0]
+                ps = span(plane, "support-plane-frame")
+                pa = plane.get("attributes") or {}
+                pp = plane.get("provenance") or {}
+                if (plane.get("$type") == "SupportPlane" and pa.get("native_object_id") == native
+                        and pp.get("native_id") == str(native) and ps
+                        and ps["stream"] == feature_span["stream"]
+                        and ps["offset"] < feature_span["offset"] + feature_span["length"]
+                        and feature_span["offset"] < ps["offset"] + ps["length"]
+                        and (plane.get("transform") or {}).get("$type") == "Transform"
+                        and all(((plane["transform"].get(k) or {}).get("$type") == "Vector3")
+                                for k in ("origin", "x_axis", "y_axis", "z_axis"))):
+                    target = f"/support_planes/$tuple/{i}"
+                    outcome = "partial"
+                    reason = ("principal plane placement and identity unverified (reader assigns by order)"
+                              if pa.get("principal") is True else
+                              "plane frame represented; construction parameters not decoded")
+        elif kind == "Sketch" and unique:
+            target_id = step.get("sketch_id")
+            matches = [(i, s) for i, s in enumerate(sketches) if s.get("id") == target_id]
+            if (target_id == f"sldprt:sketch:{native}" and len(matches) == 1
+                    and sum((s.get("attributes") or {}).get("native_object_id") == native for s in sketches) == 1):
+                i, sketch = matches[0]
+                ss, sa = span(sketch, "sketch-record"), sketch.get("attributes") or {}
+                sp = sketch.get("provenance") or {}
+                plane_id = sketch.get("support_plane_id")
+                plane_matches = [p for p in planes if p.get("id") == plane_id]
+                sketch_owner = (sketch.get("$type") == "Sketch" and sa.get("native_object_id") == native
+                                and sp.get("native_id") == str(native) and sp.get("adapter") == "solidworks.sldprt"
+                                and is_tuple(sketch.get("entities")) and is_tuple(sketch.get("constraints")))
+                exact_record = bool(ss and all(ss[k] == feature_span[k] for k in ("stream", "offset", "length")))
+                if sketch_owner:
+                    candidate, outcome = f"/sketches/$tuple/{i}", "partial_unbound"
+                    reason = ("sketch represented; support plane binding unverified" if exact_record else
+                              "sketch candidate has entities and constraints; record provenance unverified")
+                if (sketch_owner and exact_record
+                        and len(plane_matches) == 1 and isinstance(plane_id, str)
+                        and sum((p.get("attributes") or {}).get("native_object_id") == sa.get("support_plane_native_id") for p in planes) == 1
+                        and plane_id == f"sldprt:plane:{sa.get('support_plane_native_id')}"
+                        and (plane_matches[0].get("attributes") or {}).get("native_object_id") == sa.get("support_plane_native_id")):
+                    target, outcome = candidate, "partial"
+                    reason = "sketch represented; entity and constraint completeness and placement unverified"
+        result[str(index)] = dict(outcome=outcome, reason=reason, feature_id=step.get("id"),
+                                  feature_path=f"/feature_timeline/$tuple/{index}", target_path=target,
+                                  candidate_path=candidate if outcome == "partial_unbound" else None)
+    return result
+
+
+def issues(document, entry, representations):
     """Yield (stage, detail, owner step or None, evidence path) for every unresolved fact."""
     steps = rows(document.get("feature_timeline"))
     sketches = rows(document.get("sketches"))
     by_id = {s["id"]: s for s in steps}
     by_native = {(s.get("attributes") or {}).get("native_object_id"): s for s in steps}
+    for index, step in enumerate(steps):
+        record = representations.get(str(index))
+        if record:
+            target = record["target_path"] or record["candidate_path"]
+            yield "undecoded_feature", record["reason"], step, record["feature_path"] + (" -> " + target if target else "")
+        definition = step.get("definition") or {}
+        # The reader leaves this null without a finding, so a dependent rule would otherwise fail unexplained.
+        if (definition.get("$type") == "ExtrusionFeature" and definition.get("direction") is None
+                and not step.get("suppressed")):
+            yield ("missing_extrusion_direction", "extrusion direction absent without a reader finding", step,
+                   f"/feature_timeline/$tuple/{index}/definition/direction")
     for issue in reader_evidence(document, limit=20000000)["unresolved"]:
         reason, path = issue["reason"], issue["path"]
         parts = path.split("/")
@@ -130,7 +266,10 @@ def issues(document, entry):
         if step is not None:
             if reason in ("native_only_record", "retained_bytes_are_not_portable_semantics",
                           "missing_feature_definition"):
-                yield "undecoded_feature", "feature record has no portable definition", step, path
+                if parts[3] in representations and reason == "retained_bytes_are_not_portable_semantics":
+                    yield "retained_record_bytes", "record bytes not explained", step, path
+                elif not (parts[3] in representations and path == representations[parts[3]]["feature_path"] + "/definition"):
+                    yield "undecoded_feature", "feature record has no portable definition", step, path
             elif reason == "uninterpreted_native_code":
                 yield "uninterpreted_code", parts[-1] + " " + issue["value"], step, path
             else:
@@ -177,12 +316,14 @@ def issues(document, entry):
         yield "strict_read", error.strip().splitlines()[-1], None, "errors"
 
 
-def coverage(document):
+def coverage(document, representations):
     """Count what was read, so a reader that drops content cannot look like a repair."""
     result = {"sketch " + s["id"] + " " + field: len(rows(s.get(field)))
               for s in rows(document.get("sketches")) for field in ("entities", "constraints")}
     for field in ("configurations", "parameters", "support_planes", "sketches", "selections", "bodies"):
         result[field] = len(rows(document.get(field)))
+    result.update({"represented " + str(value["feature_id"]): int(value["outcome"] == "partial")
+                   for key, value in representations.items()})
     return result
 
 
@@ -192,7 +333,7 @@ def Splits():
     return {a["sha256"]: a["split"] for a in manifest["assets"] if a["kind"] == "native"}
 
 
-def ReadPart(path, entry, folder, revision, digest_file):
+def ReadPart(path, entry, folder, revision, digest_file, identity_cache=None):
     if entry["revision"] != revision:
         raise ValueError("reader revision differs from the ranked run")
     if digest_file(Path(path)) != entry["sha256"]:
@@ -204,10 +345,12 @@ def ReadPart(path, entry, folder, revision, digest_file):
     if document["source"]["sha256"] != entry["sha256"]:
         raise ValueError("neutral document belongs to another source")
     steps = rows(document.get("feature_timeline"))
+    identities = class_identities(path, entry["sha256"], steps, identity_cache if identity_cache is not None else {})
+    representations = representation(document)
     reach = dependents(steps)
     gaps = {}
-    for stage, detail, step, evidence in issues(document, entry):
-        owner = signature(step) if step else None
+    for stage, detail, step, evidence in issues(document, entry, representations):
+        owner = signature(step, identities) if step else None
         key = dict(stage=stage, reason=normalize(detail), owner=owner, category=category(owner, str(detail).strip()))
         gap = gaps.setdefault(digest(key), dict(key, occurrences=0, features=set(), evidence=[]))
         gap["occurrences"] += 1
@@ -218,21 +361,22 @@ def ReadPart(path, entry, folder, revision, digest_file):
     for gap in gaps.values():
         gap["blocked"] = len(set().union(*(reach[f] for f in gap["features"]))) if gap["features"] else 0
         gap["features"] = sorted(gap["features"])
-    return dict(design=design(document), strict=entry["strict"], gaps=gaps, coverage=coverage(document),
+    return dict(design=design(document, identities), strict=entry["strict"], gaps=gaps, coverage=coverage(document, representations),
+                representations=representations, class_identities=identities,
                 roster=sorted([s["id"], (s.get("attributes") or {}).get("native_type")] for s in steps
                               if not housekeeping(signature(s))))
 
 
 def Rank(documents, holds, output, revision, digest_file):
     """Group facts by cause. Identical bytes count once and similar structures share one design."""
-    parts, unavailable, paths = {}, {}, {}
-    for path, entry in sorted(documents.items()):
+    parts, unavailable, paths, identity_cache = {}, {}, {}, {}
+    for path, entry in sorted(documents.items(), key=lambda pair: (pair[1]["sha256"], pair[0])):
         if not path.lower().endswith(".sldprt"):
             continue
         pin = entry["sha256"]
         paths.setdefault(pin, []).append(path)
         try:
-            part = ReadPart(path, entry, output, revision, digest_file)
+            part = ReadPart(path, entry, output, revision, digest_file, identity_cache)
             known = parts.setdefault(pin, part)
             if {k: v["occurrences"] for k, v in known["gaps"].items()} != {
                     k: v["occurrences"] for k, v in part["gaps"].items()}:
@@ -271,12 +415,14 @@ def Rank(documents, holds, output, revision, digest_file):
         row["confidence"] = ("exact_class" if owner and owner["native_class"] else
                              "typed_owner" if owner else "message_only")
     order = {"exact_class": 0, "typed_owner": 1, "message_only": 2}
-    ranked = sorted(groups.values(), key=lambda r: (CATEGORIES.index(r["category"]), -r["designs"], -r["blocked"],
+    ranked = sorted(groups.values(), key=lambda r: (CATEGORIES.index(r["category"]), r["stage"] == "retained_record_bytes", -r["designs"], -r["blocked"],
                                                     -r["files"], order[r["confidence"]], r["gap"]))
     return dict(schema_version=1, scope="research_only", capture_authorized=False, native_acceptance="not_established",
-                reader_revision=revision, rule_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+                reader_revision=revision, rule_sha256=sha256(b"".join(Path(p).read_bytes() for p in (__file__, Path(__file__).with_name("ClassIdentity.py"), AUTOMATION / "ReaderEvidence.py"))).hexdigest(),
                 parts={pin: dict(paths=sorted(paths[pin]), design=p["design"], strict=p["strict"],
-                                 split=splits.get(pin, "unregistered"), coverage=p["coverage"], roster=p["roster"], gaps=sorted(g[:16] for g in p["gaps"]))
+                                 split=splits.get(pin, "unregistered"), coverage=p["coverage"], roster=p["roster"],
+                                 representations=p.get("representations", {}), class_identities=p.get("class_identities", {}),
+                                 gaps=sorted(g[:16] for g in p["gaps"]))
                        for pin, p in sorted(parts.items())},
                 designs=len({p["design"] for p in parts.values()}), unavailable=unavailable, ranked=ranked)
 

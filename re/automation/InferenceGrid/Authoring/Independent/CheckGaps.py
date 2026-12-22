@@ -11,7 +11,7 @@ import sys
 
 def Command(run, output, *extra):
     script = Path(__file__).with_name("RankGaps.py")
-    return subprocess.run([sys.executable, "-B", str(script), "--run", str(run), "--output", str(output),
+    return subprocess.run([sys.executable, "-B", str(script), "--run", str(run), "--output", str(output), "--exposure-unchecked",
                            *map(str, extra)], capture_output=True, text=True, timeout=900)
 
 
@@ -137,6 +137,61 @@ def Main():
     comparison = Load(root / "UnreadOut/Comparison.json")["parts"][entry["sha256"]]
     Require(comparison["refused"] and not comparison["closed"], "lost sketches earned credit")
     passed.append("dropping sketches earns no repair credit")
+
+    changed_rules = dict(ranking, rule_sha256="0" * 64)
+    Save(root / "DifferentRules.json", changed_rules)
+    Refused(Command(args.run, root / "DifferentRulesOut", "--baseline", root / "DifferentRules.json"),
+            root / "DifferentRulesOut", "different grouping rules")
+    passed.append("different grouping rules cannot earn repair credit")
+
+    for mode in ("wrong", "duplicate", "duplicate-native"):
+        index = Clone(args.run, root / ("Identity-" + mode))
+        report = Load(index)
+        for entry in report["documents"].values():
+            target = root / ("Identity-" + mode) / "Output" / entry["directory"] / "document.json"
+            document = Load(target)
+            part = ranking["parts"][entry["sha256"]]
+            represented = [v for v in part.get("representations", {}).values() if v["outcome"] == "partial"]
+            sketch = next((v for v in represented if v["target_path"].startswith("/sketches/")), None)
+            support = (document["sketches"]["$tuple"][int(sketch["target_path"].rsplit("/", 1)[1])]
+                       ["support_plane_id"] if sketch else None)
+            plane = next((v for v in represented if v["target_path"].startswith("/support_planes/")
+                          and document["support_planes"]["$tuple"][int(v["target_path"].rsplit("/", 1)[1])]["id"] != support), None)
+            if sketch and plane:
+                break
+        else:
+            raise ValueError("the run needs a represented sketch and plane in one part")
+        def get(path):
+            value = document
+            for component in path.strip("/").split("/"):
+                value = value[int(component)] if isinstance(value, list) else value[component]
+            return value
+        if mode == "wrong":
+            get(sketch["feature_path"])["sketch_id"] = "sldprt:sketch:999999999"
+            get(plane["target_path"])["id"] = "sldprt:plane:999999999"
+        else:
+            sketch_copy = dict(get(sketch["target_path"]))
+            plane_copy = dict(get(plane["target_path"]))
+            if mode == "duplicate-native":
+                sketch_copy["id"] += ":duplicate"
+                plane_copy["id"] += ":duplicate"
+            document["sketches"]["$tuple"].append(sketch_copy)
+            document["support_planes"]["$tuple"].append(plane_copy)
+        Save(target, document)
+        entry["document"] = sha256(target.read_bytes()).hexdigest()
+        Save(index, report)
+        result = Command(root / ("Identity-" + mode), root / ("IdentityOut-" + mode),
+                         "--baseline", root / "First/Ranking.json")
+        Require(result.returncode in (0, 3), result.stderr)
+        mutated = Load(root / ("IdentityOut-" + mode) / "Ranking.json")["parts"][entry["sha256"]]
+        for old in (sketch, plane):
+            current = next(v for v in mutated["representations"].values() if v["feature_path"] == old["feature_path"])
+            Require(current["outcome"] == "undecoded" and current["target_path"] is None,
+                    mode + " identity was counted as represented")
+        comparison = Load(root / ("IdentityOut-" + mode) / "Comparison.json")["parts"][entry["sha256"]]
+        Require(comparison["refused"] and not comparison["closed"], "identity loss earned repair credit")
+        shutil.rmtree(root / ("Identity-" + mode))
+        passed.append(mode + " sketch and plane identity is not represented or credited")
 
     reserved = {pin for pin, part in ranking["parts"].items() if part["split"] in ("holdout", "quarantine")}
     Require(not any(reserved & set(d["usable_sources"]) for d in selection["decisions"]), "reserved part offered for use")

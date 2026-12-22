@@ -1109,10 +1109,15 @@ def PublishWorking(run, report, runner_revision, catalogue, summary=None):
             summary += "\n" + "\n".join(rows)
     if any(path.lower().endswith(".sldprt") for path in (*documents, *errors)):
         from Independent.GapRanking import Rank
+        # Class identity decodes with the same pinned reader that produced these documents.
+        library = str(Path(reader["root"]) / "src")
+        if library not in sys.path:
+            sys.path.insert(0, library)
+        sys.path.append(str(Path(__file__).resolve().parent / "Independent"))
         CheckedReader(reader)
         try:
             ranking = Rank(documents, errors, index.parent, reader["revision"], Hash)
-        except (ValueError, KeyError, TypeError, OSError, AttributeError) as exc:
+        except (ValueError, KeyError, TypeError, OSError, AttributeError, ImportError) as exc:
             errors["gap ranking"] = str(exc)[:280] or type(exc).__name__
             (run / "GapRanking.json").unlink(missing_ok=True)
             if summary is not None:
