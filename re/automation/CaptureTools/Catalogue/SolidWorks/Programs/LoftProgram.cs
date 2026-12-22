@@ -1446,15 +1446,12 @@ public sealed partial class SolidWorksCapture
                 if(Selected && ModelPoint!=null) {
                     int Slot=Before+1;
                     int Kind=Selection.GetSelectedObjectType3(Slot,-1);
-                    var Source=BoundarySelectionHandle(Selection,Slot);
-                    bool SketchGeometry=Source is ISketchSegment || Source is ISketchContour || Source is ISketchRegion || Source is ISketchPath
-                        || Kind==(int)swSelectType_e.swSelSKETCHSEGS || Kind==(int)swSelectType_e.swSelEXTSKETCHSEGS
-                        || Kind==(int)swSelectType_e.swSelSKETCHCONTOUR || Kind==(int)swSelectType_e.swSelSKETCHREGION;
-                    var Expected=SketchGeometry?SketchPoint:ModelPoint;
+                    var Points=Tuple.Create(ModelPoint,SketchPoint);
+                    var Expected=NetBlendExpectedPickPoint(Selection,Slot,Points);
                     Selected=SketchCommandPointMatches(NetBlendPickPoint(Selection,Slot),Expected)
                         || (Selection.SetSelectionPoint2(Slot,-1,ModelPoint[0],ModelPoint[1],ModelPoint[2])
                             && SketchCommandPointMatches(NetBlendPickPoint(Selection,Slot),Expected));
-                    if(Selected) PickPoint=Tuple.Create(ModelPoint,Expected);
+                    if(Selected) PickPoint=Points;
                     else Diagnostics.Add("Boundary pick point differs: mark="+Mark+" type="+Kind
                         +" expected="+Json.Serialize(Expected)+" observed="+Json.Serialize(NetBlendPickPoint(Selection,Slot)));
                 }
@@ -1488,20 +1485,29 @@ public sealed partial class SolidWorksCapture
         if(Selection.GetSelectedObjectCount2(-1)!=Marks.Length) return false;
         for(int Index=0;Index<Marks.Length;Index++) {
             int Slot=Index+1;
-            if(Selection.GetSelectedObjectType3(Slot,-1)!=Types[Index]
-                || (RequireMarks && Selection.GetSelectedObjectMark(Slot)!=Marks[Index])) return false;
+            if(RequireMarks && Selection.GetSelectedObjectMark(Slot)!=Marks[Index]) return false;
+            bool SameType=Selection.GetSelectedObjectType3(Slot,-1)==Types[Index];
             var Specification=NetBlendSelectionSpecification(Selection,Slot);
-            if(Specification!=null && !String.IsNullOrEmpty(Specification.Item1) && !String.IsNullOrEmpty(Specification.Item2)
+            if(SameType && Specification!=null && !String.IsNullOrEmpty(Specification.Item1) && !String.IsNullOrEmpty(Specification.Item2)
                 && Specification.Equals(Specifications[Index])) continue;
             var Current=BoundarySelectionHandle(Selection,Slot);
-            if(Current==null || Sources[Index]==null) return false;
-            if(BoundaryObjectMatches(Document,Current,Sources[Index])) continue;
+            if(SameType && BoundaryObjectMatches(Document,Current,Sources[Index])) continue;
             var Profile=Profiles[Index];
             var Sketch=Profile.GetSpecificFeature2() as ISketch;
-            if(Sketch==null || !BoundaryProfileMatches(Document,Sources[Index],Profile,Sketch)
-                || !BoundaryProfileMatches(Document,Current,Profile,Sketch)) return false;
+            if(Sketch==null) return false;
+            if(BoundarySelectionSpecification(Document,Selection,new[]{Slot},new[]{Profile},new[]{Sketch})[0]) continue;
+            if(!BoundaryProfileMatches(Document,Current,Profile,Sketch)) return false;
         }
         return true;
+    }
+    static double[] NetBlendExpectedPickPoint(ISelectionMgr Selection,int Slot,Tuple<double[],double[]> Points)
+    {
+        int Kind=Selection.GetSelectedObjectType3(Slot,-1);
+        var Source=BoundarySelectionHandle(Selection,Slot);
+        bool SketchGeometry=Source is ISketchSegment || Source is ISketchContour || Source is ISketchRegion || Source is ISketchPath
+            || Kind==(int)swSelectType_e.swSelSKETCHSEGS || Kind==(int)swSelectType_e.swSelEXTSKETCHSEGS
+            || Kind==(int)swSelectType_e.swSelSKETCHCONTOUR || Kind==(int)swSelectType_e.swSelSKETCHREGION;
+        return SketchGeometry?Points.Item2:Points.Item1;
     }
     static double[] NetBlendPickPoint(ISelectionMgr Selection,int Slot)
     {
@@ -1516,7 +1522,7 @@ public sealed partial class SolidWorksCapture
             var Pick=PickPoints[Index];
             if(Pick==null) continue;
             int Slot=Index+1;
-            var Expected=Pick.Item2;
+            var Expected=NetBlendExpectedPickPoint(Selection,Slot,Pick);
             var Actual=NetBlendPickPoint(Selection,Slot);
             if(SketchCommandPointMatches(Actual,Expected)) continue;
             var Point=Pick.Item1;
