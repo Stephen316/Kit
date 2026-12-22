@@ -2831,12 +2831,19 @@ public sealed partial class SolidWorksCapture
             }
             return Tuple.Create(Handle,Specification,Reselection);
         }).ToArray()).ToArray();
+        var LiveMatches=Captured.Select(Group=> {
+            var Source=Group.Select(Item=>Item.Item1).ToArray();
+            var Matches=BoundaryLiveSketchProfileMatches(Document,Source,Profiles,Sketches,false);
+            if(!Matches.Any(Value=>Value)) return Matches;
+            var Geometry=BoundaryLineProfileMatches(Source,Sketches,false);
+            return Geometry.Any(Value=>Value)?Matches.Select((Value,Index)=>Value && Geometry[Index]).ToArray():Matches;
+        }).ToArray();
         var Observations=Captured.Select(Group=>Group.Select(Item=>Tuple.Create(
             (Item.Item3==null?null:BoundaryReselectSpecifications(Document,Selection,new[]{Item.Item3}))??Item.Item1,
             Item.Item2)).ToArray()).ToArray();
         if(!RecoverGroups) {
-            var Selections=Observations.Select(Group=>ReadBoundaryDirectionSelection(Document,Selection,Group,Profiles,Sketches,Direction,
-                AllowRepresentative && Group.Length==1)).ToArray();
+            var Selections=Observations.Select((Group,Index)=>ReadBoundaryDirectionSelection(Document,Selection,Group,Profiles,Sketches,Direction,
+                AllowRepresentative && Group.Length==1,LiveMatches[Index])).ToArray();
             if(Selections.All(Item=>!Item.Item3)) {
                 var Assignment=UniqueBoundaryAssignment(Selections.Select(Item=>Item.Item2).ToArray());
                 if(Assignment!=null)
@@ -2849,7 +2856,7 @@ public sealed partial class SolidWorksCapture
         var Targets=new List<int>();
         for(int Index=0;Index<Observations.Length;Index++) {
             var Observation=Observations[Index];
-            var Member=ReadBoundaryDirectionSelection(Document,Selection,Observation,Profiles,Sketches,Direction,true);
+            var Member=ReadBoundaryDirectionSelection(Document,Selection,Observation,Profiles,Sketches,Direction,true,LiveMatches[Index]);
             if(Member.Item2.Count(Value=>Value)!=1) return new Tuple<object,bool[],bool>[0];
             int Target=System.Array.IndexOf(Member.Item2,true);
             if(Targets.Count==0 || Targets[Targets.Count-1]!=Target) {
@@ -2867,7 +2874,7 @@ public sealed partial class SolidWorksCapture
             return new Tuple<object,bool[],bool>[0];
         return Recovered;
     }
-    Tuple<object,bool[],bool> ReadBoundaryDirectionSelection(IModelDoc2 Document,ISelectionMgr Selection,Tuple<object,Tuple<string,string,int>>[] Group,IFeature[] Profiles,ISketch[] Sketches,int Direction,bool AllowRepresentative)
+    Tuple<object,bool[],bool> ReadBoundaryDirectionSelection(IModelDoc2 Document,ISelectionMgr Selection,Tuple<object,Tuple<string,string,int>>[] Group,IFeature[] Profiles,ISketch[] Sketches,int Direction,bool AllowRepresentative,bool[] LiveMatches=null)
     {
         var Specifications=Group.Select(Item=>Item.Item2).ToList();
         bool CompleteSpecification=Specifications.All(Item=>Item!=null);
@@ -2877,8 +2884,9 @@ public sealed partial class SolidWorksCapture
             ?BoundaryProfileSpecificationMatches(Document,Selection,Specifications,Profiles,Sketches,true):new bool[Profiles.Length];
         var Handles=Group.Select(Item=>Item.Item1).ToArray();
         object Source=Handles.Length==1?Handles[0]:Handles;
-        object Resolved;
-        var Matches=BoundarySourceMatches(Document,Source,Profiles,Sketches,out Resolved);
+        object Resolved=Source;
+        var Matches=LiveMatches!=null && LiveMatches.Any(Value=>Value)?LiveMatches:
+            BoundarySourceMatches(Document,Source,Profiles,Sketches,out Resolved);
         if(!Matches.Any(Value=>Value) && !Specification.Any(Value=>Value)) {
             var Recovered=Group.Select(Item=>Item.Item1==null || BoundaryOpaqueSource(Item.Item1)
                 ?BoundaryNamedSelectionMember(Document,Selection,Item.Item2,Profiles,Sketches)??Item.Item1
@@ -3354,7 +3362,8 @@ public sealed partial class SolidWorksCapture
     bool[] BoundarySourceMatches(IModelDoc2 Document,object Source,IFeature[] Profiles,ISketch[] Sketches,out object Resolved)
     {
         Resolved=Source;
-        var Matches=BoundaryNativeProfileMatches(Document,Source,Profiles,Sketches);
+        var Matches=BoundaryLiveSketchProfileMatches(Document,Source,Profiles,Sketches,false);
+        if(!Matches.Any(Value=>Value)) Matches=BoundaryNativeProfileMatches(Document,Source,Profiles,Sketches);
         var OriginalGeometry=BoundaryLineProfileMatches(Source,Sketches,false);
         if(Source!=null && !Matches.Any(Value=>Value))
             Matches=BoundaryReselectedProfileMatches(Document,Source,Profiles,Sketches);
