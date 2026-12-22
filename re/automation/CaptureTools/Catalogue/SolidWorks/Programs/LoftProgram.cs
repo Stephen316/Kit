@@ -811,7 +811,7 @@ public sealed partial class SolidWorksCapture
                 ImmediateCandidates=ImmediateReverse.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
             }
             var Named=ReturnObservation==null
-                ?NameInsertedBoundary(Document,ImmediateCandidates,ExpectedType,FeatureName,RequestedIDs,BeforeComplete,InventoryAttempts,Recovered,CaptureReferences:RecoverImmediateSelection)
+                ?NameInsertedBoundary(Document,ImmediateCandidates,ExpectedType,FeatureName,RequestedIDs,BeforeComplete,InventoryAttempts,Recovered)
                 :null;
             var ImmediateInventory=ImmediateSelectionInventory.Concat(ImmediateCandidates).Concat(Recovered)
                 .Concat(ReturnObservation==null?new BoundaryFeatureObservation[0]:new[]{ReturnObservation})
@@ -902,7 +902,7 @@ public sealed partial class SolidWorksCapture
             if(NamedID.HasValue) Candidates=new[]{Named}.Concat(Candidates.Where(Item=>Item.ID==NamedID.Value && Item.Type==ExpectedType)).ToArray();
             var Observed=Candidates.GroupBy(Item=>Item.Handle).SelectMany(Group=> {
                 var Reference=Group.Select(Item=>Item.Reference).FirstOrDefault(Value=>Value!=null)
-                    ??(ImmediateUniqueDelta?null:BoundaryPersistentReference(Document,Group.Key));
+                    ??(ImmediateUniqueDelta && ReturnObservation!=null?null:BoundaryPersistentReference(Document,Group.Key));
                 return Group.Select(Item=>new { Item.ID, Item.Name, Reference }).Distinct();
             }).ToArray();
             var RecoveryIDs=Candidates.Select(Item=>Item.ID).Distinct().ToArray();
@@ -913,7 +913,12 @@ public sealed partial class SolidWorksCapture
             var Part=NativeCast<IPartDoc>(Document);
             var RebuiltIdentities=new List<BoundaryFeatureObservation>();
             if(RecoveryID.HasValue) {
-                foreach(var Lookup in BoundaryFeatureLookups(Part,RecoveryID.Value,new string[0])) {
+                var RecoveryNames=Observed.Where(Item=>Item.ID==RecoveryID.Value).Select(Item=>Item.Name);
+                if(NamedID==RecoveryID) RecoveryNames=new[]{FeatureName}.Concat(RecoveryNames);
+                var RebuildLookups=BoundaryFeatureLookups(Part,RecoveryID.Value,RecoveryNames).ToList();
+                foreach(var Reference in Observed.Where(Item=>Item.ID==RecoveryID.Value).Select(Item=>Item.Reference).Where(Value=>Value!=null))
+                    RebuildLookups.Add(new KeyValuePair<string,Func<object>>("Persistent rebuilt boundary reference",()=>ResolveBoundaryPersistentReference(Document,Reference)));
+                foreach(var Lookup in RebuildLookups) {
                     try {
                         var Feature=Lookup.Value() as IFeature;
                         var Observation=ObserveBoundaryFeature(Document,Feature,InventoryAttempts,false);
