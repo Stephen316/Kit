@@ -136,12 +136,22 @@ public sealed partial class SolidWorksCapture
                 return Reading;
             }
             Reading["boundary_profile_dependencies"]=MeasureBoundaryProfileDependencies(Document,Owner,ProfileIdentities,Attempts);
-            Document.ClearSelection2(true); Check(Data.AccessSelections(Document,null),"Access boundary surface curves");
+            int FirstCount,SecondCount;
+            bool Thin;
+            int[][] First,Second;
+            Document.ClearSelection2(true); Check(Data.AccessSelections(Document,null),"Access first boundary surface direction");
             try {
-                var First=BoundaryDirectionSources(Document,Data,0,ProfileIdentities); var Second=BoundaryDirectionSources(Document,Data,1,ProfileIdentities);
-                Reading["patch_controls"]=Row("kind","boundary","d1_count",Data.GetCurvesCount(0),"d2_count",Data.GetCurvesCount(1),
-                    "d1_equalities",BoundaryProfileEqualities(Document,First,ProfileIdentities,0),"d2_equalities",BoundaryProfileEqualities(Document,Second,ProfileIdentities,1),"thin",Data.IsThinFeature());
+                FirstCount=Data.GetCurvesCount(0); SecondCount=Data.GetCurvesCount(1); Thin=Data.IsThinFeature();
+                First=BoundaryDirectionEqualities(Document,Data,0,ProfileIdentities);
             } finally { Data.ReleaseSelectionAccess(); }
+            Document.ClearSelection2(true); Check(Data.AccessSelections(Document,null),"Access second boundary surface direction");
+            try {
+                Check(Data.GetCurvesCount(0)==FirstCount && Data.GetCurvesCount(1)==SecondCount && Data.IsThinFeature()==Thin,
+                    "Boundary surface controls changed between direction reads");
+                Second=BoundaryDirectionEqualities(Document,Data,1,ProfileIdentities);
+            } finally { Data.ReleaseSelectionAccess(); }
+            Reading["patch_controls"]=Row("kind","boundary","d1_count",FirstCount,"d2_count",SecondCount,
+                "d1_equalities",First,"d2_equalities",Second,"thin",Thin);
         }
         return Reading;
     }
