@@ -33,6 +33,23 @@ public sealed partial class SolidWorksCapture
         return Added[0];
     }
 
+    IFeature ReferencePlaneAtX(IModelDoc2 Document,Action Select,int First,int Second,double X)
+    {
+        Select();
+        var Plane=ReferencePlane(Document,First,0,Second,0,0,0);
+        var Frame=ReferenceTransform(((IRefPlane)Plane.GetSpecificFeature2()).Transform);
+        var Normal=(double[])Frame["normal"]; var Origin=(double[])Frame["origin_mm"];
+        if(Math.Abs(Math.Abs(Normal[0])-1)<1e-8 && Math.Abs(Normal[1])<1e-8 && Math.Abs(Normal[2])<1e-8
+            && Math.Abs(Origin[0]-X*1000)<1e-6) return Plane;
+        Document.ClearSelection2(true);
+        Check(Plane.Select2(false,0) && Document.Extension.DeleteSelection2(0),"Delete incorrect reference plane branch");
+        Document.ClearSelection2(true);
+        Select();
+        Plane=ReferencePlane(Document,First^(int)swRefPlaneReferenceConstraints_e.swRefPlaneReferenceConstraint_OptionFlip,0,Second,0,0,0);
+        VerifyReferencePlaneLocation(Plane,X);
+        return Plane;
+    }
+
     void VerifyReferencePlaneLocation(IFeature Feature,double X)
     {
         var Frame=ReferenceTransform(((IRefPlane)Feature.GetSpecificFeature2()).Transform);
@@ -206,18 +223,20 @@ public sealed partial class SolidWorksCapture
                 } else if(Recipe=="plane-tangent" || Recipe=="plane-projected") {
                     var Side=Array(ReferenceBody(Document).GetFaces()).Cast<IFace2>().Single(Face=>((ISurface)Face.GetSurface()).IsCylinder());
                     if(Recipe=="plane-tangent") {
-                        ReferenceSelect(Document,Side,false,0);
-                        var Manager=NativeCast<ISelectionMgr>(Document.SelectionManager);
                         double Radius=Millimetres(Params,"seed_radius_mm");
-                        referenceCalls.Add(Row("method","ISelectionMgr.SetSelectionPoint2","variant","positive X cylinder pick",
-                            "arguments",new object[]{1,0,Radius,0,Height/2}));
-                        Check(Manager.SetSelectionPoint2(1,0,Radius,0,Height/2)
-                            && ReferenceNear((double[])Manager.GetSelectionPoint2(1,0),new[]{Radius,0,Height/2}),
-                            "Set tangent face pick: "+Json.Serialize(referenceCalls.Last()));
-                        Check(Document.Extension.SelectByID2("Right Plane","PLANE",0,0,0,true,1,null,0),"Select tangent parallel reference");
+                        Action Select=()=> {
+                            ReferenceSelect(Document,Side,false,0);
+                            var Manager=NativeCast<ISelectionMgr>(Document.SelectionManager);
+                            referenceCalls.Add(Row("method","ISelectionMgr.SetSelectionPoint2","variant","positive X cylinder pick",
+                                "arguments",new object[]{1,0,Radius,0,Height/2}));
+                            Check(Manager.SetSelectionPoint2(1,0,Radius,0,Height/2)
+                                && ReferenceNear((double[])Manager.GetSelectionPoint2(1,0),new[]{Radius,0,Height/2}),
+                                "Set tangent face pick: "+Json.Serialize(referenceCalls.Last()));
+                            Check(Document.Extension.SelectByID2("Right Plane","PLANE",0,0,0,true,1,null,0),"Select tangent parallel reference");
+                        };
                         int Tangent=(int)swRefPlaneReferenceConstraints_e.swRefPlaneReferenceConstraint_Tangent;
                         int Parallel=(int)swRefPlaneReferenceConstraints_e.swRefPlaneReferenceConstraint_Parallel;
-                        Target=ReferencePlane(Document,Tangent,0,Parallel,0,0,0);
+                        Target=ReferencePlaneAtX(Document,Select,Tangent,Parallel,Radius);
                     } else {
                         Document.SketchManager.Insert3DSketch(true);
                         var Active=(ISketch)Document.SketchManager.ActiveSketch;
