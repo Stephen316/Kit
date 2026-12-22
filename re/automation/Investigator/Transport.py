@@ -82,8 +82,8 @@ def recommendation_request(context):
 
 
 def provider_path(provider):
-    if not isinstance(provider, dict) or set(provider) != {"path", "sha256"}:
-        raise ValueError("projection advice needs an approved provider path and digest")
+    if not isinstance(provider, dict) or set(provider) != {"path", "sha256", "isolation"}:
+        raise ValueError("projection advice needs an approved provider and tool isolation record")
     path = Path(provider["path"])
     if (not path.is_absolute() or path.resolve(strict=True) != path or not path.is_file()
             or (os.name == "nt" and path.suffix.lower() != ".exe") or not os.access(path, os.X_OK)):
@@ -111,6 +111,28 @@ def provider_dispatch(folder, executable, model, effort, *, projection):
     if projection:
         command[-1:-1] = ["--json", "--no-subagents", "--disable", "multi_agent_v2", "--disable", "sleep_tool"]
     return dict(command=command, model=model, effort=effort, service_tier="priority", fast_mode=True)
+
+
+def projection_launch(folder, provider):
+    """Require a separately pinned observation of the exact tool-free launch profile."""
+    executable = provider_path(provider)
+    evidence = provider["isolation"]
+    if (not isinstance(evidence, dict) or set(evidence) != {"path", "sha256"}
+            or not isinstance(evidence["path"], str) or not Path(evidence["path"]).is_absolute()):
+        raise ValueError("expected an absolute pinned tool isolation record")
+    raw = read_file(Path(evidence["path"]), 65536)
+    if digest(raw) != evidence["sha256"]:
+        raise ValueError("tool isolation record changed")
+    allowed = {"SYSTEMROOT", "WINDIR", "USERPROFILE", "APPDATA", "LOCALAPPDATA", "PROGRAMDATA",
+               "TEMP", "TMP", "CODEX_HOME", "HOME", "PATH", "PATHEXT", "SYSTEMDRIVE", "COMSPEC"}
+    environment = {k: v for k, v in os.environ.items() if k.upper() in allowed}
+    profile = provider_dispatch(Path("."), executable, "gpt-6.1-terra", "low", projection=True)
+    expected = dict(schema=1, provider_sha256=provider["sha256"], dispatch_sha256=digest(profile),
+                    environment_sha256=digest(environment), cwd=folder.anchor,
+                    tools=[], additional_tools=[], tool_choice="none")
+    if digest(parse_metadata(raw)) != digest(expected):
+        raise ValueError("unverified or tool-enabled projection launch profile")
+    return environment
 
 
 def projection_events(folder, response):
@@ -159,17 +181,20 @@ def _request(folder, request, schema, model, effort, *, host_disclosure_tracked=
     if provider is not None:
         reserved["provider"] = provider
     record(folder / "Request.json", reserved)
-    options = AdviceOptions("codex", "login", model, 1)
+    if provider is not None and (model, effort) != ("gpt-6.1-terra", "low"):
+        raise ValueError("unexpected projection advice model")
     executable = provider_path(provider) if provider is not None else "codex"
     dispatch = provider_dispatch(folder, executable, model, effort, projection=provider is not None)
     record(folder / "ProviderDispatch.json", dispatch)
     with (folder / "Provider.log").open("xb") as log:
         with ((folder / "ProviderEvents.jsonl").open("xb") if provider is not None else nullcontext(log)) as events:
+            environment = (projection_launch(folder, provider) if provider is not None
+                           else provider_env(AdviceOptions("codex", "login", model, 1)))
             subprocess.run(dispatch["command"], input=(folder / "Input.json").read_text(encoding="utf-8"), encoding="utf-8",
                            cwd=Path(folder.anchor),
-                           env=provider_env(options), stdout=events, stderr=log, timeout=600, check=True)
+                           env=environment, stdout=events, stderr=log, timeout=600, check=True)
     if provider is not None:
-        provider_path(provider)
+        projection_launch(folder, provider)
     response = validate(read(folder / "RawResponse.json", 1024 * 1024), schema)
     check_public(response)
     if provider is not None:

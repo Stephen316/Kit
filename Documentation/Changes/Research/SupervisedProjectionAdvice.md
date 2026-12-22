@@ -13,7 +13,7 @@ campaign ledger, a limited cumulative authorization and all prior training
 reports. Never include a private validation case.
 
 For model use, add a `provider` object containing `path`, the absolute path
-to the approved Codex executable, and `sha256`, its lowercase file digest.
+to the approved Codex executable, `sha256`, its lowercase file digest, and the required [isolation evidence](AdviceIsolation.md).
 Use a trusted installation with an approved login. The command checks the
 file before reservation, at dispatch and after return. It launches the
 executable directly. These checks assume trusted directories and do not

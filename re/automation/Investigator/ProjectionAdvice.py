@@ -11,7 +11,7 @@ sys.path[:0] = [str(AUTOMATION), str(AUTOMATION / "InferenceGrid/Authoring/Indep
 from InferenceInputs import parse_metadata, read_file
 from Investigator.Actions import validate
 from Investigator.Storage import digest, read, record, reserve
-from Investigator.Transport import projection_events, provider_dispatch, provider_path, recommend, recommendation_request
+from Investigator.Transport import projection_events, projection_launch, provider_dispatch, recommend, recommendation_request
 from ParentContrasts import challenges, contrasts, rule_pins, score_pairs
 from RegistryQualification import Clean, Require, WriteNew
 from Supervisor import lock
@@ -291,7 +291,7 @@ def run(args):
                        config_sha256=args.config_sha256)
         if not (folder / "Request.json").exists():
             Require(not args.replay_only and not folder.exists() and not args.output.exists(), "incomplete advice ledger")
-            provider_path(provider)
+            projection_launch(folder, provider)
             number = reserve(shared, folder, authorization, stopped)
             charge = read(folder / "Request.json")
             Require(charge["charge"] == number, "advice reservation changed")
@@ -302,6 +302,7 @@ def run(args):
         expected = dict(binding, reservation_sha256=reservation_pin(shared, authorization, charge))
         Require(digest(read(folder / "Binding.json")) == digest(expected), "advice binding changed")
         Require((folder / "Response.json").exists(), "interrupted decision requires reconciliation")
+        projection_launch(folder, provider)
         dispatch = provider_dispatch(folder, str(Path(provider["path"])), "gpt-6.1-terra", "low", projection=True)
         Require(charge["authorization_sha256"] == digest(authorization)
                 and charge.get("provider") == provider
