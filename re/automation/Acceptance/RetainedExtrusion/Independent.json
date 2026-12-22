@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "recipe": "independent_saved_edit",
+  "capture_revision": "721836ed414557a29627b83e037b43de7ab3777f",
+  "source_sha256": "b83acc6d30a3e5dff8025e20d91f190fff15ef9dc7d46b9b79875f6456d2691e",
+  "measurement_sha256": "6af5630271b10a696657705c9defc3406108f27220eb1b5b5447c20b0ad7291e",
+  "neutral_sha256": "4792340a2ffc540963e20c77711a2105f64c4f3dcc0b7f1f515e7f3737e0fd87",
+  "reader_revision": "1a79a30326a9d241f4a913b9d3ac23ccf77114a8",
+  "rule_sha256": "f335e2a952fbe0d73b5e2515786b46f0583dbecf1fbb7a54a95cad4253ff943a",
+  "case": "Cases/Case01.SLDPRT",
+  "evaluation": {
+    "status": "held",
+    "reason": "only four-line rectangular profiles supported"
+  },
+  "status": "held",
+  "publication": false,
+  "native_acceptance": "not_established"
+}

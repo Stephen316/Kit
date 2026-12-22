@@ -1,0 +1,144 @@
+{
+  "conditions": {
+    "container_version": 4,
+    "generation": 19000,
+    "native_class": "moExtrusion_c",
+    "restrictions": "single join, ordinary midplane end and complete typed owner graph",
+    "schema": [
+      64,
+      192
+    ]
+  },
+  "counterexamples": [],
+  "evaluations": [
+    {
+      "path": "re/automation/Acceptance/SecondFamilyMidplane/Training.json",
+      "role": "training",
+      "sha256": "699fff4d22c64223d9a115cbc3c6953b49d94a2873db75a00ee322fba54eaad0"
+    },
+    {
+      "path": "re/automation/Acceptance/SecondFamilyMidplane/Negative.json",
+      "role": "negative",
+      "sha256": "b78e353523fb7b600fe79e3da7c249859d0309f9ae1194f723257a3d47f06c01"
+    },
+    {
+      "path": "re/automation/Acceptance/SecondFamilyMidplane/Regression.json",
+      "role": "regression",
+      "sha256": "d87f56779a739f0bcb62ca6fd95f350fc57c392334eaf92f1625c7859cb63864"
+    },
+    {
+      "path": "re/automation/Acceptance/SecondFamilyMidplane/Validation.json",
+      "role": "validation",
+      "sha256": "bd1e7ab6f4a2e3a08588ac905f14b8196ef9a41ea5954395e4b6945b4b0015c8"
+    },
+    {
+      "path": "re/automation/Acceptance/SecondFamilyMidplane/SupplementalRegression.json",
+      "role": "regression",
+      "sha256": "7bb32610137f9be6016657c2118ae3bee1fd58183599facca9ed4a2ba2302186"
+    }
+  ],
+  "family": "midplane-extrusion",
+  "fields": [
+    {
+      "encoding": "little-endian",
+      "name": "end_condition",
+      "type": "int32",
+      "unit": "enum"
+    },
+    {
+      "encoding": "little-endian",
+      "name": "depth_m",
+      "type": "float64",
+      "unit": "m"
+    }
+  ],
+  "implementation": [
+    {
+      "path": "re/automation/InferenceGrid/Authoring/DecodeCapture.py",
+      "sha256": "ebbd322c0128a78c579d31d2c9e570f7c9ba044bc84e7ae13c1f5919ba0dd4c9"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/BossDirectionState.py",
+      "sha256": "a26c27b099fd44d0fcf68b713d39dd2887a5f6b6ff09cdcdf5e07920327c5844"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/BossMergeResult.py",
+      "sha256": "dc48c3cfeab43bd02267916ed30ece9a62c2777cdda05f688f120a16bd26a469"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/BossMidplaneDepth.py",
+      "sha256": "492d26a3216131b4295cb58dc75eda9ecc6910972c3f3af68e1f9f1b76ce0e1d"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/BossTwoDirectionDepth.py",
+      "sha256": "0fe313a7bbdd53ca857687e058bed79bf9618c08553bcf6cd1395327af96f495"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/SecondFamilyMidplane.py",
+      "sha256": "8090343a5f969c9d7f8405d3a3e38b9fe74befbb4760ec8c7a63d0170fea9b49"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/UpToPlaneEnd.py",
+      "sha256": "aaab324d1cfb42095c7b6c3c514ddf8ed2532431b769e1f34888a11e09fb4029"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Mirror/Decode.py",
+      "sha256": "a7c3857b9d93b67a24b4289890b4257b6eaeb1d85ca7e9715138f9ba5e299c0d"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Mirror/Grammar.py",
+      "sha256": "499c91bf34a2fbaddd99d321d3bf271eca5315bf62f17ae02f3d31fd712ef7ef"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Mirror/ReadGraph.py",
+      "sha256": "f70ff7265079bbe176d2a3c168e4a2b7392256c4b15e49a8f3557b124b8b6bf6"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/OperationFields.py",
+      "sha256": "adf402277acacfd215ef74c1b5fa336d486b184f1d91bd16491c60d4dc74db17"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/ReadNative.py",
+      "sha256": "bc38b881372b94013752aa7600a2a90ecc0aaa016c2fa079610e39294dd7e399"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/ReplayRetained.py",
+      "sha256": "4436bfaa5bbc2977778d63b55f1971b6c97fe005bd12a1cfbb8650fb233cbd34"
+    },
+    {
+      "path": "re/automation/InferenceInputs.py",
+      "sha256": "78ea399c05447547e8044cf59d4ef6d9ddeac68c779ccc32fb8e67a7b9224d8a"
+    },
+    {
+      "path": "re/automation/NativeAcceptance/Records.py",
+      "sha256": "3d2f815f8c4c4f89a15ae2e83ea56ce10291fe0a5879f05793186d7573ce3e0e"
+    },
+    {
+      "path": "re/automation/NativeSourceEvidence.py",
+      "sha256": "3ed2389dbffc8a57e5db3948ab8beb909fdbe2d871d094411934a601c332c245"
+    },
+    {
+      "path": "re/automation/ReaderEvidence.py",
+      "sha256": "2c879439ead123dbdec729ac7e1a56da0009705818005c9c6ae67024b8673c26"
+    },
+    {
+      "path": "re/automation/Records.py",
+      "sha256": "aceb91509339569db6a8bf06a688def338f2590ae87e30aaabb3cb407a03c311"
+    }
+  ],
+  "native_acceptance": "not_established",
+  "publication": false,
+  "reader_revision": "1a79a30326a9d241f4a913b9d3ac23ccf77114a8",
+  "rule_id": "source-owned-midplane",
+  "rule_sha256": "0d1cffe966c277d720083f7ae6b7a2394403b75737e66c7c77992ba3099a6b01",
+  "schema_version": 1,
+  "statement": "For the bounded typed midplane join, moEndSpec_c f0c is the end mode and the owned f818.f18 length parameter f58 is total depth in metres.",
+  "status": "candidate",
+  "uncertainty": [
+    "the additional repeat/edit controls were analyzed after the disclosed validation",
+    "validation was disclosed before this experiment; not blind",
+    "full native report and bundle for validation are not in git",
+    "no native acceptance or write rule"
+  ],
+  "write_rule": false
+}

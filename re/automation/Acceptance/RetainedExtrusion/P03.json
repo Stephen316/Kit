@@ -1,0 +1,5247 @@
+{
+  "capture_receipt_sha256": "f2308ae749f3d739746301873a49e997e2cf494f9d459e954403b66b17e22a94",
+  "controls": [
+    {
+      "comparisons": {
+        "depth_ignored": {
+          "checks": {
+            "center_of_mass_mm": true,
+            "volume_mm3": true
+          },
+          "matched": true,
+          "predicted": {
+            "center_of_mass_mm": [
+              20.0,
+              10.0,
+              5.0
+            ],
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  0,
+                  0,
+                  1
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "create",
+                "plane": "Front Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 8000.0
+          }
+        },
+        "join_versus_cut": {
+          "checks": {
+            "center_of_mass_mm": false,
+            "volume_mm3": false
+          },
+          "matched": false,
+          "predicted": {
+            "center_of_mass_mm": null,
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  0,
+                  0,
+                  1
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "cut",
+                "plane": "Front Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 0
+          }
+        },
+        "reader": {
+          "checks": {
+            "BlindBoss.depth_mm": {
+              "matched": true,
+              "measured": 10.0,
+              "predicted": 10.0
+            },
+            "BlindBoss.direction": {
+              "matched": true,
+              "measured": [
+                0,
+                0,
+                1
+              ],
+              "predicted": [
+                0,
+                0,
+                1
+              ]
+            },
+            "BlindBoss.end_condition": {
+              "matched": true,
+              "measured": "blind",
+              "predicted": "blind"
+            },
+            "BlindBoss.operation": {
+              "matched": true,
+              "measured": "create",
+              "predicted": "create"
+            },
+            "BlindBoss.support_plane": {
+              "matched": true,
+              "measured": "Front Plane",
+              "predicted": "Front Plane"
+            },
+            "BlindBoss.world_curves": {
+              "matched": true,
+              "measured": [
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      40,
+                      0,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      20,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0,
+                      20,
+                      0
+                    ],
+                    [
+                      40,
+                      20,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      40,
+                      0,
+                      0
+                    ],
+                    [
+                      40,
+                      20,
+                      0
+                    ]
+                  ]
+                }
+              ],
+              "predicted": [
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      40.0,
+                      0.0,
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      40.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      40.0,
+                      20.0,
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0.0,
+                      20.0,
+                      0.0
+                    ],
+                    [
+                      40.0,
+                      20.0,
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      20.0,
+                      0.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            "center_of_mass_mm": {
+              "matched": true,
+              "measured": [
+                20,
+                10,
+                5
+              ],
+              "predicted": [
+                20.0,
+                10.0,
+                5.0
+              ]
+            },
+            "volume_mm3": {
+              "matched": true,
+              "measured": 8000.000000000001,
+              "predicted": 8000.0
+            }
+          },
+          "matched": true,
+          "predicted": {
+            "center_of_mass_mm": [
+              20.0,
+              10.0,
+              5.0
+            ],
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  0,
+                  0,
+                  1
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "create",
+                "plane": "Front Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 8000.0
+          }
+        },
+        "reversed_direction": {
+          "checks": {
+            "center_of_mass_mm": false,
+            "volume_mm3": true
+          },
+          "matched": false,
+          "predicted": {
+            "center_of_mass_mm": [
+              20.0,
+              10.0,
+              -5.0
+            ],
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  0,
+                  0,
+                  -1
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "create",
+                "plane": "Front Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 8000.0
+          }
+        },
+        "wrong_support_plane": {
+          "checks": {
+            "center_of_mass_mm": false,
+            "volume_mm3": true
+          },
+          "matched": false,
+          "predicted": {
+            "center_of_mass_mm": [
+              20.0,
+              5.0,
+              -10.0
+            ],
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  0,
+                  1,
+                  0
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "create",
+                "plane": "Top Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        40.0,
+                        0.0,
+                        -20.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        -20.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        -20.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        -20.0
+                      ],
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 8000.0
+          }
+        }
+      },
+      "control": "P03-solidworks-baseline-a.SLDPRT",
+      "measured": {
+        "body_count": 1,
+        "center_of_mass_mm": [
+          20,
+          10,
+          5
+        ],
+        "volume_mm3": 8000.000000000001
+      },
+      "neutral_sha256": "748ba270135e176bf0edb2e191216c435f5a7fc74e35064f28f9623a0a26c3d1",
+      "reader_receipt_sha256": "1d58953b77c3ab5f4be380be401c85c55642a1ce6e1ddbcad3e6c7fb84f53fc8",
+      "source_sha256": "db1390476325f5817e6f80fb4067a3c6df5cc063315604c133ccbeaafdeac357"
+    },
+    {
+      "comparisons": {
+        "depth_ignored": {
+          "checks": {
+            "center_of_mass_mm": true,
+            "volume_mm3": true
+          },
+          "matched": true,
+          "predicted": {
+            "center_of_mass_mm": [
+              20.0,
+              10.0,
+              5.0
+            ],
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  0,
+                  0,
+                  1
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "create",
+                "plane": "Front Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 8000.0
+          }
+        },
+        "join_versus_cut": {
+          "checks": {
+            "center_of_mass_mm": false,
+            "volume_mm3": false
+          },
+          "matched": false,
+          "predicted": {
+            "center_of_mass_mm": null,
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  0,
+                  0,
+                  1
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "cut",
+                "plane": "Front Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 0
+          }
+        },
+        "reader": {
+          "checks": {
+            "BlindBoss.depth_mm": {
+              "matched": true,
+              "measured": 10.0,
+              "predicted": 10.0
+            },
+            "BlindBoss.direction": {
+              "matched": true,
+              "measured": [
+                0,
+                0,
+                1
+              ],
+              "predicted": [
+                0,
+                0,
+                1
+              ]
+            },
+            "BlindBoss.end_condition": {
+              "matched": true,
+              "measured": "blind",
+              "predicted": "blind"
+            },
+            "BlindBoss.operation": {
+              "matched": true,
+              "measured": "create",
+              "predicted": "create"
+            },
+            "BlindBoss.support_plane": {
+              "matched": true,
+              "measured": "Front Plane",
+              "predicted": "Front Plane"
+            },
+            "BlindBoss.world_curves": {
+              "matched": true,
+              "measured": [
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      40,
+                      0,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      20,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0,
+                      20,
+                      0
+                    ],
+                    [
+                      40,
+                      20,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      40,
+                      0,
+                      0
+                    ],
+                    [
+                      40,
+                      20,
+                      0
+                    ]
+                  ]
+                }
+              ],
+              "predicted": [
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      40.0,
+                      0.0,
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      40.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      40.0,
+                      20.0,
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0.0,
+                      20.0,
+                      0.0
+                    ],
+                    [
+                      40.0,
+                      20.0,
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      20.0,
+                      0.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            "center_of_mass_mm": {
+              "matched": true,
+              "measured": [
+                20,
+                10,
+                5
+              ],
+              "predicted": [
+                20.0,
+                10.0,
+                5.0
+              ]
+            },
+            "volume_mm3": {
+              "matched": true,
+              "measured": 8000.000000000001,
+              "predicted": 8000.0
+            }
+          },
+          "matched": true,
+          "predicted": {
+            "center_of_mass_mm": [
+              20.0,
+              10.0,
+              5.0
+            ],
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  0,
+                  0,
+                  1
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "create",
+                "plane": "Front Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 8000.0
+          }
+        },
+        "reversed_direction": {
+          "checks": {
+            "center_of_mass_mm": false,
+            "volume_mm3": true
+          },
+          "matched": false,
+          "predicted": {
+            "center_of_mass_mm": [
+              20.0,
+              10.0,
+              -5.0
+            ],
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  0,
+                  0,
+                  -1
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "create",
+                "plane": "Front Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 8000.0
+          }
+        },
+        "wrong_support_plane": {
+          "checks": {
+            "center_of_mass_mm": false,
+            "volume_mm3": true
+          },
+          "matched": false,
+          "predicted": {
+            "center_of_mass_mm": [
+              20.0,
+              5.0,
+              -10.0
+            ],
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  0,
+                  1,
+                  0
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "create",
+                "plane": "Top Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        40.0,
+                        0.0,
+                        -20.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        -20.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        -20.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        -20.0
+                      ],
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 8000.0
+          }
+        }
+      },
+      "control": "P03-solidworks-baseline-b.SLDPRT",
+      "measured": {
+        "body_count": 1,
+        "center_of_mass_mm": [
+          20,
+          10,
+          5
+        ],
+        "volume_mm3": 8000.000000000001
+      },
+      "neutral_sha256": "e299395864987c9d868bb5e0a3ff6d65917fec5a245ffbadecfdf16860b5db84",
+      "reader_receipt_sha256": "6fcdd07fab50303075350cb21c7889cd527b556fd95a755b305ed53a4815af55",
+      "source_sha256": "21624e4c194c8c7efd93df680fde35819e605fd9d26a710384accea24b62f5a5"
+    },
+    {
+      "comparisons": {
+        "depth_ignored": {
+          "checks": {
+            "center_of_mass_mm": true,
+            "volume_mm3": true
+          },
+          "matched": true,
+          "predicted": {
+            "center_of_mass_mm": [
+              20.5,
+              10.0,
+              5.0
+            ],
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  0,
+                  0,
+                  1
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "create",
+                "plane": "Front Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        41.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        41.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        41.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      [
+                        41.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 8200.0
+          }
+        },
+        "join_versus_cut": {
+          "checks": {
+            "center_of_mass_mm": false,
+            "volume_mm3": false
+          },
+          "matched": false,
+          "predicted": {
+            "center_of_mass_mm": null,
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  0,
+                  0,
+                  1
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "cut",
+                "plane": "Front Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        41.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        41.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        41.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      [
+                        41.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 0
+          }
+        },
+        "reader": {
+          "checks": {
+            "BlindBoss.depth_mm": {
+              "matched": true,
+              "measured": 10.0,
+              "predicted": 10.0
+            },
+            "BlindBoss.direction": {
+              "matched": true,
+              "measured": [
+                0,
+                0,
+                1
+              ],
+              "predicted": [
+                0,
+                0,
+                1
+              ]
+            },
+            "BlindBoss.end_condition": {
+              "matched": true,
+              "measured": "blind",
+              "predicted": "blind"
+            },
+            "BlindBoss.operation": {
+              "matched": true,
+              "measured": "create",
+              "predicted": "create"
+            },
+            "BlindBoss.support_plane": {
+              "matched": true,
+              "measured": "Front Plane",
+              "predicted": "Front Plane"
+            },
+            "BlindBoss.world_curves": {
+              "matched": true,
+              "measured": [
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      41,
+                      0,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      20,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0,
+                      20,
+                      0
+                    ],
+                    [
+                      41,
+                      20,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      41,
+                      0,
+                      0
+                    ],
+                    [
+                      41,
+                      20,
+                      0
+                    ]
+                  ]
+                }
+              ],
+              "predicted": [
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      41.0,
+                      0.0,
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      41.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      41.0,
+                      20.0,
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0.0,
+                      20.0,
+                      0.0
+                    ],
+                    [
+                      41.0,
+                      20.0,
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      20.0,
+                      0.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            "center_of_mass_mm": {
+              "matched": true,
+              "measured": [
+                20.5,
+                9.999999999999998,
+                4.999999999999999
+              ],
+              "predicted": [
+                20.5,
+                10.0,
+                5.0
+              ]
+            },
+            "volume_mm3": {
+              "matched": true,
+              "measured": 8200.000000000002,
+              "predicted": 8200.0
+            }
+          },
+          "matched": true,
+          "predicted": {
+            "center_of_mass_mm": [
+              20.5,
+              10.0,
+              5.0
+            ],
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  0,
+                  0,
+                  1
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "create",
+                "plane": "Front Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        41.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        41.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        41.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      [
+                        41.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 8200.0
+          }
+        },
+        "reversed_direction": {
+          "checks": {
+            "center_of_mass_mm": false,
+            "volume_mm3": true
+          },
+          "matched": false,
+          "predicted": {
+            "center_of_mass_mm": [
+              20.5,
+              10.0,
+              -5.0
+            ],
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  0,
+                  0,
+                  -1
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "create",
+                "plane": "Front Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        41.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        41.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        41.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      [
+                        41.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 8200.0
+          }
+        },
+        "wrong_support_plane": {
+          "checks": {
+            "center_of_mass_mm": false,
+            "volume_mm3": true
+          },
+          "matched": false,
+          "predicted": {
+            "center_of_mass_mm": [
+              20.5,
+              5.0,
+              -10.0
+            ],
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  0,
+                  1,
+                  0
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "create",
+                "plane": "Top Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        41.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        41.0,
+                        0.0,
+                        -20.0
+                      ],
+                      [
+                        41.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        -20.0
+                      ],
+                      [
+                        41.0,
+                        0.0,
+                        -20.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        -20.0
+                      ],
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 8200.0
+          }
+        }
+      },
+      "control": "P03-solidworks-edit-width_mm-41.SLDPRT",
+      "measured": {
+        "body_count": 1,
+        "center_of_mass_mm": [
+          20.5,
+          9.999999999999998,
+          4.999999999999999
+        ],
+        "volume_mm3": 8200.000000000002
+      },
+      "neutral_sha256": "57316052379bfefd8a9634011face41bc7dc975caa1af430d5ea44487644e27a",
+      "reader_receipt_sha256": "41590d7523e8f00d54c91d6d5bcc9e73dfd93c50cb431aa230d2c9019332aaf1",
+      "source_sha256": "282cb1feca699fc8d51a638b474624ed9ef935ddbb56f257f33a1069fc492abd"
+    },
+    {
+      "comparisons": {
+        "depth_ignored": {
+          "checks": {
+            "center_of_mass_mm": true,
+            "volume_mm3": true
+          },
+          "matched": true,
+          "predicted": {
+            "center_of_mass_mm": [
+              20.0,
+              11.5,
+              5.0
+            ],
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  0,
+                  0,
+                  1
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "create",
+                "plane": "Front Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        23.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        23.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        23.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        23.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 9200.0
+          }
+        },
+        "join_versus_cut": {
+          "checks": {
+            "center_of_mass_mm": false,
+            "volume_mm3": false
+          },
+          "matched": false,
+          "predicted": {
+            "center_of_mass_mm": null,
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  0,
+                  0,
+                  1
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "cut",
+                "plane": "Front Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        23.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        23.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        23.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        23.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 0
+          }
+        },
+        "reader": {
+          "checks": {
+            "BlindBoss.depth_mm": {
+              "matched": true,
+              "measured": 10.0,
+              "predicted": 10.0
+            },
+            "BlindBoss.direction": {
+              "matched": true,
+              "measured": [
+                0,
+                0,
+                1
+              ],
+              "predicted": [
+                0,
+                0,
+                1
+              ]
+            },
+            "BlindBoss.end_condition": {
+              "matched": true,
+              "measured": "blind",
+              "predicted": "blind"
+            },
+            "BlindBoss.operation": {
+              "matched": true,
+              "measured": "create",
+              "predicted": "create"
+            },
+            "BlindBoss.support_plane": {
+              "matched": true,
+              "measured": "Front Plane",
+              "predicted": "Front Plane"
+            },
+            "BlindBoss.world_curves": {
+              "matched": true,
+              "measured": [
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      40,
+                      0,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      23,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0,
+                      23,
+                      0
+                    ],
+                    [
+                      40,
+                      23,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      40,
+                      0,
+                      0
+                    ],
+                    [
+                      40,
+                      23,
+                      0
+                    ]
+                  ]
+                }
+              ],
+              "predicted": [
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      40.0,
+                      0.0,
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      40.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      40.0,
+                      23.0,
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0.0,
+                      23.0,
+                      0.0
+                    ],
+                    [
+                      40.0,
+                      23.0,
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      23.0,
+                      0.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            "center_of_mass_mm": {
+              "matched": true,
+              "measured": [
+                20,
+                11.500000000000002,
+                5
+              ],
+              "predicted": [
+                20.0,
+                11.5,
+                5.0
+              ]
+            },
+            "volume_mm3": {
+              "matched": true,
+              "measured": 9200,
+              "predicted": 9200.0
+            }
+          },
+          "matched": true,
+          "predicted": {
+            "center_of_mass_mm": [
+              20.0,
+              11.5,
+              5.0
+            ],
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  0,
+                  0,
+                  1
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "create",
+                "plane": "Front Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        23.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        23.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        23.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        23.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 9200.0
+          }
+        },
+        "reversed_direction": {
+          "checks": {
+            "center_of_mass_mm": false,
+            "volume_mm3": true
+          },
+          "matched": false,
+          "predicted": {
+            "center_of_mass_mm": [
+              20.0,
+              11.5,
+              -5.0
+            ],
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  0,
+                  0,
+                  -1
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "create",
+                "plane": "Front Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        23.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        23.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        23.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        23.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 9200.0
+          }
+        },
+        "wrong_support_plane": {
+          "checks": {
+            "center_of_mass_mm": false,
+            "volume_mm3": true
+          },
+          "matched": false,
+          "predicted": {
+            "center_of_mass_mm": [
+              20.0,
+              5.0,
+              -11.5
+            ],
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  0,
+                  1,
+                  0
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "create",
+                "plane": "Top Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        40.0,
+                        0.0,
+                        -23.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        -23.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        -23.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        -23.0
+                      ],
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 9200.0
+          }
+        }
+      },
+      "control": "P03-solidworks-edit-height_mm-23.SLDPRT",
+      "measured": {
+        "body_count": 1,
+        "center_of_mass_mm": [
+          20,
+          11.500000000000002,
+          5
+        ],
+        "volume_mm3": 9200
+      },
+      "neutral_sha256": "025b829788c9b6b7c940b6c45e6e7847f557dd5f2a313e85282a66326feba02a",
+      "reader_receipt_sha256": "71f601651435ea64764dc4d5140f8f0485f361b9df0610745848809b437d8972",
+      "source_sha256": "b2b06e6d22b4cd1da5f354a63306b5990c4ffd97dc59353696d90e48ec9a6c3e"
+    },
+    {
+      "comparisons": {
+        "depth_ignored": {
+          "checks": {
+            "center_of_mass_mm": false,
+            "volume_mm3": false
+          },
+          "matched": false,
+          "predicted": {
+            "center_of_mass_mm": [
+              20.0,
+              10.0,
+              5.0
+            ],
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  0,
+                  0,
+                  1
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "create",
+                "plane": "Front Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 8000.0
+          }
+        },
+        "join_versus_cut": {
+          "checks": {
+            "center_of_mass_mm": false,
+            "volume_mm3": false
+          },
+          "matched": false,
+          "predicted": {
+            "center_of_mass_mm": null,
+            "features": [
+              {
+                "depth_mm": 12.0,
+                "direction": [
+                  0,
+                  0,
+                  1
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "cut",
+                "plane": "Front Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 0
+          }
+        },
+        "reader": {
+          "checks": {
+            "BlindBoss.depth_mm": {
+              "matched": true,
+              "measured": 12.0,
+              "predicted": 12.0
+            },
+            "BlindBoss.direction": {
+              "matched": true,
+              "measured": [
+                0,
+                0,
+                1
+              ],
+              "predicted": [
+                0,
+                0,
+                1
+              ]
+            },
+            "BlindBoss.end_condition": {
+              "matched": true,
+              "measured": "blind",
+              "predicted": "blind"
+            },
+            "BlindBoss.operation": {
+              "matched": true,
+              "measured": "create",
+              "predicted": "create"
+            },
+            "BlindBoss.support_plane": {
+              "matched": true,
+              "measured": "Front Plane",
+              "predicted": "Front Plane"
+            },
+            "BlindBoss.world_curves": {
+              "matched": true,
+              "measured": [
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      40,
+                      0,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      20,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0,
+                      20,
+                      0
+                    ],
+                    [
+                      40,
+                      20,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      40,
+                      0,
+                      0
+                    ],
+                    [
+                      40,
+                      20,
+                      0
+                    ]
+                  ]
+                }
+              ],
+              "predicted": [
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      40.0,
+                      0.0,
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      40.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      40.0,
+                      20.0,
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0.0,
+                      20.0,
+                      0.0
+                    ],
+                    [
+                      40.0,
+                      20.0,
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      20.0,
+                      0.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            "center_of_mass_mm": {
+              "matched": true,
+              "measured": [
+                20,
+                10,
+                6
+              ],
+              "predicted": [
+                20.0,
+                10.0,
+                6.0
+              ]
+            },
+            "volume_mm3": {
+              "matched": true,
+              "measured": 9600.000000000002,
+              "predicted": 9600.0
+            }
+          },
+          "matched": true,
+          "predicted": {
+            "center_of_mass_mm": [
+              20.0,
+              10.0,
+              6.0
+            ],
+            "features": [
+              {
+                "depth_mm": 12.0,
+                "direction": [
+                  0,
+                  0,
+                  1
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "create",
+                "plane": "Front Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 9600.0
+          }
+        },
+        "reversed_direction": {
+          "checks": {
+            "center_of_mass_mm": false,
+            "volume_mm3": true
+          },
+          "matched": false,
+          "predicted": {
+            "center_of_mass_mm": [
+              20.0,
+              10.0,
+              -6.0
+            ],
+            "features": [
+              {
+                "depth_mm": 12.0,
+                "direction": [
+                  0,
+                  0,
+                  -1
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "create",
+                "plane": "Front Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 9600.0
+          }
+        },
+        "wrong_support_plane": {
+          "checks": {
+            "center_of_mass_mm": false,
+            "volume_mm3": true
+          },
+          "matched": false,
+          "predicted": {
+            "center_of_mass_mm": [
+              20.0,
+              6.0,
+              -10.0
+            ],
+            "features": [
+              {
+                "depth_mm": 12.0,
+                "direction": [
+                  0,
+                  1,
+                  0
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "create",
+                "plane": "Top Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        40.0,
+                        0.0,
+                        -20.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        -20.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        -20.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        -20.0
+                      ],
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 9600.0
+          }
+        }
+      },
+      "control": "P03-solidworks-edit-depth_mm-12.SLDPRT",
+      "measured": {
+        "body_count": 1,
+        "center_of_mass_mm": [
+          20,
+          10,
+          6
+        ],
+        "volume_mm3": 9600.000000000002
+      },
+      "neutral_sha256": "2f2919cec71c940ee86c779aafe788efb4c5b442f382f4e2b92a4bb5abccb5a7",
+      "reader_receipt_sha256": "eb4f4351a9f893038088d69dcdb4accf8052a5ae78936d4f8247aef0cb301202",
+      "source_sha256": "fbb7e64901270cb4e7e9e6906590d94cba12d0d94c13fbe3c25426513ae1df43"
+    },
+    {
+      "comparisons": {
+        "depth_ignored": {
+          "checks": {
+            "center_of_mass_mm": true,
+            "volume_mm3": true
+          },
+          "matched": true,
+          "predicted": {
+            "center_of_mass_mm": [
+              20.0,
+              10.0,
+              5.0
+            ],
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  0,
+                  0,
+                  1
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "create",
+                "plane": "Front Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 8000.0
+          }
+        },
+        "join_versus_cut": {
+          "checks": {
+            "center_of_mass_mm": false,
+            "volume_mm3": false
+          },
+          "matched": false,
+          "predicted": {
+            "center_of_mass_mm": null,
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  0,
+                  0,
+                  1
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "cut",
+                "plane": "Front Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 0
+          }
+        },
+        "reader": {
+          "checks": {
+            "BlindBoss.depth_mm": {
+              "matched": true,
+              "measured": 10.0,
+              "predicted": 10.0
+            },
+            "BlindBoss.direction": {
+              "matched": true,
+              "measured": [
+                0,
+                0,
+                1
+              ],
+              "predicted": [
+                0,
+                0,
+                1
+              ]
+            },
+            "BlindBoss.end_condition": {
+              "matched": true,
+              "measured": "blind",
+              "predicted": "blind"
+            },
+            "BlindBoss.operation": {
+              "matched": true,
+              "measured": "create",
+              "predicted": "create"
+            },
+            "BlindBoss.support_plane": {
+              "matched": true,
+              "measured": "Front Plane",
+              "predicted": "Front Plane"
+            },
+            "BlindBoss.world_curves": {
+              "matched": true,
+              "measured": [
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      40,
+                      0,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      20,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0,
+                      20,
+                      0
+                    ],
+                    [
+                      40,
+                      20,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      40,
+                      0,
+                      0
+                    ],
+                    [
+                      40,
+                      20,
+                      0
+                    ]
+                  ]
+                }
+              ],
+              "predicted": [
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      40.0,
+                      0.0,
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      40.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      40.0,
+                      20.0,
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0.0,
+                      20.0,
+                      0.0
+                    ],
+                    [
+                      40.0,
+                      20.0,
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      20.0,
+                      0.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            "center_of_mass_mm": {
+              "matched": true,
+              "measured": [
+                20,
+                10,
+                5
+              ],
+              "predicted": [
+                20.0,
+                10.0,
+                5.0
+              ]
+            },
+            "volume_mm3": {
+              "matched": true,
+              "measured": 8000.000000000001,
+              "predicted": 8000.0
+            }
+          },
+          "matched": true,
+          "predicted": {
+            "center_of_mass_mm": [
+              20.0,
+              10.0,
+              5.0
+            ],
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  0,
+                  0,
+                  1
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "create",
+                "plane": "Front Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 8000.0
+          }
+        },
+        "reversed_direction": {
+          "checks": {
+            "center_of_mass_mm": false,
+            "volume_mm3": true
+          },
+          "matched": false,
+          "predicted": {
+            "center_of_mass_mm": [
+              20.0,
+              10.0,
+              -5.0
+            ],
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  0,
+                  0,
+                  -1
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "create",
+                "plane": "Front Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 8000.0
+          }
+        },
+        "wrong_support_plane": {
+          "checks": {
+            "center_of_mass_mm": false,
+            "volume_mm3": true
+          },
+          "matched": false,
+          "predicted": {
+            "center_of_mass_mm": [
+              20.0,
+              5.0,
+              -10.0
+            ],
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  0,
+                  1,
+                  0
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "create",
+                "plane": "Top Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        40.0,
+                        0.0,
+                        -20.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        -20.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        -20.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        -20.0
+                      ],
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 8000.0
+          }
+        }
+      },
+      "control": "P03-solidworks-units-inch.SLDPRT",
+      "measured": {
+        "body_count": 1,
+        "center_of_mass_mm": [
+          20,
+          10,
+          5
+        ],
+        "volume_mm3": 8000.000000000001
+      },
+      "neutral_sha256": "f512565eef41abd5fd96ad87c438cbcd9f87a97053741f6dbcef033ec661bd01",
+      "reader_receipt_sha256": "40be2227f2b41acb7ba37e8ab664fce945ce4d4beccac3814acd670acec6e923",
+      "source_sha256": "91c38fef2d7140a42604d5800c04279c59eed18fb0e5f113a5a0832f21088c84"
+    },
+    {
+      "comparisons": {
+        "depth_ignored": {
+          "checks": {
+            "center_of_mass_mm": true,
+            "volume_mm3": true
+          },
+          "matched": true,
+          "predicted": {
+            "center_of_mass_mm": [
+              5.0,
+              20.0,
+              10.0
+            ],
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  1,
+                  0,
+                  0
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "create",
+                "plane": "Right Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        0.0,
+                        20.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        40.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        40.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        40.0,
+                        20.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        20.0
+                      ],
+                      [
+                        0.0,
+                        40.0,
+                        20.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 8000.0
+          }
+        },
+        "join_versus_cut": {
+          "checks": {
+            "center_of_mass_mm": false,
+            "volume_mm3": false
+          },
+          "matched": false,
+          "predicted": {
+            "center_of_mass_mm": null,
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  1,
+                  0,
+                  0
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "cut",
+                "plane": "Right Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        0.0,
+                        20.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        40.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        40.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        40.0,
+                        20.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        20.0
+                      ],
+                      [
+                        0.0,
+                        40.0,
+                        20.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 0
+          }
+        },
+        "reader": {
+          "checks": {
+            "BlindBoss.depth_mm": {
+              "matched": true,
+              "measured": 10.0,
+              "predicted": 10.0
+            },
+            "BlindBoss.direction": {
+              "matched": true,
+              "measured": [
+                1,
+                0,
+                0
+              ],
+              "predicted": [
+                1,
+                0,
+                0
+              ]
+            },
+            "BlindBoss.end_condition": {
+              "matched": true,
+              "measured": "blind",
+              "predicted": "blind"
+            },
+            "BlindBoss.operation": {
+              "matched": true,
+              "measured": "create",
+              "predicted": "create"
+            },
+            "BlindBoss.support_plane": {
+              "matched": true,
+              "measured": "Right Plane",
+              "predicted": "Right Plane"
+            },
+            "BlindBoss.world_curves": {
+              "matched": true,
+              "measured": [
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      20
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      40,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0,
+                      40,
+                      0
+                    ],
+                    [
+                      0,
+                      40,
+                      20
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0,
+                      0,
+                      20
+                    ],
+                    [
+                      0,
+                      40,
+                      20
+                    ]
+                  ]
+                }
+              ],
+              "predicted": [
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      20.0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      40.0,
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0.0,
+                      40.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      40.0,
+                      20.0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0.0,
+                      0.0,
+                      20.0
+                    ],
+                    [
+                      0.0,
+                      40.0,
+                      20.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            "center_of_mass_mm": {
+              "matched": true,
+              "measured": [
+                5,
+                20,
+                10
+              ],
+              "predicted": [
+                5.0,
+                20.0,
+                10.0
+              ]
+            },
+            "volume_mm3": {
+              "matched": true,
+              "measured": 8000.000000000001,
+              "predicted": 8000.0
+            }
+          },
+          "matched": true,
+          "predicted": {
+            "center_of_mass_mm": [
+              5.0,
+              20.0,
+              10.0
+            ],
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  1,
+                  0,
+                  0
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "create",
+                "plane": "Right Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        0.0,
+                        20.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        40.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        40.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        40.0,
+                        20.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        20.0
+                      ],
+                      [
+                        0.0,
+                        40.0,
+                        20.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 8000.0
+          }
+        },
+        "reversed_direction": {
+          "checks": {
+            "center_of_mass_mm": false,
+            "volume_mm3": true
+          },
+          "matched": false,
+          "predicted": {
+            "center_of_mass_mm": [
+              -5.0,
+              20.0,
+              10.0
+            ],
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  -1,
+                  0,
+                  0
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "create",
+                "plane": "Right Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        0.0,
+                        20.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        40.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        40.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        40.0,
+                        20.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        20.0
+                      ],
+                      [
+                        0.0,
+                        40.0,
+                        20.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 8000.0
+          }
+        },
+        "wrong_support_plane": {
+          "checks": {
+            "center_of_mass_mm": false,
+            "volume_mm3": true
+          },
+          "matched": false,
+          "predicted": {
+            "center_of_mass_mm": [
+              -10.0,
+              20.0,
+              5.0
+            ],
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  0,
+                  0,
+                  1
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "create",
+                "plane": "Front Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        -20.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        40.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        -20.0,
+                        40.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        40.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        -20.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        -20.0,
+                        40.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 8000.0
+          }
+        }
+      },
+      "control": "P03-solidworks-plane-yz.SLDPRT",
+      "measured": {
+        "body_count": 1,
+        "center_of_mass_mm": [
+          5,
+          20,
+          10
+        ],
+        "volume_mm3": 8000.000000000001
+      },
+      "neutral_sha256": "db1d9240453effe3f10d0641b0eee73d142891cd70b36f145c6a92c82cd8c9b4",
+      "reader_receipt_sha256": "22bd6e769d7222a751e3c7a547b32bb51aecbef9f7b2328a33b48d90e2f6b490",
+      "source_sha256": "ef0140048ad24a48cb35749083548625513064840a9b38829a3f94f1415af4c5"
+    },
+    {
+      "comparisons": {
+        "depth_ignored": {
+          "checks": {
+            "center_of_mass_mm": true,
+            "volume_mm3": true
+          },
+          "matched": true,
+          "predicted": {
+            "center_of_mass_mm": [
+              20.0,
+              10.0,
+              -5.0
+            ],
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  0,
+                  0,
+                  -1
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "create",
+                "plane": "Front Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 8000.0
+          }
+        },
+        "join_versus_cut": {
+          "checks": {
+            "center_of_mass_mm": false,
+            "volume_mm3": false
+          },
+          "matched": false,
+          "predicted": {
+            "center_of_mass_mm": null,
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  0,
+                  0,
+                  -1
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "cut",
+                "plane": "Front Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 0
+          }
+        },
+        "reader": {
+          "checks": {
+            "BlindBoss.depth_mm": {
+              "matched": true,
+              "measured": 10.0,
+              "predicted": 10.0
+            },
+            "BlindBoss.direction": {
+              "matched": true,
+              "measured": [
+                0,
+                0,
+                -1
+              ],
+              "predicted": [
+                0,
+                0,
+                -1
+              ]
+            },
+            "BlindBoss.end_condition": {
+              "matched": true,
+              "measured": "blind",
+              "predicted": "blind"
+            },
+            "BlindBoss.operation": {
+              "matched": true,
+              "measured": "create",
+              "predicted": "create"
+            },
+            "BlindBoss.support_plane": {
+              "matched": true,
+              "measured": "Front Plane",
+              "predicted": "Front Plane"
+            },
+            "BlindBoss.world_curves": {
+              "matched": true,
+              "measured": [
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      40,
+                      0,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      20,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0,
+                      20,
+                      0
+                    ],
+                    [
+                      40,
+                      20,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      40,
+                      0,
+                      0
+                    ],
+                    [
+                      40,
+                      20,
+                      0
+                    ]
+                  ]
+                }
+              ],
+              "predicted": [
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      40.0,
+                      0.0,
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      40.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      40.0,
+                      20.0,
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0.0,
+                      20.0,
+                      0.0
+                    ],
+                    [
+                      40.0,
+                      20.0,
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "construction": false,
+                  "ends": [
+                    [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      20.0,
+                      0.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            "center_of_mass_mm": {
+              "matched": true,
+              "measured": [
+                20,
+                10,
+                -5
+              ],
+              "predicted": [
+                20.0,
+                10.0,
+                -5.0
+              ]
+            },
+            "volume_mm3": {
+              "matched": true,
+              "measured": 8000.000000000001,
+              "predicted": 8000.0
+            }
+          },
+          "matched": true,
+          "predicted": {
+            "center_of_mass_mm": [
+              20.0,
+              10.0,
+              -5.0
+            ],
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  0,
+                  0,
+                  -1
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "create",
+                "plane": "Front Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 8000.0
+          }
+        },
+        "reversed_direction": {
+          "checks": {
+            "center_of_mass_mm": false,
+            "volume_mm3": true
+          },
+          "matched": false,
+          "predicted": {
+            "center_of_mass_mm": [
+              20.0,
+              10.0,
+              5.0
+            ],
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  0,
+                  0,
+                  1
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "create",
+                "plane": "Front Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        20.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 8000.0
+          }
+        },
+        "wrong_support_plane": {
+          "checks": {
+            "center_of_mass_mm": false,
+            "volume_mm3": true
+          },
+          "matched": false,
+          "predicted": {
+            "center_of_mass_mm": [
+              20.0,
+              -5.0,
+              -10.0
+            ],
+            "features": [
+              {
+                "depth_mm": 10.0,
+                "direction": [
+                  0,
+                  -1,
+                  0
+                ],
+                "end_condition": "blind",
+                "name": "BlindBoss",
+                "operation": "create",
+                "plane": "Top Plane",
+                "sketch": "RectangleSketch",
+                "world_curves": [
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        40.0,
+                        0.0,
+                        -20.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        -20.0
+                      ],
+                      [
+                        40.0,
+                        0.0,
+                        -20.0
+                      ]
+                    ]
+                  },
+                  {
+                    "construction": false,
+                    "ends": [
+                      [
+                        0.0,
+                        0.0,
+                        -20.0
+                      ],
+                      [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "volume_mm3": 8000.0
+          }
+        }
+      },
+      "control": "P03-solidworks-direction-negative.SLDPRT",
+      "measured": {
+        "body_count": 1,
+        "center_of_mass_mm": [
+          20,
+          10,
+          -5
+        ],
+        "volume_mm3": 8000.000000000001
+      },
+      "neutral_sha256": "2088d3bd08f05fdfe8d32fbe5a65effa0f2519dab85a3665330a097966ef8252",
+      "reader_receipt_sha256": "d9b9d2ccca476250dbbbda8feec1e33fc6863bea061dd2e2eb94dd4aa6c7a0f8",
+      "source_sha256": "188872f26f80a71cf784db2622255c57540f02c7db60f85c3e08d6e005491112"
+    }
+  ],
+  "disclosed_controls": true,
+  "hypothesis_scope": "last extrusion; wrong plane is first other principal frame; ignored depth uses baseline blind depth",
+  "measurement_sha256": "7d39e0e206340b1c699969064cb343f9ec3b66bd530b98e1bb6498367f6aba85",
+  "native_acceptance": "not_established",
+  "numerical_comparison": "NativeAcceptance.CompareDocument.SameValues: relative 1e-9, absolute 1e-6",
+  "publication": false,
+  "reader_revision": "1a79a30326a9d241f4a913b9d3ac23ccf77114a8",
+  "recipe": "P03",
+  "rejected_hypotheses": {
+    "depth_ignored": [
+      "P03-solidworks-edit-depth_mm-12.SLDPRT"
+    ],
+    "join_versus_cut": [
+      "P03-solidworks-baseline-a.SLDPRT",
+      "P03-solidworks-baseline-b.SLDPRT",
+      "P03-solidworks-edit-width_mm-41.SLDPRT",
+      "P03-solidworks-edit-height_mm-23.SLDPRT",
+      "P03-solidworks-edit-depth_mm-12.SLDPRT",
+      "P03-solidworks-units-inch.SLDPRT",
+      "P03-solidworks-plane-yz.SLDPRT",
+      "P03-solidworks-direction-negative.SLDPRT"
+    ],
+    "reversed_direction": [
+      "P03-solidworks-baseline-a.SLDPRT",
+      "P03-solidworks-baseline-b.SLDPRT",
+      "P03-solidworks-edit-width_mm-41.SLDPRT",
+      "P03-solidworks-edit-height_mm-23.SLDPRT",
+      "P03-solidworks-edit-depth_mm-12.SLDPRT",
+      "P03-solidworks-units-inch.SLDPRT",
+      "P03-solidworks-plane-yz.SLDPRT",
+      "P03-solidworks-direction-negative.SLDPRT"
+    ],
+    "wrong_support_plane": [
+      "P03-solidworks-baseline-a.SLDPRT",
+      "P03-solidworks-baseline-b.SLDPRT",
+      "P03-solidworks-edit-width_mm-41.SLDPRT",
+      "P03-solidworks-edit-height_mm-23.SLDPRT",
+      "P03-solidworks-edit-depth_mm-12.SLDPRT",
+      "P03-solidworks-units-inch.SLDPRT",
+      "P03-solidworks-plane-yz.SLDPRT",
+      "P03-solidworks-direction-negative.SLDPRT"
+    ]
+  },
+  "rule_sha256": "4cc069e5eee118ca113f0cde7507e24e690513e257a84f7547f33ab245d063fd",
+  "schema_version": 1,
+  "status": "supported",
+  "stock_control_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+  "surviving_hypotheses": [
+    "reader"
+  ]
+}

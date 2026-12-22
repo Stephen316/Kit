@@ -190,9 +190,21 @@ def stop_orphan(pid, recorded, grace, job_name):
         return False
     if not isinstance(job_name, str) or not job_name.startswith("Local\\KitResearch-"):
         raise OSError("session has no recorded Windows job identity")
-    process = win32api.OpenProcess(win32con.PROCESS_QUERY_LIMITED_INFORMATION | win32con.SYNCHRONIZE, False, pid)
     try:
-        job = win32job.OpenJobObject(win32job.JOB_OBJECT_TERMINATE | win32job.JOB_OBJECT_QUERY, False, job_name)
+        process = win32api.OpenProcess(win32con.PROCESS_QUERY_LIMITED_INFORMATION | win32con.SYNCHRONIZE, False, pid)
+    except pywintypes.error as error:
+        if error.winerror == 87 and process_start(pid) != recorded:
+            return False
+        raise OSError(f"Windows orphan identity open failed: {error.winerror}") from error
+    try:
+        try:
+            job = win32job.OpenJobObject(win32job.JOB_OBJECT_TERMINATE | win32job.JOB_OBJECT_QUERY, False, job_name)
+        except pywintypes.error as error:
+            if error.winerror == 2:
+                if win32event.WaitForSingleObject(process, max(5000, int(grace * 1000))) == win32event.WAIT_OBJECT_0:
+                    return True
+                raise OSError("Windows orphan job disappeared while its process remained live") from error
+            raise OSError(f"Windows orphan job open failed: {error.winerror}") from error
         try:
             if creation_time(int(process)) != recorded or not win32job.IsProcessInJob(process, job):
                 return False
@@ -200,7 +212,8 @@ def stop_orphan(pid, recorded, grace, job_name):
             until = time.monotonic() + max(grace, 5)
             while time.monotonic() < until:
                 if not has_job_members(job):
-                    return True
+                    remaining = max(0, int((until - time.monotonic()) * 1000))
+                    return win32event.WaitForSingleObject(process, remaining) == win32event.WAIT_OBJECT_0
                 time.sleep(0.05)
             return False
         finally:

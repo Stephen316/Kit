@@ -41,7 +41,7 @@ if job.get("inputs"):
         dest.mkdir(exist_ok=True)
         Save(dest / "Documents.json", dict(documents={}, holds={}, reader=reader, state="running",
                                            portable_complete=False, native_acceptance="not_established"))
-        for previous in (run / "Results.txt", run / "Retry.json"):
+        for previous in (run / "Results.txt", run / "Retry.json", run / "GapRanking.json"):
             if previous.exists():
                 previous.replace(previous.with_suffix(previous.suffix + ".previous"))
     Runner(root,config["revision"])
@@ -291,8 +291,11 @@ rows.extend(["", "Holds"])
 rows.extend(f"{k} -> {v}" for k,v in data["holds"].items())
 if job.get("inputs"):
     publish("\n".join(rows))
+    # Publication can add a hold, so success is decided only after it finishes.
+    code = 3 if data["holds"] else 0
     stack.close()
 else:
     (run / "Results.txt").write_text("\n".join(rows), encoding="utf-8")
-print(rows[0], run / "Results.txt", sep="\n")
+print(f"{len(data['documents'])} research documents, {len(data['holds'])} holds. Native conversion unqualified.",
+      run / "Results.txt", sep="\n")
 sys.exit(code)

@@ -1,0 +1,1233 @@
+{
+  "schema_version": 1,
+  "observed_revision": "5f2201f01dd43bc018e80132b1d49329fb0eb3a2",
+  "scope": "tree inventory, not runtime or acceptance claim",
+  "external_hosts": {
+    "D:/KitRuns/SW-AUTO-PIPELINE": "unknown",
+    "operator PartContinuation folder": "unknown"
+  },
+  "planning_sync": "unknown; remote project access and synchronization not performed by delegated child",
+  "states": [
+    "live_in_tree",
+    "implemented_disconnected",
+    "draft",
+    "missing",
+    "blocked_on_windows",
+    "blocked_on_solidworks",
+    "blocked_on_evidence"
+  ],
+  "items": [
+    {
+      "id": "cap-run",
+      "owner": "unassigned (programme owner unknown)",
+      "scope": "offline corpus command",
+      "files": [
+        "re/automation/InferenceGrid/Authoring/RunSolidWorks.py"
+      ],
+      "functions": [],
+      "callers": [],
+      "state": "live_in_tree",
+      "inputs": "runner configuration, input files or manifest assets",
+      "outputs": "Documents.json, Results.txt, GapRanking.json",
+      "exit_codes": "0 no holds, 3 holds; other errors nonzero",
+      "revision_checks": "runner checkout and reader revision pinned",
+      "evidence": "run/Output/Documents.json and Results.txt",
+      "resume": "--resume requires identical configuration and no new inputs",
+      "dependencies": [
+        "wp-03"
+      ],
+      "delivery": "existing tree; no host deployment established",
+      "acceptance_check": "inspect linked source and current revision-bound receipts; no native acceptance inferred",
+      "next_action": "use a trusted pinned runner and inspect holds"
+    },
+    {
+      "id": "cap-working",
+      "owner": "unassigned (programme owner unknown)",
+      "scope": "working file reader and ranking publication",
+      "files": [
+        "re/automation/InferenceGrid/Authoring/WorkingFiles.py"
+      ],
+      "functions": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/WorkingFiles.py",
+          "name": "Run"
+        },
+        {
+          "path": "re/automation/InferenceGrid/Authoring/WorkingFiles.py",
+          "name": "CheckedReader"
+        },
+        {
+          "path": "re/automation/InferenceGrid/Authoring/WorkingFiles.py",
+          "name": "PublishWorking"
+        }
+      ],
+      "callers": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/RunSolidWorks.py",
+          "call": "Run"
+        },
+        {
+          "path": "re/automation/InferenceGrid/Authoring/Independent/RetainedWorker.py",
+          "call": "Run"
+        }
+      ],
+      "state": "live_in_tree",
+      "inputs": "inputs, output run, reader and optional learning",
+      "outputs": "neutral documents, holds, ranking",
+      "exit_codes": "function; errors may be recorded as holds",
+      "revision_checks": "reader HEAD and clean src, runner pin",
+      "evidence": "run/Output/Documents.json, GapRanking.json",
+      "resume": "reuses indexed documents with source/reader binding",
+      "dependencies": [
+        "cap-run"
+      ],
+      "delivery": "existing tree; no host deployment established",
+      "acceptance_check": "inspect linked source and current revision-bound receipts; no native acceptance inferred",
+      "next_action": "read unresolved holds"
+    },
+    {
+      "id": "cap-compile",
+      "owner": "unassigned (programme owner unknown)",
+      "scope": "independent authoring compilation",
+      "files": [
+        "re/automation/InferenceGrid/Authoring/Independent/CompileWorking.py"
+      ],
+      "functions": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/Independent/CompileWorking.py",
+          "name": "Compile"
+        }
+      ],
+      "callers": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/WorkingFiles.py",
+          "literal": "Independent/CompileWorking.py",
+          "launch": "run",
+          "scope": "Run"
+        }
+      ],
+      "state": "live_in_tree",
+      "inputs": "learning specification and requests as process input",
+      "outputs": "compiled plans, frozen evidence and holds",
+      "exit_codes": "process varies by branch; inspect caller",
+      "revision_checks": "pins runner and snapshots",
+      "evidence": "working run output and frozen evidence",
+      "resume": "existing frozen cases resume with checks",
+      "dependencies": [
+        "cap-working"
+      ],
+      "delivery": "existing tree; no host deployment established",
+      "acceptance_check": "inspect linked source and current revision-bound receipts; no native acceptance inferred",
+      "next_action": "inspect held plans"
+    },
+    {
+      "id": "cap-rank",
+      "owner": "unassigned (programme owner unknown)",
+      "scope": "gap ranking and experiment selection",
+      "files": [
+        "re/automation/InferenceGrid/Authoring/Independent/RankGaps.py"
+      ],
+      "functions": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/Independent/RankGaps.py",
+          "name": "Main"
+        }
+      ],
+      "callers": [],
+      "state": "live_in_tree",
+      "inputs": "finished Documents.json; optional reserved selections and baseline",
+      "outputs": "Ranking.json, Selection.json, Summary.txt and plans",
+      "exit_codes": "0 next action, 3 none, 1 refusal, 2 argument error",
+      "revision_checks": "records source revision, verifies stable input",
+      "evidence": "output/Ranking.json and Selection.json",
+      "resume": "unused output required; partial directory retained on failure",
+      "dependencies": [
+        "cap-working"
+      ],
+      "delivery": "existing tree; no host deployment established",
+      "acceptance_check": "inspect linked source and current revision-bound receipts; no native acceptance inferred",
+      "next_action": "supply exposure history through intake rank_arguments"
+    },
+    {
+      "id": "cap-progress",
+      "owner": "unassigned (programme owner unknown)",
+      "scope": "controller one-shot gap wake and status",
+      "files": [
+        "re/automation/InferenceGrid/Authoring/Independent/GapProgress.py"
+      ],
+      "functions": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/Independent/GapProgress.py",
+          "name": "inputs"
+        },
+        {
+          "path": "re/automation/InferenceGrid/Authoring/Independent/GapProgress.py",
+          "name": "wake"
+        },
+        {
+          "path": "re/automation/InferenceGrid/Authoring/Independent/GapProgress.py",
+          "name": "status"
+        },
+        {
+          "path": "re/automation/InferenceGrid/Authoring/Independent/GapProgress.py",
+          "name": "recover"
+        }
+      ],
+      "callers": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/SuperviseResearch.py",
+          "literal": "GapProgress.py",
+          "launch": "start_process",
+          "scope": "GapProgress"
+        }
+      ],
+      "state": "live_in_tree",
+      "inputs": "matching selection/ranking, store, stop marker, configured offline workers",
+      "outputs": "ledger, GapProgress.json, result and receipt",
+      "exit_codes": "0 report including waits, 1 refusal, 2 invalid arguments",
+      "revision_checks": "selection and ranking hashes, reader revision and config pin",
+      "evidence": "store/GapProgress.json, gap-attempts and content-addressed receipts",
+      "resume": "fences identified orphans, settles held attempt without replay",
+      "dependencies": [
+        "cap-rank",
+        "cap-controller"
+      ],
+      "delivery": "existing tree; no host deployment established",
+      "acceptance_check": "inspect linked source and current revision-bound receipts; no native acceptance inferred",
+      "next_action": "configure reviewed workers and inspect holds"
+    },
+    {
+      "id": "cap-retained",
+      "owner": "unassigned (programme owner unknown)",
+      "scope": "retained P03/P04 offline worker",
+      "files": [
+        "re/automation/InferenceGrid/Authoring/Independent/RetainedWorker.py"
+      ],
+      "functions": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/Independent/RetainedWorker.py",
+          "name": "execute"
+        },
+        {
+          "path": "re/automation/InferenceGrid/Authoring/Independent/RetainedWorker.py",
+          "name": "snapshot"
+        }
+      ],
+      "callers": [],
+      "state": "live_in_tree",
+      "inputs": "GAP_JOB environment, selection, ranking, pinned reader and P03/P04 controls",
+      "outputs": "worker result, comparisons and evidence",
+      "exit_codes": "0 result (including waiting/rejected); malformed setup may fail",
+      "revision_checks": "ranking reader pin, source revision capture receipt and file hashes",
+      "evidence": "store/gap-attempts; worker output/RetainedExtrusion.json",
+      "resume": "one attempt per identity, no automatic retry",
+      "dependencies": [
+        "cap-progress",
+        "cap-working"
+      ],
+      "delivery": "local branch; Windows host not deployed",
+      "acceptance_check": "inspect linked source and current revision-bound receipts; no native acceptance inferred",
+      "next_action": "configure trusted worker explicitly; do not treat disclosed controls as blind qualification"
+    },
+    {
+      "id": "cap-supervisor",
+      "owner": "unassigned (programme owner unknown)",
+      "scope": "guarded research scheduler",
+      "files": [
+        "re/automation/InferenceGrid/Authoring/SuperviseResearch.py"
+      ],
+      "functions": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/SuperviseResearch.py",
+          "name": "Supervise"
+        },
+        {
+          "path": "re/automation/InferenceGrid/Authoring/SuperviseResearch.py",
+          "name": "GapProgress"
+        }
+      ],
+      "callers": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/DecodeJob.py",
+          "call": "Supervise"
+        }
+      ],
+      "state": "live_in_tree",
+      "inputs": "guard status, pinned supervisor settings, optional gap config",
+      "outputs": "Supervisor.json, Attempts.json, logs and dashboard",
+      "exit_codes": "function; CLI uncaught failures nonzero",
+      "revision_checks": "guard snapshot, config hashes and clean runner",
+      "evidence": "supervisor output/Supervisor.json, Attempts.json",
+      "resume": "tracks child identity and allows one interrupted recovery; unchanged reports wait",
+      "dependencies": [
+        "cap-progress"
+      ],
+      "delivery": "existing tree; no host deployment established",
+      "acceptance_check": "inspect linked source and current revision-bound receipts; no native acceptance inferred",
+      "next_action": "verify local guard and process identity before wake"
+    },
+    {
+      "id": "cap-refill",
+      "owner": "unassigned (programme owner unknown)",
+      "scope": "evidence selection and pending holds",
+      "files": [
+        "re/automation/InferenceGrid/Authoring/EvidenceRefill.py"
+      ],
+      "functions": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/EvidenceRefill.py",
+          "name": "Plan"
+        },
+        {
+          "path": "re/automation/InferenceGrid/Authoring/EvidenceRefill.py",
+          "name": "PendingHolds"
+        },
+        {
+          "path": "re/automation/InferenceGrid/Authoring/EvidenceRefill.py",
+          "name": "NextGrid"
+        }
+      ],
+      "callers": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/RefillHandoff.py",
+          "call": "NextGrid"
+        }
+      ],
+      "state": "live_in_tree",
+      "inputs": "catalogue, pinned prior evidence, reservations and exclusions",
+      "outputs": "next grid and diagnostics",
+      "exit_codes": "library function; caller determines exit",
+      "revision_checks": "prior plans source revision",
+      "evidence": "refill handoff and selected plan",
+      "resume": "derives from retained history and exclusions",
+      "dependencies": [
+        "cap-supervisor"
+      ],
+      "delivery": "existing tree; no host deployment established",
+      "acceptance_check": "inspect linked source and current revision-bound receipts; no native acceptance inferred",
+      "next_action": "inspect holds and exposure before selecting new cases"
+    },
+    {
+      "id": "cap-cohort",
+      "owner": "unassigned (programme owner unknown)",
+      "scope": "independent cohort execution and verification",
+      "files": [
+        "re/automation/InferenceGrid/Authoring/IndependentCohort.py"
+      ],
+      "functions": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/IndependentCohort.py",
+          "name": "Run"
+        },
+        {
+          "path": "re/automation/InferenceGrid/Authoring/IndependentCohort.py",
+          "name": "Verify"
+        }
+      ],
+      "callers": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/SuperviseResearch.py",
+          "literal": "IndependentCohort.py",
+          "launch": "Popen",
+          "scope": "Qualification"
+        }
+      ],
+      "state": "blocked_on_windows",
+      "inputs": "approved settings, evidence and output",
+      "outputs": "cohort state, logs and qualification output",
+      "exit_codes": "CLI returns 0 or 3 for held; exceptions nonzero",
+      "revision_checks": "runner and selector worktrees and source pins",
+      "evidence": "cohort output state and logs",
+      "resume": "explicit resume requires matching pinned state",
+      "dependencies": [
+        "cap-supervisor",
+        "cap-freeze"
+      ],
+      "delivery": "existing tree; no host deployment established",
+      "acceptance_check": "inspect linked source and current revision-bound receipts; no native acceptance inferred",
+      "next_action": "supply independent evidence and an authorized Windows host; win32com is required"
+    },
+    {
+      "id": "cap-freeze",
+      "owner": "unassigned (programme owner unknown)",
+      "scope": "independent rule exposure freeze",
+      "files": [
+        "re/automation/InferenceGrid/Authoring/Independent/FreezeRules.py"
+      ],
+      "functions": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/Independent/FreezeRules.py",
+          "name": "FreezeRules"
+        },
+        {
+          "path": "re/automation/InferenceGrid/Authoring/Independent/FreezeRules.py",
+          "name": "WorkerExposure"
+        },
+        {
+          "path": "re/automation/InferenceGrid/Authoring/Independent/FreezeRules.py",
+          "name": "ReportExposure"
+        }
+      ],
+      "callers": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/Independent/IndependentRules.py",
+          "call": "FreezeRules"
+        }
+      ],
+      "state": "live_in_tree",
+      "inputs": "supervisor settings, rule registry and all worker exposure roots",
+      "outputs": "exposure store baseline and held reasons",
+      "exit_codes": "library; IndependentRules returns 3 held",
+      "revision_checks": "pins worker, reader, registry and exposure manifests",
+      "evidence": "independent gate report and Exposure.sqlite3",
+      "resume": "frozen baseline reused by verify; exposure remains consumed",
+      "dependencies": [
+        "cap-refill"
+      ],
+      "delivery": "existing tree; no host deployment established",
+      "acceptance_check": "inspect linked source and current revision-bound receipts; no native acceptance inferred",
+      "next_action": "freeze all exposure before disjoint validation"
+    },
+    {
+      "id": "cap-inference",
+      "owner": "unassigned (programme owner unknown)",
+      "scope": "bounded hypothesis search",
+      "files": [
+        "re/automation/InferenceSearch.py"
+      ],
+      "functions": [
+        {
+          "path": "re/automation/InferenceSearch.py",
+          "name": "search_fields"
+        }
+      ],
+      "callers": [
+        {
+          "path": "re/automation/InferenceRunner.py",
+          "call": "search_fields"
+        },
+        {
+          "path": "re/automation/Investigator/Evidence.py",
+          "call": "search_fields"
+        }
+      ],
+      "state": "live_in_tree",
+      "inputs": "discovery and holdout samples, encodings and challenges",
+      "outputs": "candidate hypothesis results",
+      "exit_codes": "library; caller determines exit",
+      "revision_checks": "source identities and sample constraints; no implicit acceptance",
+      "evidence": "inference runner or investigator result",
+      "resume": "no generic resume evidenced",
+      "dependencies": [
+        "cap-refill"
+      ],
+      "delivery": "existing tree; no host deployment established",
+      "acceptance_check": "inspect linked source and current revision-bound receipts; no native acceptance inferred",
+      "next_action": "use independently measured evidence"
+    },
+    {
+      "id": "cap-field",
+      "owner": "unassigned (programme owner unknown)",
+      "scope": "saved-field discovery",
+      "files": [
+        "re/automation/InferenceGrid/SolidWorksFieldDiscovery.py"
+      ],
+      "functions": [
+        {
+          "path": "re/automation/InferenceGrid/SolidWorksFieldDiscovery.py",
+          "name": "discover_fields"
+        },
+        {
+          "path": "re/automation/InferenceGrid/SolidWorksFieldDiscovery.py",
+          "name": "discovery_inventory"
+        }
+      ],
+      "callers": [
+        {
+          "path": "re/automation/InferenceGrid/SolidWorksDimensionEvidence.py",
+          "call": "discover_fields"
+        }
+      ],
+      "state": "live_in_tree",
+      "inputs": "streams, document, source pin and controls",
+      "outputs": "candidate field observations",
+      "exit_codes": "library; caller determines exit",
+      "revision_checks": "source pin and control snapshot",
+      "evidence": "field discovery output",
+      "resume": "rerun against pinned inputs",
+      "dependencies": [
+        "cap-working"
+      ],
+      "delivery": "existing tree; no host deployment established",
+      "acceptance_check": "inspect linked source and current revision-bound receipts; no native acceptance inferred",
+      "next_action": "treat candidates as discovery only"
+    },
+    {
+      "id": "cap-edit",
+      "owner": "unassigned (programme owner unknown)",
+      "scope": "edit differential comparison",
+      "files": [
+        "re/automation/InferenceGrid/Authoring/EditDifferentials.py"
+      ],
+      "functions": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/EditDifferentials.py",
+          "name": "CollectRecords"
+        },
+        {
+          "path": "re/automation/InferenceGrid/Authoring/EditDifferentials.py",
+          "name": "CompareRecords"
+        },
+        {
+          "path": "re/automation/InferenceGrid/Authoring/EditDifferentials.py",
+          "name": "BoundCase"
+        }
+      ],
+      "callers": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/DecodeWorker.py",
+          "call": "CompareRecords"
+        }
+      ],
+      "state": "live_in_tree",
+      "inputs": "decoded records and bound case",
+      "outputs": "differential candidates",
+      "exit_codes": "library; caller determines exit",
+      "revision_checks": "bound case source/packet checks",
+      "evidence": "decode worker report",
+      "resume": "rerun against same bound case",
+      "dependencies": [
+        "cap-working"
+      ],
+      "delivery": "existing tree; no host deployment established",
+      "acceptance_check": "inspect linked source and current revision-bound receipts; no native acceptance inferred",
+      "next_action": "validate candidates against disjoint cases"
+    },
+    {
+      "id": "cap-controller",
+      "owner": "unassigned (programme owner unknown)",
+      "scope": "durable controller ledger; GapProgress uses Ledger directly, not this CLI",
+      "files": [
+        "re/automation/Controller.py"
+      ],
+      "functions": [
+        {
+          "path": "re/automation/Controller.py",
+          "name": "main"
+        }
+      ],
+      "callers": [
+        {
+          "path": "re/automation/Adapters.py",
+          "literal": "Controller.py",
+          "launch": "run",
+          "scope": "A03Adapter"
+        },
+        {
+          "path": "re/automation/SharedQueue/ProcessClient.py",
+          "literal": "Controller.py",
+          "launch": "run",
+          "scope": "Client"
+        }
+      ],
+      "state": "live_in_tree",
+      "inputs": "store and controller command",
+      "outputs": "ledger, jobs, leases and receipts",
+      "exit_codes": "0 success, 3 stale lease, 4 invalid output, 5 stale owner, 1 refusal, 2 argument error",
+      "revision_checks": "artifact hashes and lease tokens",
+      "evidence": "store/ledger.sqlite3 and objects",
+      "resume": "lease expiry/reconciliation; no implicit retry authorization",
+      "dependencies": [
+        "wp-02"
+      ],
+      "delivery": "existing tree; no host deployment established",
+      "acceptance_check": "inspect linked source and current revision-bound receipts; no native acceptance inferred",
+      "next_action": "inspect receipt and identity before recovery"
+    },
+    {
+      "id": "cap-native",
+      "owner": "unassigned (programme owner unknown)",
+      "scope": "native measurement and acceptance verification",
+      "files": [
+        "re/automation/NativeAcceptance/VerifyBatch.py"
+      ],
+      "functions": [
+        {
+          "path": "re/automation/NativeAcceptance/VerifyBatch.py",
+          "name": "VerifyBatch"
+        }
+      ],
+      "callers": [
+        {
+          "path": "re/automation/NativeAcceptance/ReaderBatch.py",
+          "call": "VerifyBatch"
+        },
+        {
+          "path": "re/automation/EncoderRoundTrip/DesktopBatch.py",
+          "call": "VerifyBatch"
+        }
+      ],
+      "state": "blocked_on_solidworks",
+      "inputs": "samples, application, output and native availability",
+      "outputs": "native verification report",
+      "exit_codes": "library; caller determines exit",
+      "revision_checks": "source and measurement hashes and revisions",
+      "evidence": "NativeVerification.json",
+      "resume": "caller manages recovery and retained receipts",
+      "dependencies": [
+        "cap-cohort"
+      ],
+      "delivery": "existing tree; no host deployment established",
+      "acceptance_check": "inspect linked source and current revision-bound receipts; no native acceptance inferred",
+      "next_action": "run authorized native verification on qualified host"
+    },
+    {
+      "id": "cap-capture",
+      "owner": "unassigned (programme owner unknown)",
+      "scope": "SOLIDWORKS catalogue capture phase",
+      "files": [
+        "re/automation/CaptureTools/Catalogue/SolidWorks/RunSolidPhase.py",
+        "re/automation/CaptureTools/Catalogue/SolidWorks/RunSolidWorks.ps1"
+      ],
+      "functions": [
+        {
+          "path": "re/automation/CaptureTools/Catalogue/SolidWorks/RunSolidPhase.py",
+          "name": "RunSolidPhase"
+        }
+      ],
+      "callers": [
+        {
+          "path": "re/automation/CaptureTools/Catalogue/SolidWorks/RunSolid.py",
+          "call": "RunSolidPhase"
+        },
+        {
+          "path": "re/automation/CaptureTools/Catalogue/SolidWorks/RunSolidBatch.py",
+          "call": "RunSolidPhase"
+        }
+      ],
+      "state": "blocked_on_windows",
+      "inputs": "case, output, host config and phase",
+      "outputs": "native logs, saved cases and measurements; SolidRoutine.py separately launches the PowerShell owner",
+      "exit_codes": "phase result; launcher reports process exit",
+      "revision_checks": "source pins and guarded host process",
+      "evidence": "capture output receipt and measurement files",
+      "resume": "native owner handles retries and process cleanup",
+      "dependencies": [
+        "cap-refill"
+      ],
+      "delivery": "existing tree; no host deployment established",
+      "acceptance_check": "inspect linked source and current revision-bound receipts; no native acceptance inferred",
+      "next_action": "coordinate native owner and exposure guard"
+    },
+    {
+      "id": "cap-gate",
+      "owner": "unassigned (programme owner unknown)",
+      "scope": "independent rule verification",
+      "files": [
+        "re/automation/InferenceGrid/Authoring/Independent/VerifyRules.py"
+      ],
+      "functions": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/Independent/VerifyRules.py",
+          "name": "VerifyRules"
+        },
+        {
+          "path": "re/automation/InferenceGrid/Authoring/Independent/VerifyRules.py",
+          "name": "CheckFrozen"
+        }
+      ],
+      "callers": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/Independent/IndependentRules.py",
+          "call": "VerifyRules"
+        }
+      ],
+      "state": "blocked_on_evidence",
+      "inputs": "frozen baseline, disjoint validation snapshot",
+      "outputs": "qualified and held rule verdict",
+      "exit_codes": "IndependentRules 0 qualified, 3 held",
+      "revision_checks": "frozen files, checkout revisions, rosters and evidence rechecked",
+      "evidence": "IndependentRules --output report and Exposure.sqlite3",
+      "resume": "consumed validation exposure remains consumed on failure",
+      "dependencies": [
+        "cap-freeze"
+      ],
+      "delivery": "existing tree; no host deployment established",
+      "acceptance_check": "inspect linked source and current revision-bound receipts; no native acceptance inferred",
+      "next_action": "supply independent cases; rule qualification is not native acceptance"
+    },
+    {
+      "id": "wp-01",
+      "owner": "delegated inventory/status agent",
+      "scope": "inventory",
+      "files": [],
+      "functions": [],
+      "callers": [],
+      "state": "live_in_tree",
+      "inputs": "see dependency capabilities and operator brief",
+      "outputs": "revision-bound evidence and held work",
+      "exit_codes": "not a command",
+      "revision_checks": "required for each delivery; not inferred",
+      "evidence": "see dependency capability evidence paths",
+      "resume": "preserve receipts, exposure and no-repeat identities",
+      "dependencies": [
+        "cap-run",
+        "cap-supervisor"
+      ],
+      "delivery": "local bounded inventory/status only; wider package unclaimed",
+      "acceptance_check": "prove package-specific gates and end-to-end native acceptance where applicable",
+      "next_action": "inspect dependencies and obtain missing owner, host, evidence or gate"
+    },
+    {
+      "id": "wp-02",
+      "owner": "unassigned (programme owner unknown)",
+      "scope": "continuous progression",
+      "files": [],
+      "functions": [],
+      "callers": [],
+      "state": "live_in_tree",
+      "inputs": "see dependency capabilities and operator brief",
+      "outputs": "revision-bound evidence and held work",
+      "exit_codes": "not a command",
+      "revision_checks": "required for each delivery; not inferred",
+      "evidence": "see dependency capability evidence paths",
+      "resume": "preserve receipts, exposure and no-repeat identities",
+      "dependencies": [
+        "cap-supervisor",
+        "cap-progress"
+      ],
+      "delivery": "local bounded inventory/status only; wider package unclaimed",
+      "acceptance_check": "prove package-specific gates and end-to-end native acceptance where applicable",
+      "next_action": "inspect dependencies and obtain missing owner, host, evidence or gate"
+    },
+    {
+      "id": "wp-03",
+      "owner": "unassigned (programme owner unknown)",
+      "scope": "intake and ranking",
+      "files": [],
+      "functions": [],
+      "callers": [],
+      "state": "live_in_tree",
+      "inputs": "see dependency capabilities and operator brief",
+      "outputs": "revision-bound evidence and held work",
+      "exit_codes": "not a command",
+      "revision_checks": "required for each delivery; not inferred",
+      "evidence": "see dependency capability evidence paths",
+      "resume": "preserve receipts, exposure and no-repeat identities",
+      "dependencies": [
+        "cap-working",
+        "cap-rank"
+      ],
+      "delivery": "local bounded inventory/status only; wider package unclaimed",
+      "acceptance_check": "prove package-specific gates and end-to-end native acceptance where applicable",
+      "next_action": "inspect dependencies and obtain missing owner, host, evidence or gate"
+    },
+    {
+      "id": "wp-04",
+      "owner": "unassigned (programme owner unknown)",
+      "scope": "typed replay and loader mapping",
+      "files": [],
+      "functions": [],
+      "callers": [],
+      "state": "blocked_on_evidence",
+      "inputs": "see dependency capabilities and operator brief",
+      "outputs": "revision-bound evidence and held work",
+      "exit_codes": "not a command",
+      "revision_checks": "required for each delivery; not inferred",
+      "evidence": "see dependency capability evidence paths",
+      "resume": "preserve receipts, exposure and no-repeat identities",
+      "dependencies": [
+        "cap-working",
+        "cap-replay",
+        "cap-loader"
+      ],
+      "delivery": "local bounded inventory/status only; wider package unclaimed",
+      "acceptance_check": "prove package-specific gates and end-to-end native acceptance where applicable",
+      "next_action": "inspect dependencies and obtain missing owner, host, evidence or gate"
+    },
+    {
+      "id": "wp-05",
+      "owner": "unassigned (programme owner unknown)",
+      "scope": "experiment selection",
+      "files": [],
+      "functions": [],
+      "callers": [],
+      "state": "blocked_on_evidence",
+      "inputs": "see dependency capabilities and operator brief",
+      "outputs": "revision-bound evidence and held work",
+      "exit_codes": "not a command",
+      "revision_checks": "required for each delivery; not inferred",
+      "evidence": "see dependency capability evidence paths",
+      "resume": "preserve receipts, exposure and no-repeat identities",
+      "dependencies": [
+        "cap-rank",
+        "cap-refill"
+      ],
+      "delivery": "local bounded inventory/status only; wider package unclaimed",
+      "acceptance_check": "prove package-specific gates and end-to-end native acceptance where applicable",
+      "next_action": "inspect dependencies and obtain missing owner, host, evidence or gate"
+    },
+    {
+      "id": "wp-06",
+      "owner": "unassigned (programme owner unknown)",
+      "scope": "capture and exposure",
+      "files": [],
+      "functions": [],
+      "callers": [],
+      "state": "blocked_on_windows",
+      "inputs": "see dependency capabilities and operator brief",
+      "outputs": "revision-bound evidence and held work",
+      "exit_codes": "not a command",
+      "revision_checks": "required for each delivery; not inferred",
+      "evidence": "see dependency capability evidence paths",
+      "resume": "preserve receipts, exposure and no-repeat identities",
+      "dependencies": [
+        "cap-capture",
+        "cap-freeze"
+      ],
+      "delivery": "local bounded inventory/status only; wider package unclaimed",
+      "acceptance_check": "prove package-specific gates and end-to-end native acceptance where applicable",
+      "next_action": "inspect dependencies and obtain missing owner, host, evidence or gate"
+    },
+    {
+      "id": "wp-07",
+      "owner": "unassigned (programme owner unknown)",
+      "scope": "inference and knowledge",
+      "files": [],
+      "functions": [],
+      "callers": [],
+      "state": "blocked_on_evidence",
+      "inputs": "see dependency capabilities and operator brief",
+      "outputs": "revision-bound evidence and held work",
+      "exit_codes": "not a command",
+      "revision_checks": "required for each delivery; not inferred",
+      "evidence": "see dependency capability evidence paths",
+      "resume": "preserve receipts, exposure and no-repeat identities",
+      "dependencies": [
+        "cap-inference",
+        "cap-field",
+        "cap-edit",
+        "cap-gate"
+      ],
+      "delivery": "local bounded inventory/status only; wider package unclaimed",
+      "acceptance_check": "prove package-specific gates and end-to-end native acceptance where applicable",
+      "next_action": "inspect dependencies and obtain missing owner, host, evidence or gate"
+    },
+    {
+      "id": "wp-08",
+      "owner": "unassigned (programme owner unknown)",
+      "scope": "decoder and encoder implementation",
+      "files": [],
+      "functions": [],
+      "callers": [],
+      "state": "blocked_on_evidence",
+      "inputs": "see dependency capabilities and operator brief",
+      "outputs": "revision-bound evidence and held work",
+      "exit_codes": "not a command",
+      "revision_checks": "required for each delivery; not inferred",
+      "evidence": "RunRuleReplay.py overlay on original parts; no gap closed by the midplane rule",
+      "resume": "preserve receipts, exposure and no-repeat identities",
+      "dependencies": [
+        "cap-working",
+        "cap-encoder"
+      ],
+      "delivery": "local bounded inventory/status only; wider package unclaimed",
+      "acceptance_check": "prove package-specific gates and end-to-end native acceptance where applicable",
+      "next_action": "obtain a blind-validated rule, then promote its binding into a reviewed src decoder; writing stays held"
+    },
+    {
+      "id": "wp-09",
+      "owner": "unassigned (programme owner unknown)",
+      "scope": "regression and holdouts",
+      "files": [],
+      "functions": [],
+      "callers": [],
+      "state": "blocked_on_evidence",
+      "inputs": "see dependency capabilities and operator brief",
+      "outputs": "revision-bound evidence and held work",
+      "exit_codes": "not a command",
+      "revision_checks": "required for each delivery; not inferred",
+      "evidence": "see dependency capability evidence paths",
+      "resume": "preserve receipts, exposure and no-repeat identities",
+      "dependencies": [
+        "cap-cohort",
+        "cap-gate",
+        "cap-regression"
+      ],
+      "delivery": "local bounded inventory/status only; wider package unclaimed",
+      "acceptance_check": "prove package-specific gates and end-to-end native acceptance where applicable",
+      "next_action": "inspect dependencies and obtain missing owner, host, evidence or gate"
+    },
+    {
+      "id": "wp-10",
+      "owner": "unassigned (programme owner unknown)",
+      "scope": "Windows model advice",
+      "files": [],
+      "functions": [],
+      "callers": [],
+      "state": "blocked_on_windows",
+      "inputs": "see dependency capabilities and operator brief",
+      "outputs": "revision-bound evidence and held work",
+      "exit_codes": "not a command",
+      "revision_checks": "required for each delivery; not inferred",
+      "evidence": "see dependency capability evidence paths",
+      "resume": "preserve receipts, exposure and no-repeat identities",
+      "dependencies": [
+        "cap-supervisor",
+        "cap-advice"
+      ],
+      "delivery": "local bounded inventory/status only; wider package unclaimed",
+      "acceptance_check": "prove package-specific gates and end-to-end native acceptance where applicable",
+      "next_action": "inspect dependencies and obtain missing owner, host, evidence or gate"
+    },
+    {
+      "id": "wp-11",
+      "owner": "delegated inventory/status agent",
+      "scope": "status and end-to-end proof",
+      "files": [],
+      "functions": [],
+      "callers": [],
+      "state": "blocked_on_evidence",
+      "inputs": "see dependency capabilities and operator brief",
+      "outputs": "revision-bound evidence and held work",
+      "exit_codes": "not a command",
+      "revision_checks": "required for each delivery; not inferred",
+      "evidence": "CheckUnattended.py on Linux; simulated polling interval only",
+      "resume": "preserve receipts, exposure and no-repeat identities",
+      "dependencies": [
+        "cap-progress",
+        "cap-native",
+        "cap-status"
+      ],
+      "delivery": "local bounded inventory/status only; wider package unclaimed",
+      "acceptance_check": "prove package-specific gates and end-to-end native acceptance where applicable",
+      "next_action": "run CheckUnattended.py and the supervisor on Windows, then prove a cycle with supervised capture and blind validation"
+    },
+    {
+      "id": "cap-status",
+      "owner": "delegated inventory/status agent",
+      "scope": "pipeline inventory and status reporting",
+      "files": [
+        "re/automation/InferenceGrid/Authoring/Independent/PipelineStatus.py"
+      ],
+      "functions": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/Independent/PipelineStatus.py",
+          "name": "main"
+        },
+        {
+          "path": "re/automation/InferenceGrid/Authoring/Independent/PipelineStatus.py",
+          "name": "validate"
+        }
+      ],
+      "callers": [],
+      "state": "implemented_disconnected",
+      "inputs": "register and optional GapProgress configuration or store, supervisor and exposure report",
+      "outputs": "text or JSON status, structural validation results, and explicit no-eligible-work versus unestablished completion",
+      "exit_codes": "0 current report, 3 unknown runtime, 1 invalid register or refusal, 2 invalid arguments",
+      "revision_checks": "validates tree paths, functions, static caller references; GapProgress config mode reuses current evidence verification",
+      "evidence": "GapProgress.json, ledger.sqlite3, worker evidence and optional supervisor report",
+      "resume": "read current state; does not launch or retry a worker",
+      "dependencies": [
+        "cap-progress"
+      ],
+      "delivery": "local branch; not deployed on a host",
+      "acceptance_check": "exercise current and missing inputs, stale processes, and structural validation at process boundary",
+      "next_action": "inspect held evidence; do not equate an empty eligible queue with completion"
+    },
+    {
+      "id": "cap-replay",
+      "owner": "unassigned (programme owner unknown)",
+      "scope": "retained typed read replay",
+      "files": [
+        "re/automation/InferenceGrid/Authoring/ReplayRetained.py"
+      ],
+      "functions": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/ReplayRetained.py",
+          "name": "Replay"
+        },
+        {
+          "path": "re/automation/InferenceGrid/Authoring/ReplayRetained.py",
+          "name": "Main"
+        }
+      ],
+      "callers": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/RetainedCycle.py",
+          "call": "Replay"
+        }
+      ],
+      "state": "live_in_tree",
+      "inputs": "retained snapshot and reader checkout",
+      "outputs": "replay report and neutral reads",
+      "exit_codes": "0 all read, 3 any held, 1 refusal, 2 arguments",
+      "revision_checks": "clean reader pinned before and after replay",
+      "evidence": "replay output report",
+      "resume": "previous reports accepted only with matching revisions and pins",
+      "dependencies": [
+        "cap-working"
+      ],
+      "delivery": "existing tree; host state unknown",
+      "acceptance_check": "verify pinned inputs, separate disjoint holdouts and native acceptance",
+      "next_action": "verify independent replay evidence"
+    },
+    {
+      "id": "cap-loader",
+      "owner": "unassigned (programme owner unknown)",
+      "scope": "source-derived class identity mapping",
+      "files": [
+        "re/automation/InferenceGrid/Authoring/Independent/ClassIdentity.py"
+      ],
+      "functions": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/Independent/ClassIdentity.py",
+          "name": "identify_class"
+        }
+      ],
+      "callers": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/Independent/GapRanking.py",
+          "call": "identify_class"
+        }
+      ],
+      "state": "live_in_tree",
+      "inputs": "source bytes, native object id and feature span",
+      "outputs": "identified class evidence or held reason",
+      "exit_codes": "library; caller decides exit",
+      "revision_checks": "source-derived IDs and archive boundaries",
+      "evidence": "returned evidence; the gap ranking uses it for plane and sketch identity",
+      "resume": "rerun against pinned input; held stays held",
+      "dependencies": [
+        "cap-working"
+      ],
+      "delivery": "existing tree; host state unknown",
+      "acceptance_check": "verify pinned inputs, separate disjoint holdouts and native acceptance",
+      "next_action": "extend coverage only with verified source and span"
+    },
+    {
+      "id": "cap-encoder",
+      "owner": "unassigned (programme owner unknown)",
+      "scope": "encoder round-trip orchestration",
+      "files": [
+        "re/automation/EncoderRoundTrip/Pipeline.py"
+      ],
+      "functions": [
+        {
+          "path": "re/automation/EncoderRoundTrip/Pipeline.py",
+          "name": "run_round_trip"
+        }
+      ],
+      "callers": [
+        {
+          "path": "re/automation/EncoderRoundTrip/Command.py",
+          "call": "run_round_trip"
+        }
+      ],
+      "state": "blocked_on_evidence",
+      "inputs": "source, model edit, writer and native verifier",
+      "outputs": "round-trip receipts and validation",
+      "exit_codes": "library; command determines exit",
+      "revision_checks": "checkout, source, application and candidate identity",
+      "evidence": "round-trip output and native verification receipts",
+      "resume": "campaign caller manages retained state",
+      "dependencies": [
+        "cap-native"
+      ],
+      "delivery": "existing tree; host state unknown",
+      "acceptance_check": "verify pinned inputs, separate disjoint holdouts and native acceptance",
+      "next_action": "prove generative output and independent native acceptance"
+    },
+    {
+      "id": "cap-regression",
+      "owner": "unassigned (programme owner unknown)",
+      "scope": "gap controller process and recovery check",
+      "files": [
+        "re/automation/InferenceGrid/Authoring/Independent/CheckGapProgress.py"
+      ],
+      "functions": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/Independent/CheckGapProgress.py",
+          "name": "main"
+        },
+        {
+          "path": "re/automation/InferenceGrid/Authoring/Independent/CheckGapProgress.py",
+          "name": "interrupt"
+        }
+      ],
+      "callers": [],
+      "state": "implemented_disconnected",
+      "inputs": "ranking, selection and unused output directory",
+      "outputs": "process results and fixture stores",
+      "exit_codes": "0 all checks pass; exceptions nonzero",
+      "revision_checks": "fixture identities bind ranking, selection and reader",
+      "evidence": "check process stdout and output stores",
+      "resume": "recovery is checked through interrupted real processes",
+      "dependencies": [
+        "cap-progress"
+      ],
+      "delivery": "existing tree; host state unknown",
+      "acceptance_check": "verify pinned inputs, separate disjoint holdouts and native acceptance",
+      "next_action": "run on non-reserved inputs; do not interpret as CAD acceptance"
+    },
+    {
+      "id": "cap-advice",
+      "owner": "unassigned (programme owner unknown)",
+      "scope": "optional projection advice dispatch",
+      "files": [
+        "re/automation/Investigator/ProjectionAdvice.py"
+      ],
+      "functions": [
+        {
+          "path": "re/automation/Investigator/ProjectionAdvice.py",
+          "name": "run"
+        },
+        {
+          "path": "re/automation/Investigator/ProjectionAdvice.py",
+          "name": "working_route"
+        }
+      ],
+      "callers": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/SuperviseResearch.py",
+          "literal": "re/automation/Investigator/ProjectionAdvice.py",
+          "launch": "Popen",
+          "scope": "ProjectionAdvice"
+        }
+      ],
+      "state": "blocked_on_evidence",
+      "inputs": "pinned supervisor settings, exclusion and authorization, optional provider",
+      "outputs": "advice report and reservation evidence",
+      "exit_codes": "CLI exits by outcome or refusal; provider must be explicitly authorized",
+      "revision_checks": "controller revision, config hashes, authorization and reservations",
+      "evidence": "supervisor output/ProjectionAdvice-*.json",
+      "resume": "replay-only mode and existing reservation prevent duplicate charge",
+      "dependencies": [
+        "cap-supervisor"
+      ],
+      "delivery": "existing tree; host state unknown",
+      "acceptance_check": "verify pinned inputs, separate disjoint holdouts and native acceptance",
+      "next_action": "keep model provider disabled without separate authorization"
+    },
+    {
+      "id": "cap-rule-worker",
+      "owner": "delegated unattended-cycle agent",
+      "scope": "frozen midplane rule worker for the offline_rule phase",
+      "files": [
+        "re/automation/InferenceGrid/Authoring/Independent/RuleWorker.py"
+      ],
+      "functions": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/Independent/RuleWorker.py",
+          "name": "execute"
+        }
+      ],
+      "callers": [],
+      "state": "live_in_tree",
+      "inputs": "offline_rule job, pinned reader, optional trusted replay argv",
+      "outputs": "worker result, frozen evaluations, chain verdict and strict reread or configured replay receipt",
+      "exit_codes": "0 result published; holds and contradictions are in the result",
+      "revision_checks": "selection, ranking, source, reader and evidence pins",
+      "evidence": "per-job frozen evaluations, RuleChain.json, reread and optional replay receipts",
+      "resume": "existing GapProgress lease, no-repeat and recovery; retain rule gate store",
+      "dependencies": [
+        "cap-progress",
+        "cap-gate"
+      ],
+      "delivery": "local branch; Windows host not deployed",
+      "acceptance_check": "CheckUnattended.py; blind validation and native acceptance remain open",
+      "next_action": "add a worker for the next frozen rule; obtain blind midplane evidence"
+    },
+    {
+      "owner": "unassigned (programme owner unknown)",
+      "delivery": "local branch; Windows host not deployed",
+      "callers": [],
+      "state": "live_in_tree",
+      "id": "cap-intake",
+      "scope": "watched parts folder to one current ranked batch",
+      "files": [
+        "re/automation/InferenceGrid/Authoring/Independent/GapIntake.py"
+      ],
+      "functions": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/Independent/GapIntake.py",
+          "name": "refresh"
+        },
+        {
+          "path": "re/automation/InferenceGrid/Authoring/Independent/GapIntake.py",
+          "name": "listing"
+        }
+      ],
+      "inputs": "parts folder, pinned reader and runner, optional exposure arguments",
+      "outputs": "Batches/KEY ranking and selection, Current.json",
+      "exit_codes": "library; refusal ends the wake",
+      "revision_checks": "content hashes, runner and reader revision",
+      "evidence": "intake state folder",
+      "resume": "resumes the finished reads of the same runner and reader",
+      "dependencies": [
+        "cap-working",
+        "cap-rank"
+      ],
+      "acceptance_check": "CheckUnattended.py",
+      "next_action": "run on the Windows host"
+    },
+    {
+      "owner": "unassigned (programme owner unknown)",
+      "delivery": "local branch; Windows host not deployed",
+      "callers": [],
+      "state": "implemented_disconnected",
+      "id": "cap-replay-rule",
+      "scope": "stored rule applied to its original part as an overlay",
+      "files": [
+        "re/automation/InferenceGrid/Authoring/Independent/RunRuleReplay.py",
+        "re/automation/InferenceGrid/Authoring/Independent/Bindings/source-owned-midplane.json"
+      ],
+      "functions": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/Independent/RunRuleReplay.py",
+          "name": "replay"
+        }
+      ],
+      "inputs": "original part, finished strict read, knowledge store and binding",
+      "outputs": "Overlay.json, before and after rankings, result",
+      "exit_codes": "0 applied, 2 contradicted, 1 refused",
+      "revision_checks": "source, document, rule, module, reader and evidence pins",
+      "evidence": "result with pinned overlay and rankings",
+      "resume": "earlier result removed first; new output directory",
+      "dependencies": [
+        "cap-gate",
+        "cap-rank"
+      ],
+      "acceptance_check": "CheckRuleReplay.py",
+      "next_action": "add a binding for the next validated rule"
+    },
+    {
+      "owner": "unassigned (programme owner unknown)",
+      "delivery": "local branch; Windows host not deployed",
+      "callers": [],
+      "state": "implemented_disconnected",
+      "id": "cap-gap-advice",
+      "scope": "offline adapter for design decisions, live provider disabled",
+      "files": [
+        "re/automation/InferenceGrid/Authoring/Independent/GapAdvice.py"
+      ],
+      "functions": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/Independent/GapAdvice.py",
+          "name": "advise"
+        }
+      ],
+      "inputs": "one design decision, bounded packet, fixture provider",
+      "outputs": "proposal or held reason",
+      "exit_codes": "worker result states",
+      "revision_checks": "packet, selection and ranking hashes",
+      "evidence": "advice ledger and worker result",
+      "resume": "reservation prevents a second charge",
+      "dependencies": [
+        "cap-progress"
+      ],
+      "acceptance_check": "CheckGapAdvice.py",
+      "next_action": "verify Windows isolation and executable identity before any live call"
+    }
+  ]
+}

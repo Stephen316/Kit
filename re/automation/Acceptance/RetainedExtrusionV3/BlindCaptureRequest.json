@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "status": "proposed_not_authorized",
+  "purpose": "future independent extrusion direction and base-operation evaluation after an implementation is frozen",
+  "case_inputs": "BlindCaptureCases.json",
+  "capture_interface": "ProgressCapture.ValidateRequest; add a current guard snapshot and discriminator separately for each case",
+  "sequence": [
+    {
+      "order": 1,
+      "case_index": 0,
+      "role": "control_before",
+      "save": "P03-solidworks-baseline-a.SLDPRT",
+      "reopen": "fresh process"
+    },
+    {
+      "order": 2,
+      "case_index": 1,
+      "role": "challenge",
+      "save": "P03-solidworks-direction-negative.SLDPRT",
+      "reopen": "fresh process"
+    },
+    {
+      "order": 3,
+      "case_index": 0,
+      "role": "control_after",
+      "save": "the same baseline-a source from order 1",
+      "reopen": "fresh process after order 2"
+    }
+  ],
+  "controls": {
+    "support": "XY / Front Plane",
+    "end_condition": "single blind",
+    "control_direction": 1,
+    "challenge_direction": -1,
+    "control_depth_mm": 13.1,
+    "challenge_depth_mm": 14.41,
+    "width_mm": 43.7,
+    "height_mm": 26.3,
+    "other_parameters_equal": true,
+    "challenge_construction": "negative-direction variant of a separately authored P03 case at the edited depth; not an edit of the first file"
+  },
+  "measurements": [
+    "source SHA-256 and immutable native source bytes",
+    "measurement SHA-256, native application version, save and reopen errors and warnings",
+    "feature type, ordered feature history, first operation and body count",
+    "support plane, sketch world origin and orthonormal frame",
+    "native direction/reverse flag, end condition and depth",
+    "volume and center of mass in mm units"
+  ],
+  "blinding": [
+    "use a new independent authoring lineage and sources absent from training and regression",
+    "freeze and commit implementation, record its hash, blind comparison and wrong-reverse hypothesis before unsealing challenge bytes or native measurements",
+    "verify control before and after independently; evaluate the frozen candidate and wrong-reverse once without refitting",
+    "a held prediction or failed controls is not validation; retire exposed sources after a failed attempt"
+  ],
+  "preconditions": [
+    "relation-body and first-operation evidence must first support a new candidate",
+    "guard and supervisor must authorize these exact cases and exclude previous or reserved captures",
+    "the supervisor must provide or arrange a fresh-process reopen of the exact first control after the challenge",
+    "obtain independent first-operation/create-versus-join evidence; the current generic P03 measurement records feature type and extrusion flags but no create/join field"
+  ],
+  "native_acceptance": "not_established"
+}
