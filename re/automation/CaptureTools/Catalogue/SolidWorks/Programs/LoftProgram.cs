@@ -1496,7 +1496,7 @@ public sealed partial class SolidWorksCapture
                 Curve=Segments[0];
                 var QualifiedName=BoundarySegmentSelectionName(Selection,Segments[0],Profile);
                 if(QualifiedName!=null)
-                    Attempts.Add(()=>Document.Extension.SelectByID2(QualifiedName,"EXTSKETCHSEGMENT",SketchPoint[0],SketchPoint[1],SketchPoint[2],Append,Mark,null,0));
+                    Attempts.Add(()=>ReselectBoundarySegment(Document,Selection,QualifiedName,SketchPoint,Append,Mark));
                 Attempts.Add(()=>Segments[0].Select4(Append,Data));
             } else if(Segments.Length>1) {
                 try {
@@ -1850,6 +1850,17 @@ public sealed partial class SolidWorksCapture
         return !String.IsNullOrEmpty(Name) && Name.IndexOf('@')>0 && Name[Name.Length-1]!='@'
             && (Kind==(int)swSelectType_e.swSelSKETCHSEGS || Kind==(int)swSelectType_e.swSelEXTSKETCHSEGS);
     }
+    bool ReselectBoundarySegment(IModelDoc2 Document,ISelectionMgr Selection,string Name,double[] Point,bool Append,int Mark)
+    {
+        bool ActiveSketch=Document.SketchManager.ActiveSketch!=null;
+        var Types=ActiveSketch?new[]{"SKETCHSEGMENT","EXTSKETCHSEGMENT"}:new[]{"EXTSKETCHSEGMENT","SKETCHSEGMENT"};
+        int Before=Selection.GetSelectedObjectCount2(-1);
+        foreach(string Type in Types) {
+            if(Document.Extension.SelectByID2(Name,Type,Point[0],Point[1],Point[2],Append,Mark,null,0)) return true;
+            if(Selection.GetSelectedObjectCount2(-1)!=Before) return false;
+        }
+        return false;
+    }
     static string BoundarySegmentSelectionName(ISelectionMgr Selection,ISketchSegment Segment,IFeature Profile)
     {
         if(Segment==null) return null;
@@ -2037,7 +2048,7 @@ public sealed partial class SolidWorksCapture
             if(QualifiedName==null) return false;
             var Point=SketchSegmentPickPoint(Segment)??new double[3];
             return Point.Length==3 && Point.All(CurveFinite)
-                && Document.Extension.SelectByID2(QualifiedName,"EXTSKETCHSEGMENT",Point[0],Point[1],Point[2],Append,0,null,0);
+                && ReselectBoundarySegment(Document,Selection,QualifiedName,Point,Append,0);
         }
         try {
             string Name,Type;
@@ -2160,14 +2171,21 @@ public sealed partial class SolidWorksCapture
                 Selection.EnableContourSelection=true;
             for(int Index=0;Index<Specifications.Length;Index++) {
                 var Specification=Specifications[Index];
-                if(!Document.Extension.SelectByID2(Specification.Item1,Specification.Item2,Specification.Item4,Specification.Item5,Specification.Item6,Index!=0,0,null,0)) return null;
+                var Point=new[]{Specification.Item4,Specification.Item5,Specification.Item6};
+                bool Selected=BoundaryQualifiedSegment(Specification.Item1,Specification.Item3)
+                    ?ReselectBoundarySegment(Document,Selection,Specification.Item1,Point,Index!=0,0)
+                    :Document.Extension.SelectByID2(Specification.Item1,Specification.Item2,Point[0],Point[1],Point[2],Index!=0,0,null,0);
+                if(!Selected) return null;
             }
             if(Selection.GetSelectedObjectCount2(-1)!=Specifications.Length) return null;
             var Resolved=new object[Specifications.Length];
             for(int Index=0;Index<Resolved.Length;Index++) {
                 var Expected=Specifications[Index];
                 var Actual=BoundaryReselectionSpecification(Selection,Index+1);
-                if(Actual==null || Actual.Item1!=Expected.Item1 || Actual.Item2!=Expected.Item2 || Actual.Item3!=Expected.Item3
+                if(Actual==null || Actual.Item1!=Expected.Item1) return null;
+                bool SegmentAlias=BoundaryQualifiedSegment(Expected.Item1,Expected.Item3)
+                    && BoundaryQualifiedSegment(Actual.Item1,Actual.Item3);
+                if((!SegmentAlias && (Actual.Item2!=Expected.Item2 || Actual.Item3!=Expected.Item3))
                     || (String.IsNullOrEmpty(Expected.Item1)
                         && !BoundaryPointMatches(new[]{Actual.Item4,Actual.Item5,Actual.Item6},new[]{Expected.Item4,Expected.Item5,Expected.Item6}))) return null;
                 Resolved[Index]=BoundarySelectionHandle(Selection,Index+1);
