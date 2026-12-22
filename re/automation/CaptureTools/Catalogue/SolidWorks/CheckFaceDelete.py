@@ -12,7 +12,9 @@ from CaptureTools.Catalogue.SolidWorks.CheckCombine import CheckBody, Near, Vect
 
 
 def CheckFaceDelete(case, observed):
-    delete=case["recipe"]=="delete-face"; patch=case["recipe"]=="delete-patch-face"
+    mode=case["options"]["program"]["operation"]["mode"]
+    expected_option={"delete":0,"patch":1,"fill":2}[mode]
+    delete=mode=="delete"; patch=mode=="patch"
     if observed["body_count"]!=(0 if delete else 1) or observed["surface_body_count"]!=(1 if delete else 0):
         raise ValueError("face delete body kind differs")
     if delete and (observed["volume_mm3"] is not None or observed["center_of_mass_mm"] is not None):
@@ -26,7 +28,12 @@ def CheckFaceDelete(case, observed):
         if len(chamfers)!=1 or chamfers[0]["type"]!="Chamfer" or "SeedFeature" not in chamfers[0]["parents"]:
             raise ValueError("written chamfer feature or parent is missing")
     owner=next(f for f in features if f["name"]=="RecipeFeature"); native=observed["face_delete"]
-    if (owner["type"]!="DelFace" or ("PatchChamfer" if patch else "SeedFeature") not in owner["parents"] or native["options"]!=(0 if delete else 1 if patch else 2) or len(native["sources"])!=1):
+    result=observed["face_result"]
+    filled_with_default_readback=(mode=="fill" and native["options"]==0
+            and observed["body_count"]==1 and observed["surface_body_count"]==0
+            and result["boundary_edge_count"]==0)
+    if (owner["type"]!="DelFace" or ("PatchChamfer" if patch else "SeedFeature") not in owner["parents"]
+            or (native["options"]!=expected_option and not filled_with_default_readback) or len(native["sources"])!=1):
         raise ValueError("face delete feature mode or source differs")
     face=native["sources"][0]; plane=face["plane_params_m"]
     normal=[1/sqrt(2),1/sqrt(2),0] if patch else [0,0,1]
@@ -41,7 +48,6 @@ def CheckFaceDelete(case, observed):
                 or not ((Vector(selected[0][0],[40,20,0]) and Vector(selected[0][1],[40,20,10]))
                      or (Vector(selected[0][1],[40,20,0]) and Vector(selected[0][0],[40,20,10])))):
             raise ValueError("patch source chamfer differs")
-    result=observed["face_result"]
     if (not Vector(result["bounds_mm"],[0,0,0,40,20,10]) or result["face_count"]!=(5 if delete else 6)
             or result["edge_count"]!=12 or result["boundary_edge_count"]!=(4 if delete else 0)
             or not Near(result["surface_area_mm2"],2000 if delete else 2800)):

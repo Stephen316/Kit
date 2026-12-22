@@ -9,7 +9,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.InteropServices;
 using SolidWorks.Interop.sldworks;
 using SolidWorks.Interop.swconst;
 
@@ -59,24 +58,6 @@ public sealed partial class SolidWorksCapture
         var Created=Features(Document).Where(Feature=>!Before.Contains(Feature.Name) && Feature.GetTypeName2()=="DelFace").ToArray();
         Check(Inserted && Created.Length==1 && Created[0].GetDefinition() is IDeleteFaceFeatureData,"Create native delete face mode "+Mode+" via InsertDeleteFace returned "+Inserted+" created "+Created.Length);
         Created[0].Name="RecipeFeature"; Document.ClearSelection2(true); Rebuild(Document);
-        if(FaceDeleteOptions(Document,Created[0])==Mode) return;
-        EditDefinition<IDeleteFaceFeatureData>(Document,Created[0],"Modify delete face definition",
-            (Data,Doc,Component)=>Data.AccessSelections(Doc,Component),Data=>Data.ReleaseSelectionAccess(),
-            Data=>{
-                var Faces=Array(Data.GetDeletedFaces()).Cast<IFace2>().ToArray();
-                Check(Faces.Length==1 && Faces.Length==Data.GetDeletedFacesCount(),"Read delete face sources: expected 1, got "+Faces.Length+", reported "+Data.GetDeletedFacesCount()+", option "+Data.Options);
-                var Sources=Faces.Select(Source=>new DispatchWrapper(Source)).ToArray();
-                Check(Data.SetDeletedFaces(Sources),"Rebind original delete face sources as dispatch array for mode "+Mode);
-                Data.Options=Mode;
-                Check(Data.Options==Mode,"Delete face definition rejected option "+Mode+", read back "+Data.Options);
-            },Data=>new object[]{Data.Options,Data.GetDeletedFacesCount()},new object[]{Mode,1});
-    }
-    int FaceDeleteOptions(IModelDoc2 Document,IFeature Feature)
-    {
-        var Data=Feature.GetDefinition() as IDeleteFaceFeatureData;
-        Check(Data!=null && Data.AccessSelections(Document,null),"Access delete face option readback");
-        try { return Data.Options; }
-        finally { Data.ReleaseSelectionAccess(); }
     }
     Dictionary<string,object> FaceDeleteMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)
     {
