@@ -21,6 +21,8 @@ def compare(doc, source, expected):
 def compare_graph(doc, archive, trace):
     from TypedSupports import ReadTag, origin_inputs
 
+    if len(doc.configurations) != 1:
+        raise ValueError(f"relationship comparison requires exactly one configuration; found {len(doc.configurations)}")
     configuration, = doc.configurations
     if not configuration.active or configuration.attributes.get("native_configuration_id") != 0:
         raise ValueError("relationship comparison requires active Config-0")
@@ -28,7 +30,10 @@ def compare_graph(doc, archive, trace):
     data = archive.require(stream)
 
     def bind(rows, kind, identity, name):
-        row, = [v for v in rows if v.attributes.get("native_object_id") == identity]
+        matches = [v for v in rows if v.attributes.get("native_object_id") == identity]
+        if len(matches) != 1:
+            raise ValueError(f"relationship {kind} {identity} requires exactly one strict owner; found {len(matches)}")
+        row, = matches
         if (row.id != f"sldprt:{kind}:{identity}" or row.name != name or not row.provenance
                 or row.provenance.native_id != str(identity) or row.provenance.adapter != "solidworks.sldprt"):
             raise ValueError("relationship identity differs from strict document")
@@ -38,12 +43,17 @@ def compare_graph(doc, archive, trace):
         step = bind(doc.feature_timeline, "feature", identity, name)
         spans = step.provenance.spans
         if thin:
+            if len(spans) != 1:
+                raise ValueError(f"thin extrusion {identity} requires exactly one provenance span; found {len(spans)}")
             span, = spans
             if (kind != "Extrusion" or span.record_kind != "typed-archive-object"
                     or [span.offset, span.offset + span.length] != thin):
                 raise ValueError("thin extrusion object span differs")
         else:
-            span, = [s for s in spans if s.record_kind == "feature-record"]
+            records = [s for s in spans if s.record_kind == "feature-record"]
+            if len(records) != 1:
+                raise ValueError(f"relationship feature {identity} requires exactly one feature-record span; found {len(records)}")
+            span, = records
         if record and record != [span.offset, span.offset + span.length]:
             raise ValueError("terminal extrusion record differs from typed object")
         if any(s.stream != stream or not span.offset <= s.offset < s.offset + s.length <= span.offset + span.length

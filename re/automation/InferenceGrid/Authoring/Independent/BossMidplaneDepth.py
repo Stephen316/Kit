@@ -53,8 +53,12 @@ def Extract(raw, owner_id):
     data = archive.require(STREAM)
     model = DecodeNative(archive.require("swXmlContents/KeyWords"), data,
                          Display=ParseDisplay(archive.get(KInformationStream)))
-    feature, = [f for f in model.features if f.object_id == owner_id and f.class_name == "moExtrusion_c"]
-    operation, = [op for op in model.operations if op.object_id == owner_id]
+    features = [f for f in model.features if f.object_id == owner_id and f.class_name == "moExtrusion_c"]
+    operations = [op for op in model.operations if op.object_id == owner_id]
+    Require(len(features) == 1, f"midplane owner {owner_id} requires exactly one moExtrusion_c feature; found {len(features)}")
+    Require(len(operations) == 1, f"midplane owner {owner_id} requires exactly one operation; found {len(operations)}")
+    feature, = features
+    operation, = operations
     Require(model.active_configuration_id == 0 and operation.kind == "join"
             and (operation.family_code, operation.operation_code) == (320, 0)
             and operation.schema_code in (64, 192) and operation.termination_code == 6
@@ -71,7 +75,9 @@ def Extract(raw, owner_id):
     Require(ReadNativeName(boss) == feature.name == operation.name
             and boss.StartOffset + ReadTag(data, boss.StartOffset).size == feature.native_offset
             and boss.EndOffset <= feature.native_end, "midplane feature does not bind to its typed root")
-    profile, = ReadParents(boss)
+    parents = ReadParents(boss)
+    Require(len(parents) == 1, f"midplane owner {owner_id} requires exactly one profile parent; found {len(parents)}")
+    profile, = parents
     profile = RequireNative(profile, "moProfileFeature_c")
     profile_id = NativeNodeId(profile)
     Require(profile_id == operation.profile_id and profile is nodes[profile_id],
