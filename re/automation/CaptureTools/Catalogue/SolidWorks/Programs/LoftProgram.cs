@@ -2532,28 +2532,35 @@ public sealed partial class SolidWorksCapture
             catch(InvalidComObjectException) { return false; }
         }).ToArray();
     }
+    bool[] BoundaryMatchingDirectionGroups(IModelDoc2 Document,object Source,Tuple<object,bool[],bool>[] Selections)
+    {
+        var Exact=Selections.Select(Item=>BoundaryReadbackGroupMatches(Document,Source,Item.Item1)).ToArray();
+        if(Exact.Any(Value=>Value)) return Exact;
+        return Selections.Select(Item=>BoundarySelectionRepresentativeMatches(Document,Source,Item.Item1)).ToArray();
+    }
     bool[] BoundaryCorroboratedProfileMatches(IModelDoc2 Document,object Source,bool[] Matches,IFeature[] Profiles,ISketch[] Sketches,Tuple<object,bool[],bool>[] Selections,int Index,bool AllowOpaque=false)
     {
         var Selected=Index<Selections.Length?Selections[Index]:null;
         if(Matches.Count(Value=>Value)>1 && Selected!=null && Selected.Item2.Count(Value=>Value)==1) {
-            var Groups=Selections.Select(Item=>BoundaryReadbackGroupMatches(Document,Source,Item.Item1)
-                || BoundarySelectionRepresentativeMatches(Document,Source,Item.Item1)).ToArray();
+            var Groups=BoundaryMatchingDirectionGroups(Document,Source,Selections);
             if(Groups.Any(Value=>Value) && !Groups[Index])
                 return new bool[Profiles.Length];
         }
         if(!Matches.Any(Value=>Value)) {
             var Representative=BoundaryRepresentativeSource(Document,Source);
+            bool AmbiguousGroup=false;
             if(Selected!=null) {
-                var Groups=Selections.Select(Item=>BoundaryReadbackGroupMatches(Document,Representative,Item.Item1)
-                    || BoundarySelectionRepresentativeMatches(Document,Representative,Item.Item1)).ToArray();
+                var Groups=BoundaryMatchingDirectionGroups(Document,Representative,Selections);
                 if(Groups.Any(Value=>Value)) {
-                    if(!Groups[Index] || Groups.Count(Value=>Value)!=1)
+                    if(!Groups[Index])
                         return new bool[Profiles.Length];
-                    if(Selected.Item2.Count(Value=>Value)==1) return Selected.Item2;
+                    AmbiguousGroup=Groups.Count(Value=>Value)>1;
+                    if(!AmbiguousGroup && Selected.Item2.Count(Value=>Value)==1)
+                        return Selected.Item2;
                 }
             }
             Matches=BoundaryRepresentativeProfileMatches(Document,Representative,Profiles,Sketches);
-            if(AllowOpaque && !Matches.Any(Value=>Value) && Selected!=null && !Selected.Item3
+            if(AllowOpaque && !AmbiguousGroup && !Matches.Any(Value=>Value) && Selected!=null && !Selected.Item3
                 && Selected.Item2.Count(Value=>Value)==1 && BoundaryOpaqueSource(Representative))
                 Matches=Selected.Item2;
         }
