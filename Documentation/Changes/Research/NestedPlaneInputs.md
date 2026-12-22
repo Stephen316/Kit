@@ -12,7 +12,7 @@ After inspecting these cases, an offline replay through controller custody and t
 
 ## Independent nested controls
 
-The frozen research runner `a8be2fa4fff8a0c0098a7af27463054bf7e52447` and reader `2db4199026dc3fbc68c81fa218b1bed62eab7e1e` were evaluated with private capture revision `25a0535aa9a7cdc2d18c8072ee6d9d6ad94520f9`. The [reserved comparison](ProjectionScoring.md) used two disjoint pairs. One switched sketch support between nested branches with a later coincident datum. The other switched the curve source among identical sketches on a nested plane.
+The frozen research runner `a8be2fa4fff8a0c0098a7af27463054bf7e52447` and reader `2db4199026dc3fbc68c81fa218b1bed62eab7e1e` were evaluated with private capture revision `25a0535aa9a7cdc2d18c8072ee6d9d6ad94520f9`. The [reserved comparison](ProjectionScoring.md) used two disjoint pairs. One switched sketch support between nested branches with a coincident alternative created after the intended parent and before both branches. The other switched the curve source among identical sketches on a nested plane.
 
 One supervised batch completed all four cases without retries. Both SOLIDWORKS 34.4.1 processes exited normally. Eight saves represent four designs. Their hashes were disjoint from the 2,576 recorded training sources and the eight previously exposed saves. Each configured plane parent, sketch support and selected curve source matched on both saves of every case. The scorer replayed all 18 original controls with the same 48 preserved and 22 recovered input lists. Fresh and resumed working-file comparisons reproduced the scored research copies for all eight new files after normalizing only source paths. All eight strict reads were reused on resume.
 
