@@ -2169,7 +2169,7 @@ public sealed partial class SolidWorksCapture
         if(Read) return Selected;
         return BoundaryReselectSpecifications(Document,Selection,Specifications)??Fallback;
     }
-    object BoundaryReselectSpecifications(IModelDoc2 Document,ISelectionMgr Selection,Tuple<string,string,int,double,double,double>[] Specifications)
+    object BoundaryReselectSpecifications(IModelDoc2 Document,ISelectionMgr Selection,Tuple<string,string,int,double,double,double>[] Specifications,Action<object> Observe=null)
     {
         if(Specifications==null || Specifications.Length==0 || Specifications.Any(Item=>Item==null
             || (!String.IsNullOrEmpty(Item.Item1)
@@ -2203,7 +2203,9 @@ public sealed partial class SolidWorksCapture
                 Resolved[Index]=BoundarySelectionHandle(Selection,Index+1);
                 if(BoundarySourceMembers(Resolved[Index]).Any(Member=>Member==null || BoundaryOpaqueSource(Member))) return null;
             }
-            return Resolved.Length==1?Resolved[0]:Resolved;
+            object Source=Resolved.Length==1?Resolved[0]:Resolved;
+            if(Observe!=null) Observe(Source);
+            return Source;
         } catch(COMException) { return null; }
         catch(InvalidComObjectException) { return null; }
         finally {
@@ -2830,11 +2832,9 @@ public sealed partial class SolidWorksCapture
             var Handle=BoundarySelectionHandle(Selection,Slot);
             var Specification=NetBlendSelectionSpecification(Selection,Slot);
             Tuple<string,string,int,double,double,double> Reselection=null;
-            if(Handle==null || BoundaryOpaqueSource(Handle)) {
-                try { Reselection=BoundaryReselectionSpecification(Selection,Slot); }
-                catch(COMException) { }
-                catch(InvalidComObjectException) { }
-            }
+            try { Reselection=BoundaryReselectionSpecification(Selection,Slot); }
+            catch(COMException) { }
+            catch(InvalidComObjectException) { }
             return Tuple.Create(Handle,Specification,Reselection);
         }).ToArray()).ToArray();
         var LiveEvidence=Captured.Select(Group=>BoundaryLiveSourceEvidence(Document,
@@ -2846,11 +2846,8 @@ public sealed partial class SolidWorksCapture
         IFeature[] Profiles,ISketch[] Sketches,bool AllowRepresentative,bool RecoverGroups,int[] RecoveryIndices,
         Tuple<object,Tuple<string,string,int>,Tuple<string,string,int,double,double,double>>[][] Captured,Tuple<bool[],bool[]>[] LiveEvidence)
     {
-        var Observations=Captured.Select(Group=>Group.Select(Item=>Tuple.Create(
-            (Item.Item3==null?null:BoundaryReselectSpecifications(Document,Selection,new[]{Item.Item3}))??Item.Item1,
-            Item.Item2)).ToArray()).ToArray();
         if(!RecoverGroups) {
-            var Selections=Observations.Select((Group,Index)=>ReadBoundaryDirectionSelection(Document,Selection,Group,Profiles,Sketches,Direction,
+            var Selections=Captured.Select((Group,Index)=>ReadCapturedBoundaryDirectionSelection(Document,Selection,Group,Profiles,Sketches,Direction,
                 AllowRepresentative && Group.Length==1,LiveEvidence[Index])).ToArray();
             if(Selections.All(Item=>!Item.Item3)) {
                 var Assignment=UniqueBoundaryAssignment(Selections.Select(Item=>Item.Item2).ToArray());
@@ -2860,27 +2857,57 @@ public sealed partial class SolidWorksCapture
             return Selections;
         }
 
-        var Runs=new List<List<Tuple<object,Tuple<string,string,int>>>>();
+        var Runs=new List<List<Tuple<object,Tuple<string,string,int>,Tuple<string,string,int,double,double,double>>>>();
         var Targets=new List<int>();
-        for(int Index=0;Index<Observations.Length;Index++) {
-            var Observation=Observations[Index];
-            var Member=ReadBoundaryDirectionSelection(Document,Selection,Observation,Profiles,Sketches,Direction,true,LiveEvidence[Index]);
+        for(int Index=0;Index<Captured.Length;Index++) {
+            var Observation=Captured[Index];
+            var Member=ReadCapturedBoundaryDirectionSelection(Document,Selection,Observation,Profiles,Sketches,Direction,true,LiveEvidence[Index]);
             if(Member.Item2.Count(Value=>Value)!=1) return new Tuple<object,bool[],bool>[0];
             int Target=System.Array.IndexOf(Member.Item2,true);
             if(Targets.Count==0 || Targets[Targets.Count-1]!=Target) {
                 if(Targets.Contains(Target)) return new Tuple<object,bool[],bool>[0];
                 Targets.Add(Target);
-                Runs.Add(new List<Tuple<object,Tuple<string,string,int>>>());
+                Runs.Add(new List<Tuple<object,Tuple<string,string,int>,Tuple<string,string,int,double,double,double>>>());
             }
             int CurveIndex=RecoveryIndices[Index];
             if(CurveIndex!=0 && CurveIndex!=Runs.Count) return new Tuple<object,bool[],bool>[0];
             Runs[Runs.Count-1].AddRange(Observation);
         }
         if(Runs.Count!=Count) return new Tuple<object,bool[],bool>[0];
-        var Recovered=Runs.Select(Run=>ReadBoundaryDirectionSelection(Document,Selection,Run.ToArray(),Profiles,Sketches,Direction,false)).ToArray();
+        var Recovered=Runs.Select(Run=>ReadCapturedBoundaryDirectionSelection(Document,Selection,Run.ToArray(),Profiles,Sketches,Direction,false)).ToArray();
         if(Recovered.Where((Group,Index)=>Group.Item2.Count(Value=>Value)!=1 || !Group.Item2[Targets[Index]]).Any())
             return new Tuple<object,bool[],bool>[0];
         return Recovered;
+    }
+    Tuple<object,bool[],bool> ReadCapturedBoundaryDirectionSelection(IModelDoc2 Document,ISelectionMgr Selection,
+        Tuple<object,Tuple<string,string,int>,Tuple<string,string,int,double,double,double>>[] Group,
+        IFeature[] Profiles,ISketch[] Sketches,int Direction,bool AllowRepresentative,Tuple<bool[],bool[]> LiveEvidence=null)
+    {
+        var Observations=Group.Select(Item=>Tuple.Create(Item.Item1,Item.Item2)).ToArray();
+        object Original=Group.Length==1?Group[0].Item1:Group.Select(Item=>Item.Item1).ToArray();
+        LiveEvidence=LiveEvidence??BoundaryLiveSourceEvidence(Document,Original,Profiles,Sketches);
+        if(!LiveEvidence.Item1.Any(Value=>Value)) {
+            Tuple<bool[],bool[]> RecoveredEvidence=null;
+            var Recovered=BoundaryReselectSpecifications(Document,Selection,Group.Select(Item=>Item.Item3).ToArray(),
+                Source=>RecoveredEvidence=BoundaryLiveSourceEvidence(Document,Source,Profiles,Sketches));
+            if(Recovered!=null) {
+                var Handles=Group.Length==1?new[]{Recovered}:Array(Recovered);
+                Observations=Group.Select((Item,Index)=>Tuple.Create(Handles[Index],Item.Item2)).ToArray();
+                var Geometry=LiveEvidence.Item2;
+                if(RecoveredEvidence.Item2.Any(Value=>Value)) {
+                    if(Geometry.Any(Value=>Value)) {
+                        Geometry=Geometry.Select((Value,Index)=>Value && RecoveredEvidence.Item2[Index]).ToArray();
+                        Check(Geometry.Any(Value=>Value),"Boundary reselected curve geometry differs: direction="+Direction);
+                    } else Geometry=RecoveredEvidence.Item2;
+                }
+                LiveEvidence=Tuple.Create(RecoveredEvidence.Item1,Geometry);
+            } else {
+                Observations=Group.Select(Item=>Tuple.Create(
+                    (Item.Item1==null || BoundaryOpaqueSource(Item.Item1)
+                        ?BoundaryReselectSpecifications(Document,Selection,new[]{Item.Item3}):null)??Item.Item1,Item.Item2)).ToArray();
+            }
+        }
+        return ReadBoundaryDirectionSelection(Document,Selection,Observations,Profiles,Sketches,Direction,AllowRepresentative,LiveEvidence);
     }
     Tuple<object,bool[],bool> ReadBoundaryDirectionSelection(IModelDoc2 Document,ISelectionMgr Selection,Tuple<object,Tuple<string,string,int>>[] Group,IFeature[] Profiles,ISketch[] Sketches,int Direction,bool AllowRepresentative,Tuple<bool[],bool[]> LiveEvidence=null)
     {
