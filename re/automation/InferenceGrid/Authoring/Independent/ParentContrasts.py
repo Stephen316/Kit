@@ -274,10 +274,11 @@ def replay_case(name, report, sources):
         operation = report["case"].get("options", {}).get("program", {}).get("operation", {})
         if source and operation.get("member") == "InsertProjectedSketch2":
             geometry = trace.get("curve_geometry_probe", {})
-            if "endpoints_mm" in geometry:
+            if "endpoints_mm" in geometry or "path_mm" in geometry:
                 from CurveGeometry import compare
                 try:
-                    geometry["configured_projection"] = compare(report["case"]["options"], geometry)
+                    key_name = "configured_path" if "path_mm" in geometry else "configured_projection"
+                    geometry[key_name] = compare(report["case"]["options"], geometry)
                 except (ValueError, KeyError, TypeError, IndexError, OverflowError) as exc:
                     geometry["comparison_hold"] = str(exc)[:240]
             support = trace["supports"][sketch]

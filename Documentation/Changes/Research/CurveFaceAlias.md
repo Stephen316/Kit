@@ -1,5 +1,7 @@
 # Inter-frame face reference
 
+The [connected wire probe](ProjectionWirePaths.md) now checks the two ordinal lists and the count surrounding the component references. The 26 and 20 byte gaps below describe the earlier single-edge probe.
+
 Inspect `curve_geometry_probe.face_alias` in the [wire replay](CurveWireFrames.md).
 The probe continues the private map from the inherited atom experiment.
 It replays the component array, then checks a second local component in the

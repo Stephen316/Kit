@@ -237,22 +237,26 @@ def curve_atom_probe(reader, node, feature, face):
         if (first.KindValue, first.NameValue) != ("Base", parent):
             raise ValueError("unexpected inherited curve layout")
         ReadFieldsMut(frame, tuple(rest))
-    if fields["f368"]["n"] != 0 or fields["f388"]["n"] != 1:
+    count = fields["f388"]["n"]
+    if fields["f368"]["n"] != 0 or not 1 <= count <= 256 or len(fields["f388"]["items"]) != count:
         raise ValueError("unsupported candidate curve edge roster")
-    item, = fields["f388"]["items"]
-    edge = RequireNative(item["o"], wire)
-    ref = edge.FieldsValue["f10"]
-    owner = RequireNative(ref["f10"], "moFR_c").FieldsValue
-    file = RequireNative(owner["f08"], "moExtObject_c")
-    if (ref["f08"] is not node or owner["f10"]["f00"] != feature.object_id
-            or file.IndexValue != face["primary"]["file_ref_object"]
-            or not start < edge.StartOffset < edge.EndOffset <= cursor.OffsetValue <= boundary):
-        raise ValueError("curve wire identity or boundary differs")
+    wires = []
+    for item in fields["f388"]["items"]:
+        edge = RequireNative(item["o"], wire)
+        ref = edge.FieldsValue["f10"]
+        owner = RequireNative(ref["f10"], "moFR_c").FieldsValue
+        file = RequireNative(owner["f08"], "moExtObject_c")
+        if (ref["f08"] is not node or owner["f10"]["f00"] != feature.object_id
+                or file.IndexValue != face["primary"]["file_ref_object"]
+                or not start < edge.StartOffset < edge.EndOffset <= cursor.OffsetValue <= boundary):
+            raise ValueError("curve wire identity or boundary differs")
+        if wires and edge.StartOffset < wires[-1]["wire_span"][1]:
+            raise ValueError("repeated or overlapping wire")
+        wires.append(dict(wire_span=[edge.StartOffset, edge.EndOffset], feature_id=owner["f10"]["f00"],
+                          time_word=owner["f10"]["f08"], file_ref_object=file.IndexValue, f38=edge.FieldsValue["f38"]))
     return dict(status="held", inheritance="unverified", atom_span=[start, cursor.OffsetValue],
-                wire_span=[edge.StartOffset, edge.EndOffset], curve_object=node.IndexValue,
-                feature_id=owner["f10"]["f00"], time_word=owner["f10"]["f08"],
-                file_ref_object=file.IndexValue, f38=edge.FieldsValue["f38"],
-                remaining_gap=[cursor.OffsetValue, boundary]), local.MapValue
+                curve_object=node.IndexValue, remaining_gap=[cursor.OffsetValue, boundary],
+                **(wires[0] if count == 1 else dict(wires=wires))), local.MapValue
 
 
 def curve_face_probe(reader, part, feature, nodes):
@@ -656,6 +660,9 @@ def archive_supports(archive, *, inventory=False, independent_origin=False):
                         reader, following, feature, result["curve_face_probe"])
                     geometry = result["curve_geometry_probe"]
                     if "gaps" in geometry:
+                        roster = result["curve_atom_probe"].get("wires")
+                        if (len(roster) if roster else 1) != len(geometry.get("segments", [None])):
+                            raise ValueError("wire count differs from geometry")
                         from CurveGeometry import repeated_face
                         try:
                             geometry["face_alias"] = repeated_face(

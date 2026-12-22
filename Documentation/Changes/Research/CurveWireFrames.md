@@ -1,5 +1,7 @@
 # Projected wire geometry in training traces
 
+For multiple edges see [connected wire paths](ProjectionWirePaths.md).
+
 Run [ParentContrasts](ParentContrasts.md) with the pinned reader and a training manifest.
 Inspect `typed_traces` for `curve_geometry_probe` after the local face array.
 The probe bounds two compressed frames, compares their expanded bytes and
