@@ -774,7 +774,10 @@ public sealed partial class SolidWorksCapture
                     NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendThinWallType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true,false)
                 :Manager.InsertNetBlend(Type,PrimaryCount,SecondaryCount,false,NetBlendTessellationFactor,false,false,FeatureScope,FeatureScope,false,
                     NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendThinWallType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true);
-            var ReturnObservation=ObserveBoundaryFeature(Document,Returned,InventoryAttempts,false);
+            var ReturnObservation=ObserveBoundaryFeature(Document,Returned,InventoryAttempts,true);
+            var ImmediateLast=ReturnObservation==null
+                ?BoundaryLastFeature(Document,InventoryAttempts,true).Where(Item=>!Before.Contains(Item.ID)).ToArray()
+                :new BoundaryFeatureObservation[0];
             var SelectionState=new List<Dictionary<string,object>>();
             var ImmediateSelected=new List<BoundaryFeatureObservation>();
             var SelectionAttempts=new List<string>();
@@ -798,15 +801,12 @@ public sealed partial class SolidWorksCapture
                 SelectionState.Add(Metadata);
                 CapturedSelections[Index]=Tuple.Create(Selected,Specification);
             }
-            var ImmediateLast=ReturnObservation==null
-                ?BoundaryLastFeature(Document,InventoryAttempts,false).Where(Item=>!Before.Contains(Item.ID)).ToArray()
-                :new BoundaryFeatureObservation[0];
             foreach(var Captured in CapturedSelections) {
                 try {
                     var Handle=Captured.Value.Item1 as IFeature;
                     var Face=Captured.Value.Item1 as IFace2;
                     if(Handle==null && Face!=null) Handle=Face.GetFeature() as IFeature;
-                    var Selected=ObserveBoundaryFeature(Document,Handle,SelectionAttempts,false);
+                    var Selected=ObserveBoundaryFeature(Document,Handle,SelectionAttempts,true);
                     if(Selected==null || !IsBoundaryType(Selected.Type) || Before.Contains(Selected.ID)) continue;
                     ImmediateSelected.Add(Selected);
                     ResolvedSelections.Add(Captured.Key);
@@ -839,8 +839,10 @@ public sealed partial class SolidWorksCapture
                 if(ImmediateLast.Length==0)
                     ImmediateLast=BoundaryLastFeature(Document,InventoryAttempts,true).Where(Item=>!Before.Contains(Item.ID)).ToArray();
                 else
-                    ImmediateLast=ImmediateLast.Concat(ImmediateLast.Select(Item=>ObserveBoundaryFeature(Document,Item.Handle,InventoryAttempts,true)).Where(Item=>Item!=null)).ToArray();
-                ReturnObservation=ObserveBoundaryFeature(Document,Returned,InventoryAttempts,true)??ReturnObservation;
+                    ImmediateLast=ImmediateLast.Concat(ImmediateLast.Where(Item=>Item.Reference==null)
+                        .Select(Item=>ObserveBoundaryFeature(Document,Item.Handle,InventoryAttempts,true)).Where(Item=>Item!=null)).ToArray();
+                if(ReturnObservation==null || ReturnObservation.Reference==null)
+                    ReturnObservation=ObserveBoundaryFeature(Document,Returned,InventoryAttempts,true)??ReturnObservation;
                 ImmediateEnumeration.AddRange(EnumeratedBoundaries.Select(Item=>ObserveBoundaryFeature(Document,Item.Handle,InventoryAttempts,true)).Where(Item=>Item!=null));
                 EnumeratedBoundaries=ImmediateEnumeration.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
             }
@@ -965,7 +967,7 @@ public sealed partial class SolidWorksCapture
             if(NamedID.HasValue) Candidates=new[]{Named}.Concat(Candidates.Where(Item=>Item.ID==NamedID.Value && Item.Type==ExpectedType)).ToArray();
             var Observed=Candidates.GroupBy(Item=>Item.Handle).SelectMany(Group=> {
                 var Reference=Group.Select(Item=>Item.Reference).FirstOrDefault(Value=>Value!=null)
-                    ??(ImmediateUniqueDelta && ReturnObservation!=null?null:BoundaryPersistentReference(Document,Group.Key));
+                    ??BoundaryPersistentReference(Document,Group.Key);
                 return Group.Select(Item=>new { Item.ID, Item.Name, Reference }).Distinct();
             }).ToArray();
             var RecoveryIDs=Candidates.Select(Item=>Item.ID).Distinct().ToArray();
@@ -978,9 +980,10 @@ public sealed partial class SolidWorksCapture
             if(RecoveryID.HasValue) {
                 var RecoveryNames=Observed.Where(Item=>Item.ID==RecoveryID.Value).Select(Item=>Item.Name);
                 if(NamedID==RecoveryID) RecoveryNames=new[]{FeatureName}.Concat(RecoveryNames);
-                var RebuildLookups=BoundaryFeatureLookups(Part,RecoveryID.Value,RecoveryNames).ToList();
-                foreach(var Reference in Observed.Where(Item=>Item.ID==RecoveryID.Value).Select(Item=>Item.Reference).Where(Value=>Value!=null))
-                    RebuildLookups.Add(new KeyValuePair<string,Func<object>>("Persistent rebuilt boundary reference",()=>ResolveBoundaryPersistentReference(Document,Reference)));
+                var RebuildLookups=Observed.Where(Item=>Item.ID==RecoveryID.Value && Item.Reference!=null)
+                    .Select(Item=>Item.Reference).Distinct()
+                    .Select(Reference=>new KeyValuePair<string,Func<object>>("Persistent rebuilt boundary reference",()=>ResolveBoundaryPersistentReference(Document,Reference)))
+                    .Concat(BoundaryFeatureLookups(Part,RecoveryID.Value,RecoveryNames));
                 foreach(var Lookup in RebuildLookups.Concat(BoundaryDependencyLookups(Document,RequestedProfiles,RecoveryID.Value,ExpectedType,InventoryAttempts))
                     .Concat(BoundaryLiveFeatureLookups(Document,RecoveryID.Value,InventoryAttempts))) {
                     try {
