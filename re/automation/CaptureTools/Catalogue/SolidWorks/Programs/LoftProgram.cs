@@ -482,7 +482,7 @@ public sealed partial class SolidWorksCapture
             }
         }
     }
-    static IEnumerable<IFeature> BoundaryReverseFeatureHandles(IModelDoc2 Document,List<string> Attempts)
+    static IEnumerable<IFeature> BoundaryReverseFeatureHandles(IModelDoc2 Document,List<string> Attempts,int MaxPositions=int.MaxValue)
     {
         var Result=new List<IFeature>();
         int Count;
@@ -495,7 +495,7 @@ public sealed partial class SolidWorksCapture
         var Readers=new[]{
             new KeyValuePair<string,Func<int,object>>("IFeatureByPositionReverse",Index=>Document.IFeatureByPositionReverse(Index)),
             new KeyValuePair<string,Func<int,object>>("FeatureByPositionReverse",Document.FeatureByPositionReverse)};
-        for(int Position=0;Position<Count;Position++) {
+        for(int Position=0;Position<Math.Min(Count,MaxPositions);Position++) {
             foreach(var Read in Readers) {
                 try {
                     var Feature=Read.Value(Position) as IFeature;
@@ -742,11 +742,20 @@ public sealed partial class SolidWorksCapture
                     .Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
                 ImmediateCandidates=ImmediateDependencies;
             }
+            var ImmediateReverse=new List<BoundaryFeatureObservation>();
+            if(ReturnObservation==null && ImmediateCandidates.Length==0) {
+                CollectBoundaryFeatureObservations(Document,ImmediateReverse,InventoryAttempts,"Immediate reverse feature lookup",()=>
+                    BoundaryReverseFeatureHandles(Document,InventoryAttempts,2),true);
+                ImmediateCandidates=ImmediateReverse.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
+            }
             var Named=ReturnObservation==null
                 ?NameInsertedBoundary(Document,ImmediateCandidates,ExpectedType,FeatureName,RequestedIDs,InventoryAttempts,Recovered)
                 :null;
+            var ImmediateInventory=ImmediateLast.Concat(ImmediateCandidates).Concat(Recovered)
+                .Concat(ReturnObservation==null?new BoundaryFeatureObservation[0]:new[]{ReturnObservation})
+                .Concat(Named==null?new BoundaryFeatureObservation[0]:new[]{Named}).Distinct().ToArray();
             bool AfterComplete;
-            var After=BoundaryFeatureSnapshot(Document,InventoryAttempts,out AfterComplete,RequireInventory:false,CaptureReferences:true,Profiles:RequestedProfiles,Immediate:ImmediateLast.Concat(ImmediateDependencies).ToArray());
+            var After=BoundaryFeatureSnapshot(Document,InventoryAttempts,out AfterComplete,RequireInventory:false,CaptureReferences:true,Profiles:RequestedProfiles,Immediate:ImmediateInventory);
             Added=After.Where(Item=>!Before.Contains(Item.ID)).ToArray();
             bool CompleteDelta=BeforeComplete && AfterComplete;
             var Boundaries=Added.Where(Item=>IsBoundaryType(Item.Type)).ToArray();
@@ -801,6 +810,7 @@ public sealed partial class SolidWorksCapture
                 +"; immediate_selected_features="+Json.Serialize(BoundaryFeatureInventory(ImmediateSelected.ToArray()))
                 +"; selected_ids="+Json.Serialize(SelectedIDs)
                 +"; immediate_last_added="+Json.Serialize(BoundaryFeatureInventory(ImmediateLast))
+                +"; immediate_reverse_features="+Json.Serialize(BoundaryFeatureInventory(ImmediateReverse.ToArray()))
                 +"; immediate_profile_dependencies="+Json.Serialize(BoundaryFeatureInventory(ImmediateDependencies))
                 +"; setup_features="+Json.Serialize(BoundaryFeatureInventory(SetupBoundaries))
                 +"; added_features="+Json.Serialize(BoundaryFeatureInventory(Added));
