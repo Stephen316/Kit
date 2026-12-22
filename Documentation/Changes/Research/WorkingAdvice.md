@@ -9,7 +9,7 @@ comparison. Never use a private validation index. Include all earlier
 before [supervisor use](SupervisedProjectionAdvice.md).
 
 The command rechecks strict part checkpoints, source and document hashes,
-and the ranked discovery result. Only a curve-source or support hold
+and the ranked discovery result. Only a curve-source, sketch-support or [plane-parent hold](PlaneParentRouting.md)
 sharing a source digest with the corresponding training pair can narrow
 the selection to that pair. An unseen source alone cannot authorize an
 experiment. Operation and suffix gaps never justify repeating a source

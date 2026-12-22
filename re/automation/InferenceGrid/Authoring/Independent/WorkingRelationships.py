@@ -13,7 +13,7 @@ def compare(doc, source, expected):
     archive = SldprtArchive.from_bytes(raw)
     trace = archive_supports(archive, independent_origin=True)
     result = compare_graph(doc, archive, trace)
-    if trace.get("curve_source") and not result["curve_hold"]:
+    if trace.get("curve_source") and not result["curve_hold"] and not result.get("plane_parent_hold"):
         result["neutral_replay"] = replay_copy(doc, raw, trace, result)
     return result
 
@@ -59,17 +59,26 @@ def compare_graph(doc, archive, trace):
         return step
 
     edges = []
-    for name, row in trace.get("nested_planes", {}).items():
-        owner = feature(row["owner_id"], name, "Plane", row["owner_span"])
-        parent = feature(row["parent_id"], row["parent"], "Plane", row["parent_span"])
-        datum = feature(row["datum_id"], row["datum"], "Plane")
-        ancestor = trace["nested_planes"].get(parent.name)
-        direct = f"sldprt:feature:{ancestor['parent_id']}" if ancestor else datum.id
-        if not (datum.order < parent.order < owner.order and parent.input_feature_ids in ((datum.id,), (direct,))
-                and owner.input_feature_ids in ((datum.id,), (parent.id,))):
-            raise ValueError("unexpected nested plane ancestry")
-        edges.append(dict(field="input_feature_ids", owner=owner.id, before=list(owner.input_feature_ids),
-                          candidate=[parent.id], changed=owner.input_feature_ids != (parent.id,), evidence=row))
+
+    def plane_edges():
+        for name, row in trace.get("nested_planes", {}).items():
+            owner = feature(row["owner_id"], name, "Plane", row["owner_span"])
+            parent = feature(row["parent_id"], row["parent"], "Plane", row["parent_span"])
+            datum = feature(row["datum_id"], row["datum"], "Plane")
+            ancestor = trace["nested_planes"].get(parent.name)
+            direct = f"sldprt:feature:{ancestor['parent_id']}" if ancestor else datum.id
+            if not (datum.order < parent.order < owner.order and parent.input_feature_ids in ((datum.id,), (direct,))
+                    and owner.input_feature_ids in ((datum.id,), (parent.id,))):
+                raise ValueError("unexpected nested plane ancestry")
+            yield dict(field="input_feature_ids", owner=owner.id, before=list(owner.input_feature_ids),
+                       candidate=[parent.id], changed=owner.input_feature_ids != (parent.id,), evidence=row)
+
+    plane_hold = trace.get("plane_parent_hold")
+    if not plane_hold:
+        try:
+            edges = list(plane_edges())
+        except (ValueError, KeyError, TypeError, IndexError, AttributeError) as exc:
+            plane_hold = dict(error=type(exc).__name__, reason=str(exc)[:240] or type(exc).__name__)
     for name, row in trace["supports"].items():
         owner = feature(row["profile_id"], name, "Sketch", row["profile_span"])
         sketch = bind(doc.sketches, "sketch", row["profile_id"], name)
@@ -167,10 +176,11 @@ def compare_graph(doc, archive, trace):
             edges.extend(changes)
         except (ValueError, KeyError, TypeError, IndexError, AttributeError) as exc:
             origin_holds.append(dict(reason=str(exc)[:240]))
-    if not edges:
+    if not edges and not plane_hold:
         raise ValueError(origin_holds[0]["reason"] if origin_holds else "no completed typed relationships")
     return dict(status="research_candidates", edges=edges, stop=trace["stop"],
                 **({"support_hold": trace["support_hold"]} if "support_hold" in trace else {}),
+                **({"plane_parent_hold": plane_hold} if plane_hold else {}),
                 curve_hold=curve_hold, origin_holds=origin_holds, changed=sum(e["changed"] for e in edges))
 
 
@@ -184,6 +194,8 @@ def projection_copy(doc, raw):
     archive = SldprtArchive.from_bytes(raw)
     trace = archive_supports(archive, inventory=True)
     result = compare_graph(doc, archive, trace)
+    if result.get("plane_parent_hold"):
+        raise ValueError("incomplete projection plane ancestry")
     if result["curve_hold"] or result.get("support_hold"):
         raise ValueError("incomplete projection support or curve evidence")
     source = trace["curve_source"]
@@ -381,7 +393,7 @@ def unresolved(comparison):
             yield "curve_operation", "reference curve operation unverified"
         if replay["curve_suffix"] == "unread":
             yield "curve_suffix", "reference curve suffix unread"
-    for field in ("support_hold", "curve_hold"):
+    for field in ("support_hold", "curve_hold", "plane_parent_hold"):
         if comparison.get(field):
             yield field.removesuffix("_hold"), comparison[field]["reason"]
     for row in comparison.get("origin_holds", []):

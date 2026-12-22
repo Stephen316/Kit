@@ -60,10 +60,11 @@ def recommendation_request(context):
         not isinstance(choice, str) or not choice for choice in choices
     ):
         raise ValueError("invalid projection advice choices")
+    parent_reasons = ["isolate_plane_parent"] if any(c["edge"] == "plane_parent" for c in choices.values()) else []
     schema = obj({
         "choice": {"type": "string", "enum": ["hold", *sorted(choices)]},
         "reason": {"type": "string", "enum": [
-            "separate_creation_order", "isolate_support", "isolate_source", "insufficient_evidence",
+            "separate_creation_order", "isolate_support", "isolate_source", *parent_reasons, "insufficient_evidence",
         ]},
     })
     request = {

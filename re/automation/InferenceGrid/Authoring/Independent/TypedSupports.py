@@ -629,13 +629,15 @@ def archive_supports(archive, *, inventory=False, independent_origin=False):
             result.setdefault("origin_holds", []).append(dict(offset=extrusion.StartOffset, reason=str(exc)[:240]))
     if expected and stop and following.ClassValue.NameValue == "moRefCurve_c" and following.ClassValue.SchemaValue == 1:
         try:
-            source = curve_source(reader, following, model, nodes, rows)
+            result["curve_source"] = curve_source(reader, following, model, nodes, rows)
+        except (ValueError, KeyError, TypeError, IndexError) as exc:
+            result["curve_source_hold"] = dict(error=type(exc).__name__, reason=str(exc)[:300])
+        try:
             nested = nested_planes(link, planes, bind)
             if nested:
                 result["nested_planes"] = nested
-            result["curve_source"] = source
-        except (ValueError, KeyError, TypeError, IndexError) as exc:
-            result["curve_source_hold"] = dict(error=type(exc).__name__, reason=str(exc)[:300])
+        except (ValueError, KeyError, TypeError, IndexError, AttributeError) as exc:
+            result["plane_parent_hold"] = dict(error=type(exc).__name__, reason=str(exc)[:300] or type(exc).__name__)
         if inventory and "curve_source" in result:
             from convert.adapters.solidworks.Container.Archive import ArchiveError
             try:

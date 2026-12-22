@@ -138,15 +138,15 @@ def options(report, exclusion, gaps):
                 "projection edge score differs from replay")
         if score["status"] == "matched":
             continue
+        stage = {"curve_source": "curve", "support": "support", "plane_parent": "plane_parent"}[score["field"]]
         if gaps is not None:
-            stage = "curve" if "selections" in switch["input_path"] else "support"
             if not any(row[0] in gaps.get(stage, ()) for name in switch["cases"]
                        for row in cases[name]["saves"].values()):
                 continue
         key = digest(pair)
         Require(key not in plans, "ambiguous experiment pair")
         plans[key] = pair
-        choices[key] = dict(edge="source" if "selections" in switch["input_path"] else "support",
+        choices[key] = dict(edge="source" if stage == "curve" else stage,
                             missing=[len(row["missing"]) for row in switch["parent_differences"]],
                             extra=[len(row["extra"]) for row in switch["parent_differences"]],
                             unresolved=sum(row["unresolved"] for row in switch["parent_differences"]),

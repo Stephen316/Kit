@@ -194,6 +194,8 @@ def projection_replay(doc, raw, trace, case, reading, predicted):
     if not before:
         return None
     try:
+        if "plane_parent_hold" in trace:
+            raise ValueError("incomplete projection plane ancestry")
         candidate = projection_copy(doc, raw)
         verify_projection_copy(doc, candidate, trace)
         names = {f.id: f.name for f in candidate.feature_timeline}
@@ -242,11 +244,14 @@ def replay_case(name, report, sources):
             chain["baseline"] = {k: decoded.get(k) for k in direct}
             chain["matches_native"] = all(native.get(k) == v for k, v in expanded.items())
         candidate = decoded.copy()
-        for owner, row in trace.get("nested_planes", {}).items():
-            Require(decoded.get(owner) in ([row["datum"]], [row["parent"]])
-                    and row["parent"] in decoded, "nested plane input differs")
-            candidate[owner] = [row["parent"]]
-            row["matches_native"] = candidate[owner] == native.get(owner)
+        planes = trace.get("nested_planes", {})
+        if any(decoded.get(owner) not in ([row["datum"]], [row["parent"]])
+               or row["parent"] not in decoded for owner, row in planes.items()):
+            trace["plane_parent_hold"] = dict(error="ValueError", reason="nested plane input differs")
+        if "plane_parent_hold" not in trace:
+            for owner, row in planes.items():
+                candidate[owner] = [row["parent"]]
+                row["matches_native"] = candidate[owner] == native.get(owner)
         for owner, row in trace["supports"].items():
             if owner not in decoded or row["plane"] not in decoded or decoded[owner] != [row["prior_plane"]]:
                 raise ValueError("expected one timeline support and both typed names")
@@ -309,6 +314,8 @@ def switched_field(operation, path):
 
 
 def nested_evidence(trace, planes):
+    if "plane_parent_hold" in trace:
+        return False
     rows = trace.get("nested_planes", {})
     wanted = {k: v for k, v in planes.items() if v in planes}
     if not isinstance(rows, dict) or rows.keys() != wanted.keys():
@@ -360,7 +367,8 @@ def score_pairs(cases, pairs):
                 Require(native == [target], "ambiguous measured support")
             for file, trace in case["typed_traces"].items():
                 if kind == "plane_parent":
-                    row, field = trace.get("nested_planes", {}).get(owner), "parent"
+                    row = None if "plane_parent_hold" in trace else trace.get("nested_planes", {}).get(owner)
+                    field = "parent"
                 elif support:
                     row, field = trace["supports"].get(owner), "plane"
                 else:

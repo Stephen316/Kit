@@ -107,6 +107,8 @@ for source, item in data["documents"].items():
                                 + ", operation unverified, curve suffix unread")
                 else:
                     rows.append("  relationship copy held " + replay["reason"])
+            if comparison.get("plane_parent_hold"):
+                rows.append("  plane parent held " + comparison["plane_parent_hold"]["reason"])
             if comparison["curve_hold"]:
                 rows.append("  curve source held " + comparison["curve_hold"]["reason"])
             if comparison.get("stop", {}) and comparison["stop"]["reason"] == "completed extrusion":
