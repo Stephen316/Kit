@@ -2290,10 +2290,11 @@ public sealed partial class SolidWorksCapture
             Check(Influence==NetBlendGlobalInfluence,"Boundary direction influence differs: direction="+Direction
                 +" curves="+Count+" expected="+NetBlendGlobalInfluence+" observed="+Influence);
         }
-        var Sources=CurveItems(Direction==0?Data.D1Curves:Data.D2Curves);
+        var Sources=CurveItems(Direction==0?Data.D1Curves:Data.D2Curves).Select(NormalizeBoundaryCurveSource).ToArray();
         while(Sources.Length!=Count && Sources.Length==1 && Sources[0] is System.Array)
             Sources=Array(Sources[0]);
-        if(Sources.Length==0 && Count>0) return new object[Count];
+        if(Sources.SelectMany(BoundarySourceMembers).All(Member=>Member==null))
+            return new object[Count];
         if(Sources.Length==Count) {
             Sources=Sources.Select(Source=>BoundarySourceMembers(Source).All(Member=>Member==null)?null:Source).ToArray();
             return Sources;
@@ -2332,6 +2333,12 @@ public sealed partial class SolidWorksCapture
             Offset+=Actual.Length;
         }
         return Result;
+    }
+    static object NormalizeBoundaryCurveSource(object Source)
+    {
+        if(Source==null || Source==DBNull.Value) return null;
+        if(Source is System.Array) return Array(Source).Select(NormalizeBoundaryCurveSource).ToArray();
+        return Source;
     }
     sealed class BoundaryProfileIdentity
     {
