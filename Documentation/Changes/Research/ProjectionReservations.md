@@ -18,7 +18,8 @@ the [three private registration hashes](ProjectionDependencies.md).
 It also needs the full `reader_revision`, the raw file
 `designs_sha256` and `pairs`, a list of two-ID lists covering every
 design exactly once. Reserve four designs in two disjoint pairs for the
-[single private launch](ProjectionLaunch.md), one pair for each switch. Use one selected sketch or support change between
+[single private launch](ProjectionLaunch.md), one pair for each switch. For [direct plane parents](ProjectionPlaneSwitch.md), use two order controls instead.
+Use one selected sketch, support or direct plane parent change between
 otherwise identical programs. Keep the two alternatives identical except
 for their names. Retain the same manifest bytes and design roster on
 restart. The comparison ignores recipe IDs and normalizes setup names

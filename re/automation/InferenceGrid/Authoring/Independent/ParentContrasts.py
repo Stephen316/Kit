@@ -293,6 +293,48 @@ def replay_case(name, report, sources):
                 derived_candidate=derived, inventory_review=inventory, typed_traces=traces)
 
 
+def switched_field(operation, path):
+    if len(path) != 3:
+        return None
+    group, index, key = path
+    if group == "selections" and key == "name" and operation[group][index]["kind"] == "feature":
+        return "curve_source"
+    if group == "setup":
+        step = operation[group][index]
+        if key == "plane" and step["kind"] in ("polyline_sketch", "rectangle_sketch"):
+            return "support"
+        if key == "from" and step["kind"] == "plane":
+            return "plane_parent"
+    return None
+
+
+def nested_evidence(trace, planes):
+    rows = trace.get("nested_planes", {})
+    wanted = {k: v for k, v in planes.items() if v in planes}
+    if not isinstance(rows, dict) or rows.keys() != wanted.keys():
+        return False
+    identities = {}
+    for name, parent in wanted.items():
+        row = rows[name]
+        if not isinstance(row, dict) or row.get("parent") != parent or row.get("matches_native") is not True:
+            return False
+        root = parent
+        for _ in range(len(planes)):
+            if root not in planes:
+                break
+            root = planes[root]
+        if root in planes or row.get("datum") != root:
+            return False
+        for label, key in ((name, "owner_id"), (parent, "parent_id"), (row["datum"], "datum_id")):
+            value = row.get(key)
+            if type(value) is not int or value < 0 or identities.setdefault(label, value) != value:
+                return False
+        for support in trace["supports"].values():
+            if support["plane"] == name and support["plane_id"] != row["owner_id"]:
+                return False
+    return len(set(identities.values())) == len(identities)
+
+
 def score_pairs(cases, pairs):
     from RegistryQualification import Require
 
@@ -301,8 +343,13 @@ def score_pairs(cases, pairs):
         operation = cases[left]["inputs"]["options"]["program"]["operation"]
         other = cases[right]["inputs"]["options"]["program"]["operation"]
         (path, before, after), = differences(operation, other)
-        support = path[0] == "setup" and path[-1] == "plane"
+        kind = switched_field(operation, path)
+        Require(kind, "unsupported projection switch")
+        support = kind != "curve_source"
         owner = operation["setup"][path[1]]["name"] if support else "RecipeFeature"
+        if kind == "plane_parent":
+            unchanged = [{k: v for k, v in cases[n]["native"].items() if k != owner} for n in (left, right)]
+            Require(unchanged[0] == unchanged[1], "another measured parent changed with the plane")
         checks = []
         for name, target in ((left, before), (right, after)):
             case = cases[name]
@@ -312,16 +359,21 @@ def score_pairs(cases, pairs):
             if support:
                 Require(native == [target], "ambiguous measured support")
             for file, trace in case["typed_traces"].items():
-                row = trace["supports"].get(owner) if support else trace.get("curve_source")
-                field = "plane" if support else "source"
+                if kind == "plane_parent":
+                    row, field = trace.get("nested_planes", {}).get(owner), "parent"
+                elif support:
+                    row, field = trace["supports"].get(owner), "plane"
+                else:
+                    row, field = trace.get("curve_source"), "source"
                 candidate = case["support_candidate" if support else "source_candidate"].get(owner)
                 checks.append(dict(case=name, file=file, expected=target,
                                    baseline=case["decoded"].get(owner),
                                    candidate=candidate, missing_parents=sorted(set(native) - set(candidate or [])),
                                    extra_parents=sorted(set(candidate or []) - set(native)),
                                    matched=bool(row and (support or row["owner"] == owner)
-                                                and row["matches_native"] and row[field] == target)))
-        results.append(dict(cases=[left, right], owner=owner, scope="selected_edge_only", field="support" if support else "curve_source",
+                                                and row["matches_native"] is True and row[field] == target
+                                                and (not support or candidate == [target]))))
+        results.append(dict(cases=[left, right], owner=owner, scope="selected_edge_only", field=kind,
                             checks=checks, status="matched" if len(checks) == 4 and all(c["matched"] for c in checks)
                             else "held"))
     return results
@@ -330,7 +382,7 @@ def score_pairs(cases, pairs):
 def projection_scores(cases, switches):
     pairs = [s["cases"] for s in switches if not s["also_changed_parents"]
              and s["input_path"][:3] == ("options", "program", "operation")
-             and len(s["input_path"]) == 6 and s["input_path"][3::2] in (("setup", "plane"), ("selections", "name"))
+             and switched_field(cases[s["cases"][0]]["inputs"]["options"]["program"]["operation"], s["input_path"][3:])
              and cases[s["cases"][0]]["inputs"]["options"]["program"]["operation"].get("member") == "InsertProjectedSketch2"]
     return score_pairs(cases, pairs)
 
@@ -347,6 +399,12 @@ def projection_rules(cases, results, fields, pairs):
                              conditions=["one_item", "zero_tail", "prior_profile_object", "typed_support"],
                              unverified=["concrete_curve_suffix", "subtype", "direct_plane", "target_face"]),
     }
+    if "plane_parent" in fields:
+        definitions["plane_parent"] = dict(owner="moRefPlane_c", path="f6f8.moFaceRefPlnData_c.f90.f58.ff0.f00",
+                                           encoding="signed_i32", target="moRefPlane_c",
+                                           conditions=["local_config_root", "no_external_component", "unique_prior_plane_id",
+                                                       "nested_offset_plane"],
+                                           unverified=["stamp_semantics", "external_support", "plane_construction"])
     builds = sorted({cases[name]["application_build"] for name in results})
     scopes = {tuple(sorted(trace["archive_scope"].items())) for name in results
               for trace in cases[name]["typed_traces"].values()}
@@ -361,7 +419,8 @@ def projection_rules(cases, results, fields, pairs):
         failures = [p["cases"] for p in pairs if p["field"] == field and p["status"] != "improved"]
         candidate = fields[field] == "improved" and not held and len(builds) == len(scopes) == 1
         rules[field] = dict(**definition, type="feature_reference", cardinality=1, units=None,
-                            trace_path="supports.*.reference_span" if field == "support" else "curve_source.prefix_span",
+                            trace_path={"support": "supports.*.reference_span", "curve_source": "curve_source.prefix_span",
+                                        "plane_parent": "nested_planes.*.reference_span"}[field],
                             status="candidate" if candidate else "held", failed_pairs=failures)
     return dict(direction="read", application_builds=builds, archive_scopes=[dict(s) for s in sorted(scopes)],
                 stream="Contents/Config-0-ResolvedFeatures", evidence=evidence, held_cases=held,
@@ -387,7 +446,8 @@ def projection_review(cases, scores):
         sketches = {s["name"]: s["plane"] for s in op["setup"]
                     if s["kind"] in ("polyline_sketch", "rectangle_sketch")}
         source, = [s["name"] for s in op["selections"] if s["kind"] == "feature"]
-        expected = {s["name"]: [s["from"]] for s in op["setup"] if s["kind"] == "plane"}
+        planes = {s["name"]: s["from"] for s in op["setup"] if s["kind"] == "plane"}
+        expected = {name: [parent] for name, parent in planes.items()}
         expected.update({k: [v] for k, v in sketches.items()})
         expected["RecipeFeature"] = sorted([source, sketches[source], "SeedFeature"])
         native, before, after = case["native"], case["decoded"], case["derived_candidate"]
@@ -410,7 +470,8 @@ def projection_review(cases, scores):
             curve = trace.get("curve_source", {})
             path = trace.get("via_support", {})
             evidence[file] = (trace.get("neutral_replay", {}).get("status") == "matched"
-                and set(trace["supports"]) == sketches.keys()
+                              and nested_evidence(trace, planes)
+                              and set(trace["supports"]) == sketches.keys()
                               and all(row["plane"] == sketches[k] and row["matches_native"] is True
                                       for k, row in trace["supports"].items())
                               and curve.get("owner") == "RecipeFeature" and curve.get("source") == source
@@ -431,9 +492,12 @@ def projection_review(cases, scores):
                   and all(results.get(k, {}).get("status") == "matched" for k in score["cases"]))
         pairs.append(dict(cases=score["cases"], field=score["field"], baseline_misses=improved,
                           status="improved" if passed else "held"))
+    tested = {"support", "curve_source"}
+    if any(p["field"] == "plane_parent" for p in pairs):
+        tested.add("plane_parent")
     fields = {field: "untested" if not any(p["field"] == field for p in pairs)
               else "improved" if all(p["status"] == "improved" for p in pairs if p["field"] == field)
-              else "held" for field in ("support", "curve_source")}
+              else "held" for field in sorted(tested)}
     rules = projection_rules(cases, results, fields, pairs)
     passed = pairs and len(rules["application_builds"]) == 1 and "held" not in fields.values() and all(r["status"] == "matched" for r in results.values())
     return dict(scope="projection_parents_via_support", cases=results, pairs=pairs, fields=fields,
@@ -743,13 +807,18 @@ def design_record(designs_path, manifest):
         Require(isinstance(before, str) and isinstance(after, str) and before in choices and after in choices and
                 list(differences(choices[before], choices[after])) == [(("name",), before, after)],
                 "alternatives must differ only in name")
-        Require(len(path) == 4 and path[0] == "operation" and (
-            (path[1] == "selections" and path[3] == "name" and
-             operation["selections"][path[2]]["kind"] == "feature" and
-             choices[before]["kind"] in ("polyline_sketch", "rectangle_sketch")) or
-            (path[1] == "setup" and path[3] == "plane" and choices[before]["kind"] == "plane" and
-             operation["setup"][path[2]]["name"] in {v["name"] for v in operation["selections"] if v["kind"] == "feature"})
-        ), "expected a selected source or its support to switch")
+        kind = switched_field(operation, path[1:]) if path[0] == "operation" else None
+        selected = choices[operation["selections"][0]["name"]]
+        if kind == "plane_parent":
+            owner = operation["setup"][path[2]]["name"]
+            prior = {step["name"] for step in operation["setup"][:path[2]]}
+            Require(owner == selected["plane"] and {before, after} <= prior and choices[before]["kind"] == "plane",
+                    "expected a direct switch between two preceding planes under the selected sketch")
+        else:
+            Require((kind == "curve_source" and choices[before]["kind"] in ("polyline_sketch", "rectangle_sketch"))
+                    or (kind == "support" and choices[before]["kind"] == "plane"
+                        and operation["setup"][path[2]]["name"] == selected["name"]),
+                    "expected a selected source or its support to switch")
     registration = manifest.get("registration_sha256")
     record = dict(projection_version=7, shape_tokens=sorted("shape:" + v for _, v in shapes), registration_sha256=registration,
                   capture_dependencies_sha256=capture_dependencies(registration),
@@ -807,7 +876,7 @@ def bind_training(manifest, reader, database):
                 "projection regression controls incomplete or held")
         regressions[location] = review
     Require({row["field"] for review in regressions.values() for row in review["pairs"]}
-            == {"support", "curve_source"}, "missing projection regression pair")
+            >= {"support", "curve_source"}, "missing projection regression pair")
     Require(covered and covered == set(expected), "projection training roster incomplete")
     Require(seen == exclusions(path, pin), "training history changed while reserving")
     build = projection_build(value for review in regressions.values()
