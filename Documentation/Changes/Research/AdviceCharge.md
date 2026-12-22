@@ -17,3 +17,10 @@ authenticate an independently rewritten ledger.
 A Windows process replay at 423c08d8 reproduced the [accounting gap](../../Gotchas/Research/AdviceOrdinal.md)
 using a local executable stand-in and two synthetic unresolved choices.
 No live provider or native capture was involved.
+
+At d626d6b9515a, the Windows process refused all 12 changed or missing
+accounting records and refused unlimited authorization before dispatch.
+Charge two replayed after charge three with one stand-in invocation in total.
+Eleven standalone scenarios and eight supervisor scenarios passed across two
+starts each. A changed boolean charge held the supervisor recommendation on
+restart without a second invocation. Provider isolation remains unverified.
