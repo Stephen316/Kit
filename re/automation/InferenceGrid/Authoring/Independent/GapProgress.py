@@ -43,7 +43,44 @@ def atomic(path, value):
         target.write('\n')
         target.flush()
         os.fsync(target.fileno())
-    os.replace(temporary, path)
+    try:
+        for attempt in range(10):
+            try:
+                os.replace(temporary, path)
+                break
+            except OSError as error:
+                if getattr(error, 'winerror', None) not in (32, 33):
+                    raise
+                if attempt == 9:
+                    raise OSError(f'could not publish {path}: file remained locked after 10 attempts') from error
+                time.sleep(.05 * (attempt + 1))
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def job_directory(parent, job, *, create=False, fresh=False):
+    parent = Path(parent)
+    legacy = parent / job
+    if legacy.exists():
+        if fresh:
+            raise FileExistsError(f'job output already exists: {legacy}')
+        return legacy
+    short = parent / job[:24]
+    created = False
+    if create:
+        parent.mkdir(parents=True, exist_ok=True)
+        try:
+            short.mkdir()
+        except FileExistsError:
+            pass
+        else:
+            created = True
+            (short / 'identity.json').write_text(json.dumps({'job': job}) + '\n', encoding='utf-8')
+    if short.exists() and read(short / 'identity.json') != {'job': job}:
+        raise ValueError(f'job directory identity collision: {short}')
+    if fresh and not created:
+        raise FileExistsError(f'job output already exists: {short}')
+    return short
 
 
 def inputs(config_path):
@@ -220,7 +257,7 @@ def status(store, items, workers, stop_marker, busy=None):
             counts[item['decision']] += 1
             entry = dict({k: v for k, v in item.items() if k != 'identity'},
                          state=state, attempts=row['attempts'] if row else 0)
-            attempt_dir = Path(store) / 'gap-attempts' / item['id']
+            attempt_dir = job_directory(Path(store) / 'gap-attempts', item['id'])
             entry['evidence_paths'] = [str(p) for p in (attempt_dir / 'worker.log', attempt_dir / 'result.json') if p.is_file()]
             if row and row['receipt']:
                 entry['evidence_paths'].append(str(ledger.objects.path(row['receipt'])))
@@ -329,8 +366,7 @@ def wake(config_path, checkpoint_dir=None):
     checkpoint(checkpoint_dir, 'claim')
     job = claim['job']['id']
     decision = claim['job']['kind'].rsplit('.', 1)[-1]
-    folder = store / 'gap-attempts' / job
-    folder.mkdir(parents=True, exist_ok=True)
+    folder = job_directory(store / 'gap-attempts', job, create=True)
     result_path = folder / 'result.json'
     result_path.unlink(missing_ok=True)
     from Artifacts import Artifacts

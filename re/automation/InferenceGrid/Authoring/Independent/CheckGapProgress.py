@@ -221,7 +221,159 @@ def main():
     return 0
 
 
+def windows_arguments():
+    # Exercise the actual Windows launcher up to a simulated kernel boundary on Linux.
+    import ctypes
+    import tempfile
+    import types
+
+    class Call:
+        def __init__(self, fn=lambda *args: 1):
+            self.fn = fn
+        def __call__(self, *args):
+            return self.fn(*args)
+
+    class Handle:
+        def __init__(self, value): self.value = value
+        def __int__(self): return self.value
+        def Close(self): pass
+
+    class Kernel:
+        def __init__(self):
+            self.InitializeProcThreadAttributeList = Call(self.initialize)
+            self.UpdateProcThreadAttribute = Call(self.attribute)
+            self.DeleteProcThreadAttributeList = Call()
+            self.CreateProcessW = Call(self.create)
+            self.CloseHandle = Call()
+            self.attributes = []
+        def initialize(self, ptr, count, flags, size):
+            ctypes.cast(size, ctypes.POINTER(ctypes.c_size_t))[0] = 128
+            return bool(ptr)
+        def attribute(self, attrs, flags, kind, data, size, previous, returned):
+            self.attributes.append((kind, size))
+            return 1
+        def create(self, executable, command, unused, unused2, inherit, flags, env, cwd, startup, info):
+            from WindowsApi import ProcessInfo, StartupInfoEx
+            start = ctypes.cast(startup, ctypes.POINTER(StartupInfoEx)).contents.StartupInfo
+            require(start.hStdOutput == start.hStdError, 'shared log handles differ')
+            result = ctypes.cast(info, ctypes.POINTER(ProcessInfo)).contents
+            result.process, result.thread, result.pid, result.tid = 101, 102, 103, 104
+            return 1
+
+    kernel = Kernel()
+    ctypes.WinDLL = lambda *args, **kwargs: kernel
+    ctypes.get_last_error = lambda: 122
+    os.get_handle_inheritable = lambda handle: False
+    os.set_handle_inheritable = lambda handle, enabled: None
+    def handle(fd):
+        os.fstat(fd)
+        return fd + 1000
+    sys.modules['msvcrt'] = types.SimpleNamespace(get_osfhandle=handle)
+    sys.modules['pywintypes'] = types.SimpleNamespace(error=type('PyWinError', (Exception,), {}))
+    sys.modules['ApplicationWorkers.WindowsIdentity'] = types.SimpleNamespace(creation_time=lambda h: 'windows:1', process_start=lambda p: 'windows:1')
+    sys.modules['WindowsJobMembers'] = types.SimpleNamespace(has_job_members=lambda job: False, observed_members=lambda job: ())
+    sys.modules['win32api'] = types.SimpleNamespace(GetLastError=lambda: 0, OpenProcess=lambda *args: Handle(101))
+    sys.modules['win32con'] = types.SimpleNamespace(PROCESS_QUERY_LIMITED_INFORMATION=1, SYNCHRONIZE=2)
+    sys.modules['win32event'] = types.SimpleNamespace(WAIT_TIMEOUT=258, WAIT_OBJECT_0=0, INFINITE=-1, WaitForSingleObject=lambda *args: 0)
+    sys.modules['win32job'] = types.SimpleNamespace(CreateJobObject=lambda *a: Handle(200),
+        QueryInformationJobObject=lambda *a: {'BasicLimitInformation': {}},
+        SetInformationJobObject=lambda *a: None, IsProcessInJob=lambda *a: True,
+        TerminateJobObject=lambda *a: None, OpenJobObject=lambda *a: Handle(200),
+        JobObjectExtendedLimitInformation=1, JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE=2,
+        JOB_OBJECT_TERMINATE=4, JOB_OBJECT_QUERY=8)
+    sys.modules['win32process'] = types.SimpleNamespace(ResumeThread=lambda h: 1,
+        GetExitCodeProcess=lambda h: 0, GetProcessMemoryInfo=lambda h: {'PeakWorkingSetSize': 1024},
+        TerminateProcess=lambda *a: None)
+    sys.path.insert(0, str(HERE.parents[2]))
+    import Processes
+    Processes.sys = types.SimpleNamespace(platform='win32')
+    with tempfile.TemporaryDirectory() as tmp, open(Path(tmp) / 'log', 'ab') as log:
+        process, gate = Processes.start_process([sys.executable, '-c', 'pass'], tmp, dict(os.environ), log, log)
+        require(gate is None and process.pid == 103, 'Windows launch preparation failed')
+        process.resume()
+        require(Processes.finish_process(process)['exit_status'] == 0, 'Windows completion failed')
+        require(Processes.stop_orphan(process.pid, 'windows:1', 0, process.job_name), 'Windows orphan termination failed')
+        job_api = sys.modules['win32job']
+        event_api = sys.modules['win32event']
+        original_open, original_wait = job_api.OpenJobObject, event_api.WaitForSingleObject
+        def missing_job(*args):
+            error = sys.modules['pywintypes'].error('job not found')
+            error.winerror = 2
+            raise error
+        try:
+            job_api.OpenJobObject = missing_job
+            require(Processes.stop_orphan(process.pid, 'windows:1', 0, process.job_name), 'exited orphan was not recognized')
+            event_api.WaitForSingleObject = lambda *args: event_api.WAIT_TIMEOUT
+            try:
+                Processes.stop_orphan(process.pid, 'windows:1', 0, process.job_name)
+            except OSError as error:
+                require('remained live' in str(error), 'missing live orphan refusal')
+            else:
+                raise ValueError('live orphan without job was accepted')
+        finally:
+            job_api.OpenJobObject, event_api.WaitForSingleObject = original_open, original_wait
+        process.close()
+    require([kind for kind, size in kernel.attributes] == [0x20002, 0x2000D], 'inherited handles or job missing')
+    from GapProgress import atomic, job_directory, read
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        first = 'gap-' + 'a' * 64
+        other = 'gap-' + 'a' * 20 + 'b' * 44
+        short = job_directory(root, first, create=True)
+        require(job_directory(root, first) == short, 'short job directory not found')
+        try:
+            job_directory(root, other, create=True)
+        except ValueError:
+            pass
+        else:
+            raise ValueError('colliding job prefix was accepted')
+        legacy_job = 'gap-' + 'c' * 64
+        (root / legacy_job).mkdir()
+        require(job_directory(root, legacy_job) == root / legacy_job, 'legacy job directory not found')
+        real_replace = os.replace
+        calls = []
+        def locked(source, target):
+            calls.append(1)
+            if len(calls) < 3:
+                error = PermissionError('sharing violation')
+                error.winerror = 32
+                raise error
+            return real_replace(source, target)
+        try:
+            os.replace = locked
+            atomic(root / 'status.json', {'ok': True})
+            require(len(calls) == 3 and read(root / 'status.json') == {'ok': True}, 'locked status did not retry')
+            def always_locked(source, target):
+                error = PermissionError('sharing violation')
+                error.winerror = 32
+                raise error
+            os.replace = always_locked
+            try:
+                atomic(root / 'status.json', {'ok': False})
+            except OSError as error:
+                require('remained locked after 10 attempts' in str(error), 'missing final lock error')
+            else:
+                raise ValueError('persistent lock was hidden')
+            def denied(source, target):
+                raise PermissionError('access denied')
+            os.replace = denied
+            try:
+                atomic(root / 'status.json', {'ok': False})
+            except PermissionError:
+                pass
+            else:
+                raise ValueError('permission denial was hidden')
+        finally:
+            os.replace = real_replace
+    print(json.dumps({'passed': ['real Windows argument preparation and job attributes at stubbed kernel boundary',
+                                  'short directory identity collision and legacy lookup',
+                                  'locked status retry and permission refusal'], 'platform': sys.platform}))
+
+
 if __name__ == '__main__':
+    if len(sys.argv) == 2 and sys.argv[1] == '--windows-argument-check':
+        windows_arguments()
+        sys.exit(0)
     if len(sys.argv) == 3 and sys.argv[1] == '--worker':
         sys.exit(worker(sys.argv[2]))
     sys.exit(main())

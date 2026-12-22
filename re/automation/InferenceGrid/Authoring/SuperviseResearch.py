@@ -22,6 +22,8 @@ from OperationFields import Require
 from RetainedCycle import Clean, Publish, ReadBytes, ROOT
 from Records import digest
 
+GAP_RECHECK_SECONDS = 30
+
 
 def Busy(path):
     if not path.exists():
@@ -593,7 +595,7 @@ def GapStop(children, attempts):
                     raise OSError("gap worker group remains; inspect its identity")
 
 
-def GapProgress(spec, guard, output, children, attempts):
+def GapProgress(spec, guard, output, children, attempts, rechecks):
     from Processes import process_start, start_process
     Require(isinstance(spec, dict) and set(spec) == {"config", "sha256"}
             and isinstance(spec["config"], str) and Path(spec["config"]).is_absolute()
@@ -646,6 +648,25 @@ def GapProgress(spec, guard, output, children, attempts):
         attempts["gap_progress"] = record
         Publish(output / "Attempts.json", attempts)
     changed = record.get("trigger") != trigger or record.get("report_sha256") != report_hash
+    if (not changed and record.get("exit") == 0 and report.get("status") == "waiting"
+            and (report.get("discovery", {}).get("verified_results", 0)
+                 or any(row.get("state") == "evidence_changed" for row in report.get("blocked", [])))):
+        if "next" not in rechecks:
+            rechecks["next"] = time.monotonic() + GAP_RECHECK_SECONDS
+        elif time.monotonic() >= rechecks["next"]:
+            from Independent.GapProgress import inputs, status, atomic
+            cfg, paths, items, pin, _ = inputs(config)
+            Require(pin["config"] == spec["sha256"], "gap settings changed")
+            refreshed = status(paths["store"], items, cfg["workers"], paths["stop_marker"])
+            rechecks["next"] = time.monotonic() + GAP_RECHECK_SECONDS
+            if refreshed != report:
+                atomic(report_path, refreshed)
+                report = refreshed
+                report_raw = ReadBytes(report_path)
+                report_hash = sha256(report_raw).hexdigest()
+                record.update(report_sha256=report_hash, wait=report.get("wait"))
+                attempts["gap_progress"] = record
+                Publish(output / "Attempts.json", attempts)
     progress = report.get("status") == "ready" and report_hash != record.get("before_sha256")
     retry = interrupted and record.get("recoveries", 0) < 1
     result = dict(state=report.get("status", "held"), summary="offline gap progress",
@@ -716,6 +737,7 @@ def Supervise(config, approved=None):
         saved = output / "Attempts.json"
         attempts = Load(saved) if saved.exists() else {}
         children = {}
+        rechecks = {}
         cleanup.callback(DrainAdvice, children)
         if "gap_progress" in settings:
             cleanup.callback(GapStop, children, attempts)
@@ -747,7 +769,7 @@ def Supervise(config, approved=None):
                     state["workers"][name] = dict(state="held", summary="inspect evidence", detail=str(error)[:160])
             if "gap_progress" in settings:
                 try:
-                    state["workers"]["gap_progress"] = GapProgress(settings["gap_progress"], guard, output, children, attempts)
+                    state["workers"]["gap_progress"] = GapProgress(settings["gap_progress"], guard, output, children, attempts, rechecks)
                 except (KeyError, ValueError, TypeError, RuntimeError, OSError, sqlite3.Error, subprocess.SubprocessError) as exc:
                     gap_child = children.get("gap_progress")
                     try:

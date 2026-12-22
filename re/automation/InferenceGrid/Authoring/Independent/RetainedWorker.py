@@ -13,6 +13,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
 sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parents[2])]
 from Records import digest
+from GapProgress import job_directory
 from WorkingFiles import CheckedReader, Hash, Run
 import RetainedExtrusion
 
@@ -86,8 +87,7 @@ def execute(args, job, index, selection_path, ranking_path):
     folder, files, receipt_pin, measurement_pin = snapshot(args.controls_root, recipe, retained, selection['source_revision'])
     reader = {'root': str(args.reader_root), 'revision': args.reader_revision}
     CheckedReader(reader)
-    output = args.output / job
-    output.mkdir(parents=True, exist_ok=False)
+    output = job_directory(args.output, job, create=True, fresh=True)
     report = Run(list(files.values()), output, reader)
     docs = report['documents']
     require(len(docs) == len(files) and set(docs) == {str(p) for p in files.values()}, 'reader did not produce every selected control')

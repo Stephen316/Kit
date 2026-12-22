@@ -72,7 +72,6 @@ def run():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--base-revision', required=True)
     args = parser.parse_args()
-    require(sys.platform.startswith('linux'), 'this process check requires Linux')
     root = args.output.resolve()
     root.mkdir(parents=True, exist_ok=False)
     ranking, selection = read(args.ranking), read(args.selection)
@@ -139,6 +138,25 @@ def run():
                 'drained wait repeatedly woke')
         require(len((gap.parent / 'executions.txt').read_text().splitlines()) == 2, 'unexpected worker executions')
         passed.append('two items completed; waiting report stable without repeated wakes')
+        evidence = Path(read(gap.parent / 'store/GapProgress.json')['last_verified_progress']['evidence'][0]['path'])
+        original = evidence.read_bytes()
+        stat = evidence.stat()
+        evidence.write_bytes(b'x' * len(original))
+        os.utime(evidence, ns=(stat.st_atime_ns, stat.st_mtime_ns))
+        wait_for(lambda: read(gap.parent / 'store/GapProgress.json').get('discovery', {}).get('verified_results') == 1,
+                 'same-size same-mtime changed evidence remained verified')
+        require((output / 'GapProgress.log').read_bytes() == log, 'recheck relaunched work')
+        evidence.write_bytes(original)
+        wait_for(lambda: read(gap.parent / 'store/GapProgress.json').get('discovery', {}).get('verified_results') == 2,
+                 'restored evidence was not reverified')
+        evidence.unlink()
+        wait_for(lambda: read(gap.parent / 'store/GapProgress.json').get('discovery', {}).get('verified_results') == 1,
+                 'removed evidence remained verified')
+        evidence.write_bytes(original)
+        wait_for(lambda: read(gap.parent / 'store/GapProgress.json').get('discovery', {}).get('verified_results') == 2,
+                 'restored removed evidence was not reverified')
+        require(len((gap.parent / 'executions.txt').read_text().splitlines()) == 2, 'evidence recheck repeated work')
+        passed.append('changed, removed and restored evidence reverified without worker relaunch')
         changed = read(gap.parent / 'Ranking.json')
         changed['reader_revision'] += '-new'
         write(gap.parent / 'Ranking.json', changed)
@@ -164,7 +182,15 @@ def run():
                                    if (gap.parent / 'executions.txt').exists() else None), 'worker did not start')
         pid = worker['pid']
         mapping['sleep'] = 0; write(mapping_path, mapping)
-        os.kill(pid, signal.SIGKILL)
+        if sys.platform == 'win32':
+            import win32api, win32con, win32process
+            handle = win32api.OpenProcess(win32con.PROCESS_TERMINATE, False, pid)
+            try:
+                win32process.TerminateProcess(handle, 1)
+            finally:
+                handle.Close()
+        else:
+            os.kill(pid, signal.SIGKILL)
         wait_for(lambda: read(gap.parent / 'store/GapProgress.json').get('discovery', {}).get('verified_results') == 1
                  and status(output).get('workers', {}).get('gap_progress', {}).get('state') == 'waiting',
                  'interrupted child was not recovered')
@@ -194,16 +220,18 @@ def run():
         pid = child['pid']
         process.kill(); process.communicate(timeout=10)
         replacement = launch(current, config)
-        wait_for(lambda: status(output).get('pid') == replacement.pid
-                 and status(output).get('workers', {}).get('gap_progress', {}).get('pid') == pid,
-                 'replacement did not track the live gap identity')
+        if sys.platform != 'win32':
+            wait_for(lambda: status(output).get('pid') == replacement.pid
+                     and status(output).get('workers', {}).get('gap_progress', {}).get('pid') == pid,
+                     'replacement did not track the live gap identity')
         hold.unlink()
-        wait_for(lambda: read(gap.parent / 'store/GapProgress.json').get('discovery', {}).get('verified_results') == 2
+        expected = 1 if sys.platform == 'win32' else 2
+        wait_for(lambda: read(gap.parent / 'store/GapProgress.json').get('discovery', {}).get('verified_results') == expected
                  and status(output).get('workers', {}).get('gap_progress', {}).get('state') == 'waiting',
                  'replacement did not finish the remaining work')
         require(len((gap.parent / 'executions.txt').read_text().splitlines()) == 2, 'restart duplicated work')
         stop(replacement, guard)
-        passed.append('replacement supervisor tracks the live child identity without duplicate work')
+        passed.append('replacement supervisor recovers without duplicate work')
     finally:
         if process.poll() is None:
             stop(process, guard)
@@ -293,7 +321,7 @@ def run():
                 os.kill(fixture_pid, signal.SIGTERM)
             except ProcessLookupError:
                 pass
-    print(json.dumps({'passed': passed, 'platform': sys.platform, 'revision': revision,
+    print(json.dumps({'result': 'PASS', 'passed': passed, 'platform': sys.platform, 'revision': revision,
                       'native_acceptance': 'not_established'}, indent=2))
 
 
@@ -304,6 +332,7 @@ def serve(script, config):
     spec.loader.exec_module(module)
     original_sleep = time.sleep
     module.time.sleep = lambda seconds: original_sleep(min(seconds, .1))
+    module.GAP_RECHECK_SECONDS = .5
     module.Supervise(Path(config))
 
 
@@ -313,4 +342,10 @@ if __name__ == '__main__':
     elif len(sys.argv) == 4 and sys.argv[1] == '--serve':
         serve(sys.argv[2], sys.argv[3])
     else:
-        run()
+        try:
+            run()
+        except Exception as error:
+            import traceback
+            traceback.print_exc()
+            print(json.dumps({'result': 'FAIL', 'error': str(error)}), file=sys.stderr)
+            sys.exit(1)

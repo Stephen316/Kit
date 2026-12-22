@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Exercise retained workers through real controller processes and copied controls."""
 import argparse
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -56,6 +57,41 @@ def selected(report, rank):
     return next((entry for entry in entries if entry['rank'] == rank), None)
 
 
+def health(root):
+    import GapExperiments
+    target = root / 'automation/PairedCaptures/P03'
+    target.parent.mkdir(parents=True)
+    shutil.copytree(ROOT / 're/automation/PairedCaptures/P03', target)
+    GapExperiments.AUTOMATION = root / 'automation'
+    receipt = next(target.glob('solidworks-*/receipt.json'))
+    original_receipt = json.loads(receipt.read_bytes())
+    measurement = receipt.parent / original_receipt['measurements']
+    original_measurement = json.loads(measurement.read_bytes())
+    require(GapExperiments.RetainedControls('P03'), 'healthy retained control refused')
+    for mutation in ('feature error', 'feature warning', 'missing feature health', 'save warning'):
+        record = json.loads(json.dumps(original_receipt))
+        measured = json.loads(json.dumps(original_measurement))
+        observation = next(iter(measured['observations']['reopened_files'].values()))
+        feature = next(f for f in observation['feature_tree'] if f['type'] == 'Extrusion')
+        if mutation == 'feature error':
+            feature['error_code'] = 42
+        elif mutation == 'feature warning':
+            feature['warning'] = True
+        elif mutation == 'missing feature health':
+            feature.pop('error_code')
+        else:
+            record['native_files'][0]['save_warnings'] = 1
+        write(measurement, measured)
+        record['measurement_receipt_sha256'] = sha256(measurement.read_bytes()).hexdigest()
+        write(receipt, record)
+        try:
+            GapExperiments.RetainedControls('P03')
+        except ValueError:
+            continue
+        raise ValueError(mutation + ' was accepted')
+    print('health: healthy controls accepted; feature errors, warnings, missing health and save warnings refused')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--selection', type=Path, required=True)
@@ -63,7 +99,7 @@ def main():
     parser.add_argument('--reader-root', type=Path, required=True)
     parser.add_argument('--reader-revision', required=True)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--scenario', choices=('all', 'sequence', 'interrupt', 'tamper'), default='all')
+    parser.add_argument('--scenario', choices=('all', 'sequence', 'interrupt', 'tamper', 'health'), default='all')
     args = parser.parse_args()
     require(all(p.is_absolute() for p in (args.selection, args.ranking, args.reader_root, args.output)), 'paths must be absolute')
     args.output.mkdir(parents=True, exist_ok=False)
@@ -71,6 +107,8 @@ def main():
     ranks = {d['recipe']: i for i, d in enumerate(selection['decisions']) if d['decision'] == 'retained_controls'}
     require('P03' in ranks and 'P04' in ranks and ranks['P03'] < ranks['P04'], 'selection lacks ordered P03/P04')
     p03, p04 = ranks['P03'], ranks['P04']
+    if args.scenario in ('all', 'health'):
+        health(args.output / 'health')
     if args.scenario in ('all', 'sequence'):
         folder = args.output / 'sequence'
         controls = folder / 'controls'
