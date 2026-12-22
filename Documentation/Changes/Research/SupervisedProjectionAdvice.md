@@ -1,6 +1,7 @@
 # Supervised projection advice on Windows
 
 Check the [Windows executable path and tool isolation](../../Gotchas/Research/AdviceExecutable.md) before enabling advice.
+The [subagent restrictions](ProjectionSubagents.md) still leave execution tools advertised.
 
 ## Operator setup
 

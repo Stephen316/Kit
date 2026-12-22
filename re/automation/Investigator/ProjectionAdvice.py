@@ -238,7 +238,7 @@ def run(args):
         Require(read(folder / "Binding.json") == binding, "advice binding changed")
         charge = read(folder / "Request.json")
         Require((folder / "Response.json").exists(), "interrupted decision requires reconciliation")
-        dispatch = provider_dispatch(folder, str(Path(provider["path"])), "gpt-6.1-terra", "low")
+        dispatch = provider_dispatch(folder, str(Path(provider["path"])), "gpt-6.1-terra", "low", projection=True)
         Require(charge["authorization_sha256"] == digest(authorization)
                 and charge.get("provider") == provider
                 and digest(read(folder / "ProviderDispatch.json")) == digest(dispatch)
