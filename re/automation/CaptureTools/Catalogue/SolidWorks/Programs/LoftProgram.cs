@@ -362,7 +362,7 @@ public sealed partial class SolidWorksCapture
         },CaptureReferences);
         return Last.ToArray();
     }
-    BoundaryFeatureObservation SelectInsertedBoundaryByName(IModelDoc2 Document,string Name,string ExpectedType,HashSet<int> Before,List<string> Attempts)
+    BoundaryFeatureObservation SelectInsertedBoundaryByName(IModelDoc2 Document,string Name,string ExpectedType,HashSet<int> Before,List<string> Attempts,BoundaryFeatureObservation[] Inventory=null)
     {
         if(String.IsNullOrEmpty(Name)) return null;
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
@@ -371,7 +371,7 @@ public sealed partial class SolidWorksCapture
             if(Selection.EnableContourSelection) Selection.EnableContourSelection=false;
             if(!Document.Extension.SelectByID2(Name,"BODYFEATURE",0,0,0,false,0,null,0)
                 || Selection.GetSelectedObjectCount2(-1)!=1) return null;
-            var Feature=Selection.GetSelectedObject6(1,-1) as IFeature;
+            var Feature=SelectedBoundaryFeature(Document,Selection,1,Attempts,Inventory:Inventory);
             var Observed=ObserveBoundaryFeature(Document,Feature,Attempts,false);
             if(Observed==null || Observed.Name!=Name || Observed.Type!=ExpectedType || Before.Contains(Observed.ID)) return null;
             Attempts.Add("BODYFEATURE selection recovered insertion identity: "+Observed.ID+"; name="+Name);
@@ -1064,11 +1064,22 @@ public sealed partial class SolidWorksCapture
                     } catch(COMException Error) { SelectionAttempts.Add("Immediate selection "+Captured.Key+" identity: "+Error.Message); }
                     catch(InvalidComObjectException Error) { SelectionAttempts.Add("Immediate selection "+Captured.Key+" identity: "+Error.Message); }
                 }
+                EnumeratedImmediately=CollectBoundaryFeatureObservations(Document,ImmediateEnumeration,InventoryAttempts,"Immediate GetFeatures",()=>
+                    Array(Manager.GetFeatures(false)).Select(Item=>Item as IFeature),false);
+                var NewBoundaries=ImmediateEnumeration.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
+                if(BeforeComplete && EnumeratedImmediately) {
+                    try {
+                        ImmediateInventoryComplete=CompleteBoundaryInventory(ImmediateEnumeration,RequestedProfiles,Manager.GetFeatureCount(false))
+                            && Before.IsSubsetOf(ImmediateEnumeration.Select(Item=>Item.ID));
+                    } catch(COMException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
+                    catch(InvalidComObjectException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
+                }
                 if(ReturnObservation==null) {
-                    var InsertionNames=NotifiedNames.Concat(ImmediateLast.Where(Item=>Item.Type==ExpectedType).Select(Item=>Item.Name))
+                    var InsertionInventory=ImmediateLast.Concat(NewBoundaries).ToArray();
+                    var InsertionNames=NotifiedNames.Concat(InsertionInventory.Where(Item=>Item.Type==ExpectedType).Select(Item=>Item.Name))
                         .Where(Name=>!String.IsNullOrEmpty(Name)).Distinct().ToArray();
                     foreach(var Name in InsertionNames) {
-                        var Selected=SelectInsertedBoundaryByName(Document,Name,ExpectedType,Before,SelectionAttempts);
+                        var Selected=SelectInsertedBoundaryByName(Document,Name,ExpectedType,Before,SelectionAttempts,InsertionInventory);
                         if(Selected!=null) ImmediateSelected.Add(Selected);
                     }
                 }
@@ -1083,16 +1094,6 @@ public sealed partial class SolidWorksCapture
                         Named=NameInsertedBoundary(Document,new[]{Last},ExpectedType,FeatureName,RequestedProfiles,true,
                             InventoryAttempts,Recovered,CaptureReferences:false,DirectOnly:true);
                     }
-                }
-                EnumeratedImmediately=CollectBoundaryFeatureObservations(Document,ImmediateEnumeration,InventoryAttempts,"Immediate GetFeatures",()=>
-                    Array(Manager.GetFeatures(false)).Select(Item=>Item as IFeature),false);
-                var NewBoundaries=ImmediateEnumeration.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
-                if(BeforeComplete && EnumeratedImmediately) {
-                    try {
-                        ImmediateInventoryComplete=CompleteBoundaryInventory(ImmediateEnumeration,RequestedProfiles,Manager.GetFeatureCount(false))
-                            && Before.IsSubsetOf(ImmediateEnumeration.Select(Item=>Item.ID));
-                    } catch(COMException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
-                    catch(InvalidComObjectException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
                 }
                 if(ReturnObservation==null && !ImmediateInventoryComplete && BeforeTopLevelComplete) {
                     var AfterTopLevel=new List<BoundaryFeatureObservation>();
@@ -1490,7 +1491,7 @@ public sealed partial class SolidWorksCapture
             if(ReturnObservation==null) {
                 foreach(var Name in ObservedNames)
                     Lookups.Add(new KeyValuePair<string,Func<object>>("Rebuilt BODYFEATURE selection: "+Name,()=> {
-                        var Selected=SelectInsertedBoundaryByName(Document,Name,ExpectedType,Before,LookupAttempts);
+                        var Selected=SelectInsertedBoundaryByName(Document,Name,ExpectedType,Before,LookupAttempts,Rebuilt);
                         return Selected!=null && Selected.ID==ID?Selected.Handle:null;
                     }));
             }
