@@ -470,6 +470,12 @@ public sealed partial class SolidWorksCapture
         }
         return true;
     }
+    static string[] MeasureBoundaryProfileDependencies(IModelDoc2 Document,IFeature Owner,BoundaryProfileIdentity[] Profiles,List<string> Attempts)
+    {
+        return Profiles.Where(Profile=>BoundaryProfileDependenciesMatch(Document,Owner,
+            new[]{new KeyValuePair<int,IFeature>(Profile.ID,Profile.Handle)},Attempts))
+            .Select(Profile=>Profile.Name).ToArray();
+    }
     static BoundaryFeatureObservation[] BoundaryFeatureSnapshot(IModelDoc2 Document,List<string> Attempts,bool RequireInventory=true,bool CaptureReferences=false,KeyValuePair<int,IFeature>[] Profiles=null)
     {
         bool CompleteInventory;
@@ -3117,6 +3123,7 @@ public sealed partial class SolidWorksCapture
                 Reading["loft_controls"]=Row("definition_available",false,"definition_attempts",Attempts.ToArray());
                 return Reading;
             }
+            Reading["boundary_profile_dependencies"]=MeasureBoundaryProfileDependencies(Document,Owner,ProfileIdentities,Attempts);
             Document.ClearSelection2(true);
             Check(Data.AccessSelections(Document,null),"Access boundary profiles");
             try {

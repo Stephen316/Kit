@@ -36,8 +36,9 @@ def CheckLoftPair(case, observed):
         raise ValueError("loft feature tree differs")
     owner=next(item for item in tree if item["name"]=="LoftFeature")
     types={"boss":"NetBlend","cut":"NetBlendCut"} if boundary else {"boss":"Blend","cut":"BlendCut","surface":"BlendRefSurface"}
+    dependencies=observed.get("boundary_profile_dependencies",owner["parents"]) if boundary else owner["parents"]
     if (owner["type"]!=types[method]
-            or not {"LoftProfileA","LoftProfileB"}<=set(owner["parents"])):
+            or not {"LoftProfileA","LoftProfileB"}<=set(dependencies)):
         raise ValueError("loft profile ownership differs")
     profiles=observed["loft_profiles"]
     if len(profiles)!=2: raise ValueError("loft profile census differs")

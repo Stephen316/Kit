@@ -135,6 +135,7 @@ public sealed partial class SolidWorksCapture
                 Reading["patch_controls"]=Row("kind","boundary","definition_available",false,"definition_attempts",Attempts.ToArray());
                 return Reading;
             }
+            Reading["boundary_profile_dependencies"]=MeasureBoundaryProfileDependencies(Document,Owner,ProfileIdentities,Attempts);
             Document.ClearSelection2(true); Check(Data.AccessSelections(Document,null),"Access boundary surface curves");
             try {
                 var First=BoundaryDirectionSources(Document,Data,0,ProfileIdentities); var Second=BoundaryDirectionSources(Document,Data,1,ProfileIdentities);

@@ -32,7 +32,8 @@ def CheckSquarePatch(case, observed):
             or any(item["suppressed"] is not False or item["warning"] is not False or item["error_code"]!=0 for item in tree)):
         raise ValueError("square patch feature tree differs")
     owner=next(item for item in tree if item["name"]=="PatchFeature")
-    if not set(required)<=set(owner["parents"]) or (method=="filled" and owner["type"]!="FillRefSurface"):
+    dependencies=observed.get("boundary_profile_dependencies",owner["parents"]) if method=="boundary" else owner["parents"]
+    if not set(required)<=set(dependencies) or (method=="filled" and owner["type"]!="FillRefSurface"):
         raise ValueError("square patch source parents differ")
     profiles=observed["patch_profiles"]
     if len(profiles)!=len(required): raise ValueError("square patch profile census differs")
