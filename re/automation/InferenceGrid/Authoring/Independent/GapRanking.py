@@ -316,6 +316,25 @@ def issues(document, entry, representations):
         yield "strict_read", error.strip().splitlines()[-1], None, "errors"
 
 
+def exact_field(stage, step, evidence):
+    """Name a field only when this particular finding identifies that field."""
+    if not step or not isinstance(evidence, str):
+        return None
+    match = re.fullmatch(r"/feature_timeline/\$tuple/\d+/definition/([A-Za-z_][A-Za-z_0-9]*)(/value)?", evidence)
+    if not match:
+        return None
+    name, value_suffix = match.groups()
+    definition = step.get("definition") or {}
+    if stage == "missing_extrusion_direction" and name == "direction" and not value_suffix:
+        return name
+    value = definition.get(name)
+    if (stage == "uninterpreted_code" and value_suffix and isinstance(value, dict)
+            and isinstance(value.get("$enum"), str) and isinstance(value.get("value"), str)
+            and value["value"].startswith("native:")):
+        return name
+    return None
+
+
 def coverage(document, representations):
     """Count what was read, so a reader that drops content cannot look like a repair."""
     result = {"sketch " + s["id"] + " " + field: len(rows(s.get(field)))
@@ -352,6 +371,9 @@ def ReadPart(path, entry, folder, revision, digest_file, identity_cache=None):
     for stage, detail, step, evidence in issues(document, entry, representations):
         owner = signature(step, identities) if step else None
         key = dict(stage=stage, reason=normalize(detail), owner=owner, category=category(owner, str(detail).strip()))
+        field = exact_field(stage, step, evidence)
+        if field is not None:
+            key["field"] = field
         gap = gaps.setdefault(digest(key), dict(key, occurrences=0, features=set(), evidence=[]))
         gap["occurrences"] += 1
         if step:
@@ -402,6 +424,8 @@ def Rank(documents, holds, output, revision, digest_file):
         for identity, gap in part["gaps"].items():
             row = groups.setdefault(identity, dict(gap=identity[:16], stage=gap["stage"], reason=gap["reason"],
                 owner=gap["owner"], category=gap["category"], designs=set(), sources={}, blocked=0, occurrences=0))
+            if "field" in gap:
+                row["field"] = gap["field"]
             row["designs"].add(part["design"])
             row["blocked"] += gap["blocked"]
             row["occurrences"] += gap["occurrences"]
@@ -446,8 +470,8 @@ def Compare(before, after):
         shrunk = sorted(k for k, count in old["coverage"].items() if new["coverage"].get(k, 0) < count)
         gone, added = set(old["gaps"]) - set(new["gaps"]), set(new["gaps"]) - set(old["gaps"])
         # The same reader stopping on the same owner for another reason is movement, not a repair.
-        stops = {digest([known[g]["stage"], known[g]["owner"]]) for g in added}
-        moved = {g for g in gone if digest([known[g]["stage"], known[g]["owner"]]) in stops}
+        stops = {digest([known[g]["stage"], known[g]["owner"], known[g].get("field")]) for g in added}
+        moved = {g for g in gone if digest([known[g]["stage"], known[g]["owner"], known[g].get("field")]) in stops}
         # A crash hides facts, so gaps that vanish beside a new fault are not repairs.
         masked = any(known[g]["category"] in ("tool_fault", "infrastructure") for g in added)
         refused = ("features disappeared" if lost else "covered content decreased" if shrunk else "strict read regressed" if weaker else
@@ -456,6 +480,6 @@ def Compare(before, after):
                            added=sorted(added), remaining=len(new["gaps"]), refused=refused, lost_features=lost,
                            decreased=shrunk)
     return dict(parts=result, **{k: sum(len(r[k]) for r in result.values()) for k in ("closed", "moved", "added")},
-                gaps={g: {k: known[g][k] for k in ("stage", "reason", "owner", "category")}
+                gaps={g: {k: known[g][k] for k in ("stage", "reason", "owner", "category", "field") if k in known[g]}
                       for r in result.values() for k in ("closed", "moved", "added") for g in r[k]},
                 refused=sum(bool(r["refused"]) for r in result.values()), native_acceptance="not_established")

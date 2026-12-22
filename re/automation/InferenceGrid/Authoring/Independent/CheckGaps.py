@@ -144,6 +144,94 @@ def Main():
             root / "DifferentRulesOut", "different grouping rules")
     passed.append("different grouping rules cannot earn repair credit")
 
+    index = Clone(args.run, root / "ExactField")
+    report = Load(index)
+    fallback = None
+    for entry in report["documents"].values():
+        target = root / "ExactField/Output" / entry["directory"] / "document.json"
+        document = Load(target)
+        steps = document["feature_timeline"]["$tuple"]
+        candidates = [s for s in steps if (s.get("definition") or {}).get("$type") == "ExtrusionFeature"
+                      and not s.get("suppressed")]
+        if candidates and fallback is None:
+            fallback = (entry, target, document, candidates[0])
+        step = next((s for s in candidates if s["definition"].get("direction") is not None), None)
+        if step:
+            break
+    else:
+        Require(fallback is not None, "the run needs an unsuppressed extrusion")
+        entry, target, document, step = fallback
+    had_direction = step["definition"].get("direction") is not None
+    step["definition"]["direction"] = None
+    Save(target, document)
+    entry["document"] = sha256(target.read_bytes()).hexdigest()
+    Save(index, report)
+    missing = Command(root / "ExactField", root / "ExactFieldOut")
+    Require(missing.returncode in (0, 3), missing.stderr)
+    field_ranking = Load(root / "ExactFieldOut/Ranking.json")
+    matches = [g for g in field_ranking["ranked"] if g["stage"] == "missing_extrusion_direction"
+               and entry["sha256"] in g["sources"] and step["id"] in g["sources"][entry["sha256"]]["features"]]
+    Require(len(matches) == 1 and matches[0].get("field") == "direction", "exact direction field not attributed")
+    generic = [g for g in field_ranking["ranked"] if g["stage"] == "unverified_semantics"
+               and g["reason"] == "direction_frame_operation_require_independent_evidence"]
+    Require(generic and all("field" not in g for g in generic), "generic evidence was attributed to a field")
+    restored_run = args.run
+    if not had_direction:
+        restored_run = root / "DirectionFixture"
+        restored_index = Clone(args.run, restored_run)
+        restored_report = Load(restored_index)
+        restored_entry = next(e for e in restored_report["documents"].values() if e["sha256"] == entry["sha256"])
+        restored_target = restored_run / "Output" / restored_entry["directory"] / "document.json"
+        restored_document = Load(restored_target)
+        restored_step = next(s for s in restored_document["feature_timeline"]["$tuple"] if s["id"] == step["id"])
+        restored_step["definition"]["direction"] = {"$type": "Vector3", "x": 0, "y": 0, "z": 1}
+        Save(restored_target, restored_document)
+        restored_entry["document"] = sha256(restored_target.read_bytes()).hexdigest()
+        Save(restored_index, restored_report)
+    comparison = Command(restored_run, root / "ExactFieldRestored", "--baseline", root / "ExactFieldOut/Ranking.json")
+    Require(comparison.returncode in (0, 3), comparison.stderr)
+    compared = Load(root / "ExactFieldRestored/Comparison.json")
+    part = compared["parts"][entry["sha256"]]
+    Require(matches[0]["gap"] in part["closed"] and not part["refused"]
+            and compared["gaps"][matches[0]["gap"]].get("field") == "direction",
+            "restored exact field was not compared as a field")
+    Require(not any(g["gap"] in part["closed"] for g in generic), "generic evidence gap closed")
+    shutil.rmtree(root / "ExactField")
+    if not had_direction:
+        shutil.rmtree(restored_run)
+    passed.append("only the exact direction field is attributed and closed; generic evidence remains")
+
+    for label, field in (("FirstEnum", "end_condition"), ("SecondEnum", "second_end_condition")):
+        index = Clone(args.run, root / label)
+        report = Load(index)
+        same = next(e for e in report["documents"].values() if e["sha256"] == entry["sha256"])
+        target = root / label / "Output" / same["directory"] / "document.json"
+        document = Load(target)
+        owner = next(s for s in document["feature_timeline"]["$tuple"] if s["id"] == step["id"])
+        Require(field in owner["definition"], "the extrusion lacks an end-condition slot")
+        owner["definition"][field] = {"$enum": "ExtrusionEndCondition", "value": "native:999999"}
+        Save(target, document)
+        same["document"] = sha256(target.read_bytes()).hexdigest()
+        Save(index, report)
+        extra = ("--baseline", root / "FirstEnumOut/Ranking.json") if label == "SecondEnum" else ()
+        result = Command(root / label, root / (label + "Out"), *extra)
+        Require(result.returncode in (0, 3), result.stderr)
+    first_enum = Load(root / "FirstEnumOut/Ranking.json")
+    second_enum = Load(root / "SecondEnumOut/Ranking.json")
+    def field_gap(ranking, field):
+        found = [g for g in ranking["ranked"] if g["stage"] == "uninterpreted_code" and g.get("field") == field
+                 and entry["sha256"] in g["sources"] and step["id"] in g["sources"][entry["sha256"]]["features"]]
+        Require(len(found) == 1, "uninterpreted enum field not uniquely identified: " + field)
+        return found[0]["gap"]
+    first_gap = field_gap(first_enum, "end_condition")
+    second_gap = field_gap(second_enum, "second_end_condition")
+    compared = Load(root / "SecondEnumOut/Comparison.json")["parts"][entry["sha256"]]
+    Require(first_gap != second_gap and first_gap in compared["closed"] and second_gap in compared["added"]
+            and first_gap not in compared["moved"], "different fields were conflated")
+    shutil.rmtree(root / "FirstEnum")
+    shutil.rmtree(root / "SecondEnum")
+    passed.append("neighbouring enum fields have distinct identities and comparison results")
+
     for mode in ("wrong", "duplicate", "duplicate-native"):
         index = Clone(args.run, root / ("Identity-" + mode))
         report = Load(index)
