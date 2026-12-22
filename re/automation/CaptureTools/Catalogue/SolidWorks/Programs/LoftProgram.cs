@@ -1352,19 +1352,18 @@ public sealed partial class SolidWorksCapture
                     Attempts.Add(()=>Document.Extension.SelectByID2(QualifiedName,"EXTSKETCHSEGMENT",SketchPoint[0],SketchPoint[1],SketchPoint[2],Append,Mark,null,0));
                 Attempts.Add(()=>Segments[0].Select4(Append,Data));
             } else if(Segments.Length>1) {
-                var Contours=Array(Sketch.GetSketchContours()).Cast<ISketchContour>().ToArray();
-                if(Contours.Length==1) {
-                    var Members=Array(Contours[0].GetSketchSegments()).Cast<ISketchSegment>().ToArray();
-                    if(Members.Length==Segments.Length
-                        && Segments.All(Segment=>Members.Count(Member=>BoundarySegmentIDMatches(Member,Segment))==1)
-                        && Members.All(Member=>Segments.Count(Segment=>BoundarySegmentIDMatches(Member,Segment))==1)) {
+                try {
+                    var Contours=Array(Sketch.GetSketchContours()).Select(Item=>Item as ISketchContour).ToArray();
+                    if(Contours.Length==1 && Contours[0]!=null
+                        && BoundaryMembersMatch(Document,Contours[0].Sketch,Contours[0].GetSketchSegments(),Profile,Sketch,Segments)) {
                         Curve=Contours[0];
                         Attempts.Add(()=> {
                             Selection.EnableContourSelection=true;
                             return Contours[0].Select2(Append,Data);
                         });
                     }
-                }
+                } catch(COMException Error) { Diagnostics.Add("Boundary contour membership: "+Error.Message); }
+                catch(InvalidComObjectException Error) { Diagnostics.Add("Boundary contour membership: "+Error.Message); }
             }
         }
         if(Curve!=null) Attempts.Add(()=>AddNetBlendProfileSelection(Selection,Curve,Data,Mark));
@@ -2099,12 +2098,30 @@ public sealed partial class SolidWorksCapture
     }
     bool BoundaryMembersMatch(IModelDoc2 Document,ISketch Owner,object MembersValue,IFeature Profile,ISketch Sketch,ISketchSegment[] Segments)
     {
-        var Members=Array(MembersValue).Cast<ISketchSegment>().ToArray();
-        if(Members.Length==0 || Members.Length!=Segments.Length) return false;
+        var Members=BoundarySourceMembers(MembersValue);
+        if(Members.Length==0 || Members.Any(Member=>Member==null)) return false;
+        var Resolved=new List<ISketchSegment>();
+        foreach(var Member in Members) {
+            var Segment=Member as ISketchSegment;
+            if(Segment!=null) {
+                Resolved.Add(Segment);
+                continue;
+            }
+            var Source=BoundaryPersistentSource(Document,Member);
+            if(BoundarySourceMembers(Source).Any(Item=>!(Item is ISketchSegment)))
+                Source=BoundarySelectedObject(Document,Member,AllowGroup:true);
+            var Recovered=BoundarySourceMembers(Source);
+            if(Recovered.Any(Item=>!(Item is ISketchSegment))) return false;
+            var RecoveredSegments=Recovered.Cast<ISketchSegment>().ToArray();
+            if(RecoveredSegments.Any(Item=>!Segments.Any(Expected=>BoundarySegmentMatches(Document,Item,Expected,Profile,Sketch))))
+                return false;
+            Resolved.AddRange(RecoveredSegments);
+        }
+        if(Resolved.Count!=Segments.Length) return false;
         bool SameOwner=BoundarySketchMatches(Document,Owner,Profile,Sketch);
         Func<ISketchSegment,ISketchSegment,bool> Matches=(Member,Expected)=>SameOwner
             ?(BoundaryObjectMatches(Document,Member,Expected) || BoundarySegmentIDMatches(Member,Expected)):BoundarySegmentMatches(Document,Member,Expected,Profile,Sketch);
-        return UniqueBoundaryAssignment(Members.Select(Member=>Segments.Select(Expected=>Matches(Member,Expected)).ToArray()).ToArray())!=null;
+        return UniqueBoundaryAssignment(Resolved.Select(Member=>Segments.Select(Expected=>Matches(Member,Expected)).ToArray()).ToArray())!=null;
     }
     bool BoundaryRegionMatches(IModelDoc2 Document,ISketchRegion Region,IFeature Profile,ISketch Sketch,ISketchSegment[] Segments)
     {
