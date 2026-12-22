@@ -1039,6 +1039,8 @@ public sealed partial class SolidWorksCapture
                         NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendThinWallType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true);
                 RecordingNotifications=false;
                 ReturnObservation=ObserveBoundaryFeature(Document,Returned,InventoryAttempts,false);
+                if(ReturnObservation==null)
+                    ImmediateLast=BoundaryLastFeature(Document,InventoryAttempts,false).Where(Item=>!Before.Contains(Item.ID)).ToArray();
                 int SelectedCount=0;
                 try { if(ReturnObservation==null) SelectedCount=Selection.GetSelectedObjectCount2(-1); }
                 catch(COMException Error) { SelectionAttempts.Add("Selection count: "+Error.Message); }
@@ -1068,8 +1070,6 @@ public sealed partial class SolidWorksCapture
                     SelectionState.Add(Metadata);
                     CapturedSelections[Index]=Tuple.Create(Selected,Specification);
                 }
-                if(ReturnObservation==null)
-                    ImmediateLast=BoundaryLastFeature(Document,InventoryAttempts,false).Where(Item=>!Before.Contains(Item.ID)).ToArray();
                 if(ReturnObservation==null && PreviousLast!=null && ImmediateLast.Length==1) {
                     var Last=ImmediateLast[0];
                     bool UnmarkedSelection=SelectedCount==1 && SelectionState.Count==1
@@ -1198,7 +1198,13 @@ public sealed partial class SolidWorksCapture
             bool CorroboratedIdentity=BeforeComplete && EnumeratedImmediately && ReturnObservation==null && ConsistentBoundaryDelta
                 && RetainsExistingBoundaries(PreviousBoundaries,ImmediateEnumeration)
                 && ImmediateLast.Concat(ImmediateSelected).Concat(NotifiedBoundaries).Any(Item=>Item.Type==ExpectedType);
-            bool RecoverImmediateSelection=!ImmediateUniqueDelta && !CorroboratedIdentity && !TopLevelProvesInsertion;
+            bool LastAddedProvesInsertion=EarlyLast!=null
+                && EnumeratedBoundaries.Concat(ImmediateLast.Where(Item=>IsBoundaryType(Item.Type)))
+                    .Concat(ImmediateSelected).Concat(SetupBoundaries).Concat(NotifiedBoundaries)
+                    .All(Item=>Item.ID==EarlyLast.ID && Item.Type==EarlyLast.Type);
+            if(LastAddedProvesInsertion)
+                InventoryAttempts.Add("Null insertion return: retained changed last-added boundary identity without conflicting observed boundary identities");
+            bool RecoverImmediateSelection=!ImmediateUniqueDelta && !CorroboratedIdentity && !TopLevelProvesInsertion && !LastAddedProvesInsertion;
             if(RecoverImmediateSelection) {
                 if(ImmediateLast.Length==0)
                     ImmediateLast=BoundaryLastFeature(Document,InventoryAttempts,true).Where(Item=>!Before.Contains(Item.ID)).ToArray();
@@ -1229,8 +1235,9 @@ public sealed partial class SolidWorksCapture
                 }
             }
             var ImmediateCandidates=ImmediateLast.Where(Item=>IsBoundaryType(Item.Type)).Concat(EnumeratedBoundaries)
-                .Concat(ImmediateSelected).Concat(SetupBoundaries).Concat(NotifiedBoundaries).ToArray();
-            bool EstablishedInsertion=ImmediateUniqueDelta || CorroboratedIdentity || TopLevelProvesInsertion;
+                .Concat(ImmediateSelected).Concat(SetupBoundaries).Concat(NotifiedBoundaries)
+                .Concat(EarlyLast==null?new BoundaryFeatureObservation[0]:new[]{EarlyLast}).ToArray();
+            bool EstablishedInsertion=ImmediateUniqueDelta || CorroboratedIdentity || TopLevelProvesInsertion || LastAddedProvesInsertion;
             if(Named==null && ReturnObservation==null && EstablishedInsertion)
                 Named=NameInsertedBoundary(Document,ImmediateCandidates,ExpectedType,FeatureName,RequestedProfiles,true,InventoryAttempts,Recovered);
             if(Selection.EnableContourSelection) Selection.EnableContourSelection=false;
@@ -1303,6 +1310,7 @@ public sealed partial class SolidWorksCapture
                 +"; immediate_unique_inventory_delta="+ImmediateUniqueDelta
                 +"; immediate_corroborated_identity="+CorroboratedIdentity
                 +"; top_level_inventory_delta="+TopLevelProvesInsertion
+                +"; last_added_insertion_identity="+LastAddedProvesInsertion
                 +"; unique_inventory_delta="+UniqueDelta
                 +"; selection_recovery="+RecoverFromSelection
                 +"; selections="+Json.Serialize(SelectionState)
