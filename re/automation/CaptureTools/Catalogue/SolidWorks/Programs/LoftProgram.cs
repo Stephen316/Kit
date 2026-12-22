@@ -1589,26 +1589,33 @@ public sealed partial class SolidWorksCapture
             return false;
         });
         if(Read) return Selected;
-        if(Specifications==null) return Fallback;
+        return BoundaryReselectSpecifications(Document,Selection,Specifications)??Fallback;
+    }
+    object BoundaryReselectSpecifications(IModelDoc2 Document,ISelectionMgr Selection,Tuple<string,string,int,double,double,double>[] Specifications)
+    {
+        if(Specifications==null || Specifications.Length==0 || Specifications.Any(Item=>Item==null
+            || (!String.IsNullOrEmpty(Item.Item1)
+                && (Item.Item3==(int)swSelectType_e.swSelSKETCHSEGS || Item.Item3==(int)swSelectType_e.swSelEXTSKETCHSEGS)
+                && !BoundaryQualifiedSegment(Item.Item1,Item.Item3)))) return null;
         Selection.SuspendSelectionList();
         try {
             for(int Index=0;Index<Specifications.Length;Index++) {
                 var Specification=Specifications[Index];
-                if(!Document.Extension.SelectByID2(Specification.Item1,Specification.Item2,Specification.Item4,Specification.Item5,Specification.Item6,Index!=0,0,null,0)) return Fallback;
+                if(!Document.Extension.SelectByID2(Specification.Item1,Specification.Item2,Specification.Item4,Specification.Item5,Specification.Item6,Index!=0,0,null,0)) return null;
             }
-            if(Selection.GetSelectedObjectCount2(-1)!=Specifications.Length) return Fallback;
+            if(Selection.GetSelectedObjectCount2(-1)!=Specifications.Length) return null;
             var Resolved=new object[Specifications.Length];
             for(int Index=0;Index<Resolved.Length;Index++) {
                 var Expected=Specifications[Index];
                 var Actual=BoundaryReselectionSpecification(Selection,Index+1);
                 if(Actual==null || Actual.Item1!=Expected.Item1 || Actual.Item2!=Expected.Item2 || Actual.Item3!=Expected.Item3
-                    || !BoundaryPointMatches(new[]{Actual.Item4,Actual.Item5,Actual.Item6},new[]{Expected.Item4,Expected.Item5,Expected.Item6})) return Fallback;
+                    || !BoundaryPointMatches(new[]{Actual.Item4,Actual.Item5,Actual.Item6},new[]{Expected.Item4,Expected.Item5,Expected.Item6})) return null;
                 Resolved[Index]=Selection.GetSelectedObject6(Index+1,-1);
-                if(BoundarySourceMembers(Resolved[Index]).Any(Member=>Member==null || BoundaryOpaqueSource(Member))) return Fallback;
+                if(BoundarySourceMembers(Resolved[Index]).Any(Member=>Member==null || BoundaryOpaqueSource(Member))) return null;
             }
             return Resolved.Length==1?Resolved[0]:Resolved;
-        } catch(COMException) { return Fallback; }
-        catch(InvalidComObjectException) { return Fallback; }
+        } catch(COMException) { return null; }
+        catch(InvalidComObjectException) { return null; }
         finally { Selection.ResumeSelectionList2(false); }
     }
     static Tuple<string,string,int,double,double,double> BoundaryReselectionSpecification(ISelectionMgr Selection,int Slot)
@@ -2125,7 +2132,19 @@ public sealed partial class SolidWorksCapture
             if(Slots.Length<=Count || Slots.Any(Slot=>Slot.Mark!=Direction+1)) return new Tuple<object,bool[],bool>[0];
             Groups=Slots.Select(Slot=>new[]{Slot.Index}).ToArray();
         }
-        var Observations=Groups.Select(Group=>Group.Select(Slot=>Tuple.Create(BoundarySelectionHandle(Selection,Slot),NetBlendSelectionSpecification(Selection,Slot))).ToArray()).ToArray();
+        var Captured=Groups.Select(Group=>Group.Select(Slot=> {
+            var Handle=BoundarySelectionHandle(Selection,Slot);
+            var Specification=NetBlendSelectionSpecification(Selection,Slot);
+            Tuple<string,string,int,double,double,double> Reselection=null;
+            if(Handle==null) {
+                try { Reselection=BoundaryReselectionSpecification(Selection,Slot); }
+                catch(COMException) { }
+                catch(InvalidComObjectException) { }
+            }
+            return Tuple.Create(Handle,Specification,Reselection);
+        }).ToArray()).ToArray();
+        var Observations=Captured.Select(Group=>Group.Select(Item=>Tuple.Create(Item.Item1??
+            (Item.Item3==null?null:BoundaryReselectSpecifications(Document,Selection,new[]{Item.Item3})),Item.Item2)).ToArray()).ToArray();
         if(!RecoverGroups)
             return Observations.Select(Group=>ReadBoundaryDirectionSelection(Document,Selection,Group,Profiles,Sketches,Direction,AllowRepresentative)).ToArray();
 
