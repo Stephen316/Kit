@@ -1563,9 +1563,9 @@ public sealed partial class SolidWorksCapture
         }
         return true;
     }
-    bool NetBlendProfileSlotsMatch(IModelDoc2 Document,ISelectionMgr Selection,IFeature Profile,int Mark,int[] Slots,Tuple<double[],double[]> Pick,List<string> Attempts)
+    bool NetBlendProfileSlotsMatch(IModelDoc2 Document,ISelectionMgr Selection,IFeature Profile,int Mark,int[] Slots,Tuple<double[],double[]> Pick,List<string> Attempts,bool RequireMarks=true)
     {
-        if(Slots.Length==0 || Slots.Any(Slot=>!NetBlendProfileMarkMatches(Selection.GetSelectedObjectMark(Slot),Mark))) return false;
+        if(Slots.Length==0 || (RequireMarks && Slots.Any(Slot=>!NetBlendProfileMarkMatches(Selection.GetSelectedObjectMark(Slot),Mark)))) return false;
         var Sketch=Profile.GetSpecificFeature2() as ISketch;
         var Members=Slots.Select(Slot=>BoundarySelectionHandle(Selection,Slot)).ToArray();
         if(Sketch==null) {
@@ -1618,7 +1618,13 @@ public sealed partial class SolidWorksCapture
         int[] Types=null;
         object[] Sources=null;
         Tuple<string,string,int>[] Specifications=null;
+        int[][] SelectedGroups=null;
+        int[] SelectedMarks=null;
         var PickPoints=new Tuple<double[],double[]>[Profiles.Length];
+        Action RetainGroups=()=> {
+            SelectedGroups=Directions.SelectMany((Items,Direction)=>BoundaryDirectionSlots(Selection,Direction,Items.Length)).ToArray();
+            SelectedMarks=Enumerable.Range(1,Selection.GetSelectedObjectCount2(-1)).Select(Slot=>Selection.GetSelectedObjectMark(Slot)).ToArray();
+        };
         Action SelectProfiles=()=> {
             Document.ClearSelection2(true);
             Selection.EnableContourSelection=false;
@@ -1639,12 +1645,17 @@ public sealed partial class SolidWorksCapture
                 Check(NetBlendGroupedProfilesMatch(Document,Selection,Directions,Marks,PickPoints,Attempts),
                     "Boundary direction selection differs; attempts="+Json.Serialize(Attempts));
             }
+            RetainGroups();
         };
         Action<string> EnsureProfiles=Context=> {
             try {
                 if(Types!=null && NetBlendSelectionMatches(Document,Selection,Profiles,Marks,Types,Sources,Specifications)
-                    && RestoreNetBlendPickPoints(Selection,PickPoints,Attempts,Context)) return;
+                    && RestoreNetBlendPickPoints(Selection,PickPoints,Attempts,Context)) {
+                    RetainGroups();
+                    return;
+                }
                 if(NetBlendGroupedProfilesMatch(Document,Selection,Directions,Marks,PickPoints,Attempts)) {
+                    RetainGroups();
                     Attempts.Add(Context+": retained complete native boundary curve groups and pick points");
                     return;
                 }
@@ -1656,7 +1667,22 @@ public sealed partial class SolidWorksCapture
                     }
                     if(NetBlendSelectionMatches(Document,Selection,Profiles,Marks,Types,Sources,Specifications)
                         && RestoreNetBlendPickPoints(Selection,PickPoints,Attempts,Context)) {
+                        RetainGroups();
                         Attempts.Add(Context+": restored boundary profile marks and pick points in place");
+                        return;
+                    }
+                }
+                if(Selection.GetSelectedObjectCount2(-1)==SelectedMarks.Length && SelectedGroups.Length==Profiles.Length
+                    && SelectedGroups.SelectMany(Group=>Group).OrderBy(Slot=>Slot).SequenceEqual(Enumerable.Range(1,SelectedMarks.Length))
+                    && Enumerable.Range(0,Profiles.Length).All(Index=>NetBlendProfileSlotsMatch(Document,Selection,Profiles[Index],Marks[Index],SelectedGroups[Index],PickPoints[Index],Attempts,RequireMarks:false))) {
+                    for(int Index=0;Index<SelectedMarks.Length;Index++) {
+                        int Slot=Index+1;
+                        if(Selection.GetSelectedObjectMark(Slot)==SelectedMarks[Index]) continue;
+                        if(!Selection.SetSelectedObjectMark(Slot,SelectedMarks[Index],(int)swSelectionMarkAction_e.swSelectionMarkSet)) break;
+                    }
+                    if(NetBlendGroupedProfilesMatch(Document,Selection,Directions,Marks,PickPoints,Attempts)) {
+                        RetainGroups();
+                        Attempts.Add(Context+": restored native boundary group marks and pick points in place");
                         return;
                     }
                 }
