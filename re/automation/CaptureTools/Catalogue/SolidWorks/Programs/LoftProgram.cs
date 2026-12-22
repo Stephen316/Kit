@@ -3357,7 +3357,7 @@ public sealed partial class SolidWorksCapture
         }
         return false;
     }
-    double[][] BoundaryLineEndpoints(object Source,ISketch KnownSketch=null)
+    double[][] BoundaryLineEndpoints(object Source,ISketch KnownSketch=null,bool SketchSpace=false)
     {
         try {
             double[] Start,End;
@@ -3371,7 +3371,7 @@ public sealed partial class SolidWorksCapture
                 if(Sketch==null || First==null || Last==null) return null;
                 Start=V(First);
                 End=V(Last);
-                if(!Sketch.Is3D()) {
+                if(!Sketch.Is3D() && !SketchSpace) {
                     var TransformToSketch=Sketch.ModelToSketchTransform;
                     var Inverse=TransformToSketch==null?null:TransformToSketch.IInverse();
                     if(Inverse==null) return null;
@@ -3470,9 +3470,13 @@ public sealed partial class SolidWorksCapture
         var Matches=new bool[Sketches.Length];
         if(Source==null) return Matches;
         try {
-            var Lines=BoundaryLineGroupEndpoints(Source);
-            if(Lines==null || Lines.Length==0) return Matches;
             var Members=BoundarySourceMembers(Source);
+            var Groups=Members.Select(BoundaryLineGroupEndpoints).ToArray();
+            if(Groups.Any(Group=>Group==null || Group.Length==0)) return Matches;
+            var Lines=Groups.SelectMany(Group=>Group).ToArray();
+            if(Lines.Length==0) return Matches;
+            var SketchSpaceCandidates=Groups.SelectMany((Group,Index)=>Enumerable.Repeat(
+                Members[Index] is ICurve || Members[Index] is IEdge || Members[Index] is ISketchRegion,Group.Length)).ToArray();
             bool Representative=AllowRepresentative && Members.All(Member=>Member is ISketchSegment || Member is IEdge || Member is ICurve);
             for(int Index=0;Index<Sketches.Length;Index++) {
                 var Sketch=Sketches[Index];
@@ -3482,6 +3486,12 @@ public sealed partial class SolidWorksCapture
                 var Expected=Segments.Select(Segment=>BoundaryLineEndpoints(Segment,Sketch)).ToArray();
                 var Equalities=Lines.Select(Line=>Expected.Select(Target=>BoundaryLinesMatch(Line,Target)).ToArray()).ToArray();
                 Matches[Index]=UniqueBoundaryAssignment(Equalities)!=null;
+                if(!Matches[Index] && SketchSpaceCandidates.Any(Value=>Value) && !Sketch.Is3D()) {
+                    var SketchExpected=Segments.Select(Segment=>BoundaryLineEndpoints(Segment,Sketch,SketchSpace:true)).ToArray();
+                    var SketchEqualities=Lines.Select((Line,LineIndex)=>(SketchSpaceCandidates[LineIndex]?SketchExpected:Expected)
+                        .Select(Target=>BoundaryLinesMatch(Line,Target)).ToArray()).ToArray();
+                    Matches[Index]=UniqueBoundaryAssignment(SketchEqualities)!=null;
+                }
             }
         } catch(COMException) { return new bool[Sketches.Length]; }
         catch(InvalidComObjectException) { return new bool[Sketches.Length]; }
