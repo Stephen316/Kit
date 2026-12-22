@@ -153,6 +153,8 @@ def inventory_review(doc, tree, native, derived, trace):
                     or not set(derived[owner]) <= set(parents)
                     or changes.setdefault(owner, parents) != parents):
                 conflicts.add(owner)
+    if trace.get("origin_chains") and trace.get("origin_replay", {}).get("status") != "validated_copy":
+        conflicts.update(changes)
     if not conflicts:
         predicted.update(changes)
 
@@ -198,6 +200,11 @@ def projection_replay(doc, raw, trace, case, reading, predicted):
         actual = unique((f.name, [names[i] for i in f.input_feature_ids]) for f in candidate.feature_timeline)
         if actual != predicted:
             raise ValueError("neutral timeline differs from direct candidate")
+        if trace.get("origin_chains") or trace.get("origin_holds"):
+            from TypedSupports import SldprtArchive
+            from WorkingRelationships import compare_graph, origin_replay
+            graph = compare_graph(doc, SldprtArchive.from_bytes(raw), trace)
+            trace["origin_replay"] = origin_replay(doc, candidate, trace, graph)
         after = ProjectionLinks(case, reading, candidate)
         if (before.keys() != after.keys() or "graph.projection" in after
                 or any(row["status"] != "read" for row in after.values())

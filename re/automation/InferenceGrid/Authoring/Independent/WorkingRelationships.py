@@ -14,7 +14,7 @@ def compare(doc, source, expected):
     trace = archive_supports(archive, independent_origin=True)
     result = compare_graph(doc, archive, trace)
     if trace.get("curve_source") and not result["curve_hold"]:
-        result["neutral_replay"] = replay_copy(doc, raw, trace)
+        result["neutral_replay"] = replay_copy(doc, raw, trace, result)
     return result
 
 
@@ -266,11 +266,75 @@ def verify_projection_copy(doc, candidate, trace):
     Require(not inputs, "missing relationship owner")
 
 
+def origin_copy(candidate, graph):
+    from dataclasses import replace
+
+    if graph["origin_holds"]:
+        raise ValueError("incomplete typed origin chain")
+    steps = {step.id: step for step in candidate.feature_timeline}
+    targets = {}
+    for edge in graph["edges"]:
+        if "via_profile" not in edge:
+            continue
+        key = edge["owner"]
+        after = tuple(edge["candidate"])
+        if (steps[key].input_feature_ids != tuple(edge["before"])
+                or targets.setdefault(key, after) != after):
+            raise ValueError("conflicting projection and origin owners")
+    if not targets:
+        raise ValueError("missing origin bindings")
+    for key, parents in targets.items():
+        steps[key] = replace(steps[key], input_feature_ids=parents)
+    return replace(candidate, feature_timeline=tuple(steps.values()))
+
+
+def verify_origin_copy(doc, projection, candidate, trace):
+    from dataclasses import replace
+    from TypedSupports import origin_inputs
+
+    candidate.assert_valid()
+    if replace(candidate, feature_timeline=projection.feature_timeline) != projection:
+        raise ValueError("origin replay changed unrelated data")
+    expected = {}
+    steps = {step.name: step for step in doc.feature_timeline}
+    if len(steps) != len(doc.feature_timeline) or not trace.get("origin_chains") or trace.get("origin_holds"):
+        raise ValueError("ambiguous or missing origin evidence")
+    for chain in trace["origin_chains"]:
+        direct, _ = origin_inputs(chain)
+        for role in ("origin", "plane", "profile", "extrusion", "datum"):
+            if role in chain and steps[chain[role]].id != f"sldprt:feature:{chain[role + '_id']}":
+                raise ValueError("origin owner identity differs")
+        for name, parents in direct.items():
+            step = steps[name]
+            ids = tuple(steps[parent].id for parent in parents)
+            final = step.input_feature_ids + tuple(i for i in ids if i not in step.input_feature_ids)
+            if (set(final) != set(ids) or len(final) != len(ids)
+                    or expected.setdefault(step.id, final) != final):
+                raise ValueError("inconsistent direct origin parents")
+    for old, new in zip(projection.feature_timeline, candidate.feature_timeline, strict=True):
+        if replace(old, input_feature_ids=expected.pop(old.id, old.input_feature_ids)) != new:
+            raise ValueError("unexpected direct origin change")
+    if expected:
+        raise ValueError("missing origin owner")
+
+
+def origin_replay(doc, projection, trace, graph):
+    try:
+        candidate = origin_copy(projection, graph)
+        verify_origin_copy(doc, projection, candidate, trace)
+        return dict(status="validated_copy", candidate_sha256=document_digest(candidate),
+                    changed=[new.name for old, new in zip(projection.feature_timeline, candidate.feature_timeline,
+                                                          strict=True) if old != new],
+                    publication=False)
+    except (ValueError, KeyError, TypeError, IndexError, AttributeError, RuntimeError) as exc:
+        return dict(status="held", reason=str(exc)[:240] or type(exc).__name__, publication=False)
+
+
 def document_digest(doc):
     return sha256(doc.to_json(indent=None).encode("utf-8")).hexdigest()
 
 
-def replay_copy(doc, raw, trace):
+def replay_copy(doc, raw, trace, graph=None):
     scope = "typed_plane_sketch_and_curve_inputs" if trace.get("nested_planes") else "typed_sketch_and_curve_inputs"
     evidence = dict(scope=scope, operation="unverified",
                     curve_suffix=trace["curve_source"]["suffix"], publication=False,
@@ -278,6 +342,8 @@ def replay_copy(doc, raw, trace):
     try:
         candidate = projection_copy(doc, raw)
         verify_projection_copy(doc, candidate, trace)
+        if graph is not None and (trace.get("origin_chains") or trace.get("origin_holds")):
+            evidence["origin_replay"] = origin_replay(doc, candidate, trace, graph)
         return dict(evidence, status="validated_copy", strict_sha256=document_digest(doc),
                     candidate_sha256=document_digest(candidate))
     except (ImportError, OSError, ValueError, TypeError, KeyError, IndexError, AttributeError,
@@ -308,6 +374,9 @@ def unresolved(comparison):
     if replay and replay["status"] == "held":
         yield "neutral_replay", replay["reason"]
     if replay:
+        origin = replay.get("origin_replay")
+        if origin and origin["status"] == "held":
+            yield "origin", origin["reason"]
         if replay["operation"] == "unverified":
             yield "curve_operation", "reference curve operation unverified"
         if replay["curve_suffix"] == "unread":
