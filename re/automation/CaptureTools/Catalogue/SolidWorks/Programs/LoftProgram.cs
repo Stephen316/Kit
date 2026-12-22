@@ -847,7 +847,7 @@ public sealed partial class SolidWorksCapture
             }
         }
     }
-    BoundaryFeatureObservation NameInsertedBoundary(IModelDoc2 Document,BoundaryFeatureObservation[] Candidates,string ExpectedType,string Name,KeyValuePair<int,IFeature>[] RequestedProfiles,bool BeforeComplete,List<string> Attempts,List<BoundaryFeatureObservation> Recovered,bool CaptureReferences=true,bool DirectOnly=false)
+    BoundaryFeatureObservation NameInsertedBoundary(IModelDoc2 Document,BoundaryFeatureObservation[] Candidates,string ExpectedType,string Name,KeyValuePair<int,IFeature>[] RequestedProfiles,bool BeforeComplete,List<string> Attempts,List<BoundaryFeatureObservation> Recovered,bool CaptureReferences=true)
     {
         var Identities=Candidates.Select(Item=>Item.ID).Distinct().ToArray();
         if(Identities.Length!=1 || Candidates.Any(Item=>Item.Type!=ExpectedType)) return null;
@@ -861,12 +861,10 @@ public sealed partial class SolidWorksCapture
             if(Candidate.Reference!=null)
                 Lookups.Add(new KeyValuePair<string,Func<object>>("Persistent insertion reference",()=>ResolveBoundaryPersistentReference(Document,Candidate.Reference)));
         }
-        int IdentityLookupCount=Lookups.Count;
         Lookups.AddRange(Candidates.Where(Item=>!String.IsNullOrEmpty(Item.Name))
             .GroupBy(Item=>new { Item.Name, Item.Handle }).Select(Group=>Group.First())
             .Select(Candidate=>new KeyValuePair<string,Func<object>>("BODYFEATURE insertion reselection",()=>
                 ReselectBoundaryFeature(Document,Selection,Candidate.Name,"BODYFEATURE",Candidate.Handle,ID,ClearAfter:false))));
-        int DirectLookupCount=Lookups.Count;
         foreach(var Candidate in Candidates.GroupBy(Item=>Item.Handle).Select(Group=>Group.First())) {
             Lookups.Add(new KeyValuePair<string,Func<object>>("Silent insertion reselection",()=>
                 ReselectBoundaryFeatureSilently(Document,Selection,Candidate.Handle,ID,ExpectedType)));
@@ -876,9 +874,8 @@ public sealed partial class SolidWorksCapture
             Lookups.Add(new KeyValuePair<string,Func<object>>("Observed insertion handle reselection",()=>
                 ReselectBoundaryFeature(Document,Selection,()=>Candidate.Handle.Select2(false,0),Candidate.Handle,ID,ClearAfter:false)));
         }
-        var RecoveryLookups=DirectOnly?Lookups.Take(IdentityLookupCount):
-            Lookups.Take(DirectLookupCount).Concat(BoundaryDependencyLookups(Document,RequestedProfiles,ID,ExpectedType,Attempts))
-                .Concat(BoundaryLiveFeatureLookups(Document,ID,Attempts)).Concat(Lookups.Skip(DirectLookupCount));
+        var RecoveryLookups=Lookups.Concat(BoundaryDependencyLookups(Document,RequestedProfiles,ID,ExpectedType,Attempts))
+            .Concat(BoundaryLiveFeatureLookups(Document,ID,Attempts));
         foreach(var Lookup in RecoveryLookups) {
             try {
                 var Feature=Lookup.Value() as IFeature;
@@ -1113,7 +1110,7 @@ public sealed partial class SolidWorksCapture
                 .Concat(ImmediateSelected).Concat(SetupBoundaries).Concat(NotifiedBoundaries).ToArray();
             bool EstablishedInsertion=ImmediateUniqueDelta || CorroboratedIdentity;
             var Named=ReturnObservation==null && EstablishedInsertion
-                ?NameInsertedBoundary(Document,ImmediateCandidates,ExpectedType,FeatureName,RequestedProfiles,BeforeComplete,InventoryAttempts,Recovered,DirectOnly:true)
+                ?NameInsertedBoundary(Document,ImmediateCandidates,ExpectedType,FeatureName,RequestedProfiles,BeforeComplete,InventoryAttempts,Recovered)
                 :null;
             if(Selection.EnableContourSelection) Selection.EnableContourSelection=false;
             var ImmediateDependencies=new BoundaryFeatureObservation[0];
@@ -1210,9 +1207,8 @@ public sealed partial class SolidWorksCapture
             int? InsertedID=InsertedIDs.Length==1?(int?)InsertedIDs[0]:null;
             var Candidates=Inserted;
             if(!ReturnedID.HasValue && Named==null && !EstablishedInsertion)
-                Named=NameInsertedBoundary(Document,Candidates,ExpectedType,FeatureName,RequestedProfiles,BeforeComplete,InventoryAttempts,Recovered,
-                    DirectOnly:UniqueDelta);
-            if(!ReturnedID.HasValue && Named==null && InsertedID.HasValue && !EstablishedInsertion && !UniqueDelta)
+                Named=NameInsertedBoundary(Document,Candidates,ExpectedType,FeatureName,RequestedProfiles,BeforeComplete,InventoryAttempts,Recovered);
+            if(!ReturnedID.HasValue && Named==null && InsertedID.HasValue)
                 RetainBoundaryInsertionHandles(Document,Candidates,InsertedID.Value,ExpectedType,InventoryAttempts,Recovered);
             Candidates=Candidates.Concat(Recovered).Distinct().ToArray();
             int? NamedID=Named==null?(int?)null:Named.ID;
