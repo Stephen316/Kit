@@ -2034,19 +2034,28 @@ public sealed partial class SolidWorksCapture
         BoundaryProfilePartitions(Document,Members,0,Count,Profiles,Sketches,Selections,new List<object>(),new HashSet<int>(),Partitions);
         if(Partitions.Count==0 && Members.Any(Member=>Member is System.Array))
             BoundaryProfilePartitions(Document,Members.SelectMany(BoundarySourceMembers).ToArray(),0,Count,Profiles,Sketches,Selections,new List<object>(),new HashSet<int>(),Partitions);
+        if(Partitions.Count==0 && Selections.Length==Count
+            && Selections.All(Item=>!Item.Item3 && Item.Item2.Count(Value=>Value)==1)
+            && UniqueBoundaryAssignment(Selections.Select(Item=>Item.Item2).ToArray())!=null) {
+            BoundaryProfilePartitions(Document,Members,0,Count,Profiles,Sketches,Selections,new List<object>(),new HashSet<int>(),Partitions,AllowMissing:true);
+            if(Partitions.Count==0 && Members.Any(Member=>Member is System.Array))
+                BoundaryProfilePartitions(Document,Members.SelectMany(BoundarySourceMembers).ToArray(),0,Count,Profiles,Sketches,Selections,new List<object>(),new HashSet<int>(),Partitions,AllowMissing:true);
+        }
         Check(Partitions.Count==1,"Boundary curve array has no unique ordered profile grouping: "+Context
             +" candidate_groupings="+Partitions.Count);
         return Partitions[0];
     }
-    void BoundaryProfilePartitions(IModelDoc2 Document,object[] Members,int Offset,int Remaining,IFeature[] Profiles,ISketch[] Sketches,Tuple<object,bool[],bool>[] Selections,List<object> Current,HashSet<int> UsedProfiles,List<object[]> Results)
+    void BoundaryProfilePartitions(IModelDoc2 Document,object[] Members,int Offset,int Remaining,IFeature[] Profiles,ISketch[] Sketches,Tuple<object,bool[],bool>[] Selections,List<object> Current,HashSet<int> UsedProfiles,List<object[]> Results,bool AllowMissing=false)
     {
         if(Remaining==0) {
             if(Offset==Members.Length) Results.Add(Current.ToArray());
             return;
         }
-        for(int Length=1;Length<=Members.Length-Offset-Remaining+1 && Results.Count<2;Length++) {
+        int MinimumLength=AllowMissing?0:1;
+        int MaximumLength=Members.Length-Offset-MinimumLength*(Remaining-1);
+        for(int Length=MinimumLength;Length<=MaximumLength && Results.Count<2;Length++) {
             if(Remaining==1 && Offset+Length!=Members.Length) continue;
-            object Source=Length==1?Members[Offset]:Members.Skip(Offset).Take(Length).ToArray();
+            object Source=Length==0?null:Length==1?Members[Offset]:Members.Skip(Offset).Take(Length).ToArray();
             bool[] Matches;
             if(BoundarySourceMembers(Source).Any(Member=>Member==null)) {
                 var Selected=Current.Count<Selections.Length?Selections[Current.Count]:null;
@@ -2059,7 +2068,7 @@ public sealed partial class SolidWorksCapture
             for(int Target=0;Target<Matches.Length && Results.Count<2;Target++) {
                 if(!Matches[Target] || !UsedProfiles.Add(Target)) continue;
                 Current.Add(Source);
-                BoundaryProfilePartitions(Document,Members,Offset+Length,Remaining-1,Profiles,Sketches,Selections,Current,UsedProfiles,Results);
+                BoundaryProfilePartitions(Document,Members,Offset+Length,Remaining-1,Profiles,Sketches,Selections,Current,UsedProfiles,Results,AllowMissing);
                 Current.RemoveAt(Current.Count-1);
                 UsedProfiles.Remove(Target);
             }
