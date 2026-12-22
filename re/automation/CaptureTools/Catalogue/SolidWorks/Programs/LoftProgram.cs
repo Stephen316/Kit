@@ -1630,6 +1630,13 @@ public sealed partial class SolidWorksCapture
             string ExpectedType;
             string ExpectedName=Profile.GetNameForSelection(out ExpectedType);
             if(Name==ExpectedName && Type==ExpectedType) return true;
+            if(Type==ExpectedType && Name==Profile.Name) {
+                var Part=NativeCast<IPartDoc>(Document);
+                var Named=Part.FeatureByName(Name) as IFeature;
+                if(Named!=null && Named.GetID()==Profile.GetID()
+                    && Named.GetTypeName2()==Profile.GetTypeName2()
+                    && Named.GetSpecificFeature2() is ISketch) return true;
+            }
         } catch(COMException) { }
         try {
             var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
