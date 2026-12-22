@@ -1660,17 +1660,17 @@ public sealed partial class SolidWorksCapture
             }
             RetainGroups();
         };
-        Action<string> EnsureProfiles=Context=> {
+        Func<string,bool> EnsureProfiles=Context=> {
             try {
                 if(Types!=null && NetBlendSelectionMatches(Document,Selection,Profiles,Marks,Types,Sources,Specifications)
                     && RestoreNetBlendPickPoints(Selection,PickPoints,Attempts,Context)) {
                     RetainGroups();
-                    return;
+                    return true;
                 }
                 if(NetBlendGroupedProfilesMatch(Document,Selection,Directions,Marks,PickPoints,Attempts)) {
                     RetainGroups();
                     Attempts.Add(Context+": retained complete native boundary curve groups and pick points");
-                    return;
+                    return true;
                 }
                 if(Types!=null && NetBlendSelectionMatches(Document,Selection,Profiles,Marks,Types,Sources,Specifications,RequireMarks:false)) {
                     for(int Index=0;Index<Marks.Length;Index++) {
@@ -1682,7 +1682,7 @@ public sealed partial class SolidWorksCapture
                         && RestoreNetBlendPickPoints(Selection,PickPoints,Attempts,Context)) {
                         RetainGroups();
                         Attempts.Add(Context+": restored boundary profile marks and pick points in place");
-                        return;
+                        return true;
                     }
                 }
                 if(Selection.GetSelectedObjectCount2(-1)==SelectedMarks.Length && SelectedGroups.Length==Profiles.Length
@@ -1696,7 +1696,7 @@ public sealed partial class SolidWorksCapture
                     if(NetBlendGroupedProfilesMatch(Document,Selection,Directions,Marks,PickPoints,Attempts)) {
                         RetainGroups();
                         Attempts.Add(Context+": restored native boundary group marks and pick points in place");
-                        return;
+                        return true;
                     }
                 }
             }
@@ -1704,25 +1704,40 @@ public sealed partial class SolidWorksCapture
             catch(InvalidComObjectException Error) { Attempts.Add(Context+": cannot read boundary selection: "+Error.Message); }
             Attempts.Add(Context+": restoring marked boundary profiles after setup changed the selection");
             SelectProfiles();
+            return false;
         };
         SelectProfiles();
         var SetupFeatures=new List<BoundaryFeatureObservation>();
-        for(short Direction=0;Direction<Directions.Length;Direction++) {
-            for(short Curve=0;Curve<Directions[Direction].Length;Curve++) {
-                short Tangency=(short)swTangencyType_e.swTangencyNone;
-                string Call=ProgramCall("IFeatureManager.SetNetBlendCurveData","boundary curve setup",Direction,Curve,Tangency,0d,1d,true);
-                Attempts.Add(Call);
-                var Feature=Document.FeatureManager.SetNetBlendCurveData(Direction,Curve,Tangency,0,1,true);
-                SetupFeatures.Add(ObserveBoundaryFeature(Document,Feature,Attempts,true));
-                EnsureProfiles(Call);
+        bool SetupComplete=false;
+        for(int Pass=0;Pass<2 && !SetupComplete;Pass++) {
+            SetupComplete=true;
+            for(short Direction=0;Direction<Directions.Length && SetupComplete;Direction++) {
+                for(short Curve=0;Curve<Directions[Direction].Length;Curve++) {
+                    short Tangency=(short)swTangencyType_e.swTangencyNone;
+                    string Call=ProgramCall("IFeatureManager.SetNetBlendCurveData","boundary curve setup",Direction,Curve,Tangency,0d,1d,true);
+                    Attempts.Add(Call);
+                    var Feature=Document.FeatureManager.SetNetBlendCurveData(Direction,Curve,Tangency,0,1,true);
+                    SetupFeatures.Add(ObserveBoundaryFeature(Document,Feature,Attempts,true));
+                    if(!EnsureProfiles(Call)) {
+                        SetupComplete=false;
+                        break;
+                    }
+                }
+                if(!SetupComplete) break;
+                string DirectionCall=ProgramCall("IFeatureManager.SetNetBlendDirectionData","boundary direction setup",Direction,NetBlendGlobalInfluence,(short)0,false,false);
+                Attempts.Add(DirectionCall);
+                var DirectionFeature=Document.FeatureManager.SetNetBlendDirectionData(Direction,
+                    (short)swBoundaryBossCurveInfluenceType_e.swBoundaryBossCurve_GlobalInfluence,0,false,false);
+                SetupFeatures.Add(ObserveBoundaryFeature(Document,DirectionFeature,Attempts,true));
+                SetupComplete=EnsureProfiles(DirectionCall);
             }
-            string DirectionCall=ProgramCall("IFeatureManager.SetNetBlendDirectionData","boundary direction setup",Direction,NetBlendGlobalInfluence,(short)0,false,false);
-            Attempts.Add(DirectionCall);
-            var DirectionFeature=Document.FeatureManager.SetNetBlendDirectionData(Direction,
-                (short)swBoundaryBossCurveInfluenceType_e.swBoundaryBossCurve_GlobalInfluence,0,false,false);
-            SetupFeatures.Add(ObserveBoundaryFeature(Document,DirectionFeature,Attempts,true));
-            EnsureProfiles(DirectionCall);
+            if(!SetupComplete && Pass==0) {
+                Check(!SetupFeatures.Any(Feature=>Feature!=null && IsBoundaryType(Feature.Type)),
+                    "Boundary setup returned a boundary feature before profile reselection; cannot safely replay setup; attempts="+Json.Serialize(Attempts));
+                Attempts.Add("Boundary profiles were reselected; restarting curve and direction setup for the restored selection");
+            }
         }
+        Check(SetupComplete,"Boundary setup could not retain the selected profiles through a complete control pass; attempts="+Json.Serialize(Attempts));
         return SetupFeatures.Where(Feature=>Feature!=null).ToArray();
     }
     bool BoundaryObjectMatches(IModelDoc2 Document,object Source,object Expected,IFeature ExpectedSketchOwner=null)
