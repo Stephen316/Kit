@@ -17,7 +17,7 @@ public sealed partial class SolidWorksCapture
             "entity",ReferenceEntity(Document,Manager.GetSelectedObject6(Index,-1)),
             "pick_m",Manager.GetSelectionPoint2(Index,-1))).ToArray();
         var Call=Row("method","IFeatureManager.InsertRefPlane","arguments",new object[]{First,FirstValue,Second,SecondValue,Third,ThirdValue},
-            "selections",Selections,"variant",(First & (int)swRefPlaneReferenceConstraints_e.swRefPlaneReferenceConstraint_OptionFlip)!=0?"flipped first constraint":"unflipped first constraint");
+            "selections",Selections,"variant","constraint options "+First+","+Second+","+Third);
         referenceCalls.Add(Call);
         string Trace=Json.Serialize(Call);
         Check(Marks.SequenceEqual(Enumerable.Range(0,Third!=0?3:Second!=0?2:1)),"Reference plane selection marks differ: "+Trace);
@@ -35,19 +35,22 @@ public sealed partial class SolidWorksCapture
 
     IFeature ReferencePlaneAtX(IModelDoc2 Document,Action Select,int First,int Second,double X)
     {
-        Select();
-        var Plane=ReferencePlane(Document,First,0,Second,0,0,0);
-        var Frame=ReferenceTransform(((IRefPlane)Plane.GetSpecificFeature2()).Transform);
-        var Normal=(double[])Frame["normal"]; var Origin=(double[])Frame["origin_mm"];
-        if(Math.Abs(Math.Abs(Normal[0])-1)<1e-8 && Math.Abs(Normal[1])<1e-8 && Math.Abs(Normal[2])<1e-8
-            && Math.Abs(Origin[0]-X*1000)<1e-6) return Plane;
-        Document.ClearSelection2(true);
-        Check(Plane.Select2(false,0) && Document.Extension.DeleteSelection2(0),"Delete incorrect reference plane branch");
-        Document.ClearSelection2(true);
-        Select();
-        Plane=ReferencePlane(Document,First^(int)swRefPlaneReferenceConstraints_e.swRefPlaneReferenceConstraint_OptionFlip,0,Second,0,0,0);
-        VerifyReferencePlaneLocation(Plane,X);
-        return Plane;
+        int Flip=(int)swRefPlaneReferenceConstraints_e.swRefPlaneReferenceConstraint_OptionFlip;
+        int ReferenceFlip=(int)swRefPlaneReferenceConstraints_e.swRefPlaneReferenceConstraint_OptionReferenceFlip;
+        var Options=new[]{0,Flip,ReferenceFlip,Flip|ReferenceFlip};
+        foreach(int SecondOption in Options) foreach(int FirstOption in Options) {
+            Select();
+            var Plane=ReferencePlane(Document,First^FirstOption,0,Second^SecondOption,0,0,0);
+            var Frame=ReferenceTransform(((IRefPlane)Plane.GetSpecificFeature2()).Transform);
+            var Normal=(double[])Frame["normal"]; var Origin=(double[])Frame["origin_mm"];
+            if(Math.Abs(Math.Abs(Normal[0])-1)<1e-8 && Math.Abs(Normal[1])<1e-8 && Math.Abs(Normal[2])<1e-8
+                && Math.Abs(Origin[0]-X*1000)<1e-6) return Plane;
+            if(FirstOption==Options.Last() && SecondOption==Options.Last()) VerifyReferencePlaneLocation(Plane,X);
+            Document.ClearSelection2(true);
+            Check(Plane.Select2(false,0) && Document.Extension.DeleteSelection2(0),"Delete incorrect reference plane branch");
+            Document.ClearSelection2(true);
+        }
+        throw new InvalidOperationException("No reference plane branch matched the requested location");
     }
 
     void VerifyReferencePlaneLocation(IFeature Feature,double X)
