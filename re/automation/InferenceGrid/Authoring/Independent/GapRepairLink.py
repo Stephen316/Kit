@@ -1,24 +1,28 @@
 # SPDX-License-Identifier: MIT
 """Link one gap to a recorded registry reader repair without running or closing it."""
 import argparse
+from argparse import Namespace
 from hashlib import sha256
 import json
 import os
 from pathlib import Path
 import re
+import shutil
 import sqlite3
 import subprocess
 import sys
+import time
 
 from GapProgress import (Ledger, RULE, checkpoint, hash_file, intact, job_directory,
                          read, reported)
+from Records import digest
 from RepairReader import NATIVE, READER_CLASS, ReaderPin
 from RepairTickets import Identity, Publish, Read
 from RepairVerification import Git, Sha
 from Supervisor import Busy, lock
 from TypedStops import excluded, reservations
 
-ROOT = Path(__file__).resolve().parents[4]
+ROOT = Path(__file__).resolve().parents[5]
 LABEL = re.compile(r'[a-zA-Z0-9][a-zA-Z0-9_-]*')
 FORBIDDEN = re.compile(r'holdout|hidden|canary|reserved|quarantine|revol|(?<![a-z0-9])(?:v8|p05)(?![a-z0-9])', re.I)
 
@@ -102,67 +106,99 @@ def registry_file(output, path):
     return path
 
 
-def registry_recipe(output, item, hits, reserved):
+def registry_recipe(output, item, hits):
     from CaptureTools.Catalogue.Recipes.FixedChamferRegistry import KChamferStudyPairs
     from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
 
-    # Freeze reads every capture receipt, not just the ticket recipe.
-    captures = {}
-    archives = set()
-    for path in sorted((output / 'Captures').glob('*/*.json')):
-        receipt = read(registry_file(output, path))
-        pins = set()
-        for archive in receipt.get('archives', []):
-            source = Path(archive['path'])
-            pin = archive['sha256']
-            if source.suffix.lower() in NATIVE:
-                safe(source, pin, reserved)
-                safe(archive['file'], pin, reserved)
-            registry_file(output, source)
-            archives.add(source)
-            pins.add(pin)
-            if pin in hits:
-                require(hash_file(source) == pin, 'recorded registry source hash changed')
-        captures[(path.parent.name, path.stem)] = (path, receipt, pins)
-    for path in (output / 'Batches').rglob('*'):
-        if path.suffix.lower() in NATIVE and path.is_file():
-            safe(path, None, reserved)
-            require(path in archives, 'registry contains a native archive without a recorded receipt')
     choices = []
     for path in sorted((output / 'Plans').glob('*.json')):
         recipe = path.stem
-        if (item['recipe'] and recipe != item['recipe']) or not any(
-                pins & hits for (r, _), (_, _, pins) in captures.items() if r == recipe):
+        if item['recipe'] and recipe != item['recipe']:
             continue
-        require(LABEL.fullmatch(recipe) and not FORBIDDEN.search(recipe), 'reserved or invalid registry recipe')
-        require(recipe not in KChamferStudyPairs, 'matching recipe is excluded from registry reader replay')
-        plan = read(registry_file(output, path))
+        if not LABEL.fullmatch(recipe) or FORBIDDEN.search(recipe) or recipe in KChamferStudyPairs:
+            continue
+        raw = registry_file(output, path).read_bytes()
+        plan = json.loads(raw)
         cases = plan.get('cases')
-        require(plan.get('recipe') == recipe and 'error' not in plan and isinstance(cases, dict) and cases,
-                'matching registry recipe has no recorded replay plan')
+        if plan.get('recipe') != recipe or 'error' in plan or not isinstance(cases, dict) or not cases:
+            continue
         receipts = {}
-        tools = set()
         primary = None
         for role, case in sorted(cases.items()):
-            require(LABEL.fullmatch(role) and case.get('recipe') == recipe and (recipe, role) in captures,
-                    'matching registry recipe lacks a recorded capture role')
-            receipt_path, receipt, pins = captures[recipe, role]
-            require(receipt.get('case') == ValidateSolid(case) and pins and 'native_rejection' not in receipt,
-                    'recorded capture does not match the replay case')
-            tools.add(Sha(receipt['capture_tools']))
-            receipts[role] = hash_file(receipt_path)
-            if primary is None and pins & hits:
+            if not LABEL.fullmatch(role) or case.get('recipe') != recipe:
+                break
+            receipt_path = output / 'Captures' / recipe / (role + '.json')
+            if not receipt_path.is_file():
+                break
+            data = registry_file(output, receipt_path).read_bytes()
+            receipt = json.loads(data)
+            receipts[receipt_path.relative_to(output)] = receipt
+            if primary is None and any(a['sha256'] in hits for a in receipt.get('archives', [])):
                 primary = role
-        require(primary is not None and len(tools) == 1, 'replay roles do not match the source or capture tools')
-        choices.append((recipe, cases, captures[recipe, primary][1]['case'], primary,
-                        tools.pop(), hash_file(path), receipts))
+        else:
+            if primary is not None:
+                tools = {Sha(r['capture_tools']) for r in receipts.values()}
+                require(len(tools) == 1 and all(
+                    r.get('case') == ValidateSolid(cases[p.stem]) and r.get('archives') and 'native_rejection' not in r
+                    for p, r in receipts.items()), 'recorded capture does not match the replay cases or tools')
+                choices.append((path.relative_to(output), raw, cases, primary, tools.pop(), receipts))
     require(len(choices) == 1, 'registry needs exactly one recorded recipe and complete replay plan matching a gap source')
     return choices[0]
 
 
-def export(args, output, ledger, item, all_items, paths, pins, reserved):
-    job = item['id']
+def copy_evidence(source, stage, target, receipts, allowed, reserved):
+    copied = {}
+    for path, receipt in receipts.items():
+        names = set()
+        for archive in receipt['archives']:
+            origin = Path(archive['path'])
+            name, pin = archive['file'], archive['sha256']
+            safe(origin, pin, reserved)
+            safe(name, pin, reserved)
+            require(name not in names and name == Path(name).name and Path(name).suffix.lower() in NATIVE
+                    and origin.suffix.lower() in NATIVE and origin.is_relative_to(source / 'Batches'),
+                    'archive is not a unique native file in registry Batches')
+            names.add(name)
+            require(pin in allowed, 'archive digest is outside the gap source allowlist')
+            relative = registry_file(source, origin).relative_to(source)
+            if relative not in copied:
+                data = origin.read_bytes()
+                copied[relative] = sha256(data).hexdigest()
+                (stage / relative).parent.mkdir(parents=True, exist_ok=True)
+                (stage / relative).write_bytes(data)
+            require(copied[relative] == pin, 'recorded registry source hash changed')
+            archive['path'] = str(target / relative)
+        receipt.pop('repair_evidence', None)
+        Publish(stage / path, receipt)
+
+
+DISPATCH_FILES = {'Accepted.json', 'Ready.json', 'DispatchState.json', 'Dispatch.log',
+                  'Dispatch.lock', 'DispatchFailures.jsonl', 'ProviderRetry.json', 'Integrate.lock'}
+
+
+def manifest(output, identity):
+    # Only known dispatcher and integration outputs may change after publication.
+    require(output.is_dir() and output.resolve(strict=True) == output, 'missing or redirected repair output')
+    entries = {}
+    for path in sorted(output.rglob('*')):
+        require(path.resolve(strict=True) == path, 'redirected isolated repair file')
+        relative = path.relative_to(output)
+        parts = relative.parts
+        if parts[0] == 'Repairs' and (
+            (len(parts) == 2 and parts[1] in DISPATCH_FILES and path.is_file())
+            or (parts in (('Repairs', 'Attempts'), ('Repairs', 'Attempts', identity)) and path.is_dir())
+            or (len(parts) == 4 and parts[1:3] == ('Attempts', identity) and path.is_file()
+                and re.fullmatch(r'Verified[.]json|[1-9][0-9]*[.](?:log|ReaderEvidence[.]json)', parts[3]))
+        ):
+            continue
+        require(path.is_file() or path.is_dir(), 'invalid isolated repair entry')
+        entries[relative.as_posix()] = None if path.is_dir() else hash_file(path)
+    return entries
+
+
+def current_gap(ledger, item, all_items, paths, reserved):
     require(not paths['stop_marker'].exists(), 'gap is held by the stop marker')
+    job = item['id']
     current_item = ledger.db.execute('SELECT snapshot FROM gap_items WHERE id=?', (job,)).fetchone()
     require(current_item and current_item['snapshot'] == item['snapshot'], 'gap snapshot is stale in this store')
     row = ledger.db.execute('SELECT * FROM jobs WHERE id=?', (job,)).fetchone()
@@ -172,15 +208,35 @@ def export(args, output, ledger, item, all_items, paths, pins, reserved):
             replay = ledger.db.execute("SELECT * FROM jobs WHERE id=? AND state='completed'", (rule['id'],)).fetchone()
             if replay and ledger_result(ledger, replay, reserved)['outcome'] == 'completed':
                 raise ValueError('gap already closed by its original-part replay')
+    return row
+
+
+def pin(config, output):
+    return ReaderPin(Namespace(registry_config=config, output=output))
+
+
+def current_pin(args, output, item):
+    reader, revision = pin(args.registry_config, output)
+    require(revision == item['pins']['reader_revision'] and Git(reader, 'rev-parse', 'HEAD').stdout.strip() == revision
+            and not Git(reader, '--no-optional-locks', 'status', '--porcelain').stdout,
+            'gap or checkout differs from the configured reader pin')
+    return reader, revision
+
+
+def export(args, output, target, folder, ledger, item, all_items, paths, pins, reserved):
+    row = current_gap(ledger, item, all_items, paths, reserved)
+    reader, revision = current_pin(args, output, item)
+    binding_path = folder / 'repair-ticket.json'
+    previous = Read(binding_path)
+    if target.exists():
+        require(previous is not None, 'isolated repair output has no binding')
+        bound_ticket(target, previous, item, reader, revision)
+        return previous
+    job = item['id']
     ranking = read(paths['ranking'])
     ranked = ranking['ranked'][item['rank']]
     require(set(ranked['usable_sources']) == set(item['identity']['sources']), 'gap contains reserved or unusable sources')
     originals(args.repo, ranking, item, reserved)
-    args.output = output
-    reader, revision = ReaderPin(args)
-    require(revision == item['pins']['reader_revision'] and Git(reader, 'rev-parse', 'HEAD').stdout.strip() == revision
-            and not Git(reader, '--no-optional-locks', 'status', '--porcelain').stdout,
-            'gap or checkout differs from the configured reader pin')
     summary = read(registry_file(output, output / 'Summary.json'))
     require(summary.get('state') in ('stopped', 'drained'), 'registry snapshot is not stopped or drained')
     owner = Sha(summary['revision'])
@@ -191,52 +247,84 @@ def export(args, output, ledger, item, all_items, paths, pins, reserved):
         message, report, hits = reader_cause(ledger, row, item, ranked, reserved)
     elif row['state'] == 'completed':
         ledger_result(ledger, row, reserved)
-    recipe, cases, case, role, tools, plan, receipts = registry_recipe(output, item, hits, reserved)
-    ticket = dict(recipe=recipe, case=case, cases=cases, stage='read', native_stage=None,
+    plan, raw, cases, role, tools, receipts = registry_recipe(output, item, hits)
+    recipe = plan.stem
+    require(recipe not in Read(output / 'Repairs' / 'Classes.json', {}).get('owner_holds', {}),
+            'registry recipe is held by its owner')
+    receipt = Path('Captures') / recipe / (role + '.json')
+    ticket = dict(recipe=recipe, case=receipts[receipt]['case'], cases=cases, stage='read', native_stage=None,
                   status='rejected' if item['decision'] == 'repair_tool' else 'partial', message=message, traceback=None,
-                  receipt=f'Captures/{recipe}/{role}.json', native_receipt=None, measurements=None,
+                  receipt=receipt.as_posix(), native_receipt=None, measurements=None,
                   checker_output=None, retired_attempts=[], capture_tools=tools, owner_commit=owner,
                   reader_commit=revision, member=None, **{'class': READER_CLASS},
                   gap=dict(id=item['gap'], job=job, fingerprint=job[4:], source_hashes=sorted(item['identity']['sources']),
-                           investigation_sha256=report),
-                  registry=dict(plan_sha256=plan, receipts=receipts))
-    ticket['id'] = Identity(ticket)
-    repairs = output / 'Repairs'
-    path = repairs / recipe / 'Ticket.json'
-    index_path = repairs / 'Classes.json'
-    index = Read(index_path, {'tickets': {}, 'classes': [], 'owner_holds': {}})
-    current = index['tickets'].get(recipe)
-    require(recipe not in index.get('owner_holds', {}), 'registry recipe is held by its owner')
-    require(current in (None, ticket['id']), 'registry already indexes a different ticket for this recipe')
-    data = ticket_bytes(ticket)
-    require(not path.exists() or path.read_bytes() == data, 'registry already has a different or changed ticket')
-    require(all(hash_file(paths[k]) == pins[k] for k in ('ranking', 'selection'))
-            and not paths['stop_marker'].exists(), 'gap snapshot changed before export')
-    folder = job_directory(paths['store'] / 'gap-attempts', job, create=True)
-    binding = {'id': ticket['id'], 'recipe': recipe, 'reader_commit': revision, 'owner_commit': owner,
-               'ticket_sha256': sha256(data).hexdigest()}
-    binding_path = folder / 'repair-ticket.json'
-    require(not binding_path.exists() or read(binding_path) == binding, 'gap already exported a different ticket')
-    Publish(binding_path, binding)
-    Publish(path, ticket)
-    checkpoint(args.checkpoint_dir, 'ticket')
-    if current is None:
-        index['tickets'][recipe] = ticket['id']
-        Publish(index_path, index)
-    return binding
+                           investigation_sha256=report))
+    target.parent.mkdir(parents=True, exist_ok=True)
+    require(target.parent.resolve() == target.parent, 'redirected repair output parent')
+    stage = target.with_name('.' + target.name)
+    if stage.exists():
+        require(stage.is_dir() and stage.resolve() == stage, 'redirected repair staging directory')
+        shutil.rmtree(stage)
+    stage.mkdir()
+    try:
+        copy_evidence(output, stage, target, receipts, set(ranked['usable_sources']), reserved)
+        (stage / 'Plans').mkdir()
+        (stage / plan).write_bytes(raw)
+        ticket['registry'] = dict(plan_sha256=sha256(raw).hexdigest(),
+                                  receipts={p.stem: hash_file(stage / p) for p in receipts})
+        ticket['id'] = Identity(ticket)
+        ticket_path = stage / 'Repairs' / recipe / 'Ticket.json'
+        Publish(ticket_path, ticket)
+        Publish(stage / 'Repairs' / 'Classes.json', {'tickets': {recipe: ticket['id']}, 'classes': []})
+        Publish(stage / 'RegistryQualification.json', dict(output=str(target), reader=str(reader), reader_revision=revision))
+        binding = {'id': ticket['id'], 'recipe': recipe, 'reader_commit': revision, 'owner_commit': owner,
+                   'output': str(target), 'registry_config': str(target / 'RegistryQualification.json'),
+                   'ticket_sha256': hash_file(ticket_path), 'manifest_sha256': digest(manifest(stage, ticket['id']))}
+        require(previous is None or previous == binding, 'gap already exported a different ticket')
+        checkpoint(args.checkpoint_dir, 'ticket')
+        require(reported(args.config)[3] == pins and current_pin(args, output, item) == (reader, revision),
+                'gap snapshot changed before export')
+        current_gap(ledger, item, all_items, paths, reserved)
+        Publish(binding_path, binding)
+        for attempt in range(20):
+            try:
+                os.replace(stage, target)
+                break
+            except PermissionError:
+                if attempt == 19:
+                    raise
+                time.sleep(.1)
+        return binding
+    finally:
+        if stage.exists():
+            shutil.rmtree(stage)
 
 
-def ticket_bytes(ticket):
-    return (json.dumps(ticket, indent=2, sort_keys=True, allow_nan=False) + '\n').encode()
-
-
-def repair_outcome(repairs, binding, attempts, idle):
+def bound_ticket(output, binding, item, reader, revision):
     identity, recipe = binding['id'], binding['recipe']
-    rows = [
-        ('attempt', Read(repairs / 'Attempts' / identity / 'Verified.json')),
-        ('accepted', Read(repairs / 'Accepted.json', {}).get(identity)),
-        ('ready', Read(repairs / 'Ready.json', {}).get('repairs', {}).get(identity)),
-    ]
+    settings = output / 'RegistryQualification.json'
+    require(re.fullmatch(r'[a-f0-9]{24}', identity) and LABEL.fullmatch(recipe)
+            and binding['output'] == str(output) and binding['registry_config'] == str(settings), 'invalid repair binding')
+    entries = manifest(output, identity)
+    path = f'Repairs/{recipe}/Ticket.json'
+    require(entries.get(path) == binding['ticket_sha256'], 'exported repair ticket is missing or changed')
+    require(digest(entries) == binding['manifest_sha256'], 'isolated repair manifest changed')
+    ticket = read(output / path)
+    require(ticket['id'] == identity == Identity({k: v for k, v in ticket.items() if k != 'id'})
+            and ticket['gap']['job'] == item['id'] and ticket['gap']['id'] == item['gap']
+            and ticket['reader_commit'] == binding['reader_commit'] == revision
+            and ticket['owner_commit'] == binding['owner_commit'] and pin(settings, output) == (reader, revision),
+            'different ticket, base revision or registry settings')
+    return ticket, {p: h for p, h in entries.items() if p.startswith('Batches/') and h is not None}
+
+
+def repair_outcome(repairs, binding, archives, attempts, idle):
+    identity, recipe = binding['id'], binding['recipe']
+    accepted = Read(repairs / 'Accepted.json', {})
+    ready = Read(repairs / 'Ready.json', {}).get('repairs', {})
+    require(accepted.keys() <= {identity} and ready.keys() <= {identity}, 'repair index names another ticket')
+    rows = [('attempt', Read(repairs / 'Attempts' / identity / 'Verified.json')),
+            ('accepted', accepted.get(identity)), ('ready', ready.get(identity))]
     proposal = None
     for state, row in rows:
         if row is None:
@@ -248,6 +336,14 @@ def repair_outcome(repairs, binding, attempts, idle):
         candidate = Sha(row['commit'])
         require(row.get('reader_sha') == candidate and (proposal is None or proposal['candidate'] == candidate),
                 'repair outcomes disagree about the reader candidate')
+        attempt = row['attempt']
+        require(type(attempt) is int and attempt > 0, 'invalid reader evidence attempt')
+        evidence_path = repairs / 'Attempts' / identity / f'{attempt}.ReaderEvidence.json'
+        require(row.get('reader_evidence') == str(evidence_path), 'reader evidence belongs to another ticket or attempt')
+        evidence = read(registry_file(repairs, evidence_path))
+        require(evidence.get('ticket') == identity and evidence.get('base') == binding['reader_commit']
+                and evidence.get('owner') == binding['owner_commit'] and evidence.get('candidate') == candidate
+                and evidence.get('native_files') == archives, 'reader evidence names a different ticket, base, candidate or archives')
         proposal = dict(status='repair_proposed_replay_needed', repair_stage=state, candidate=candidate,
                         reason='repair proposed; replay the original gap sources')
     if proposal:
@@ -268,38 +364,43 @@ def repair_outcome(repairs, binding, attempts, idle):
     return dict(status='repair_pending', reason='dispatcher has not recorded a finished outcome')
 
 
-def collect(args, output, store):
-    folder = job_directory(store / 'gap-attempts', args.job)
+def collect(args, output, target, folder, ledger, item, items, paths, pins, reserved):
     binding = Read(folder / 'repair-ticket.json')
     require(binding is not None, 'gap has no exported repair ticket')
-    identity, recipe = binding['id'], binding['recipe']
-    require(re.fullmatch(r'[a-f0-9]{24}', identity) and LABEL.fullmatch(recipe), 'invalid repair binding')
-    repairs = output / 'Repairs'
-    path = repairs / recipe / 'Ticket.json'
-    require(path.is_file() and hash_file(path) == binding['ticket_sha256'], 'exported repair ticket is missing or changed')
-    ticket = read(path)
-    require(ticket['id'] == identity == Identity({k: v for k, v in ticket.items() if k != 'id'})
-            and ticket['gap']['job'] == args.job
-            and ticket['reader_commit'] == binding['reader_commit'] and ticket['owner_commit'] == binding['owner_commit']
-            and Read(repairs / 'Classes.json', {}).get('tickets', {}).get(recipe) == identity,
-            'different ticket, base revision or registry index')
+    current_gap(ledger, item, items, paths, reserved)
+    reader, revision = current_pin(args, output, item)
+    require(target.is_dir() and target.resolve() == target and (target / 'Repairs').resolve() == target / 'Repairs',
+            'missing or redirected isolated repair output')
+    repairs = target / 'Repairs'
     try:
-        dispatch = lock(repairs / 'Dispatch.lock')
+        dispatch = link_lock(repairs / 'Dispatch.lock')
     except Busy:
         dispatch = None
     try:
-        result = repair_outcome(repairs, binding, args.attempts, idle=dispatch is not None)
+        ticket, archives = bound_ticket(target, binding, item, reader, revision)
+        outcome = repair_outcome(repairs, binding, archives, args.attempts, idle=dispatch is not None)
+        result = dict(outcome)
+        result.update(job=args.job, gap=ticket['gap']['id'], ticket=binding['id'], ticket_sha256=binding['ticket_sha256'],
+                      base=binding['reader_commit'], source_hashes=ticket['gap']['source_hashes'],
+                      native_acceptance='not_established')
+        if result['status'] != 'repair_pending':
+            checkpoint(args.checkpoint_dir, 'result')
+            require(reported(args.config)[3] == pins and current_pin(args, output, item) == (reader, revision),
+                    'gap snapshot changed during collection')
+            current_gap(ledger, item, items, paths, reserved)
+            bound_ticket(target, binding, item, reader, revision)
+            require(repair_outcome(repairs, binding, archives, args.attempts, idle=dispatch is not None) == outcome,
+                    'dispatcher outcome changed during collection')
+            Publish(folder / 'repair-result.json', result)
+        return result
     finally:
         if dispatch is not None:
             os.close(dispatch)
-    result.update(job=args.job, gap=ticket['gap']['id'], ticket=identity, ticket_sha256=binding['ticket_sha256'],
-                  base=binding['reader_commit'], source_hashes=ticket['gap']['source_hashes'],
-                  native_acceptance='not_established')
-    if result['status'] != 'repair_pending':
-        checkpoint(args.checkpoint_dir, 'result')
-        require(hash_file(path) == binding['ticket_sha256'], 'exported repair ticket changed during collection')
-        Publish(folder / 'repair-result.json', result)
-    return result
+
+
+def link_lock(path):
+    require(path.resolve() == path, 'redirected repair lock')
+    return lock(path)
 
 
 def main():
@@ -315,26 +416,23 @@ def main():
     try:
         require(re.fullmatch(r'gap-[0-9a-f]{64}', args.job) and args.attempts > 0, 'invalid job id or attempt limit')
         registry = read(args.registry_config)
-        output = Path(registry['output']).resolve(strict=True)
+        output = Path(registry['output']).resolve()
         args.repo = args.repo.resolve(strict=True)
-        store = Path(read(args.config)['store']).resolve(strict=True)
-        repairs = output / 'Repairs'
-        repairs.mkdir(exist_ok=True)
-        fd = lock(repairs / 'GapLink.lock')
+        _, paths, items, pins, _ = reported(args.config)
+        item = next((i for i in items if i['id'] == args.job), None)
+        require(item is not None, 'gap job is stale or missing from the current ranking')
+        require(item['decision'] in ('repair_tool', 'investigate_reader'), 'gap is held or not a reader repair decision')
+        store = paths['store'].resolve(strict=True)
+        target = store / 'gap-repairs' / args.job[:24]
+        require(not target.is_relative_to(output) and not output.is_relative_to(target),
+                'isolated repair output overlaps the original registry')
+        folder = job_directory(store / 'gap-attempts', args.job, create=args.command == 'export')
+        require(folder.is_dir() and folder.resolve() == folder, 'missing or redirected gap attempt directory')
+        fd = link_lock(folder / 'repair-link.lock')
         try:
-            if args.command == 'collect':
-                result = collect(args, output, store)
-            else:
-                _, paths, items, pins, _ = reported(args.config)
-                item = next((i for i in items if i['id'] == args.job), None)
-                require(item is not None and paths['store'] == store, 'gap job is stale or missing from the current ranking')
-                require(item['decision'] in ('repair_tool', 'investigate_reader'), 'gap is held or not a reader repair decision')
-                dispatch = lock(repairs / 'Dispatch.lock')
-                try:
-                    with Ledger(store) as ledger:
-                        result = export(args, output, ledger, item, items, paths, pins, reservations())
-                finally:
-                    os.close(dispatch)
+            with Ledger(store) as ledger:
+                action = export if args.command == 'export' else collect
+                result = action(args, output, target, folder, ledger, item, items, paths, pins, reservations())
         finally:
             os.close(fd)
         print(json.dumps(result, sort_keys=True))
