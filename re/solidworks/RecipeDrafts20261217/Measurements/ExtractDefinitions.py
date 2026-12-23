@@ -27,6 +27,50 @@ def resolve_pointer(document, pointer):
     return value
 
 
+def text_digest(value):
+    """Structured suggestions are hashed in their canonical JSON form, prose as it stands."""
+    if not isinstance(value, str):
+        value = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
+    return hashlib.sha256(value.encode('utf-8')).hexdigest()
+
+
+def given_phases():
+    """Reviewed reasons for a scope and phase that has no check."""
+    found = {}
+    for path in sorted((HERE / 'Normalised').glob('*.json')):
+        for item in json.loads(path.read_text(encoding='utf-8')).get('phase_dispositions', []):
+            if (item['scope_id'], item['phase']) in found:
+                raise ValueError(f'{path}: repeated phase disposition for {item["scope_id"]} {item["phase"]}')
+            found[item['scope_id'], item['phase']] = item
+    return found
+
+
+def resolve_gaps(scopes, gaps):
+    """Attach the reviewed answer for each passage. One answer covers every place in a family that repeats the passage."""
+    answers, documents = {}, {}
+    for path in sorted((HERE / 'Normalised').glob('*.json')):
+        for item in json.loads(path.read_text(encoding='utf-8')).get('dispositions', []):
+            key = (path.stem, item['text_sha256'])
+            if key in answers:
+                raise ValueError(f'{path}: repeated disposition {item["text_sha256"]}')
+            answers[key] = item
+    for gap in gaps:
+        source = gap['source']
+        if source['path'] not in documents:
+            documents[source['path']] = json.loads((ROOT / source['path']).read_text(encoding='utf-8'))
+        gap['text_sha256'] = text_digest(resolve_pointer(documents[source['path']], source['pointer']))
+        answer = answers.get((gap['scope_id'].split(':')[1], gap['text_sha256']))
+        if answer is None:
+            continue
+        gap['outcome'] = answer['outcome']
+        if answer.get('reason'):
+            gap['disposition'] = answer['reason']
+        checks = [d['observation_id'] for d in scopes[gap['scope_id']] if d['source'] == source]
+        checks += [name.split('#', 1)[1] for name in answer.get('covered_by', []) if name.split('#', 1)[0] == gap['scope_id']]
+        if checks:
+            gap['checks'] = sorted(set(checks))
+
+
 def merge_normalised(scopes, gaps):
     for path in sorted((HERE / 'Normalised').glob('*.json')):
         data = json.loads(path.read_text(encoding='utf-8'))
@@ -69,7 +113,7 @@ def merge_normalised(scopes, gaps):
             gaps.append(gap)
 
 
-def main():
+def main(collect=False):
     scopes = {}
     gaps = []
     for path in sorted(DRAFTS.glob('*.draft.json')):
@@ -156,8 +200,12 @@ def main():
                 gaps.append({'scope_id': scope, 'source': {'path': path.relative_to(ROOT).as_posix(),
                              'pointer': '/' + scope + '/measurement_definitions/' + str(index)}, 'reasons': reasons})
     merge_normalised(scopes, gaps)
+    resolve_gaps(scopes, gaps)
+    if collect:
+        return scopes, gaps
     phase_fields = {phase: field for field, phase in FIELDS.items()}
     dispositions = []
+    given = given_phases()
     for scope, definitions in sorted(scopes.items()):
         family = scope.split(':')[1]
         draft_path = DRAFTS / (family + '.draft.json')
@@ -168,6 +216,13 @@ def main():
             observations = draft[scope][field]
             if not observations:
                 raise ValueError(f'{scope} {phase}: no draft evidence for missing phase')
+            if (scope, phase) in given:
+                item = given[scope, phase]
+                dispositions.append({'scope_id': scope, 'phase': phase,
+                                     'source': {'path': draft_path.relative_to(ROOT).as_posix(), 'pointer': item['pointer']},
+                                     'source_sha256': text_digest(resolve_pointer(draft, item['pointer'])),
+                                     'quote': item['quote'], 'reason': item['reason'], 'reviewed': True})
+                continue
             family = scope.split(':')[1]
             index = 1 if (scope == 'family:document:document-properties' and phase == 'edited') or scope == 'family:tables:weld-table' else 0
             if family == 'document' and phase == 'recomputed':
@@ -194,6 +249,8 @@ def main():
                                     ',\n    '.join(rows) + '\n  ]\n}\n', encoding='utf-8')
     total = sum(map(len, scopes.values()))
     covered = sum(bool(value) for value in scopes.values())
+    answered = sum('outcome' in gap for gap in gaps)
+    print(f'answered={answered} unanswered={len(gaps) - answered}')
     print(f'scopes={len(scopes)} definitions={total} scopes_with_definitions={covered} gap_records={len(gaps)}')
 
 
