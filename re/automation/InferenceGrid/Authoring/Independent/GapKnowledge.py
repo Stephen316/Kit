@@ -78,7 +78,7 @@ def check_evaluations(items, evidence_level):
 class Store:
     def __init__(self, directory):
         directory.mkdir(parents=True, exist_ok=True)
-        self.db = sqlite3.connect(directory / 'Knowledge.sqlite3', timeout=30, isolation_level=None)
+        self.db = sqlite3.connect(directory / 'Knowledge.sqlite3', timeout=600, isolation_level=None)
         self.db.execute('PRAGMA foreign_keys=ON')
         self.db.execute('PRAGMA journal_mode=DELETE')
         self.db.execute('PRAGMA synchronous=FULL')
@@ -186,7 +186,28 @@ class Store:
         require(rows, 'no candidate for family: ' + family)
         return [r[0] for r in rows]
 
+    def closed(self, identity):
+        rule = self.object(identity)
+        pending = self.db.execute('SELECT 1 FROM pending WHERE rule_id=?', (rule['rule_id'],)).fetchone()
+        decisions = {r[0] for r in self.db.execute('SELECT decision FROM verdicts WHERE knowledge_hash=?', (identity,))}
+        return pending is None and bool(decisions) and 'validated' not in decisions
+
+    def steady(self):
+        """Hold a read lock: other readers go on, but no change can be committed until this ends."""
+        self.db.execute('BEGIN')
+        self.db.execute('SELECT 1 FROM objects LIMIT 1').fetchone()
+
     def lookup(self, family, conditions, purpose='read', evidence_level='blind'):
+        """Answer from one state of the store, so a withdrawal during the checks waits or is seen."""
+        if self.db.in_transaction:
+            return self.find(family, conditions, purpose, evidence_level)
+        self.steady()
+        try:
+            return self.find(family, conditions, purpose, evidence_level)
+        finally:
+            self.db.execute('ROLLBACK')
+
+    def find(self, family, conditions, purpose, evidence_level):
         require(purpose == 'read', 'read rule cannot be returned for writing')
         require(evidence_level in ('blind', 'disclosed_disjoint'), 'invalid requested evidence level')
         require(isinstance(conditions, dict) and CONDITIONS <= conditions.keys(), 'missing required lookup conditions')
@@ -207,7 +228,11 @@ class Store:
             ids = [self.object(h)['rule_id'] for h in matches]
             if len(set(ids)) != len(ids):
                 raise ValueError('contradictory records for rule_id: ' + next(x for x in ids if ids.count(x) > 1))
-            raise ValueError('ambiguous matching rules for family: ' + family)
+            # A rule whose every verdict is held or contradicted can never be returned, so it is no rival to its successor.
+            open_rules = [h for h in matches if not self.closed(h)]
+            if len(open_rules) > 1:
+                raise ValueError('ambiguous matching rules for family: ' + family)
+            matches = open_rules or matches[:1]
         return matches[0], self.verify(matches[0], evidence_level=evidence_level)
 
 

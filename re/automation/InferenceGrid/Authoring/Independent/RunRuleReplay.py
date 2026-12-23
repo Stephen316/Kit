@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import sqlite3
 import sys
 import time
 
@@ -71,6 +72,9 @@ def neutral(spec, value):
     if 'enum' in spec:
         require(str(value) in spec['values'], 'rule returned an unmapped code')
         return {'$enum': spec['enum'], 'value': spec['values'][str(value)]}
+    if 'vector' in spec:
+        require(len(value) == 3, 'rule returned another number of components')
+        return dict(zip('xyz', value), **{'$type': spec['vector']})
     return {'$type': 'ParameterValue', 'kind': {'$enum': 'ValueKind', 'value': spec['parameter']},
             'unit': spec['document_unit'], 'value': value * spec['scale']}
 
@@ -94,7 +98,7 @@ def clear(folder):
 def replay(args):
     raw = args.source.read_bytes()
     source_hash = sha256(raw).hexdigest()
-    store = Store(args.store)
+    store, gate = Store(args.store), None
     try:
         rule = store.object(args.knowledge)
         def current():
@@ -151,8 +155,9 @@ def replay(args):
         require(source_hash in rankings[0]['parts'] and source_hash in rankings[1]['parts'], 'the original part could not be ranked again')
         change = Compare(*rankings)['parts'][source_hash]
         require(not change['refused'], 'gap comparison refused: ' + str(change['refused']))
-        # Holding the store's write lock until the result is published leaves no moment for a withdrawal in between.
-        store.db.execute('BEGIN IMMEDIATE')
+        # Holding the store's lock until the result is published leaves no moment for a withdrawal in between.
+        store.steady()
+        gate = still(store, rule['rule_id'])
         current()
         reader_check(rule)
         require(args.source.read_bytes() == raw and (args.read / entry['directory'] / 'document.json').read_bytes() == document_raw, 'inputs changed during replay')
@@ -167,11 +172,24 @@ def replay(args):
                 time.sleep(.05)
         os.replace(staging, args.output)
         report['evidence'] = [dict(path=str(args.output / n), sha256=Hash(args.output / n)) for n in ('Overlay.json', 'BeforeRanking.json', 'AfterRanking.json')]
+        report['evidence'].append(dict(path=str(BINDINGS / (rule['rule_id'] + '.json')), sha256=binding_hash))
         atomic(args.result, report)
         store.db.execute('COMMIT')
         return report
     finally:
+        if gate is not None:
+            gate.close()
         store.db.close()
+
+
+def still(store, rule_id):
+    """Hold a read lock on the gate's own history too, so no new verdict is published before this replay's result."""
+    row = store.db.execute('SELECT history FROM gates WHERE rule_id=?', (rule_id,)).fetchone()
+    require(row is not None, 'rule has no recorded gate history')
+    db = sqlite3.connect(Path(row[0]).resolve().as_uri() + '?mode=ro', uri=True, timeout=30, isolation_level=None)
+    db.execute('BEGIN')
+    db.execute('SELECT 1 FROM history').fetchone()
+    return db
 
 
 def main():

@@ -113,7 +113,7 @@ def main():
                'rankings': [{'path': str(p.resolve()), 'sha256': hashlib.sha256(p.read_bytes()).hexdigest()}
                             for p in (args.before, args.after) if p]}
     key = hashlib.sha256(json.dumps(request, sort_keys=True).encode()).hexdigest()
-    lock = sqlite3.connect(args.store / 'ChainLock.sqlite3', timeout=30, isolation_level=None)
+    lock = sqlite3.connect(args.store / 'ChainLock.sqlite3', timeout=3600, isolation_level=None)
     try:
         lock.execute('PRAGMA synchronous=FULL')
         lock.execute('CREATE TABLE IF NOT EXISTS chain_lock (id INTEGER PRIMARY KEY)')
@@ -126,6 +126,14 @@ def main():
         gate = args.store / 'Gate' / rule['rule_id']
         history = gate / 'GateHistory.sqlite3'
         current = None
+        if (gate / 'GateLock.sqlite3').exists():
+            # A gate can outlive its killed chain. Its answer counts, so wait for it before calling it interrupted.
+            running = sqlite3.connect(gate / 'GateLock.sqlite3', timeout=3600, isolation_level=None)
+            try:
+                running.execute('BEGIN IMMEDIATE')
+                running.execute('ROLLBACK')
+            finally:
+                running.close()
         if history.exists():
             with sqlite3.connect(history) as db:
                 initialized = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='history'").fetchone()

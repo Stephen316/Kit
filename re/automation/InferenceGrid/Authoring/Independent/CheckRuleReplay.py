@@ -145,10 +145,22 @@ def main():
     with sqlite3.connect(root / 'racing/Knowledge/Knowledge.sqlite3', timeout=.5) as db:
         try:
             db.execute("INSERT INTO pending VALUES ('source-owned-midplane', 'newer-attempt')")
+            db.commit()
         except sqlite3.OperationalError as error:
             require('locked' in str(error), str(error))
+            db.rollback()
         else:
             raise ValueError('a rule was withdrawn between its last check and its publication')
+    gate = next((root / 'rules/Gate').glob('*/GateHistory.sqlite3'))
+    with sqlite3.connect(gate, timeout=.5) as db:
+        try:
+            db.execute('UPDATE history SET state=state')
+            db.commit()
+        except sqlite3.OperationalError as error:
+            require('locked' in str(error), str(error))
+            db.rollback()
+        else:
+            raise ValueError('a new gate verdict was published between the last check and the publication')
     marker.unlink()
     require(process.wait(60) == 0 and (root / 'Race.json').is_file(), 'replay did not publish after the withdrawal waited')
     print('a withdrawal cannot slip in between the last check and the publication', flush=True)

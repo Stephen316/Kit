@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
 """Shared knowledge and promotion-verdict contract."""
+from functools import lru_cache
 import hashlib
 import json
 import math
@@ -148,6 +149,28 @@ def evaluation(value):
     return value
 
 
+@lru_cache(maxsize=32)
+def small_archive(path, stamp):
+    """All members at once, because every separate read of a compressed archive starts from its beginning."""
+    with tarfile.open(path, 'r:*') as tar:
+        # As in tarfile itself, the last entry of a name decides, even when it is not a usable file.
+        entries = [e for e in {e.name: e for e in tar}.values() if e.isfile() and e.size <= 10_000_000]
+        if sum(e.size for e in entries) > 50_000_000:
+            return None
+        return {e.name: tar.extractfile(e).read() for e in entries}
+
+
+def archive_member(path, stamp, member):
+    held = small_archive(path, stamp)
+    if held is not None:
+        require(member in held, 'missing or invalid archive evidence member')
+        return held[member]
+    with tarfile.open(path, 'r:*') as tar:
+        entry = tar.getmember(member)
+        require(entry.isfile() and entry.size <= 10_000_000, 'invalid archive evidence member')
+        return tar.extractfile(entry).read()
+
+
 def pinned_bytes(path, expected, base):
     require(isinstance(expected, str) and HEX.fullmatch(expected), 'invalid SHA-256 pin: ' + str(path))
     name = str(path)
@@ -156,10 +179,8 @@ def pinned_bytes(path, expected, base):
         require(member and not member.startswith('/') and '..' not in Path(member).parts, 'invalid archive member')
         archive_path = Path(archive)
         archive_path = archive_path if archive_path.is_absolute() else base / archive_path
-        with tarfile.open(archive_path, 'r:*') as tar:
-            entry = tar.getmember(member)
-            require(entry.isfile() and entry.size <= 10_000_000, 'invalid archive evidence member')
-            raw = tar.extractfile(entry).read()
+        stat = archive_path.stat()
+        raw = archive_member(archive_path, (stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns), member)
     else:
         source = Path(path)
         raw = (source if source.is_absolute() else base / source).read_bytes()
