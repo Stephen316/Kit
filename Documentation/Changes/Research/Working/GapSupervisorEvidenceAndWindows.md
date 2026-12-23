@@ -42,5 +42,27 @@ from a clean checkout. The output directory must not exist. The command prints
 py -3.14 -B re/automation/InferenceGrid/Authoring/Independent/CheckGapSupervision.py --ranking D:/KitRuns/GapInput/Ranking.json --selection D:/KitRuns/GapInput/Selection.json --output D:/KitRuns/GapWindowsCheck --base-revision 6bbb4c4997c35575ae03601f9923f3900d7f9065
 ```
 
-Real Windows execution remains unverified here. No SOLIDWORKS process or native
-acceptance ran.
+### Windows result, 23 December 2026
+
+`CheckGapSupervision.py` passed all ten sections on Windows 11 with Python 3.14
+at `1de37075b1`, once on a hard disk and once on an NVMe drive. The input was the
+synthetic five-decision selection described in the
+[pipeline brief](GapPipelineStatus.md). `CheckGapProgress.py` and
+`CheckGapIntake.py` passed at the earlier merge `3f62465876`.
+
+The first runs failed and led to these repairs:
+
+- A gap child now holds its own handle to its job object, so killing the
+  supervisor no longer kills the running experiment. A replacement supervisor
+  follows it by process identity, as on Linux. The handle is given as the child
+  resumes, so a child that never started still ends with its starter.
+- Stopping after a killed child opened the ledger read-only and failed when an
+  unfinished SQLite journal was present. It now opens it for writing.
+- A virtual environment's `python.exe` starts a second process, so the check no
+  longer compares the launched process number with the supervisor's own.
+- Check deadlines allow for slow ledger writes. On a busy hard disk one recovery
+  took about 27 seconds. Keep the store on a fast drive.
+
+A restart of the whole computer still interrupts the running experiment. That one
+item is held for inspection and other work continues. No SOLIDWORKS process or
+native acceptance ran.
