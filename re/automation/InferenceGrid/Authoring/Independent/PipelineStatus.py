@@ -155,15 +155,13 @@ def settled_bytes(store, tries=50):
                 # Windows refuses a file that a writer is deleting.
                 return None
         return found
-    last = once()
     for _ in range(tries):
-        time.sleep(.02)
-        now = once()
-        if now is not None and now == last:
-            if now[DATABASE] is None:
+        first = once()
+        if first is not None and first == once():
+            if first[DATABASE] is None:
                 raise ValueError('controller ledger disappeared while it was read')
-            return now
-        last = now
+            return first
+        time.sleep(.02)
     raise ValueError('the controller database kept changing while it was copied; report again')
 
 
@@ -485,7 +483,7 @@ def need(item, state, reason, workers, supervised):
         return ('a wake to take it into the queue', 'nothing if the supervisor runs; otherwise run one wake')
     if state == 'waiting_configuration' or decision not in workers:
         return (f'a worker to {KINDS[decision]}; none is configured',
-                f'configure an offline worker for "{decision}" in the gap settings, or do it by hand: {item["next"]}')
+                f'configure an offline worker for "{decision}" in the gap settings, or do each step by hand (listed with --json)')
     return (f'the controller ({MEANING.get(state, state)})', plain(reason) or 'inspect the store')
 
 
@@ -641,7 +639,8 @@ def remembered(path, memo):
     if path is None:
         return {'compared': False, 'why': 'no file was named to remember reports in (--remember)'}
     if memo is None:
-        return {'compared': False, 'remembered': str(path), 'why': 'there are no current figures, so the remembered report was kept as it was'}
+        return {'compared': False, 'remembered': str(path), 'why': 'there are no current figures, so ' +
+                ('the remembered report was kept as it was' if path.is_file() else 'nothing was remembered yet')}
     try:
         old = GapProgress.read(path) if path.is_file() else None
         valid = (old is None or isinstance(old, dict) and old.get('schema_version') == 1
@@ -700,7 +699,7 @@ def render(facts):
     else:
         gaps, outcome = facts['gaps'], facts['results']
         lines += ['', 'Gaps', f"  {counted(gaps['gaps'], 'gap')} in the current ranking, worked on as {counted(gaps['tasks'], 'task')}" +
-                  (f" ({gaps['rule_checks']} of them check a frozen rule)" if gaps['rule_checks'] else '') + '.',
+                  (f" ({gaps['rule_checks']} of them check{'s' if gaps['rule_checks'] == 1 else ''} a frozen rule)" if gaps['rule_checks'] else '') + '.',
                   '  A gap id such as the ones below can be looked up in Ranking.json and Selection.json of the ranking.',
                   '  Tasks by state (the controller\'s own name in brackets):']
         lines += [f"  {row['count']:>6}  {row['meaning']} [{row['state']}]" for row in gaps['by_state']]

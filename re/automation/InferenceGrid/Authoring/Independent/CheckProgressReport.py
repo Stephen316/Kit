@@ -28,7 +28,7 @@ P04 = ROOT / 're/automation/PairedCaptures/P04/solidworks-c1986308375a'
 P03 = ROOT / 're/automation/PairedCaptures/P03/solidworks-db1390476325/P03-solidworks-baseline-a.SLDPRT'
 STATUS = HERE / 'PipelineStatus.py'
 # Picked from the fixture ranking by decision, so the store holds every kind of open gap.
-PICKS = (('investigate_reader', 5), ('identify_class', 2), ('incomplete_controls', 1), ('reserved_evidence', 3), ('deferred', 2))
+PICKS = (('investigate_reader', 4), ('identify_class', 2), ('incomplete_controls', 1), ('reserved_evidence', 3), ('deferred', 2))
 CAPTURES = ('extrude-midplane', 'shell')
 INTERNAL = ('waiting_owner', 'waiting_configuration', 'waiting_evidence', 'evidence_changed', 'waiting_application', 'offline_rule')
 
@@ -43,14 +43,17 @@ time.sleep(600)
 '''
 BUSY_WRITER = '''import json, sqlite3, sys, time
 db = sqlite3.connect(sys.argv[1], isolation_level=None, timeout=0)
+db.execute('CREATE TABLE IF NOT EXISTS busy_writer (n INTEGER)')
+db.execute('INSERT INTO busy_writer VALUES (0)')
 commits = busy = 0
 end = time.monotonic() + float(sys.argv[2])
 while time.monotonic() < end:
     try:
         db.execute('BEGIN IMMEDIATE')
-        db.execute("UPDATE settings SET value=value WHERE key='max_running'")
+        db.execute('UPDATE busy_writer SET n=n+1')
         db.execute('COMMIT')
         commits += 1
+        time.sleep(.01)
     except sqlite3.OperationalError:
         busy += 1
         if db.in_transaction:
@@ -69,9 +72,10 @@ time.sleep(600)
 
 
 def worker(folder):
-    """A stand-in offline worker: it records evidence, or fails for the ranks it is told to fail."""
+    """A stand-in offline worker: it records evidence, or fails for the gaps it is told to fail."""
     mapping = json.loads((Path(folder) / 'worker.json').read_bytes())
-    if int(os.environ['GAP_INDEX']) in mapping['fail']:
+    decisions = json.loads(Path(os.environ['GAP_SELECTION']).read_bytes())['decisions']
+    if decisions[int(os.environ['GAP_INDEX'])]['gap'] in mapping['fail']:
         return 7
     time.sleep(mapping.get('sleep', 0))
     path = Path(os.environ['GAP_RESULT']).with_name('evidence.txt')
@@ -86,7 +90,7 @@ def picks(selection, extra=0):
     chosen = []
     for kind, count in PICKS:
         found = [i for i, row in enumerate(decisions) if row['decision'] == kind]
-        chosen += found[:count + (extra if kind == 'investigate_reader' else 0)] if kind == 'investigate_reader' else found[:count]
+        chosen += found[:count + (extra if kind == 'investigate_reader' else 0)]
     chosen += [next(i for i, row in enumerate(decisions) if row['decision'] == 'executable' and row.get('recipe') == recipe) for recipe in CAPTURES]
     return sorted(chosen)
 
@@ -199,6 +203,7 @@ def recount(config, store, scratch):
 
 
 def same_counts(report, expected):
+    require(report.get('gaps_shown'), 'the report shows no figures: ' + str(report.get('reason') or report.get('gaps_why')))
     found = {'gaps': report['gaps']['gaps'], 'tasks': report['gaps']['tasks'],
              'by_state': {row['state']: row['count'] for row in report['gaps']['by_state']}}
     require(found == expected, 'report counts differ from the store: ' + json.dumps(found) + ' against ' + json.dumps(expected))
@@ -253,9 +258,9 @@ def main():
 
     first = picks(selection)
     batch = seed(intake, ranking, selection, first, unusable, args.reader_revision)
-    fail_rank = [i for i, row in enumerate(json.loads((batch / 'Selection.json').read_bytes())['decisions'])
-                 if row['decision'] == 'investigate_reader'][1]
-    write(root / 'worker.json', {'fail': [fail_rank], 'sleep': 0})
+    failing = [row['gap'] for row in json.loads((batch / 'Selection.json').read_bytes())['decisions']
+               if row['decision'] == 'investigate_reader'][1]
+    write(root / 'worker.json', {'fail': [failing], 'sleep': 0})
 
     empty, _ = unchanged(watched + (memory,), lambda: facts(config, '--remember', str(remember)))
     require(not empty['gaps_shown'] and not store.exists() and not remember.exists()
@@ -363,25 +368,29 @@ def main():
     reason = json.loads((state / 'Failure.json').read_bytes())['reason']
     failed, raw_json = unchanged(watched + (memory,), lambda: facts(config, '--remember', str(remember)))
     require(failed['current']['intake_failed'] and not failed['gaps_shown'] and failed['parts']['from_last_ranking']
-            and reason[:40] in raw_json and '"verified_results": 1' not in raw_json and remember.read_bytes() == kept,
+            and json.loads(raw_json)['pipeline']['reason'] == 'intake step failed: ' + reason
+            and '"verified_results": 1' not in raw_json and remember.read_bytes() == kept,
             'a failed intake showed the batch before it as current')
     ok('a failed intake is named, no earlier figures are shown as current, and the remembered report is kept')
     (folder / 'unranked.SLDPRT').unlink()
     policy['intake'].pop('timeout_seconds')
-    policy['workers']['incomplete_controls'] = stand_in
     write(config, policy)
-    write(root / 'worker.json', {'fail': [fail_rank], 'sleep': 4})
+    drain(config)
+    expected = recount(config, store, scratch)
 
-    copy = subprocess.Popen([sys.executable, '-B', str(root / 'busy.py'), str(ledger), '4'], stdout=subprocess.PIPE, text=True)
+    writer = subprocess.Popen([sys.executable, '-B', str(root / 'busy.py'), str(ledger), '4'], stdout=subprocess.PIPE, text=True)
     busy_reports = 0
-    while copy.poll() is None:
+    while writer.poll() is None:
         report, _ = facts(config)
-        require(report.get('gaps_shown') is not None, 'a report failed beside a busy writer')
+        same_counts(report, expected)
         busy_reports += 1
-    counts = json.loads(copy.stdout.read())
+    counts = json.loads(writer.stdout.read())
     require(counts['busy'] == 0 and counts['commits'] > 0 and busy_reports > 0, 'the report blocked a writer: ' + json.dumps(counts))
     ok(f"{busy_reports} reports beside a writer that committed {counts['commits']} times never blocked it")
 
+    policy['workers']['incomplete_controls'] = stand_in
+    write(config, policy)
+    write(root / 'worker.json', {'fail': [failing], 'sleep': 4})
     write(guard / 'Status.json', {'status': 'settled', 'pending_capture_batches': 0,
                                   'reason': 'no eligible progress-qualified successor cohort'})
     supervised = guard / 'SupervisorConfig.json'
@@ -391,7 +400,7 @@ def main():
     process = launch(AUTHOR / 'SuperviseResearch.py', supervised)
     seen_running = 0
     try:
-        wait_for(lambda: (output / 'Supervisor.json').is_file(), 'the supervisor did not start', 120)
+        wait_for(lambda: (output / 'Supervisor.json').is_file() or process.poll() is not None, 'the supervisor did not start', 120)
         deadline = time.monotonic() + 300
         while time.monotonic() < deadline:
             report, _ = facts(config, '--supervisor', str(output / 'Supervisor.json'))
@@ -402,7 +411,10 @@ def main():
             if seen_running and worker_state.get('state') == 'waiting' and report.get('gaps_shown') and not any(
                     row['waiting_for'] in ('the attempt that is running now', 'its turn to run') for row in report['waiting']):
                 break
-            require(process.poll() is None, 'the supervisor stopped: ' + process.stderr.read()[-1500:] if process.poll() is not None else '')
+            if process.poll() is not None:
+                break
+        if process.poll() is not None:
+            raise ValueError('the supervisor stopped: ' + process.stderr.read()[-1500:])
         require(seen_running, 'no report saw the supervisor run a task')
         settled, _ = facts(config, '--supervisor', str(output / 'Supervisor.json'))
         same_counts(settled, recount(config, store, scratch))
