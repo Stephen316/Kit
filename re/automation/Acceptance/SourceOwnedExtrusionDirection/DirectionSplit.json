@@ -1,0 +1,59 @@
+{
+  "counts": {
+    "regression": 69,
+    "training": 111,
+    "validation": 31
+  },
+  "evidence_level": "disclosed_disjoint",
+  "inputs": [
+    {
+      "path": "re/automation/Acceptance/RetainedExtrusionV2/feature-ladder-recovery-regression.json",
+      "sha256": "f5ee4d20748fe500e72b4140f2899676916d862ee258afa4b7651f0804a3ca58"
+    },
+    {
+      "path": "re/automation/Acceptance/RetainedExtrusionV2/feature-ladders-2026-regression.json",
+      "sha256": "8c0af9a818a143a7763b12cd8d706051a9ea57ad84d486822573f4a96a602f2e"
+    },
+    {
+      "path": "re/automation/Acceptance/RetainedExtrusionV2/native-placement-2026-regression.json",
+      "sha256": "ba4a8ff7a5c411574dad318043ef06a0ca7ed2bd1865c3966520ba631208dc65"
+    }
+  ],
+  "previously_inspected": [
+    {
+      "source_path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-060/control-after.SLDPRT",
+      "source_sha256": "5e85fcad3eefa762f6b7785443835b711192bbaecf61cb5c274fc473c4c3c4ab"
+    },
+    {
+      "source_path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-060/variation.SLDPRT",
+      "source_sha256": "79be480b8d8b4a433d6cc95bf216544f6a16aea284f0861e96fb8ea89f314758"
+    },
+    {
+      "source_path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-061/variation.SLDPRT",
+      "source_sha256": "35f6918a6abc9ddf8b8e7bc69f7360df6aeaf0bd5e008294aa6946fd55072713"
+    },
+    {
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-048/control-after.SLDPRT",
+      "source_sha256": "52fe37675d8262f831f3d5f8a6d73309afb14ebb098dd4691d670ee81901c02c"
+    },
+    {
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-048/variation.SLDPRT",
+      "source_sha256": "11def636f787b45d403a2ec42952ac61614a19d5f8c43c4a30933325a0866ffa"
+    },
+    {
+      "source_path": "re/NativePlacement2026/Cases/solidworks-000/control-after.SLDPRT",
+      "source_sha256": "f3ff7a7c29bdac39a32a93f73dc0e14c79a6e0dbadc55b3ea9c31bd672708eba"
+    },
+    {
+      "source_path": "re/NativePlacement2026/Cases/solidworks-000/variation.SLDPRT",
+      "source_sha256": "c79787925cc271c1ad79f6b44288527a14f62864fa4d77eaad824f1f367870ac"
+    }
+  ],
+  "roles": {
+    "regression": "native-placement-2026",
+    "training": "feature-ladder-recovery",
+    "validation": "feature-ladders-2026"
+  },
+  "schema_version": 1,
+  "validation_excludes": "all previously_inspected source hashes"
+}
