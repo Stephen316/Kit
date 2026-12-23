@@ -1,0 +1,185 @@
+{
+  "_meta": {
+    "family": "family:reference",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted searches for the seven catalogue IDs, reference plane, axis, point, coordinate system, center of mass, bounding box, mate reference, API names, recipes, and native mo classes across recipe specifications, corpus coverage, records, writer research, archive, measurements, selected capture/acceptance records, gotchas, changes, reference documentation and production adapters; read matching code and selected open PR metadata and files. No native execution.",
+    "limitations": [
+      "Targeted searches do not prove absence; empty reader or evidence lists do not establish that no other implementation or evidence exists.",
+      "The support matrix describes an older source revision and is not current acceptance evidence.",
+      "Recipes and capture builders describe intended experiments, not measured native runs; retained observations do not by themselves establish portable semantics or native conversion acceptance.",
+      "Only permitted offline files were examined; excluded reserved cases and native execution were outside scope."
+    ]
+  },
+  "subfeatures": {
+    "family:reference:reference-plane": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "ref-plane-three-points",
+        "kind": "hypothesis",
+        "claim": "The ref-plane-three-points recipe proposes this construction, not a recorded capture.",
+        "quote": "Create a reference plane through the vertices (0, 0, 10), (40, 0, 10) and (0, 20, 10)."
+      },
+      {
+        "file": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksOffsetPlaneSourceGraph.md",
+        "section": "SOLIDWORKS offset-plane source graph",
+        "kind": "change entry",
+        "claim": "The saved-source branch retains the linked offset-plane geometry and its actual parent wrapper and display pointer.",
+        "quote": "It reads the actual `moFaceRefPlnData_c` parent wrapper and offset-display pointer through the existing configuration and resolved object map."
+      },
+      {
+        "file": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksOffsetPlaneSourceGraph.md",
+        "section": "SOLIDWORKS offset-plane source graph",
+        "kind": "measured capture",
+        "claim": "The change entry reports three source graph parameter values agreeing with independent native measurements at 15, 18 and 15 mm.",
+        "quote": "The values agree with independent native measurements at 15, 18 and 15 mm."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Planes/ReadOffsetControl.py",
+        "section": "ReadOffsetParam",
+        "kind": "decoder field",
+        "claim": "The offset parameter path follows a parallel-plane distance dimension to a length parameter.",
+        "quote": "Parameter = RequireNative(Dimension.FieldsValue.get(\"f28\"), \"moLengthParameter_c\")"
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Resolved/PlaneGeom.py",
+        "section": "ReadDatumData",
+        "kind": "decoder field",
+        "claim": "For default plane data the reader takes a point, normal, and local pose.",
+        "quote": "PointMetres = Cursor.ReadPoint(3)\n    NormalWorld = Cursor.ReadPoint(3)\n    BasisValue, ShiftScale = ReadLocalPose(Cursor)"
+      },
+      {
+        "file": "Documentation/Gotchas/Research/Workers/SolidWorks/Reference/SurfacePlaneParameterOrder.md",
+        "section": "Actual contract",
+        "kind": "gotcha",
+        "claim": "Surface plane parameters order the normal before the root point, unlike cylinder parameters.",
+        "quote": "`ISurface.PlaneParams` returns six values: the normal followed by the root point."
+      },
+      {
+        "file": "Documentation/Changes/Research/Capture/SolidworksReferenceGeometryBuilders.md",
+        "section": "Behavior",
+        "kind": "change entry",
+        "claim": "The research capture builders describe these reference geometry branches; the entry does not establish production conversion.",
+        "quote": "The branches cover three-point planes, axes, points, coordinate systems, center of mass references, bounding boxes, and mate references."
+      }
+    ],
+    "family:reference:reference-axis": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "ref-axis",
+        "kind": "hypothesis",
+        "claim": "The ref-axis recipe proposes this construction, not a recorded capture.",
+        "quote": "Create a reference axis through the vertices (40, 0, 0) and (40, 0, 10)."
+      },
+      {
+        "file": "re/solidworks/records/VersionedRuns.md",
+        "section": "3.2 moDefaultRefPlnData_c",
+        "kind": "decoder field",
+        "claim": "The documented default plane data read path includes a version-gated moRefAxis_c object; this does not decode a standalone axis.",
+        "quote": "| `ReadObject moRefAxis_c`                        | object slot 2 | `ver > 0x2ba5`"
+      },
+      {
+        "file": "Documentation/Changes/Research/Capture/SolidworksReferenceGeometryBuilders.md",
+        "section": "Behavior",
+        "kind": "change entry",
+        "claim": "The research capture builders describe these reference geometry branches; the entry does not establish production conversion.",
+        "quote": "The branches cover three-point planes, axes, points, coordinate systems, center of mass references, bounding boxes, and mate references."
+      }
+    ],
+    "family:reference:reference-point": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "ref-point",
+        "kind": "hypothesis",
+        "claim": "The ref-point recipe proposes this construction, not a recorded capture.",
+        "quote": "Create a reference point at the centre of the top face."
+      },
+      {
+        "file": "Documentation/Changes/Research/Capture/SolidworksReferenceGeometryBuilders.md",
+        "section": "Behavior",
+        "kind": "change entry",
+        "claim": "The research capture builders describe these reference geometry branches; the entry does not establish production conversion.",
+        "quote": "The branches cover three-point planes, axes, points, coordinate systems, center of mass references, bounding boxes, and mate references."
+      }
+    ],
+    "family:reference:coordinate-system": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "ref-csys",
+        "kind": "hypothesis",
+        "claim": "The ref-csys recipe proposes this construction, not a recorded capture.",
+        "quote": "Create a coordinate system at (40, 0, 0) with its X axis along the +Y edge and its Z axis along +Z."
+      },
+      {
+        "file": "Documentation/Changes/Research/Capture/SolidworksReferenceGeometryBuilders.md",
+        "section": "Behavior",
+        "kind": "change entry",
+        "claim": "The research capture builders describe these reference geometry branches; the entry does not establish production conversion.",
+        "quote": "The branches cover three-point planes, axes, points, coordinate systems, center of mass references, bounding boxes, and mate references."
+      }
+    ],
+    "family:reference:center-of-mass-reference": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "ref-com",
+        "kind": "hypothesis",
+        "claim": "The ref-com recipe proposes this construction, not a recorded capture.",
+        "quote": "Insert a centre of mass reference point."
+      },
+      {
+        "file": "Documentation/Gotchas/Research/Workers/SolidWorks/Reference/CenterOfMassReferencePointInterface.md",
+        "section": "Observed behavior",
+        "kind": "gotcha",
+        "claim": "The first center-of-mass reference capture failed an ordinary reference-point interface cast; the returned interface was not recorded.",
+        "quote": "The ordinary reference-point cases passed. The first center-of-mass reference\ncase failed that cast"
+      },
+      {
+        "file": "Documentation/Gotchas/Research/Workers/SolidWorks/Reference/CenterOfMassReferencePointInterface.md",
+        "section": "Observed behavior",
+        "kind": "gotcha",
+        "claim": "The saved center-of-mass reference feature was identified as moCenterOfMassRefPoint_c, but its returned interface remains unknown.",
+        "quote": "class `moCenterOfMassRefPoint_c`. The actual returned runtime interface was not\nrecorded and remains unknown."
+      },
+      {
+        "file": "Documentation/Changes/Research/Capture/SolidworksReferenceGeometryBuilders.md",
+        "section": "Behavior",
+        "kind": "change entry",
+        "claim": "The research capture builders describe these reference geometry branches; the entry does not establish production conversion.",
+        "quote": "The branches cover three-point planes, axes, points, coordinate systems, center of mass references, bounding boxes, and mate references."
+      }
+    ],
+    "family:reference:bounding-box": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "ref-bounding-box",
+        "kind": "hypothesis",
+        "claim": "The ref-bounding-box recipe proposes this construction, not a recorded capture.",
+        "quote": "Insert a bounding box aligned to XY."
+      },
+      {
+        "file": "Documentation/Changes/Research/Capture/SolidworksReferenceGeometryBuilders.md",
+        "section": "Behavior",
+        "kind": "change entry",
+        "claim": "The research capture builders describe these reference geometry branches; the entry does not establish production conversion.",
+        "quote": "The branches cover three-point planes, axes, points, coordinate systems, center of mass references, bounding boxes, and mate references."
+      }
+    ],
+    "family:reference:mate-reference": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "ref-mate-reference",
+        "kind": "hypothesis",
+        "claim": "The ref-mate-reference recipe proposes this construction, not a recorded capture.",
+        "quote": "Create a mate reference with the top face as primary entity, mate type coincident, alignment any."
+      },
+      {
+        "file": "Documentation/Changes/Research/Capture/SolidworksReferenceGeometryBuilders.md",
+        "section": "Behavior",
+        "kind": "change entry",
+        "claim": "The research capture builders describe these reference geometry branches; the entry does not establish production conversion.",
+        "quote": "The branches cover three-point planes, axes, points, coordinate systems, center of mass references, bounding boxes, and mate references."
+      }
+    ]
+  }
+}

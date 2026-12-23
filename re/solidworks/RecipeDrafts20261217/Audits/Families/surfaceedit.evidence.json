@@ -1,0 +1,94 @@
+{
+  "_meta": {
+    "family": "family:surfaceedit",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted searches of recipe specs and corpus coverage, research records, archive, writer research and allowed measurements and acceptance records, gotchas and changes, references, adapter Core and Archive, using surface operation names, native type names and mo* trim, extend and parting classes; read cited source and open PR metadata, file lists and pertinent upstream text.",
+    "limitations": [
+      "Searches are targeted rather than exhaustive; no family-specific reader was found and empty reader arrays do not prove one cannot exist.",
+      "The support matrix records an older revision and is not current acceptance; the corpus coverage page describes a removed writer and is not a current capability statement.",
+      "Recipe proposals, class-name matches, generic feature classification and open PR work are not recorded native capture or native acceptance.",
+      "Restricted cases and revolve parts were not opened; no CAD application or network was used."
+    ]
+  },
+  "subfeatures": {
+    "family:surfaceedit:knit-surface": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "surface-knit",
+        "kind": "hypothesis",
+        "claim": "The proposed knit recipe requests creation of a solid. This is a proposal, not a capture.",
+        "quote": "Knit them with the option to create a solid."
+      }
+    ],
+    "family:surfaceedit:extend-surface": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "surface-extend",
+        "kind": "hypothesis",
+        "claim": "The proposed extend recipe requests a 10 mm same-surface edge extension. This is a proposal, not a capture.",
+        "quote": "Extend the edge x = 40 of SeedSurface by distance_mm = 10, same surface."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/SavedRefFields.py",
+        "section": "KSavedRefFields / moEntityId_c accepted f08 class predicate",
+        "kind": "hypothesis",
+        "claim": "An edge-identity class name suggests a possible connection to surface extension; operation ownership and semantics remain unknown.",
+        "quote": "(\"literal\", \"moSurfExtTrimmedEdgeIdRep_c\"),"
+      }
+    ],
+    "family:surfaceedit:trim-surface": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "surface-trim",
+        "kind": "hypothesis",
+        "claim": "The proposed trim recipe keeps the x < 30 side of the seed surface. This is a proposal, not a capture.",
+        "quote": "Sketch a line x = 30 across SeedSurface and trim, keeping the x < 30 side."
+      }
+    ],
+    "family:surfaceedit:mutual-trim": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "surface-mutual-trim",
+        "kind": "hypothesis",
+        "claim": "The proposed mutual trim recipe retains one specified region of each surface. This is a proposal, not a capture.",
+        "quote": "Mutual-trim both surfaces, keeping the y < 10 and z > 0 regions."
+      }
+    ],
+    "family:surfaceedit:untrim-surface": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "surface-untrim",
+        "kind": "hypothesis",
+        "claim": "The proposed untrim recipe removes the internal hole-edge trim. This is a proposal, not a capture.",
+        "quote": "Untrim the internal hole edge."
+      }
+    ],
+    "family:surfaceedit:surface-flatten": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "surface-flatten",
+        "kind": "hypothesis",
+        "claim": "The proposed flatten recipe flattens its seed onto XY. This is a proposal, not a capture.",
+        "quote": "Flatten it onto XY."
+      }
+    ],
+    "family:surfaceedit:parting-surface": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "surface-parting",
+        "kind": "hypothesis",
+        "claim": "The proposed parting recipe requests a 5 mm surface perpendicular to pull. This is a proposal, not a capture.",
+        "quote": "Create a parting surface 5 mm wide, perpendicular to the pull."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/SavedRefFields.py",
+        "section": "KSavedRefFields / moEntityId_c accepted f08 class predicate",
+        "kind": "hypothesis",
+        "claim": "A surface-identity class name suggests a possible connection to parting geometry; operation ownership and semantics remain unknown.",
+        "quote": "(\"literal\", \"moMoldPartingGeomSurfIdRep_c\"),"
+      }
+    ]
+  }
+}

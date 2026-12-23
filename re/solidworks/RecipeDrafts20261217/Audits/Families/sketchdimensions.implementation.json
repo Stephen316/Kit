@@ -1,0 +1,316 @@
+{
+  "_meta": {
+    "family": "family:sketchdimensions",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted searches for sketch dimensions, driving, driven, tolerance, linked, angular, radial, ordinate, arc length, sgCircleDim and sgPntPntDist across catalogue, recipe specs, records, writer research, archive, coverage, measurements, gotchas, change entries, references and adapter sources. Read selected code and offline PR metadata and patches; no CAD, conversion, network or new captures.",
+    "limitations": [
+      "Targeted searches cannot establish absence; empty arrays mean no feature-specific reader was located in the inspected subset.",
+      "Historical captures and open PR proposals do not establish acceptance at this revision.",
+      "Styles are document-level settings, not proof that individual sketch dimension instances are decoded.",
+      "The support matrix is a separate historical publication boundary, not evidence of complete dimensional semantics."
+    ]
+  },
+  "subfeatures": [
+    {
+      "id": "family:sketchdimensions:linear-dimension",
+      "name": "Linear dimension",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Sketch/Cursor.py",
+          "function/class": "ReadDistanceMut",
+          "verified_by_reading": true,
+          "scope": "Reads a named length parameter and two point handles for a distance record; does not itself establish general dimension coverage.",
+          "quote": "DimId, ValueId, State = ReadDimFields(Cursor, \"moLengthParameter_c\")"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Sketch/Geometry.py",
+          "function/class": "BindDimensions",
+          "verified_by_reading": true,
+          "scope": "Binds each of the two handles to a local point identity and refuses out-of-range points.",
+          "quote": "0 <= Position < len(Points), True, \"dimension point in its sketch\""
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The historical matrix limits its bounded part publication and says sketch dimensions outside its profile refuse; this is not a family-level acceptance claim.",
+        "quote": "sketch constraints/dimensions outside that profile refuse."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "Documentation/Changes/Solidworks/Construction/SolidworksMeasuredPartPublication.md",
+          "section": "Current publication boundary",
+          "claim": "The documented current part writer refuses a request containing sketch dimensions before output staging.",
+          "quote": "Sketch dimensions and\nrelations require their own profile, and a request containing them refuses\nbefore output staging."
+        },
+        {
+          "file": "re/solidworks/SketchDimensionByteMap.md",
+          "section": "P04 display link",
+          "claim": "The documented display contains varying placement fields without an established complete display serializer.",
+          "quote": "A complete display serializer is not established."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchdimensions:angular-dimension",
+      "name": "Angular dimension",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The historical matrix limits its bounded part publication and says sketch dimensions outside its profile refuse; this is not a family-level acceptance claim.",
+        "quote": "sketch constraints/dimensions outside that profile refuse."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "Documentation/Changes/Solidworks/Construction/SolidworksMeasuredPartPublication.md",
+          "section": "Current publication boundary",
+          "claim": "The documented current part writer refuses a request containing sketch dimensions before output staging.",
+          "quote": "Sketch dimensions and\nrelations require their own profile, and a request containing them refuses\nbefore output staging."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchdimensions:diameter-dimension",
+      "name": "Diameter dimension",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Sketch/CircularMembers.py",
+          "function/class": "ReadDiameter",
+          "verified_by_reading": true,
+          "scope": "Reads the single radial G1 value, requires type 15 and two serialized operand fields, and rejects other states.",
+          "quote": "StateValue == 0 and Cursor.ReadInts(\"<i4H\") == (15, 2, 0, 0, 0),"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Dimensions/RadialTarget.py",
+          "function/class": "RadialTarget",
+          "verified_by_reading": true,
+          "scope": "Matches an already-read radius or diameter against a unique circle and native operand; returns no match outside its guards.",
+          "quote": "Factor = 2 if Dimension.kind == \"diameter\" else 1"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The historical matrix limits its bounded part publication and says sketch dimensions outside its profile refuse; this is not a family-level acceptance claim.",
+        "quote": "sketch constraints/dimensions outside that profile refuse."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "Documentation/Changes/Solidworks/Construction/SolidworksMeasuredPartPublication.md",
+          "section": "Current publication boundary",
+          "claim": "The documented current part writer refuses a request containing sketch dimensions before output staging.",
+          "quote": "Sketch dimensions and\nrelations require their own profile, and a request containing them refuses\nbefore output staging."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Sketch/CircularMembers.py",
+          "section": "ReadDiameter",
+          "claim": "This bounded circular reader refuses other G1 diameter states.",
+          "quote": "\"unsupported G1 diameter state\""
+        }
+      ]
+    },
+    {
+      "id": "family:sketchdimensions:radius-dimension",
+      "name": "Radius dimension",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/Dimensions/RadialTarget.py",
+          "function/class": "RadialTarget",
+          "verified_by_reading": true,
+          "scope": "Attempts to associate an already-read radius with a unique circle and its native operand; no match is returned outside the guards.",
+          "quote": "Dimension.kind == \"radius\"\n                and Dimension.source_text.lstrip().startswith(\"R\")"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The historical matrix limits its bounded part publication and says sketch dimensions outside its profile refuse; this is not a family-level acceptance claim.",
+        "quote": "sketch constraints/dimensions outside that profile refuse."
+      },
+      "open_upstream_prs": [
+        {
+          "number": 751,
+          "title": "fix(reader): bind exact sketch radii and arc lengths behind rounded labels",
+          "url": "https://github.com/TryUniCAD/Kit/pull/751",
+          "claim": "Open proposal uses a unique named scalar and rounded label agreement to refine radius values; it is not the pinned implementation."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "Documentation/Changes/Solidworks/Construction/SolidworksMeasuredPartPublication.md",
+          "section": "Current publication boundary",
+          "claim": "The documented current part writer refuses a request containing sketch dimensions before output staging.",
+          "quote": "Sketch dimensions and\nrelations require their own profile, and a request containing them refuses\nbefore output staging."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Sketch/CircularMembers.py",
+          "section": "ReadDiameter",
+          "claim": "The inspected circular archive path accepts type 15, not the radius record described in annular research.",
+          "quote": "StateValue == 0 and Cursor.ReadInts(\"<i4H\") == (15, 2, 0, 0, 0),"
+        }
+      ]
+    },
+    {
+      "id": "family:sketchdimensions:arc-length-dimension",
+      "name": "Arc length dimension",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The historical matrix limits its bounded part publication and says sketch dimensions outside its profile refuse; this is not a family-level acceptance claim.",
+        "quote": "sketch constraints/dimensions outside that profile refuse."
+      },
+      "open_upstream_prs": [
+        {
+          "number": 756,
+          "title": "feat(solidworks): read saved sketch slots, circular patterns and arc lengths",
+          "url": "https://github.com/TryUniCAD/Kit/pull/756",
+          "claim": "Open proposal adds a saved-path arc-length record layout; its PR body says the public document is unchanged and the cold writer still refuses it."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "Documentation/Changes/Solidworks/Construction/SolidworksMeasuredPartPublication.md",
+          "section": "Current publication boundary",
+          "claim": "The documented current part writer refuses a request containing sketch dimensions before output staging.",
+          "quote": "Sketch dimensions and\nrelations require their own profile, and a request containing them refuses\nbefore output staging."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchdimensions:ordinate-dimension",
+      "name": "Ordinate dimension",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The historical matrix limits its bounded part publication and says sketch dimensions outside its profile refuse; this is not a family-level acceptance claim.",
+        "quote": "sketch constraints/dimensions outside that profile refuse."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "Documentation/Changes/Solidworks/Construction/SolidworksMeasuredPartPublication.md",
+          "section": "Current publication boundary",
+          "claim": "The documented current part writer refuses a request containing sketch dimensions before output staging.",
+          "quote": "Sketch dimensions and\nrelations require their own profile, and a request containing them refuses\nbefore output staging."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchdimensions:driving-dimension",
+      "name": "Driving dimension",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Sketch/Cursor.py",
+          "function/class": "ReadDistanceMut",
+          "verified_by_reading": true,
+          "scope": "Reads a named length parameter and two point handles for a distance record; does not itself establish general dimension coverage.",
+          "quote": "DimId, ValueId, State = ReadDimFields(Cursor, \"moLengthParameter_c\")"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Sketch/Geometry.py",
+          "function/class": "BindDimensions",
+          "verified_by_reading": true,
+          "scope": "Binds each of the two handles to a local point identity and refuses out-of-range points.",
+          "quote": "0 <= Position < len(Points), True, \"dimension point in its sketch\""
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The historical matrix limits its bounded part publication and says sketch dimensions outside its profile refuse; this is not a family-level acceptance claim.",
+        "quote": "sketch constraints/dimensions outside that profile refuse."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "Documentation/Changes/Solidworks/Construction/SolidworksMeasuredPartPublication.md",
+          "section": "Current publication boundary",
+          "claim": "The documented current part writer refuses a request containing sketch dimensions before output staging.",
+          "quote": "Sketch dimensions and\nrelations require their own profile, and a request containing them refuses\nbefore output staging."
+        },
+        {
+          "file": "re/solidworks/SketchDimensionByteMap.md",
+          "section": "P04 display link",
+          "claim": "The documented display contains varying placement fields without an established complete display serializer.",
+          "quote": "A complete display serializer is not established."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchdimensions:driven-reference-dimension",
+      "name": "Driven reference dimension",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The historical matrix limits its bounded part publication and says sketch dimensions outside its profile refuse; this is not a family-level acceptance claim.",
+        "quote": "sketch constraints/dimensions outside that profile refuse."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "Documentation/Changes/Solidworks/Construction/SolidworksMeasuredPartPublication.md",
+          "section": "Current publication boundary",
+          "claim": "The documented current part writer refuses a request containing sketch dimensions before output staging.",
+          "quote": "Sketch dimensions and\nrelations require their own profile, and a request containing them refuses\nbefore output staging."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchdimensions:dimension-tolerance",
+      "name": "Dimension tolerance",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The historical matrix limits its bounded part publication and says sketch dimensions outside its profile refuse; this is not a family-level acceptance claim.",
+        "quote": "sketch constraints/dimensions outside that profile refuse."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "Documentation/Changes/Solidworks/Construction/SolidworksMeasuredPartPublication.md",
+          "section": "Current publication boundary",
+          "claim": "The documented current part writer refuses a request containing sketch dimensions before output staging.",
+          "quote": "Sketch dimensions and\nrelations require their own profile, and a request containing them refuses\nbefore output staging."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchdimensions:linked-dimension",
+      "name": "Linked dimension",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/Native.py",
+          "function/class": "ParseNative",
+          "verified_by_reading": true,
+          "scope": "Scans equation text only when both manager and relation class names are present; this does not establish general linked-dimension ownership.",
+          "quote": "if not {\"moRelMgr_c\", \"moRelation_c\"} <= ClassNames:"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The historical matrix limits its bounded part publication and says sketch dimensions outside its profile refuse; this is not a family-level acceptance claim.",
+        "quote": "sketch constraints/dimensions outside that profile refuse."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "Documentation/Changes/Solidworks/Construction/SolidworksMeasuredPartPublication.md",
+          "section": "Current publication boundary",
+          "claim": "The documented current part writer refuses a request containing sketch dimensions before output staging.",
+          "quote": "Sketch dimensions and\nrelations require their own profile, and a request containing them refuses\nbefore output staging."
+        }
+      ]
+    }
+  ]
+}

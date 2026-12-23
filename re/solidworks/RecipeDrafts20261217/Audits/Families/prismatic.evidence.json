@@ -1,0 +1,120 @@
+{
+  "_meta": {
+    "family": "family:prismatic",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted searches for rib, shell, draft and native mo* classes across recipe specs, records, writer research, archive, measurements, permitted captures, feature ladders, gotchas, changes, references and production adapter; read reader call paths and offline open PR metadata and selected PR 255 code. No network, CAD, reserved cases, or source file modification.",
+    "limitations": [
+      "Search results are not proof of absence; recipe proposals are hypotheses.",
+      "The SupportMatrix describes an older revision; its generic boundary is not feature-specific acceptance.",
+      "Open PRs and historical observations are separate from pinned source; no new native verification was performed.",
+      "Generic feature kind classification is not a feature-specific reader."
+    ]
+  },
+  "subfeatures": {
+    "family:prismatic:rib": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipe rib",
+        "kind": "hypothesis",
+        "claim": "The proposed recipe specifies: Add a rib of thickness_mm = 2, mid-plane, filling towards the wall and plate.",
+        "quote": "Add a rib of thickness_mm = 2, mid-plane, filling towards the wall and plate."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+        "section": "KFeatureKindByNative",
+        "kind": "hypothesis",
+        "claim": "The native name token rib maps to the general extrusion kind; this does not establish rib field semantics.",
+        "quote": "\"rib\": FeatureKind.EXTRUSION"
+      }
+    ],
+    "family:prismatic:shell": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipe shell",
+        "kind": "hypothesis",
+        "claim": "The proposed recipe specifies: Shell SeedBody inward with thickness_mm = 1, removing the top face.",
+        "quote": "Shell SeedBody inward with thickness_mm = 1, removing the top face."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Native.py",
+        "section": "DecodeFinish",
+        "kind": "decoder field",
+        "claim": "For shell the operation decoder marks selection candidates as faces.",
+        "quote": "selection_kind=\"face\" if FeatureType == \"shell\" else \"edge\""
+      },
+      {
+        "file": "Documentation/Gotchas/Research/Authoring/ShellCreationContract.md",
+        "section": "Shell creation returns void and direction readback is an integer",
+        "kind": "gotcha",
+        "claim": "The documented shell creation call is void, selection uses mark 1 and direction readback uses integers.",
+        "quote": "void InsertFeatureShell(thicknessMetres, outwardBool), requires removed-face selection mark1, and represents IShellFeatureData.Direction as integer0 inward or1 outward."
+      },
+      {
+        "file": "re/automation/Acceptance/CatalogueInwardShell/README.md",
+        "section": "Actual process evidence",
+        "kind": "hypothesis",
+        "claim": "The inward-shell work recorded process checks only; no native application or decoder ran, so it holds no measured shell result.",
+        "quote": "No native application or decoder ran."
+      }
+    ],
+    "family:prismatic:neutral-plane-draft": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipe draft-neutral",
+        "kind": "hypothesis",
+        "claim": "The proposed recipe specifies: Draft the four side faces by 5 degrees inward going up, with the bottom face as neutral plane.",
+        "quote": "Draft the four side faces by 5 degrees inward going up, with the bottom face as neutral plane."
+      },
+      {
+        "file": "re/automation/Acceptance/CatalogueNeutralDraft/NativeEvidence.md",
+        "section": "Neutral draft source-bound qualification evidence",
+        "kind": "measured capture",
+        "claim": "A recorded native author/reopen campaign created 15 archives and 38 geometry observations.",
+        "quote": "created 15 archives and 38 geometry observations through independent native author/reopen owners."
+      },
+      {
+        "file": "Documentation/Gotchas/Research/Workers/SolidWorks/Draft/NeutralDraftSharedSelectionCount.md",
+        "section": "Neutral draft count getters share their selected-entity count",
+        "kind": "gotcha",
+        "claim": "The four-angle pilot recorded Type 0 and four actual face witnesses together with a parting-line count of four.",
+        "quote": "All 38 retained observations from the four-angle 0bcffa8 pilot instead report Type 0, four faces, four actual typed source-face witnesses and a parting-line count of four."
+      },
+      {
+        "file": "Documentation/Gotchas/Research/Workers/SolidWorks/Draft/NeutralDraftSharedSelectionCount.md",
+        "section": "Neutral draft count getters share their selected-entity count",
+        "kind": "gotcha",
+        "claim": "Equal counts do not establish the presence of four parting edges.",
+        "quote": "This does not establish four parting edges."
+      }
+    ],
+    "family:prismatic:parting-line-draft": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipe draft-parting",
+        "kind": "hypothesis",
+        "claim": "The proposed recipe specifies: Add a parting-line draft of 3 degrees on that line, pull direction +Z.",
+        "quote": "Add a parting-line draft of 3 degrees on that line, pull direction +Z."
+      }
+    ],
+    "family:prismatic:step-draft": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipe draft-step",
+        "kind": "hypothesis",
+        "claim": "The proposed recipe specifies: Add a step draft of 3 degrees, tapered steps.",
+        "quote": "Add a step draft of 3 degrees, tapered steps."
+      }
+    ],
+    "family:prismatic:draftxpert": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipe draft-xpert",
+        "kind": "hypothesis",
+        "claim": "The proposed recipe specifies: Use DraftXpert to draft the four side faces 2 degrees inward, neutral plane the bottom face.",
+        "quote": "Use DraftXpert to draft the four side faces 2 degrees inward, neutral plane the bottom face."
+      }
+    ]
+  }
+}

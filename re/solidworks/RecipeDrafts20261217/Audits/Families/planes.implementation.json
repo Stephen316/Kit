@@ -1,0 +1,252 @@
+{
+  "_meta": {
+    "family": "family:planes",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline static search of feature recipes, corpus coverage, records, writer research, archive, permitted measurement and capture records, gotchas, change entries, reference documentation, SOLIDWORKS source readers and open-PR metadata and file lists; read cited source and selected PR research. Excluded reserved paths and all part files. No runtime or network.",
+    "limitations": [
+      "Evidence is bounded by the inspected revision and searched documents; empty lists do not prove absence.",
+      "Recipes are proposals, not measurements; historical donor experiments are not production writing evidence.",
+      "Open PR research is separate from the pinned implementation. No conversion, native application or acceptance was run in this audit."
+    ]
+  },
+  "subfeatures": [
+    {
+      "id": "family:planes:coincident-plane",
+      "name": "Coincident plane",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix bounds part output to a Front-plane line loop and one blind boss; it does not assert general constructed-plane output.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "Documentation/Reference/Operations/SupportMatrix.md",
+          "section": "File types, versions and feature boundaries",
+          "claim": "The matrix keeps opaque native definitions outside portable semantics; a generic tree entry is not a feature-specific typed definition.",
+          "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+        }
+      ]
+    },
+    {
+      "id": "family:planes:offset-plane",
+      "name": "Offset plane",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/Planes/ReadOffsetSource.py",
+          "function/class": "ReadOffsetGraph",
+          "verified_by_reading": true,
+          "scope": "Read at this revision: inventories typed plane-data nodes through the source graph and requires complete graph closure.",
+          "quote": "raise ValueError(\"offset planes require complete source graph closure\")"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Planes/ReadOffsetControl.py",
+          "function/class": "ReadOffsetParam",
+          "verified_by_reading": true,
+          "scope": "Read at this revision: follows the plane distance dimension to a length parameter and requires one local handle and positive value.",
+          "quote": "Parameter = RequireNative(Dimension.FieldsValue.get(\"f28\"), \"moLengthParameter_c\")"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Planes/ReadOffsetOwner.py",
+          "function/class": "ReadOffsetOwner",
+          "verified_by_reading": true,
+          "scope": "Read at this revision: explicitly requires a component reference-plane class for the parent wrapper.",
+          "quote": "Reference = RequireNative(Wrapper.get(\"f58\"), \"moCompRefPlane_c\")"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Planes/ReadOffsetFrame.py",
+          "function/class": "ReadOffsetFrame",
+          "verified_by_reading": true,
+          "scope": "Read at this revision: refuses a nonpositive source distance and checks the principal parent and inverse placement.",
+          "quote": "raise ValueError(\"offset plane sign domain is unqualified\")"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Planes/BindOffsetPlane.py",
+          "function/class": "BindOffsetPlane",
+          "verified_by_reading": true,
+          "scope": "Read at this revision: binds the produced support, parent and parameter into an offset definition after document checks.",
+          "quote": "definition=OffsetPlane(Support.id, Parent.id, Param.id),"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Planes/RefuseOffsetPlane.py",
+          "function/class": "RefuseOffset",
+          "verified_by_reading": true,
+          "scope": "Read at this revision: records an unqualified offset semantic diagnostic when selected offset sources are refused.",
+          "quote": "Diagnostic(\"sldprt.offset_plane_semantics_unqualified\", Reason),"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix bounds part output to a Front-plane line loop and one blind boss; it does not assert general constructed-plane output.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 121,
+          "title": "feat(solidworks): build generative archives and native construction research",
+          "url": "https://github.com/TryUniCAD/Kit/pull/121",
+          "claim": "Open research proposes a positive principal-plane offset constructor with a circle and blind boss; the cited change entry says native open, edit, rebuild, save and reopen remain open. This is not pinned implementation."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksBoundOffsetPlane.md",
+          "section": "initial source domain",
+          "claim": "The bounded source reader refuses the listed unmeasured forms.",
+          "quote": "Other axes, constructed parents, nonpositive distances, alternate flags, external references, expressions and configuration overrides refuse the semantic refinement."
+        },
+        {
+          "file": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksBoundOffsetPlane.md",
+          "section": "writer boundary",
+          "claim": "The bound offset-plane definition has no writer implementation.",
+          "quote": "The new definition has no writer implementation."
+        }
+      ]
+    },
+    {
+      "id": "family:planes:mid-plane",
+      "name": "Mid plane",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix bounds part output to a Front-plane line loop and one blind boss; it does not assert general constructed-plane output.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "Documentation/Reference/Operations/SupportMatrix.md",
+          "section": "File types, versions and feature boundaries",
+          "claim": "The matrix keeps opaque native definitions outside portable semantics; a generic tree entry is not a feature-specific typed definition.",
+          "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+        }
+      ]
+    },
+    {
+      "id": "family:planes:angled-plane",
+      "name": "Angled plane",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix bounds part output to a Front-plane line loop and one blind boss; it does not assert general constructed-plane output.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "Documentation/Reference/Operations/SupportMatrix.md",
+          "section": "File types, versions and feature boundaries",
+          "claim": "The matrix keeps opaque native definitions outside portable semantics; a generic tree entry is not a feature-specific typed definition.",
+          "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+        }
+      ]
+    },
+    {
+      "id": "family:planes:parallel-plane",
+      "name": "Parallel plane",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix bounds part output to a Front-plane line loop and one blind boss; it does not assert general constructed-plane output.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "Documentation/Reference/Operations/SupportMatrix.md",
+          "section": "File types, versions and feature boundaries",
+          "claim": "The matrix keeps opaque native definitions outside portable semantics; a generic tree entry is not a feature-specific typed definition.",
+          "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+        }
+      ]
+    },
+    {
+      "id": "family:planes:perpendicular-plane",
+      "name": "Perpendicular plane",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix bounds part output to a Front-plane line loop and one blind boss; it does not assert general constructed-plane output.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "Documentation/Reference/Operations/SupportMatrix.md",
+          "section": "File types, versions and feature boundaries",
+          "claim": "The matrix keeps opaque native definitions outside portable semantics; a generic tree entry is not a feature-specific typed definition.",
+          "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+        }
+      ]
+    },
+    {
+      "id": "family:planes:tangent-plane",
+      "name": "Tangent plane",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix bounds part output to a Front-plane line loop and one blind boss; it does not assert general constructed-plane output.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "Documentation/Reference/Operations/SupportMatrix.md",
+          "section": "File types, versions and feature boundaries",
+          "claim": "The matrix keeps opaque native definitions outside portable semantics; a generic tree entry is not a feature-specific typed definition.",
+          "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+        }
+      ]
+    },
+    {
+      "id": "family:planes:projected-plane",
+      "name": "Projected plane",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix bounds part output to a Front-plane line loop and one blind boss; it does not assert general constructed-plane output.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "Documentation/Reference/Operations/SupportMatrix.md",
+          "section": "File types, versions and feature boundaries",
+          "claim": "The matrix keeps opaque native definitions outside portable semantics; a generic tree entry is not a feature-specific typed definition.",
+          "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+        }
+      ]
+    },
+    {
+      "id": "family:planes:view-parallel-plane",
+      "name": "View parallel plane",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix bounds part output to a Front-plane line loop and one blind boss; it does not assert general constructed-plane output.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "Documentation/Reference/Operations/SupportMatrix.md",
+          "section": "File types, versions and feature boundaries",
+          "claim": "The matrix keeps opaque native definitions outside portable semantics; a generic tree entry is not a feature-specific typed definition.",
+          "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+        }
+      ]
+    }
+  ]
+}

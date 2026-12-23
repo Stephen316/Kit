@@ -1,0 +1,714 @@
+{
+  "_meta": {
+    "family": "family:sketchrelations",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline, targeted searches for family IDs, relation synonyms, native constraint classes and reader paths in recipe specs, corpus coverage, records, writer research, archive, measurements, allowed captures, gotchas, changes, references and adapter source; read matching sources and relevant offline open-PR metadata, file lists and proposal content. No CAD or network.",
+    "limitations": [
+      "Targeted searches cannot prove absence; empty reader lists mean no feature-specific reader was found in this audit.",
+      "Recipe entries are proposed fixtures, not measured outcomes. P04 results apply only to the recorded captures and bounded paths.",
+      "The support matrix is a historical boundary, not independent acceptance for any listed relation. Open proposals are not pinned implementation.",
+      "Reserved paths and inputs were excluded; no native capture, conversion or target-application test was performed."
+    ]
+  },
+  "subfeatures": [
+    {
+      "id": "family:sketchrelations:coincident-relation",
+      "name": "Coincident relation",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Sketch/Relations.py",
+          "function/class": "ReadCoincidence",
+          "verified_by_reading": true,
+          "scope": "Reads bounded type-9 two-point coincidence and guards active, suppressed and deleted states.",
+          "quote": "(Suppressed, Deleted) in ((0, 0), (1, 0), (0, 1))"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Sketch/Relations.py",
+          "function/class": "ReadPointPair",
+          "verified_by_reading": true,
+          "scope": "Requires two distinct local point indices for nondeleted coincidence; deleted records retain handles without resolved participants.",
+          "quote": "len(set(Indices)) == 2 and all(0 <= Index < len(PointIds) for Index in Indices)"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/RectRelations.py",
+          "function/class": "ProjectOrigin",
+          "verified_by_reading": true,
+          "scope": "Projects a bounded rectangle origin coincidence with preserved native operand order.",
+          "quote": "for PointId in Relation[\"point_native_ids\"]"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Sketch/CircularMembers.py",
+          "function/class": "ReadOriginJoin",
+          "verified_by_reading": true,
+          "scope": "Requires an active, unsuppressed circle-center and origin-proxy join.",
+          "quote": "and set(Coincident[\"point_indices\"]) == {Center, Proxy}"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix describes part/assembly interpretation with opaque definitions outside portable semantics; it does not establish acceptance for this relation.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 600,
+          "title": "consolidate research automation and evidence deliveries",
+          "url": "https://github.com/TryUniCAD/Kit/pull/600",
+          "claim": "Open consolidation contains proposed research authoring and reopen-verification infrastructure for all 16 relation scopes; the proposal states native calls and solver outcomes were not measured. It is not pinned implementation."
+        },
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Open consolidation contains proposed research authoring and reopen-verification infrastructure for all 16 relation scopes; the proposal states native calls and solver outcomes were not measured. It is not pinned implementation."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "Documentation/Gotchas/Conversion/NativeSketchFieldRefusal.md",
+          "section": "Actual behavior",
+          "claim": "Known constraint kinds can still have empty entity bindings; general identity and operand resolution remain open.",
+          "quote": "Sketch relations can\nretain a known constraint kind with empty entity bindings."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Sketch/Relations.py",
+          "section": "ReadCoincidence",
+          "claim": "This parser is guarded to the two-point type-9 form, not arbitrary coincidence operands.",
+          "quote": "(DimensionId, TypeValue, Operands, Reserved),\n        (-1, 9, 2, 0),\n        \"two-point coincidence\""
+        }
+      ]
+    },
+    {
+      "id": "family:sketchrelations:horizontal-relation",
+      "name": "Horizontal relation",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Sketch/Relations.py",
+          "function/class": "ReadRelations",
+          "verified_by_reading": true,
+          "scope": "Reads each one-member type and an sgLineHandle in the guarded inline group.",
+          "quote": "Target = Cursor.ReadObject(\"sgLineHandle\")"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Sketch/Geometry.py",
+          "function/class": "BindRelations",
+          "verified_by_reading": true,
+          "scope": "Restricts one-member types to the axis mapping and resolves a local line slot.",
+          "quote": "TypeValue in KAxisRelations, True, \"supported one-member relation type\""
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Cut/CutAxes.py",
+          "function/class": "ProjectCutAxes",
+          "verified_by_reading": true,
+          "scope": "For the bounded cut source, projects saved relation kinds to bound configuration lines.",
+          "quote": "(ConstraintRef(Lines[Relation[\"segment_native_id\"]].EntityId),)"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix describes part/assembly interpretation with opaque definitions outside portable semantics; it does not establish acceptance for this relation.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 600,
+          "title": "consolidate research automation and evidence deliveries",
+          "url": "https://github.com/TryUniCAD/Kit/pull/600",
+          "claim": "Open consolidation contains proposed research authoring and reopen-verification infrastructure for all 16 relation scopes; the proposal states native calls and solver outcomes were not measured. It is not pinned implementation."
+        },
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Open consolidation contains proposed research authoring and reopen-verification infrastructure for all 16 relation scopes; the proposal states native calls and solver outcomes were not measured. It is not pinned implementation."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "Documentation/Gotchas/Conversion/NativeSketchFieldRefusal.md",
+          "section": "Actual behavior",
+          "claim": "Known constraint kinds can still have empty entity bindings; general identity and operand resolution remain open.",
+          "quote": "Sketch relations can\nretain a known constraint kind with empty entity bindings."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Sketch/Geometry.py",
+          "section": "BindRelations",
+          "claim": "The one-member relation reader refuses types outside its horizontal/vertical mapping.",
+          "quote": "TypeValue in KAxisRelations, True, \"supported one-member relation type\""
+        }
+      ]
+    },
+    {
+      "id": "family:sketchrelations:vertical-relation",
+      "name": "Vertical relation",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Sketch/Relations.py",
+          "function/class": "ReadRelations",
+          "verified_by_reading": true,
+          "scope": "Reads each one-member type and an sgLineHandle in the guarded inline group.",
+          "quote": "Target = Cursor.ReadObject(\"sgLineHandle\")"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Sketch/Geometry.py",
+          "function/class": "BindRelations",
+          "verified_by_reading": true,
+          "scope": "Restricts one-member types to the axis mapping and resolves a local line slot.",
+          "quote": "TypeValue in KAxisRelations, True, \"supported one-member relation type\""
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Cut/CutAxes.py",
+          "function/class": "ProjectCutAxes",
+          "verified_by_reading": true,
+          "scope": "For the bounded cut source, projects saved relation kinds to bound configuration lines.",
+          "quote": "(ConstraintRef(Lines[Relation[\"segment_native_id\"]].EntityId),)"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix describes part/assembly interpretation with opaque definitions outside portable semantics; it does not establish acceptance for this relation.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 600,
+          "title": "consolidate research automation and evidence deliveries",
+          "url": "https://github.com/TryUniCAD/Kit/pull/600",
+          "claim": "Open consolidation contains proposed research authoring and reopen-verification infrastructure for all 16 relation scopes; the proposal states native calls and solver outcomes were not measured. It is not pinned implementation."
+        },
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Open consolidation contains proposed research authoring and reopen-verification infrastructure for all 16 relation scopes; the proposal states native calls and solver outcomes were not measured. It is not pinned implementation."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "Documentation/Gotchas/Conversion/NativeSketchFieldRefusal.md",
+          "section": "Actual behavior",
+          "claim": "Known constraint kinds can still have empty entity bindings; general identity and operand resolution remain open.",
+          "quote": "Sketch relations can\nretain a known constraint kind with empty entity bindings."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Sketch/Geometry.py",
+          "section": "BindRelations",
+          "claim": "The one-member relation reader refuses types outside its horizontal/vertical mapping.",
+          "quote": "TypeValue in KAxisRelations, True, \"supported one-member relation type\""
+        }
+      ]
+    },
+    {
+      "id": "family:sketchrelations:parallel-relation",
+      "name": "Parallel relation",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix describes part/assembly interpretation with opaque definitions outside portable semantics; it does not establish acceptance for this relation.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 600,
+          "title": "consolidate research automation and evidence deliveries",
+          "url": "https://github.com/TryUniCAD/Kit/pull/600",
+          "claim": "Open consolidation contains proposed research authoring and reopen-verification infrastructure for all 16 relation scopes; the proposal states native calls and solver outcomes were not measured. It is not pinned implementation."
+        },
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Open consolidation contains proposed research authoring and reopen-verification infrastructure for all 16 relation scopes; the proposal states native calls and solver outcomes were not measured. It is not pinned implementation."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "Documentation/Gotchas/Conversion/NativeSketchFieldRefusal.md",
+          "section": "Actual behavior",
+          "claim": "Known constraint kinds can still have empty entity bindings; general identity and operand resolution remain open.",
+          "quote": "Sketch relations can\nretain a known constraint kind with empty entity bindings."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Sketch/Geometry.py",
+          "section": "BindRelations",
+          "claim": "The bounded one-member reader only permits its horizontal/vertical type map; it is not a reader for this relation.",
+          "quote": "TypeValue in KAxisRelations, True, \"supported one-member relation type\""
+        }
+      ]
+    },
+    {
+      "id": "family:sketchrelations:perpendicular-relation",
+      "name": "Perpendicular relation",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix describes part/assembly interpretation with opaque definitions outside portable semantics; it does not establish acceptance for this relation.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 600,
+          "title": "consolidate research automation and evidence deliveries",
+          "url": "https://github.com/TryUniCAD/Kit/pull/600",
+          "claim": "Open consolidation contains proposed research authoring and reopen-verification infrastructure for all 16 relation scopes; the proposal states native calls and solver outcomes were not measured. It is not pinned implementation."
+        },
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Open consolidation contains proposed research authoring and reopen-verification infrastructure for all 16 relation scopes; the proposal states native calls and solver outcomes were not measured. It is not pinned implementation."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "Documentation/Gotchas/Conversion/NativeSketchFieldRefusal.md",
+          "section": "Actual behavior",
+          "claim": "Known constraint kinds can still have empty entity bindings; general identity and operand resolution remain open.",
+          "quote": "Sketch relations can\nretain a known constraint kind with empty entity bindings."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Sketch/Geometry.py",
+          "section": "BindRelations",
+          "claim": "The bounded one-member reader only permits its horizontal/vertical type map; it is not a reader for this relation.",
+          "quote": "TypeValue in KAxisRelations, True, \"supported one-member relation type\""
+        }
+      ]
+    },
+    {
+      "id": "family:sketchrelations:tangent-relation",
+      "name": "Tangent relation",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix describes part/assembly interpretation with opaque definitions outside portable semantics; it does not establish acceptance for this relation.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 600,
+          "title": "consolidate research automation and evidence deliveries",
+          "url": "https://github.com/TryUniCAD/Kit/pull/600",
+          "claim": "Open consolidation contains proposed research authoring and reopen-verification infrastructure for all 16 relation scopes; the proposal states native calls and solver outcomes were not measured. It is not pinned implementation."
+        },
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Open consolidation contains proposed research authoring and reopen-verification infrastructure for all 16 relation scopes; the proposal states native calls and solver outcomes were not measured. It is not pinned implementation."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "Documentation/Gotchas/Conversion/NativeSketchFieldRefusal.md",
+          "section": "Actual behavior",
+          "claim": "Known constraint kinds can still have empty entity bindings; general identity and operand resolution remain open.",
+          "quote": "Sketch relations can\nretain a known constraint kind with empty entity bindings."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Sketch/Geometry.py",
+          "section": "BindRelations",
+          "claim": "The bounded one-member reader only permits its horizontal/vertical type map; it is not a reader for this relation.",
+          "quote": "TypeValue in KAxisRelations, True, \"supported one-member relation type\""
+        }
+      ]
+    },
+    {
+      "id": "family:sketchrelations:concentric-relation",
+      "name": "Concentric relation",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix describes part/assembly interpretation with opaque definitions outside portable semantics; it does not establish acceptance for this relation.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 600,
+          "title": "consolidate research automation and evidence deliveries",
+          "url": "https://github.com/TryUniCAD/Kit/pull/600",
+          "claim": "Open consolidation contains proposed research authoring and reopen-verification infrastructure for all 16 relation scopes; the proposal states native calls and solver outcomes were not measured. It is not pinned implementation."
+        },
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Open consolidation contains proposed research authoring and reopen-verification infrastructure for all 16 relation scopes; the proposal states native calls and solver outcomes were not measured. It is not pinned implementation."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "Documentation/Gotchas/Conversion/NativeSketchFieldRefusal.md",
+          "section": "Actual behavior",
+          "claim": "Known constraint kinds can still have empty entity bindings; general identity and operand resolution remain open.",
+          "quote": "Sketch relations can\nretain a known constraint kind with empty entity bindings."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Sketch/Geometry.py",
+          "section": "BindRelations",
+          "claim": "The bounded one-member reader only permits its horizontal/vertical type map; it is not a reader for this relation.",
+          "quote": "TypeValue in KAxisRelations, True, \"supported one-member relation type\""
+        }
+      ]
+    },
+    {
+      "id": "family:sketchrelations:equal-relation",
+      "name": "Equal relation",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix describes part/assembly interpretation with opaque definitions outside portable semantics; it does not establish acceptance for this relation.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 600,
+          "title": "consolidate research automation and evidence deliveries",
+          "url": "https://github.com/TryUniCAD/Kit/pull/600",
+          "claim": "Open consolidation contains proposed research authoring and reopen-verification infrastructure for all 16 relation scopes; the proposal states native calls and solver outcomes were not measured. It is not pinned implementation."
+        },
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Open consolidation contains proposed research authoring and reopen-verification infrastructure for all 16 relation scopes; the proposal states native calls and solver outcomes were not measured. It is not pinned implementation."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "Documentation/Gotchas/Conversion/NativeSketchFieldRefusal.md",
+          "section": "Actual behavior",
+          "claim": "Known constraint kinds can still have empty entity bindings; general identity and operand resolution remain open.",
+          "quote": "Sketch relations can\nretain a known constraint kind with empty entity bindings."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Sketch/Geometry.py",
+          "section": "BindRelations",
+          "claim": "The bounded one-member reader only permits its horizontal/vertical type map; it is not a reader for this relation.",
+          "quote": "TypeValue in KAxisRelations, True, \"supported one-member relation type\""
+        }
+      ]
+    },
+    {
+      "id": "family:sketchrelations:collinear-relation",
+      "name": "Collinear relation",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix describes part/assembly interpretation with opaque definitions outside portable semantics; it does not establish acceptance for this relation.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 600,
+          "title": "consolidate research automation and evidence deliveries",
+          "url": "https://github.com/TryUniCAD/Kit/pull/600",
+          "claim": "Open consolidation contains proposed research authoring and reopen-verification infrastructure for all 16 relation scopes; the proposal states native calls and solver outcomes were not measured. It is not pinned implementation."
+        },
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Open consolidation contains proposed research authoring and reopen-verification infrastructure for all 16 relation scopes; the proposal states native calls and solver outcomes were not measured. It is not pinned implementation."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "Documentation/Gotchas/Conversion/NativeSketchFieldRefusal.md",
+          "section": "Actual behavior",
+          "claim": "Known constraint kinds can still have empty entity bindings; general identity and operand resolution remain open.",
+          "quote": "Sketch relations can\nretain a known constraint kind with empty entity bindings."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Sketch/Geometry.py",
+          "section": "BindRelations",
+          "claim": "The bounded one-member reader only permits its horizontal/vertical type map; it is not a reader for this relation.",
+          "quote": "TypeValue in KAxisRelations, True, \"supported one-member relation type\""
+        }
+      ]
+    },
+    {
+      "id": "family:sketchrelations:midpoint-relation",
+      "name": "Midpoint relation",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix describes part/assembly interpretation with opaque definitions outside portable semantics; it does not establish acceptance for this relation.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 600,
+          "title": "consolidate research automation and evidence deliveries",
+          "url": "https://github.com/TryUniCAD/Kit/pull/600",
+          "claim": "Open consolidation contains proposed research authoring and reopen-verification infrastructure for all 16 relation scopes; the proposal states native calls and solver outcomes were not measured. It is not pinned implementation."
+        },
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Open consolidation contains proposed research authoring and reopen-verification infrastructure for all 16 relation scopes; the proposal states native calls and solver outcomes were not measured. It is not pinned implementation."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "Documentation/Gotchas/Conversion/NativeSketchFieldRefusal.md",
+          "section": "Actual behavior",
+          "claim": "Known constraint kinds can still have empty entity bindings; general identity and operand resolution remain open.",
+          "quote": "Sketch relations can\nretain a known constraint kind with empty entity bindings."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Sketch/Geometry.py",
+          "section": "BindRelations",
+          "claim": "The bounded one-member reader only permits its horizontal/vertical type map; it is not a reader for this relation.",
+          "quote": "TypeValue in KAxisRelations, True, \"supported one-member relation type\""
+        }
+      ]
+    },
+    {
+      "id": "family:sketchrelations:symmetric-relation",
+      "name": "Symmetric relation",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix describes part/assembly interpretation with opaque definitions outside portable semantics; it does not establish acceptance for this relation.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 600,
+          "title": "consolidate research automation and evidence deliveries",
+          "url": "https://github.com/TryUniCAD/Kit/pull/600",
+          "claim": "Open consolidation contains proposed research authoring and reopen-verification infrastructure for all 16 relation scopes; the proposal states native calls and solver outcomes were not measured. It is not pinned implementation."
+        },
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Open consolidation contains proposed research authoring and reopen-verification infrastructure for all 16 relation scopes; the proposal states native calls and solver outcomes were not measured. It is not pinned implementation."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "Documentation/Gotchas/Conversion/NativeSketchFieldRefusal.md",
+          "section": "Actual behavior",
+          "claim": "Known constraint kinds can still have empty entity bindings; general identity and operand resolution remain open.",
+          "quote": "Sketch relations can\nretain a known constraint kind with empty entity bindings."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Sketch/Geometry.py",
+          "section": "BindRelations",
+          "claim": "The bounded one-member reader only permits its horizontal/vertical type map; it is not a reader for this relation.",
+          "quote": "TypeValue in KAxisRelations, True, \"supported one-member relation type\""
+        }
+      ]
+    },
+    {
+      "id": "family:sketchrelations:fixed-relation",
+      "name": "Fixed relation",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix describes part/assembly interpretation with opaque definitions outside portable semantics; it does not establish acceptance for this relation.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 600,
+          "title": "consolidate research automation and evidence deliveries",
+          "url": "https://github.com/TryUniCAD/Kit/pull/600",
+          "claim": "Open consolidation contains proposed research authoring and reopen-verification infrastructure for all 16 relation scopes; the proposal states native calls and solver outcomes were not measured. It is not pinned implementation."
+        },
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Open consolidation contains proposed research authoring and reopen-verification infrastructure for all 16 relation scopes; the proposal states native calls and solver outcomes were not measured. It is not pinned implementation."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "Documentation/Gotchas/Conversion/NativeSketchFieldRefusal.md",
+          "section": "Actual behavior",
+          "claim": "Known constraint kinds can still have empty entity bindings; general identity and operand resolution remain open.",
+          "quote": "Sketch relations can\nretain a known constraint kind with empty entity bindings."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Sketch/Geometry.py",
+          "section": "BindRelations",
+          "claim": "The bounded one-member reader only permits its horizontal/vertical type map; it is not a reader for this relation.",
+          "quote": "TypeValue in KAxisRelations, True, \"supported one-member relation type\""
+        }
+      ]
+    },
+    {
+      "id": "family:sketchrelations:pierce-relation",
+      "name": "Pierce relation",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix describes part/assembly interpretation with opaque definitions outside portable semantics; it does not establish acceptance for this relation.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 600,
+          "title": "consolidate research automation and evidence deliveries",
+          "url": "https://github.com/TryUniCAD/Kit/pull/600",
+          "claim": "Open consolidation contains proposed research authoring and reopen-verification infrastructure for all 16 relation scopes; the proposal states native calls and solver outcomes were not measured. It is not pinned implementation."
+        },
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Open consolidation contains proposed research authoring and reopen-verification infrastructure for all 16 relation scopes; the proposal states native calls and solver outcomes were not measured. It is not pinned implementation."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "Documentation/Gotchas/Conversion/NativeSketchFieldRefusal.md",
+          "section": "Actual behavior",
+          "claim": "Known constraint kinds can still have empty entity bindings; general identity and operand resolution remain open.",
+          "quote": "Sketch relations can\nretain a known constraint kind with empty entity bindings."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Sketch/Geometry.py",
+          "section": "BindRelations",
+          "claim": "The bounded one-member reader only permits its horizontal/vertical type map; it is not a reader for this relation.",
+          "quote": "TypeValue in KAxisRelations, True, \"supported one-member relation type\""
+        }
+      ]
+    },
+    {
+      "id": "family:sketchrelations:normal-relation",
+      "name": "Normal relation",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix describes part/assembly interpretation with opaque definitions outside portable semantics; it does not establish acceptance for this relation.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 600,
+          "title": "consolidate research automation and evidence deliveries",
+          "url": "https://github.com/TryUniCAD/Kit/pull/600",
+          "claim": "Open consolidation contains proposed research authoring and reopen-verification infrastructure for all 16 relation scopes; the proposal states native calls and solver outcomes were not measured. It is not pinned implementation."
+        },
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Open consolidation contains proposed research authoring and reopen-verification infrastructure for all 16 relation scopes; the proposal states native calls and solver outcomes were not measured. It is not pinned implementation."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "Documentation/Gotchas/Conversion/NativeSketchFieldRefusal.md",
+          "section": "Actual behavior",
+          "claim": "Known constraint kinds can still have empty entity bindings; general identity and operand resolution remain open.",
+          "quote": "Sketch relations can\nretain a known constraint kind with empty entity bindings."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Sketch/Geometry.py",
+          "section": "BindRelations",
+          "claim": "The bounded one-member reader only permits its horizontal/vertical type map; it is not a reader for this relation.",
+          "quote": "TypeValue in KAxisRelations, True, \"supported one-member relation type\""
+        }
+      ]
+    },
+    {
+      "id": "family:sketchrelations:equal-curvature-relation",
+      "name": "Equal curvature relation",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix describes part/assembly interpretation with opaque definitions outside portable semantics; it does not establish acceptance for this relation.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 600,
+          "title": "consolidate research automation and evidence deliveries",
+          "url": "https://github.com/TryUniCAD/Kit/pull/600",
+          "claim": "Open consolidation contains proposed research authoring and reopen-verification infrastructure for all 16 relation scopes; the proposal states native calls and solver outcomes were not measured. It is not pinned implementation."
+        },
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Open consolidation contains proposed research authoring and reopen-verification infrastructure for all 16 relation scopes; the proposal states native calls and solver outcomes were not measured. It is not pinned implementation."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "Documentation/Gotchas/Conversion/NativeSketchFieldRefusal.md",
+          "section": "Actual behavior",
+          "claim": "Known constraint kinds can still have empty entity bindings; general identity and operand resolution remain open.",
+          "quote": "Sketch relations can\nretain a known constraint kind with empty entity bindings."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Sketch/Geometry.py",
+          "section": "BindRelations",
+          "claim": "The bounded one-member reader only permits its horizontal/vertical type map; it is not a reader for this relation.",
+          "quote": "TypeValue in KAxisRelations, True, \"supported one-member relation type\""
+        }
+      ]
+    },
+    {
+      "id": "family:sketchrelations:along-axis-relation",
+      "name": "Along axis relation",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix describes part/assembly interpretation with opaque definitions outside portable semantics; it does not establish acceptance for this relation.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 600,
+          "title": "consolidate research automation and evidence deliveries",
+          "url": "https://github.com/TryUniCAD/Kit/pull/600",
+          "claim": "Open consolidation contains proposed research authoring and reopen-verification infrastructure for all 16 relation scopes; the proposal states native calls and solver outcomes were not measured. It is not pinned implementation."
+        },
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Open consolidation contains proposed research authoring and reopen-verification infrastructure for all 16 relation scopes; the proposal states native calls and solver outcomes were not measured. It is not pinned implementation."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "Documentation/Gotchas/Conversion/NativeSketchFieldRefusal.md",
+          "section": "Actual behavior",
+          "claim": "Known constraint kinds can still have empty entity bindings; general identity and operand resolution remain open.",
+          "quote": "Sketch relations can\nretain a known constraint kind with empty entity bindings."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Sketch/Geometry.py",
+          "section": "BindRelations",
+          "claim": "The bounded one-member reader only permits its horizontal/vertical type map; it is not a reader for this relation.",
+          "quote": "TypeValue in KAxisRelations, True, \"supported one-member relation type\""
+        }
+      ]
+    }
+  ]
+}

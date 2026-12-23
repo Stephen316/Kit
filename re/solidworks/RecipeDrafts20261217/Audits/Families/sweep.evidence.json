@@ -1,0 +1,100 @@
+{
+  "_meta": {
+    "family": "family:sweep",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted searches for moSweep_c, sweep, swept, native feature names and all six recipe IDs in automation acceptance and paired captures, records, writer research, archive, measurements, 2026 corpus, feature ladders, gotchas, changes, references and production readers; read matched source, historical grammar, recipe specs, and offline PR metadata and selected PR documents; no CAD or network.",
+    "limitations": [
+      "Searches do not prove absence; forbidden and reserved case paths and all revolve parts were excluded.",
+      "Recipe specifications describe proposed cases, not recorded results.",
+      "The support matrix is an older snapshot; historical grammar and corpus inventories are not current native acceptance.",
+      "Open PR descriptions and documents describe proposals outside the pinned revision and are not evidence of merged implementation.",
+      "No sweep-specific semantic reader was identified in the targeted pinned source search; generic feature-tree classification is listed only as a gap."
+    ]
+  },
+  "subfeatures": {
+    "family:sweep:boss-base-sweep": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=sweep-boss] / build",
+        "kind": "hypothesis",
+        "claim": "The proposed recipe sweeps a profile along a path as a new body. This is a proposal, not a recorded run.",
+        "quote": "Sweep the profile along the path as a new body."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+        "section": "KFeatureKindByNative",
+        "kind": "decoder field",
+        "claim": "The native-name dictionary maps sweep to the SWEEP category; this alone does not recover a boss definition.",
+        "quote": "\"sweep\": FeatureKind.SWEEP"
+      },
+      {
+        "file": "re/solidworks/archive/Grammar.md",
+        "section": "4.1 Flag words",
+        "kind": "hypothesis",
+        "claim": "The historical tree-node grammar labels two flag values sweep; it does not by itself assign them to the boss subtype.",
+        "quote": "| `0x40004003`, `0x40004002` | sweep                                       | `Sweep*`"
+      }
+    ],
+    "family:sweep:cut-sweep": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=sweep-cut] / build",
+        "kind": "hypothesis",
+        "claim": "The proposed recipe requests a cut-sweep along a path. This is a proposal, not a recorded run.",
+        "quote": "Cut-sweep along the path."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+        "section": "KFeatureKindByNative",
+        "kind": "decoder field",
+        "claim": "The native-name dictionary maps sweepcut to the SWEEP category; this alone does not recover a cut definition.",
+        "quote": "\"sweepcut\": FeatureKind.SWEEP"
+      }
+    ],
+    "family:sweep:surface-sweep": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=sweep-surface] / build",
+        "kind": "hypothesis",
+        "claim": "The proposed recipe sweeps a profile along a path to produce a surface. This is a proposal, not a recorded run.",
+        "quote": "Surface-sweep the profile along the path."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+        "section": "KFeatureKindByNative",
+        "kind": "decoder field",
+        "claim": "The native-name dictionary maps sweeprefsurface to the SURFACE category; this alone does not recover a surface definition.",
+        "quote": "\"sweeprefsurface\": FeatureKind.SURFACE"
+      }
+    ],
+    "family:sweep:solid-profile-sweep": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=sweep-solid-profile] / build",
+        "kind": "hypothesis",
+        "claim": "The proposed recipe cut-sweeps a tool body along a line. This is a proposal, not a recorded run.",
+        "quote": "Cut-sweep the tool body along the line (0, 10, 8)-(40, 10, 8), tool tip at z = 8."
+      }
+    ],
+    "family:sweep:circular-profile-sweep": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=sweep-circular-profile] / build",
+        "kind": "hypothesis",
+        "claim": "The proposed recipe sweeps a circular profile without a profile sketch. This is a proposal, not a recorded run.",
+        "quote": "Sweep a circular profile of diameter_mm = 4 along it (no profile sketch)."
+      }
+    ],
+    "family:sweep:thin-sweep": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=sweep-thin] / build",
+        "kind": "hypothesis",
+        "claim": "The proposed recipe specifies a one-sided 1 mm thin sweep. This is a proposal, not a recorded run.",
+        "quote": "Thin-sweep with thickness 1 to the +Z side."
+      }
+    ]
+  }
+}

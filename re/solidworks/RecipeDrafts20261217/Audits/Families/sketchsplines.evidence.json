@@ -1,0 +1,128 @@
+{
+  "_meta": {
+    "family": "family:sketchsplines",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline read of the pinned catalogue, recipe IDs, coverage, spline/surface/equation/handle/curvature synonyms, native class names including sgSplineHandle, cptsSplineList_c and moSplineTangencyControl_c, research and acceptance records, documentation, source and open PR metadata and changed-file lists; read relevant source and one upstream change. No CAD or native captures were run.",
+    "limitations": [
+      "Targeted search is not proof of absence; empty reader and evidence lists mean no direct match found.",
+      "Recipes and the catalogue semantic cluster describe proposals, not measured captures.",
+      "The support matrix describes an earlier revision; the corpus coverage row uses family-level classification and zero keyword counts do not mean zero spline-bearing sketches.",
+      "The spline marker route is heuristic and does not establish native spline parameters or acceptance; the resolved layout and specialized profile readers have narrower refusal boundaries.",
+      "Open PR snapshot is not part of the inspected revision and does not establish native acceptance."
+    ]
+  },
+  "subfeatures": {
+    "family:sketchsplines:spline": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / Spline",
+        "kind": "hypothesis",
+        "claim": "The proposed spline recipe uses four interpolation points.",
+        "quote": "On XY, draw a spline through (0, 0), (10, 10), (20, 0) and (30, 10)."
+      },
+      {
+        "file": "re/automation/Acceptance/CatalogueSemanticClusters/RecipePrerequisites.json",
+        "section": "written_recipe_without_native_builder / sketchsplines",
+        "kind": "hypothesis",
+        "claim": "This offline inventory places all six entries in the written-recipe-without-native-builder bucket; it is not a capture.",
+        "quote": "\"bucket\": \"written_recipe_without_native_builder\",\n    \"family\": \"family:sketchsplines\""
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+        "section": "MarkerCurve",
+        "kind": "decoder field",
+        "claim": "The marker classifier treats markers longer than 128 as spline after earlier checks.",
+        "quote": "if Marker.length > 128:\n        return \"spline\""
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+        "section": "MarkerSpline",
+        "kind": "decoder field",
+        "claim": "When at least two referenced points resolve, the projection chooses the smaller of degree 3 and point count minus one.",
+        "quote": "Degree = min(3, len(Points) - 1)"
+      }
+    ],
+    "family:sketchsplines:style-spline": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / Style spline",
+        "kind": "hypothesis",
+        "claim": "The proposed style-spline recipe uses a degree-3 curve and four control points.",
+        "quote": "On XY, draw a degree-3 style spline with control points (0, 0), (10, 10), (20, 10) and (30, 0)."
+      },
+      {
+        "file": "re/automation/Acceptance/CatalogueSemanticClusters/RecipePrerequisites.json",
+        "section": "written_recipe_without_native_builder / sketchsplines",
+        "kind": "hypothesis",
+        "claim": "This offline inventory places all six entries in the written-recipe-without-native-builder bucket; it is not a capture.",
+        "quote": "\"bucket\": \"written_recipe_without_native_builder\",\n    \"family\": \"family:sketchsplines\""
+      }
+    ],
+    "family:sketchsplines:spline-on-surface": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / Spline on surface",
+        "kind": "hypothesis",
+        "claim": "The proposed surface-spline recipe places three points on a cylinder side face.",
+        "quote": "Draw a spline on the cylinder side face through (10, 0, 2), (0, 10, 5) and (-10, 0, 8)."
+      },
+      {
+        "file": "re/automation/Acceptance/CatalogueSemanticClusters/RecipePrerequisites.json",
+        "section": "written_recipe_without_native_builder / sketchsplines",
+        "kind": "hypothesis",
+        "claim": "This offline inventory places all six entries in the written-recipe-without-native-builder bucket; it is not a capture.",
+        "quote": "\"bucket\": \"written_recipe_without_native_builder\",\n    \"family\": \"family:sketchsplines\""
+      }
+    ],
+    "family:sketchsplines:equation-driven-sketch-curve": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / Equation driven sketch curve",
+        "kind": "hypothesis",
+        "claim": "The proposed equation recipe uses an explicit sinusoid and a bounded x interval.",
+        "quote": "On XY, add an explicit equation curve y = 5*sin(x/5) for x from 0 to 10*pi."
+      },
+      {
+        "file": "re/automation/Acceptance/CatalogueSemanticClusters/RecipePrerequisites.json",
+        "section": "written_recipe_without_native_builder / sketchsplines",
+        "kind": "hypothesis",
+        "claim": "This offline inventory places all six entries in the written-recipe-without-native-builder bucket; it is not a capture.",
+        "quote": "\"bucket\": \"written_recipe_without_native_builder\",\n    \"family\": \"family:sketchsplines\""
+      }
+    ],
+    "family:sketchsplines:spline-handles": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / Spline handles",
+        "kind": "hypothesis",
+        "claim": "The proposed handle recipe requests a 45-degree start direction and weight 2.",
+        "quote": "On XY, draw a spline from (0, 0) to (30, 0) and set the start handle direction to 45 degrees with weight 2."
+      },
+      {
+        "file": "re/automation/Acceptance/CatalogueSemanticClusters/RecipePrerequisites.json",
+        "section": "written_recipe_without_native_builder / sketchsplines",
+        "kind": "hypothesis",
+        "claim": "This offline inventory places all six entries in the written-recipe-without-native-builder bucket; it is not a capture.",
+        "quote": "\"bucket\": \"written_recipe_without_native_builder\",\n    \"family\": \"family:sketchsplines\""
+      }
+    ],
+    "family:sketchsplines:spline-curvature-control": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / Spline curvature control",
+        "kind": "hypothesis",
+        "claim": "The proposed curvature recipe requests a radius-50 control at the middle point.",
+        "quote": "On XY, draw a spline through (0, 0), (15, 5) and (30, 0) and add a curvature control at (15, 5) with radius 50."
+      },
+      {
+        "file": "re/automation/Acceptance/CatalogueSemanticClusters/RecipePrerequisites.json",
+        "section": "written_recipe_without_native_builder / sketchsplines",
+        "kind": "hypothesis",
+        "claim": "This offline inventory places all six entries in the written-recipe-without-native-builder bucket; it is not a capture.",
+        "quote": "\"bucket\": \"written_recipe_without_native_builder\",\n    \"family\": \"family:sketchsplines\""
+      }
+    ]
+  }
+}

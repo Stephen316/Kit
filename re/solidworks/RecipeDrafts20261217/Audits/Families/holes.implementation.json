@@ -1,0 +1,269 @@
+{
+  "_meta": {
+    "family": "family:holes",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted searches for hole, hole wizard, advanced hole, hole series, simple hole, cosmetic thread, stud wizard, thread, and native hole classes in the pinned recipe specs, corpus, records, writer research, archive, measurements, acceptance runs, paired captures, feature ladders, gotchas, change entries, references and adapter source; read matching code and open PR metadata and selected upstream changes. No network or CAD run.",
+    "limitations": [
+      "Targeted searches are not exhaustive; missing matches do not prove absence. Recipe steps are proposed controls, not measurements.",
+      "Historical native authoring results are not portable decoding or conversion acceptance. Support matrix is a historical statement, not evidence of current family-wide operation.",
+      "Open PR descriptions and patches are proposals outside the inspected revision; no new runtime, capture, or target-application check was performed.",
+      "The configuration thread-reference manager has not been tied to a particular thread subfeature by this audit."
+    ]
+  },
+  "subfeatures": [
+    {
+      "id": "family:holes:simple-hole",
+      "name": "Simple hole",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/Native.py",
+          "function/class": "DecodeHole",
+          "verified_by_reading": true,
+          "scope": "For moSketchHole and moHoleWzd_c, records an operation, child profile and depth dimension; returns None when the record is absent.",
+          "quote": "length_mm=DimensionValue(Feature.dimensions, \"depth\"),"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Native.py",
+          "function/class": "ResolveProfile",
+          "verified_by_reading": true,
+          "scope": "For a hole with a known sketch, derives diameter only for exactly one circle and records selection references.",
+          "quote": "diameter_mm=Circles[0].coordinates[2] * 2.0 if len(Circles) == 1 else None,"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "function/class": "BuildDetail",
+          "verified_by_reading": true,
+          "scope": "Constructs diameter/depth detail only when both hole values are present; otherwise falls through.",
+          "quote": "and Operation.length_mm is not None"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "Historical matrix says retained native definitions can remain outside portable semantics and its named output profile is a blind boss, not these hole families.",
+        "quote": "opaque native definitions remain outside portable semantics | Bounded Front-plane loop of 3–64 straight segments and one blind boss"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "The open proposal describes decoding a stored schema-1 simple-hole end and a two-case validation plan; independent native validation remains outstanding."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Native.py",
+          "section": "DecodeHole",
+          "claim": "The decoder sets the termination code to a literal zero, not a read of the actual hole end.",
+          "quote": "termination_code=0,"
+        },
+        {
+          "file": "re/automation/Acceptance/CatalogueSimpleHole/NativeEvidence.md",
+          "section": "Unresolved decoder evidence",
+          "claim": "All twenty retest archives retain unresolved decoder outcomes.",
+          "quote": "All 20 archives have deterministic two-attempt decode receipts and remain unresolved."
+        },
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage",
+          "claim": "The historical corpus row is a family-level inventory, not a subfeature-level portability or acceptance result.",
+          "quote": "| holes and threads               | solid         | yes       | no           |       7 | 14000 x7                          |"
+        }
+      ]
+    },
+    {
+      "id": "family:holes:hole-wizard",
+      "name": "Hole Wizard",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/Native.py",
+          "function/class": "DecodeHole",
+          "verified_by_reading": true,
+          "scope": "For moSketchHole and moHoleWzd_c, records an operation, child profile and depth dimension; returns None when the record is absent.",
+          "quote": "length_mm=DimensionValue(Feature.dimensions, \"depth\"),"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Native.py",
+          "function/class": "ResolveProfile",
+          "verified_by_reading": true,
+          "scope": "For a hole with a known sketch, derives diameter only for exactly one circle and records selection references.",
+          "quote": "diameter_mm=Circles[0].coordinates[2] * 2.0 if len(Circles) == 1 else None,"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "function/class": "BuildDetail",
+          "verified_by_reading": true,
+          "scope": "Constructs diameter/depth detail only when both hole values are present; otherwise falls through.",
+          "quote": "and Operation.length_mm is not None"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "Historical matrix says retained native definitions can remain outside portable semantics and its named output profile is a blind boss, not these hole families.",
+        "quote": "opaque native definitions remain outside portable semantics | Bounded Front-plane loop of 3–64 straight segments and one blind boss"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/archive/Grammar.md",
+          "section": "Open problems, item 7",
+          "claim": "The historical grammar study says it derived no field layout for moHoleWzd_c.",
+          "quote": "`moHoleWzd_c`,\n   `moLPattern_c`, `moCirPattern_c`, `moMirrorPattern_c`, `moShell_c`, `moChamfer`, `moHelix_c`\n   are present in the V8 corpus and have known tree flag words, but no field layout"
+        },
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage",
+          "claim": "The historical corpus row is a family-level inventory, not a subfeature-level portability or acceptance result.",
+          "quote": "| holes and threads               | solid         | yes       | no           |       7 | 14000 x7                          |"
+        }
+      ]
+    },
+    {
+      "id": "family:holes:advanced-hole",
+      "name": "Advanced hole",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "Historical matrix says retained native definitions can remain outside portable semantics and its named output profile is a blind boss, not these hole families.",
+        "quote": "opaque native definitions remain outside portable semantics | Bounded Front-plane loop of 3–64 straight segments and one blind boss"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "Native-name classification maps advholewzd to the general HOLE kind; this is not a feature-specific reader.",
+          "quote": "\"advholewzd\": FeatureKind.HOLE,"
+        },
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage",
+          "claim": "The historical corpus row is a family-level inventory, not a subfeature-level portability or acceptance result.",
+          "quote": "| holes and threads               | solid         | yes       | no           |       7 | 14000 x7                          |"
+        }
+      ]
+    },
+    {
+      "id": "family:holes:hole-series",
+      "name": "Hole Series",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "Historical matrix says retained native definitions can remain outside portable semantics and its named output profile is a blind boss, not these hole families.",
+        "quote": "opaque native definitions remain outside portable semantics | Bounded Front-plane loop of 3–64 straight segments and one blind boss"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "Native-name classification maps holeseries to the general HOLE kind; this is not a series-specific reader.",
+          "quote": "\"holeseries\": FeatureKind.HOLE,"
+        },
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage",
+          "claim": "The historical corpus row is a family-level inventory, not a subfeature-level portability or acceptance result.",
+          "quote": "| holes and threads               | solid         | yes       | no           |       7 | 14000 x7                          |"
+        }
+      ]
+    },
+    {
+      "id": "family:holes:thread",
+      "name": "Thread",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "Historical matrix says retained native definitions can remain outside portable semantics and its named output profile is a blind boss, not these hole families.",
+        "quote": "opaque native definitions remain outside portable semantics | Bounded Front-plane loop of 3–64 straight segments and one blind boss"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Config/Members/CheckThreadMap.py",
+          "section": "CheckThreadMap",
+          "claim": "The configuration guard rejects nonempty thread reference maps; the audit did not establish ownership by a specific thread feature.",
+          "quote": "\"populated SOLIDWORKS thread reference maps are unqualified\""
+        },
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage",
+          "claim": "The historical corpus row is a family-level inventory, not a subfeature-level portability or acceptance result.",
+          "quote": "| holes and threads               | solid         | yes       | no           |       7 | 14000 x7                          |"
+        }
+      ]
+    },
+    {
+      "id": "family:holes:cosmetic-thread",
+      "name": "Cosmetic thread",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "Historical matrix says retained native definitions can remain outside portable semantics and its named output profile is a blind boss, not these hole families.",
+        "quote": "opaque native definitions remain outside portable semantics | Bounded Front-plane loop of 3–64 straight segments and one blind boss"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 754,
+          "title": "feat(capture): inventory solidworks features and configure shared inserts",
+          "url": "https://github.com/TryUniCAD/Kit/pull/754",
+          "claim": "The open proposal adds cosmetic-thread insert, definition-edit and readback routing; native capture, rebuild and reopen remain pending."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "The classifier retains cosmeticthread as NATIVE; it is not a cosmetic-thread semantic reader.",
+          "quote": "\"cosmeticthread\": FeatureKind.NATIVE,"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Config/Members/CheckThreadMap.py",
+          "section": "CheckThreadMap",
+          "claim": "The configuration guard rejects nonempty thread reference maps; the audit did not establish a cosmetic-thread ownership link.",
+          "quote": "\"populated SOLIDWORKS thread reference maps are unqualified\""
+        },
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage",
+          "claim": "The historical corpus row is a family-level inventory, not a subfeature-level portability or acceptance result.",
+          "quote": "| holes and threads               | solid         | yes       | no           |       7 | 14000 x7                          |"
+        }
+      ]
+    },
+    {
+      "id": "family:holes:stud-wizard",
+      "name": "Stud Wizard",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "Historical matrix says retained native definitions can remain outside portable semantics and its named output profile is a blind boss, not these hole families.",
+        "quote": "opaque native definitions remain outside portable semantics | Bounded Front-plane loop of 3–64 straight segments and one blind boss"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/automation/FeatureRecipeSpecs.json",
+          "section": "recipes[id=hole-stud]",
+          "claim": "The available targeted match describes an intended M6 stud; a feature-specific decoding result was not found in this audit.",
+          "quote": "On the top face at (20, 10), add a stud of diameter 6 and length 10 with an M6 thread."
+        },
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage",
+          "claim": "The historical corpus row is a family-level inventory, not a subfeature-level portability or acceptance result.",
+          "quote": "| holes and threads               | solid         | yes       | no           |       7 | 14000 x7                          |"
+        }
+      ]
+    }
+  ]
+}

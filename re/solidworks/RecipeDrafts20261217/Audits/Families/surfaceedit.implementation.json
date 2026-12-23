@@ -1,0 +1,224 @@
+{
+  "_meta": {
+    "family": "family:surfaceedit",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted searches of recipe specs and corpus coverage, research records, archive, writer research and allowed measurements and acceptance records, gotchas and changes, references, adapter Core and Archive, using surface operation names, native type names and mo* trim, extend and parting classes; read cited source and open PR metadata, file lists and pertinent upstream text.",
+    "limitations": [
+      "Searches are targeted rather than exhaustive; no family-specific reader was found and empty reader arrays do not prove one cannot exist.",
+      "The support matrix records an older revision and is not current acceptance; the corpus coverage page describes a removed writer and is not a current capability statement.",
+      "Recipe proposals, class-name matches, generic feature classification and open PR work are not recorded native capture or native acceptance.",
+      "Restricted cases and revolve parts were not opened; no CAD application or network was used."
+    ]
+  },
+  "subfeatures": [
+    {
+      "id": "family:surfaceedit:knit-surface",
+      "name": "Knit surface",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The older matrix describes retained native state and excludes opaque native definitions from portable semantics; it does not establish these operations.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "The generic feature builder reaches a native metadata fallback after its earlier branches; this is not an operation-specific semantic reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "The native kind map labels sewrefsurface as a surface; this classification alone does not decode operation parameters or distinguish variants.",
+          "quote": "\"sewrefsurface\": FeatureKind.SURFACE,"
+        }
+      ]
+    },
+    {
+      "id": "family:surfaceedit:extend-surface",
+      "name": "Extend surface",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The older matrix describes retained native state and excludes opaque native definitions from portable semantics; it does not establish these operations.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Includes the same proposed extension capture route and offline compiler and synthetic receipt checks; native creation, mode, selection, edits and reopening remain open, and the linear variation is not covered."
+        },
+        {
+          "number": 752,
+          "title": "Check SolidWorks capture API usage before native capture",
+          "url": "https://github.com/TryUniCAD/Kit/pull/752",
+          "claim": "Includes the same proposed extension capture route and offline compiler and synthetic receipt checks; native creation, mode, selection, edits and reopening remain open, and the linear variation is not covered."
+        },
+        {
+          "number": 754,
+          "title": "feat(capture): inventory solidworks features and configure shared inserts",
+          "url": "https://github.com/TryUniCAD/Kit/pull/754",
+          "claim": "Includes the same proposed extension capture route and offline compiler and synthetic receipt checks; native creation, mode, selection, edits and reopening remain open, and the linear variation is not covered."
+        },
+        {
+          "number": 757,
+          "title": "feat(research): run the offline gap supervisor unattended on Windows",
+          "url": "https://github.com/TryUniCAD/Kit/pull/757",
+          "claim": "Includes the same proposed extension capture route and offline compiler and synthetic receipt checks; native creation, mode, selection, edits and reopening remain open, and the linear variation is not covered."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "The generic feature builder reaches a native metadata fallback after its earlier branches; this is not an operation-specific semantic reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "The native kind map labels extendrefsurface as a surface; this classification alone does not decode operation parameters or distinguish variants.",
+          "quote": "\"extendrefsurface\": FeatureKind.SURFACE,"
+        }
+      ]
+    },
+    {
+      "id": "family:surfaceedit:trim-surface",
+      "name": "Trim surface",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The older matrix describes retained native state and excludes opaque native definitions from portable semantics; it does not establish these operations.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "The generic feature builder reaches a native metadata fallback after its earlier branches; this is not an operation-specific semantic reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "The native kind map labels trimrefsurface as a surface; this classification alone does not decode operation parameters or distinguish variants.",
+          "quote": "\"trimrefsurface\": FeatureKind.SURFACE,"
+        }
+      ]
+    },
+    {
+      "id": "family:surfaceedit:mutual-trim",
+      "name": "Mutual trim",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The older matrix describes retained native state and excludes opaque native definitions from portable semantics; it does not establish these operations.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "The generic feature builder reaches a native metadata fallback after its earlier branches; this is not an operation-specific semantic reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "The native kind map labels trimrefsurface as a surface; this classification alone does not decode operation parameters or distinguish variants.",
+          "quote": "\"trimrefsurface\": FeatureKind.SURFACE,"
+        }
+      ]
+    },
+    {
+      "id": "family:surfaceedit:untrim-surface",
+      "name": "Untrim surface",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The older matrix describes retained native state and excludes opaque native definitions from portable semantics; it does not establish these operations.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "The generic feature builder reaches a native metadata fallback after its earlier branches; this is not an operation-specific semantic reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "The native kind map labels untrimrefsurf as a surface; this classification alone does not decode operation parameters or distinguish variants.",
+          "quote": "\"untrimrefsurf\": FeatureKind.SURFACE,"
+        }
+      ]
+    },
+    {
+      "id": "family:surfaceedit:surface-flatten",
+      "name": "Surface flatten",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The older matrix describes retained native state and excludes opaque native definitions from portable semantics; it does not establish these operations.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "The generic feature builder reaches a native metadata fallback after its earlier branches; this is not an operation-specific semantic reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "The native kind map labels flattensurface as a surface; this classification alone does not decode operation parameters or distinguish variants.",
+          "quote": "\"flattensurface\": FeatureKind.SURFACE,"
+        }
+      ]
+    },
+    {
+      "id": "family:surfaceedit:parting-surface",
+      "name": "Parting surface",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The older matrix describes retained native state and excludes opaque native definitions from portable semantics; it does not establish these operations.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "The generic feature builder reaches a native metadata fallback after its earlier branches; this is not an operation-specific semantic reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "The native kind map labels moldpartinggeom as a surface; this classification alone does not decode operation parameters or distinguish variants.",
+          "quote": "\"moldpartinggeom\": FeatureKind.SURFACE,"
+        }
+      ]
+    }
+  ]
+}

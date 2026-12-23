@@ -1,0 +1,156 @@
+{
+  "_meta": {
+    "family": "family:sketch",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline source reading and targeted searches for sketch, sgSketch, moProfileFeature_c, moSketchChain_c, moSketchRegion_c, support, transform, construction, 3D and open/closed/multiple contours in recipe specifications, corpus coverage, records, archive, writer research, measurements, capture and acceptance sources, gotchas, changes, reference and production adapters. Examined open PR metadata, changed-file lists and selected PR-head change entries. No network, native application or conversion was run.",
+    "limitations": [
+      "Targeted searches do not prove absence; empty reader arrays mean no directly applicable reader was identified.",
+      "Research recipes are proposals, not captures; historical captures and reader observations are scoped to their documented cases and revision.",
+      "The older support matrix is a historical bounded claim and is not evidence of family-wide acceptance at the inspected revision.",
+      "Open PR descriptions and head files are proposals outside the inspected revision; their results do not establish current acceptance."
+    ]
+  },
+  "records": [
+    {
+      "item": "Unproven option domains and ownership for support, placement, normal, wire ordering, profile ownership and solve state across this family.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sketch option_domain_status",
+      "kind": "unproven domains",
+      "blocking_subfeature_ids": [
+        "family:sketch:planar-sketch",
+        "family:sketch:three-dimensional-sketch",
+        "family:sketch:three-dimensional-sketch-on-plane",
+        "family:sketch:sketch-support",
+        "family:sketch:sketch-transform",
+        "family:sketch:closed-contour",
+        "family:sketch:open-contour",
+        "family:sketch:multiple-contours",
+        "family:sketch:construction-geometry"
+      ],
+      "stage": "decode",
+      "quote": "Unverified research axes; not legal value combinations"
+    },
+    {
+      "item": "Family-wide target-application acceptance, healthy controls, feature tree and domain semantics remain to be demonstrated for the requested cases.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sketch acceptance",
+      "kind": "acceptance evidence needed",
+      "blocking_subfeature_ids": [
+        "family:sketch:planar-sketch",
+        "family:sketch:three-dimensional-sketch",
+        "family:sketch:three-dimensional-sketch-on-plane",
+        "family:sketch:sketch-support",
+        "family:sketch:sketch-transform",
+        "family:sketch:closed-contour",
+        "family:sketch:open-contour",
+        "family:sketch:multiple-contours",
+        "family:sketch:construction-geometry"
+      ],
+      "stage": "verify",
+      "quote": "Target application checks with healthy controls, feature tree and geometry or domain semantics."
+    },
+    {
+      "item": "3D sketch geometry and on-plane spatial ownership: a dedicated reader was not identified by the targeted search; the documented is3D value belongs to presentation and does not settle geometry semantics.",
+      "file": "re/solidworks/WriterResearch/RectangleRegion.md",
+      "section": "generation 19000 sketch return",
+      "kind": "unresolved semantic ownership",
+      "blocking_subfeature_ids": [
+        "family:sketch:three-dimensional-sketch",
+        "family:sketch:three-dimensional-sketch-on-plane"
+      ],
+      "stage": "decode",
+      "quote": "its `is3D` value and presentation point are written at `0x4c591ac9` and `0x4c591af5`"
+    },
+    {
+      "item": "Support and frame generalization beyond principal axes, including face ownership, remains to be resolved for the principal-reference path.",
+      "file": "src/convert/adapters/solidworks/Resolved/ProfilePlane.py",
+      "section": "CheckProfileRef",
+      "kind": "reader boundary",
+      "blocking_subfeature_ids": [
+        "family:sketch:sketch-support",
+        "family:sketch:sketch-transform"
+      ],
+      "stage": "decode",
+      "quote": "RequireArch(AxisCode in (1, 2, 3), True, \"witnessed principal support axes\")"
+    },
+    {
+      "item": "General sketch constraint and dimension state remains outside the ordinary typed line-ring guard when the state is unqualified.",
+      "file": "src/convert/adapters/solidworks/Core/TypedResolved/Lines/CheckLineScope.py",
+      "section": "CheckLineScope",
+      "kind": "reader boundary",
+      "blocking_subfeature_ids": [
+        "family:sketch:planar-sketch",
+        "family:sketch:closed-contour"
+      ],
+      "stage": "decode",
+      "quote": "raise ValueError(\"typed line ring contains unqualified relation state\")"
+    },
+    {
+      "item": "Arbitrary contour shape and region ownership remain open beyond the rectangle-specific four-edge check.",
+      "file": "src/convert/adapters/solidworks/Sketch/Regions.py",
+      "section": "ReadRegion",
+      "kind": "reader boundary",
+      "blocking_subfeature_ids": [
+        "family:sketch:planar-sketch",
+        "family:sketch:closed-contour"
+      ],
+      "stage": "decode",
+      "quote": "(Count, len(Edges)), (4, 4), \"one handle for each rectangular region edge\""
+    },
+    {
+      "item": "Open-chain handling is not established by the single-ring path, which requires equal point and line counts.",
+      "file": "src/convert/adapters/solidworks/Core/TypedResolved/Lines/LineIncidence.py",
+      "section": "LineIncidence",
+      "kind": "reader boundary",
+      "blocking_subfeature_ids": [
+        "family:sketch:open-contour"
+      ],
+      "stage": "decode",
+      "quote": "if SizeValue < 3 or len(LinesValue) != SizeValue: raise ValueError(\"typed line ring has unowned or missing vertices\")"
+    },
+    {
+      "item": "Disconnected contour ownership needs another path: the typed line-ring traversal refuses disconnected loops.",
+      "file": "src/convert/adapters/solidworks/Core/TypedResolved/Lines/LineOrder.py",
+      "section": "LineOrder",
+      "kind": "reader boundary",
+      "blocking_subfeature_ids": [
+        "family:sketch:multiple-contours"
+      ],
+      "stage": "decode",
+      "quote": "raise ValueError(\"typed line ring contains disconnected loops\")"
+    },
+    {
+      "item": "Construction geometry identity and contour exclusion need general evidence beyond a bounded origin-proxy binder; historical normalization also misclassified circles.",
+      "file": "re/solidworks/records/ConcentricSketchOwnership.md",
+      "section": "saved annular sketch owner",
+      "kind": "observed ambiguity",
+      "blocking_subfeature_ids": [
+        "family:sketch:construction-geometry",
+        "family:sketch:multiple-contours"
+      ],
+      "stage": "decode",
+      "quote": "normalization treated both circles as construction because the sampled profile heuristic never reached their typed chains."
+    },
+    {
+      "item": "Family-wide generative writing is not established by the older matrix, whose stated profile is a bounded straight loop and blind boss.",
+      "file": "Documentation/Reference/Operations/SupportMatrix.md",
+      "section": "File types, versions and feature boundaries",
+      "kind": "writing evidence needed",
+      "blocking_subfeature_ids": [
+        "family:sketch:planar-sketch",
+        "family:sketch:three-dimensional-sketch",
+        "family:sketch:three-dimensional-sketch-on-plane",
+        "family:sketch:sketch-support",
+        "family:sketch:sketch-transform",
+        "family:sketch:closed-contour",
+        "family:sketch:open-contour",
+        "family:sketch:multiple-contours",
+        "family:sketch:construction-geometry"
+      ],
+      "stage": "write",
+      "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt; sketch constraints/dimensions outside that profile refuse."
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "_meta": {
+    "family": "family:surfaces",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline read of the pinned catalogue and feature recipes, support matrix, corpus, gotchas, feature-kind map, adapter feature construction and native class layouts; targeted searches for surface family names, recipe IDs and radiate native identifiers in records, writer research, archive, measurements, automation acceptance and paired captures, feature ladders, documentation and adapter source; offline open-PR titles, bodies and file lists and selected PR 754 documents. No CAD process or tests of conversion.",
+    "limitations": [
+      "Searches are targeted, not exhaustive; absence of a reader or measured capture here is not proof of absence.",
+      "Recipes are proposed cases, not recorded runs; native class-name recognition and feature-kind classification do not establish semantic reconstruction.",
+      "The support matrix states an earlier inspected revision; open PR material is not part of the pinned revision or current native acceptance.",
+      "Source inspection was restricted to non-reserved paths; no hidden or reserved cases or vendor software were opened."
+    ]
+  },
+  "subfeatures": [
+    {
+      "id": "family:surfaces:planar-surface",
+      "name": "Planar surface",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries, SOLIDWORKS",
+        "claim": "The earlier matrix describes retained native state with opaque definitions outside portable semantics; it does not establish this family’s feature semantics.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 754,
+          "title": "feat(capture): inventory solidworks features and configure shared inserts",
+          "url": "https://github.com/TryUniCAD/Kit/pull/754",
+          "claim": "Open research branch includes a planned planar-sheet capture and offline synthetic checks; native creation, edit and reopen remain unverified."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "This native type spelling is classified by broad kind only, not decoded as a complete feature definition.",
+          "quote": "\"planarsurface\": FeatureKind.SURFACE,"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "Feature construction falls back to a native definition when none of its specific construction branches applies; this is not a surface-specific semantic reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "Documentation/Reference/Adapters/Solidworks.md",
+          "section": "Native part writer",
+          "claim": "The documented neutral writer profile is a single straight-loop blind boss, not this surface creation family.",
+          "quote": "document with one active configuration, one closed Front-plane line loop,\none forward blind boss, one driving depth parameter `D1` and one solid."
+        }
+      ]
+    },
+    {
+      "id": "family:surfaces:offset-surface",
+      "name": "Offset surface",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries, SOLIDWORKS",
+        "claim": "The earlier matrix describes retained native state with opaque definitions outside portable semantics; it does not establish this family’s feature semantics.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 754,
+          "title": "feat(capture): inventory solidworks features and configure shared inserts",
+          "url": "https://github.com/TryUniCAD/Kit/pull/754",
+          "claim": "Open research branch includes a planned offset-sheet capture and offline synthetic checks; native creation, edit and reopen remain unverified."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "This native type spelling is classified by broad kind only, not decoded as a complete feature definition.",
+          "quote": "\"offsetrefsuface\": FeatureKind.OFFSET,"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "Feature construction falls back to a native definition when none of its specific construction branches applies; this is not a surface-specific semantic reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "Documentation/Reference/Adapters/Solidworks.md",
+          "section": "Native part writer",
+          "claim": "The documented neutral writer profile is a single straight-loop blind boss, not this surface creation family.",
+          "quote": "document with one active configuration, one closed Front-plane line loop,\none forward blind boss, one driving depth parameter `D1` and one solid."
+        }
+      ]
+    },
+    {
+      "id": "family:surfaces:radiate-surface",
+      "name": "Radiate surface",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries, SOLIDWORKS",
+        "claim": "The earlier matrix describes retained native state with opaque definitions outside portable semantics; it does not establish this family’s feature semantics.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 754,
+          "title": "feat(capture): inventory solidworks features and configure shared inserts",
+          "url": "https://github.com/TryUniCAD/Kit/pull/754",
+          "claim": "Open research branch describes configured radiated-surface insertion and offline preflight; native capture and qualification remain pending."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "This native type spelling is classified by broad kind only, not decoded as a complete feature definition.",
+          "quote": "\"radiaterefsurface\": FeatureKind.SURFACE,"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "Feature construction falls back to a native definition when none of its specific construction branches applies; this is not a surface-specific semantic reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "Documentation/Reference/Adapters/Solidworks.md",
+          "section": "Native part writer",
+          "claim": "The documented neutral writer profile is a single straight-loop blind boss, not this surface creation family.",
+          "quote": "document with one active configuration, one closed Front-plane line loop,\none forward blind boss, one driving depth parameter `D1` and one solid."
+        }
+      ]
+    },
+    {
+      "id": "family:surfaces:ruled-surface",
+      "name": "Ruled surface",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries, SOLIDWORKS",
+        "claim": "The earlier matrix describes retained native state with opaque definitions outside portable semantics; it does not establish this family’s feature semantics.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 754,
+          "title": "feat(capture): inventory solidworks features and configure shared inserts",
+          "url": "https://github.com/TryUniCAD/Kit/pull/754",
+          "claim": "Open research branch flags a conflict between the recipe top-face normal and its stated -Y direction; native behavior is not established."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "This native type spelling is classified by broad kind only, not decoded as a complete feature definition.",
+          "quote": "\"ruledsrffromedge\": FeatureKind.SURFACE,"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "Feature construction falls back to a native definition when none of its specific construction branches applies; this is not a surface-specific semantic reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "Documentation/Reference/Adapters/Solidworks.md",
+          "section": "Native part writer",
+          "claim": "The documented neutral writer profile is a single straight-loop blind boss, not this surface creation family.",
+          "quote": "document with one active configuration, one closed Front-plane line loop,\none forward blind boss, one driving depth parameter `D1` and one solid."
+        }
+      ]
+    },
+    {
+      "id": "family:surfaces:filled-surface",
+      "name": "Filled surface",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries, SOLIDWORKS",
+        "claim": "The earlier matrix describes retained native state with opaque definitions outside portable semantics; it does not establish this family’s feature semantics.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 754,
+          "title": "feat(capture): inventory solidworks features and configure shared inserts",
+          "url": "https://github.com/TryUniCAD/Kit/pull/754",
+          "claim": "Open research branch includes a proposed square contact-fill capture and synthetic checks; native creation and reopen remain unverified."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "This native type spelling is classified by broad kind only, not decoded as a complete feature definition.",
+          "quote": "\"fillrefsurface\": FeatureKind.SURFACE,"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "Feature construction falls back to a native definition when none of its specific construction branches applies; this is not a surface-specific semantic reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "Documentation/Reference/Adapters/Solidworks.md",
+          "section": "Native part writer",
+          "claim": "The documented neutral writer profile is a single straight-loop blind boss, not this surface creation family.",
+          "quote": "document with one active configuration, one closed Front-plane line loop,\none forward blind boss, one driving depth parameter `D1` and one solid."
+        }
+      ]
+    },
+    {
+      "id": "family:surfaces:mid-surface",
+      "name": "Mid surface",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries, SOLIDWORKS",
+        "claim": "The earlier matrix describes retained native state with opaque definitions outside portable semantics; it does not establish this family’s feature semantics.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 754,
+          "title": "feat(capture): inventory solidworks features and configure shared inserts",
+          "url": "https://github.com/TryUniCAD/Kit/pull/754",
+          "claim": "Open research branch identifies a documented automatic midsurface operation that considers parallel pairs; selection and native behavior remain untested."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "This native type spelling is classified by broad kind only, not decoded as a complete feature definition.",
+          "quote": "\"midrefsurface\": FeatureKind.SURFACE,"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "Feature construction falls back to a native definition when none of its specific construction branches applies; this is not a surface-specific semantic reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "Documentation/Reference/Adapters/Solidworks.md",
+          "section": "Native part writer",
+          "claim": "The documented neutral writer profile is a single straight-loop blind boss, not this surface creation family.",
+          "quote": "document with one active configuration, one closed Front-plane line loop,\none forward blind boss, one driving depth parameter `D1` and one solid."
+        }
+      ]
+    },
+    {
+      "id": "family:surfaces:surface-from-mesh",
+      "name": "Surface from mesh",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries, SOLIDWORKS",
+        "claim": "The earlier matrix describes retained native state with opaque definitions outside portable semantics; it does not establish this family’s feature semantics.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "Feature construction falls back to a native definition when none of its specific construction branches applies; this is not a surface-specific semantic reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "Documentation/Reference/Adapters/Solidworks.md",
+          "section": "Native part writer",
+          "claim": "The documented neutral writer profile is a single straight-loop blind boss, not this surface creation family.",
+          "quote": "document with one active configuration, one closed Front-plane line loop,\none forward blind boss, one driving depth parameter `D1` and one solid."
+        }
+      ]
+    }
+  ]
+}

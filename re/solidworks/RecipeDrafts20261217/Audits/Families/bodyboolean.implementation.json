@@ -1,0 +1,365 @@
+{
+  "_meta": {
+    "family": "family:bodyboolean",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline jq family extraction and targeted searches for combine, subtract, common, intersect, split, delete/keep, save bodies, join, API names, recipe IDs and mo* classes in recipe specs, corpus coverage, records, WriterResearch, archive, measurements, permitted automation captures, documentation and SOLIDWORKS Core/Archive source. Read matching source and selected open PR 749 and 753 patch files; no native application, network, reserved cases were consulted.",
+    "limitations": [
+      "Searches are targeted, not proof of absence; source quotations describe code at the inspected revision only.",
+      "The support matrix refers to an older revision; its bounded part profile is not a claim for these operations.",
+      "Recipe proposals and offline synthetic checks are not native measurements; open PRs are not incorporated in the inspected revision.",
+      "The combine reader labels any matching case that reaches construction as join without decoding an operation-mode discriminator."
+    ]
+  },
+  "subfeatures": [
+    {
+      "id": "family:bodyboolean:combine-add",
+      "name": "Combine add",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/Native.py",
+          "function/class": "DecodeCombine",
+          "verified_by_reading": true,
+          "scope": "Searches moSolidRef_w body selections, returns no operation if fewer than two candidates, and constructs the fixed combine_join kind. Does not distinguish add, subtract, and common.",
+          "quote": "if len(Selections) < 2:\n        return None"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Native.py",
+          "function/class": "OperationAfter",
+          "verified_by_reading": true,
+          "scope": "Collects a named class declaration within the feature span and returns no selections unless exactly one declaration is present.",
+          "quote": "if len(Declarations) != 1:\n        return ()"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "function/class": "BuildFeature",
+          "verified_by_reading": true,
+          "scope": "Maps an operation labelled combine_join to a neutral join feature; no mode is read at this projection.",
+          "quote": "return CombineFeature(BoolOperation.JOIN)"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older matrix describes part/assembly interpretation while retaining native state; opaque native definitions remain outside portable semantics. This does not establish this subfeature.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "The open stacked research branch contains offline bounded recipe work for combine, split and delete and notes the keep-body recipe is held. Its synthetic checks are not native capture."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "re/automation/Acceptance/CatalogueSemanticClusters/RecipePrerequisites.json",
+          "section": "family:bodyboolean",
+          "claim": "This family is in the historical written-recipe-without-native-builder bucket; that inventory does not establish feature acceptance.",
+          "quote": "\"bucket\": \"written_recipe_without_native_builder\",\n    \"family\": \"family:bodyboolean\""
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Native.py",
+          "section": "DecodeCombine",
+          "claim": "The combine path emits a fixed join mode rather than reading an operation discriminator, so the three modes are not distinguished by this path.",
+          "quote": "mode=\"join\","
+        }
+      ]
+    },
+    {
+      "id": "family:bodyboolean:combine-subtract",
+      "name": "Combine subtract",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/Native.py",
+          "function/class": "DecodeCombine",
+          "verified_by_reading": true,
+          "scope": "Searches moSolidRef_w body selections, returns no operation if fewer than two candidates, and constructs the fixed combine_join kind. Does not distinguish add, subtract, and common.",
+          "quote": "if len(Selections) < 2:\n        return None"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Native.py",
+          "function/class": "OperationAfter",
+          "verified_by_reading": true,
+          "scope": "Collects a named class declaration within the feature span and returns no selections unless exactly one declaration is present.",
+          "quote": "if len(Declarations) != 1:\n        return ()"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "function/class": "BuildFeature",
+          "verified_by_reading": true,
+          "scope": "Maps an operation labelled combine_join to a neutral join feature; no mode is read at this projection.",
+          "quote": "return CombineFeature(BoolOperation.JOIN)"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older matrix describes part/assembly interpretation while retaining native state; opaque native definitions remain outside portable semantics. This does not establish this subfeature.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "The open stacked research branch contains offline bounded recipe work for combine, split and delete and notes the keep-body recipe is held. Its synthetic checks are not native capture."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "re/automation/Acceptance/CatalogueSemanticClusters/RecipePrerequisites.json",
+          "section": "family:bodyboolean",
+          "claim": "This family is in the historical written-recipe-without-native-builder bucket; that inventory does not establish feature acceptance.",
+          "quote": "\"bucket\": \"written_recipe_without_native_builder\",\n    \"family\": \"family:bodyboolean\""
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Native.py",
+          "section": "DecodeCombine",
+          "claim": "The combine path emits a fixed join mode rather than reading an operation discriminator, so the three modes are not distinguished by this path.",
+          "quote": "mode=\"join\","
+        }
+      ]
+    },
+    {
+      "id": "family:bodyboolean:combine-common",
+      "name": "Combine common",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/Native.py",
+          "function/class": "DecodeCombine",
+          "verified_by_reading": true,
+          "scope": "Searches moSolidRef_w body selections, returns no operation if fewer than two candidates, and constructs the fixed combine_join kind. Does not distinguish add, subtract, and common.",
+          "quote": "if len(Selections) < 2:\n        return None"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Native.py",
+          "function/class": "OperationAfter",
+          "verified_by_reading": true,
+          "scope": "Collects a named class declaration within the feature span and returns no selections unless exactly one declaration is present.",
+          "quote": "if len(Declarations) != 1:\n        return ()"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "function/class": "BuildFeature",
+          "verified_by_reading": true,
+          "scope": "Maps an operation labelled combine_join to a neutral join feature; no mode is read at this projection.",
+          "quote": "return CombineFeature(BoolOperation.JOIN)"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older matrix describes part/assembly interpretation while retaining native state; opaque native definitions remain outside portable semantics. This does not establish this subfeature.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "The open stacked research branch contains offline bounded recipe work for combine, split and delete and notes the keep-body recipe is held. Its synthetic checks are not native capture."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "re/automation/Acceptance/CatalogueSemanticClusters/RecipePrerequisites.json",
+          "section": "family:bodyboolean",
+          "claim": "This family is in the historical written-recipe-without-native-builder bucket; that inventory does not establish feature acceptance.",
+          "quote": "\"bucket\": \"written_recipe_without_native_builder\",\n    \"family\": \"family:bodyboolean\""
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Native.py",
+          "section": "DecodeCombine",
+          "claim": "The combine path emits a fixed join mode rather than reading an operation discriminator, so the three modes are not distinguished by this path.",
+          "quote": "mode=\"join\","
+        }
+      ]
+    },
+    {
+      "id": "family:bodyboolean:intersect",
+      "name": "Intersect",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older matrix describes part/assembly interpretation while retaining native state; opaque native definitions remain outside portable semantics. This does not establish this subfeature.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/automation/Acceptance/CatalogueSemanticClusters/RecipePrerequisites.json",
+          "section": "family:bodyboolean",
+          "claim": "This family is in the historical written-recipe-without-native-builder bucket; that inventory does not establish feature acceptance.",
+          "quote": "\"bucket\": \"written_recipe_without_native_builder\",\n    \"family\": \"family:bodyboolean\""
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature / NativeFallback",
+          "claim": "The generic fallback preserves a native definition for cases not matched by the typed projections, not a feature-specific reconstruction.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        }
+      ]
+    },
+    {
+      "id": "family:bodyboolean:split",
+      "name": "Split",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older matrix describes part/assembly interpretation while retaining native state; opaque native definitions remain outside portable semantics. This does not establish this subfeature.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "The open stacked research branch contains offline bounded recipe work for combine, split and delete and notes the keep-body recipe is held. Its synthetic checks are not native capture."
+        },
+        {
+          "number": 753,
+          "title": "fix(reader): preserve open sketches and split trim planes",
+          "url": "https://github.com/TryUniCAD/Kit/pull/753",
+          "claim": "The open change describes recovering a single-plane split trim parent from a plane wrapper and repeated split-surface references; other trim-tool representations remain open."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "re/automation/Acceptance/CatalogueSemanticClusters/RecipePrerequisites.json",
+          "section": "family:bodyboolean",
+          "claim": "This family is in the historical written-recipe-without-native-builder bucket; that inventory does not establish feature acceptance.",
+          "quote": "\"bucket\": \"written_recipe_without_native_builder\",\n    \"family\": \"family:bodyboolean\""
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature / NativeFallback",
+          "claim": "The generic fallback preserves a native definition for cases not matched by the typed projections, not a feature-specific reconstruction.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        }
+      ]
+    },
+    {
+      "id": "family:bodyboolean:delete-body",
+      "name": "Delete body",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older matrix describes part/assembly interpretation while retaining native state; opaque native definitions remain outside portable semantics. This does not establish this subfeature.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "The open stacked research branch contains offline bounded recipe work for combine, split and delete and notes the keep-body recipe is held. Its synthetic checks are not native capture."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "re/automation/Acceptance/CatalogueSemanticClusters/RecipePrerequisites.json",
+          "section": "family:bodyboolean",
+          "claim": "This family is in the historical written-recipe-without-native-builder bucket; that inventory does not establish feature acceptance.",
+          "quote": "\"bucket\": \"written_recipe_without_native_builder\",\n    \"family\": \"family:bodyboolean\""
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature / NativeFallback",
+          "claim": "The generic fallback preserves a native definition for cases not matched by the typed projections, not a feature-specific reconstruction.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        }
+      ]
+    },
+    {
+      "id": "family:bodyboolean:keep-body",
+      "name": "Keep body",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older matrix describes part/assembly interpretation while retaining native state; opaque native definitions remain outside portable semantics. This does not establish this subfeature.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "The open stacked research branch contains offline bounded recipe work for combine, split and delete and notes the keep-body recipe is held. Its synthetic checks are not native capture."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "re/automation/Acceptance/CatalogueSemanticClusters/RecipePrerequisites.json",
+          "section": "family:bodyboolean",
+          "claim": "This family is in the historical written-recipe-without-native-builder bucket; that inventory does not establish feature acceptance.",
+          "quote": "\"bucket\": \"written_recipe_without_native_builder\",\n    \"family\": \"family:bodyboolean\""
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature / NativeFallback",
+          "claim": "The generic fallback preserves a native definition for cases not matched by the typed projections, not a feature-specific reconstruction.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        }
+      ]
+    },
+    {
+      "id": "family:bodyboolean:save-bodies",
+      "name": "Save bodies",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older matrix describes part/assembly interpretation while retaining native state; opaque native definitions remain outside portable semantics. This does not establish this subfeature.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/automation/Acceptance/CatalogueSemanticClusters/RecipePrerequisites.json",
+          "section": "family:bodyboolean",
+          "claim": "This family is in the historical written-recipe-without-native-builder bucket; that inventory does not establish feature acceptance.",
+          "quote": "\"bucket\": \"written_recipe_without_native_builder\",\n    \"family\": \"family:bodyboolean\""
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature / NativeFallback",
+          "claim": "The generic fallback preserves a native definition for cases not matched by the typed projections, not a feature-specific reconstruction.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        }
+      ]
+    },
+    {
+      "id": "family:bodyboolean:join",
+      "name": "Join",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older matrix describes part/assembly interpretation while retaining native state; opaque native definitions remain outside portable semantics. This does not establish this subfeature.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/automation/Acceptance/CatalogueSemanticClusters/RecipePrerequisites.json",
+          "section": "family:bodyboolean",
+          "claim": "This family is in the historical written-recipe-without-native-builder bucket; that inventory does not establish feature acceptance.",
+          "quote": "\"bucket\": \"written_recipe_without_native_builder\",\n    \"family\": \"family:bodyboolean\""
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature / NativeFallback",
+          "claim": "The generic fallback preserves a native definition for cases not matched by the typed projections, not a feature-specific reconstruction.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        }
+      ]
+    }
+  ]
+}

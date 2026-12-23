@@ -1,0 +1,221 @@
+{
+  "_meta": {
+    "family": "family:sketchslots",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline read of the family catalogue, recipe specs, coverage, slot and sgSlot native-class searches across research, acceptance, documentation, and production source; read matching reader bodies, open PR metadata, changed-file lists and selected PR texts. No CAD, source samples, tests, or network.",
+    "limitations": [
+      "Searches were targeted and do not prove absence; no native slot measurements were inspected at the pinned revision.",
+      "The support matrix explicitly describes an earlier revision. A generic line or arc decoder is not a slot-entity decoder.",
+      "Open PR descriptions and proposed research are not part of the inspected revision and do not establish acceptance.",
+      "The coverage census does not separately tag sketch sub-families; zero slot samples in that table is not proof of zero slots in sketches."
+    ]
+  },
+  "subfeatures": [
+    {
+      "id": "family:sketchslots:straight-slot",
+      "name": "Straight slot",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS; matrix is an earlier revision",
+        "claim": "The older matrix describes retained native state while excluding opaque definitions from portable semantics.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 756,
+          "title": "feat(solidworks): read saved sketch slots, circular patterns and arc lengths",
+          "url": "https://github.com/TryUniCAD/Kit/pull/756",
+          "claim": "Family-level proposed saved-path slot layouts: nine slot saves received completed-walk checks only; the public document was unchanged, with no native acceptance or writer claim. Exact coverage of each catalogue subtype is not established."
+        },
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Proposes offline compilation of the four standalone slot recipes; native segment roster, constraint solving, edit and reopen remain unmeasured."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "section": "KSketchFields / sgSlotManager",
+          "claim": "The positive slot-array body is refused rather than decoded.",
+          "quote": "\"slots\", \"i32\", BodyValue=( NativeField( \"Fail\", \"alternate sk.sgSlotManager_c.FUN_4c59a5f0 slots\" ), ), CountValue=\"n\", ModeValue=\"Positive\""
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "SketchMarkers",
+          "claim": "The no-endpoint sgSlot_c marker is skipped instead of becoming a slot entity.",
+          "quote": "if Marker.endpoint_indices is None and b\"sgSlot_c\" in Marker.data: continue"
+        },
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage",
+          "claim": "Coverage describes decomposed line/arc reading rather than a slot-entity decoder.",
+          "quote": "`sketch slots`, entities are read only as decomposed lines/arcs without a slot entity decoder"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "section": "KSketchFields",
+          "claim": "The slot-manager layout has an integer field and refuses the positive slot-array body; it does not decode the slot members.",
+          "quote": "\"slots\", \"i32\", BodyValue=( NativeField( \"Fail\", \"alternate sk.sgSlotManager_c.FUN_4c59a5f0 slots\" ), ), CountValue=\"n\", ModeValue=\"Positive\""
+        }
+      ]
+    },
+    {
+      "id": "family:sketchslots:centerpoint-straight-slot",
+      "name": "Centerpoint straight slot",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS; matrix is an earlier revision",
+        "claim": "The older matrix describes retained native state while excluding opaque definitions from portable semantics.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 756,
+          "title": "feat(solidworks): read saved sketch slots, circular patterns and arc lengths",
+          "url": "https://github.com/TryUniCAD/Kit/pull/756",
+          "claim": "Family-level proposed saved-path slot layouts: nine slot saves received completed-walk checks only; the public document was unchanged, with no native acceptance or writer claim. Exact coverage of each catalogue subtype is not established."
+        },
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Proposes offline compilation of the four standalone slot recipes; native segment roster, constraint solving, edit and reopen remain unmeasured."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "section": "KSketchFields / sgSlotManager",
+          "claim": "The positive slot-array body is refused rather than decoded.",
+          "quote": "\"slots\", \"i32\", BodyValue=( NativeField( \"Fail\", \"alternate sk.sgSlotManager_c.FUN_4c59a5f0 slots\" ), ), CountValue=\"n\", ModeValue=\"Positive\""
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "SketchMarkers",
+          "claim": "The no-endpoint sgSlot_c marker is skipped instead of becoming a slot entity.",
+          "quote": "if Marker.endpoint_indices is None and b\"sgSlot_c\" in Marker.data: continue"
+        },
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage",
+          "claim": "Coverage describes decomposed line/arc reading rather than a slot-entity decoder.",
+          "quote": "`sketch slots`, entities are read only as decomposed lines/arcs without a slot entity decoder"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "section": "KSketchFields",
+          "claim": "The slot-manager layout has an integer field and refuses the positive slot-array body; it does not decode the slot members.",
+          "quote": "\"slots\", \"i32\", BodyValue=( NativeField( \"Fail\", \"alternate sk.sgSlotManager_c.FUN_4c59a5f0 slots\" ), ), CountValue=\"n\", ModeValue=\"Positive\""
+        }
+      ]
+    },
+    {
+      "id": "family:sketchslots:three-point-arc-slot",
+      "name": "Three point arc slot",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS; matrix is an earlier revision",
+        "claim": "The older matrix describes retained native state while excluding opaque definitions from portable semantics.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 756,
+          "title": "feat(solidworks): read saved sketch slots, circular patterns and arc lengths",
+          "url": "https://github.com/TryUniCAD/Kit/pull/756",
+          "claim": "Family-level proposed saved-path slot layouts: nine slot saves received completed-walk checks only; the public document was unchanged, with no native acceptance or writer claim. Exact coverage of each catalogue subtype is not established."
+        },
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Proposes offline compilation of the four standalone slot recipes; native segment roster, constraint solving, edit and reopen remain unmeasured."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "section": "KSketchFields / sgSlotManager",
+          "claim": "The positive slot-array body is refused rather than decoded.",
+          "quote": "\"slots\", \"i32\", BodyValue=( NativeField( \"Fail\", \"alternate sk.sgSlotManager_c.FUN_4c59a5f0 slots\" ), ), CountValue=\"n\", ModeValue=\"Positive\""
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "SketchMarkers",
+          "claim": "The no-endpoint sgSlot_c marker is skipped instead of becoming a slot entity.",
+          "quote": "if Marker.endpoint_indices is None and b\"sgSlot_c\" in Marker.data: continue"
+        },
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage",
+          "claim": "Coverage describes decomposed line/arc reading rather than a slot-entity decoder.",
+          "quote": "`sketch slots`, entities are read only as decomposed lines/arcs without a slot entity decoder"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "section": "KSketchFields",
+          "claim": "The slot-manager layout has an integer field and refuses the positive slot-array body; it does not decode the slot members.",
+          "quote": "\"slots\", \"i32\", BodyValue=( NativeField( \"Fail\", \"alternate sk.sgSlotManager_c.FUN_4c59a5f0 slots\" ), ), CountValue=\"n\", ModeValue=\"Positive\""
+        }
+      ]
+    },
+    {
+      "id": "family:sketchslots:centerpoint-arc-slot",
+      "name": "Centerpoint arc slot",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS; matrix is an earlier revision",
+        "claim": "The older matrix describes retained native state while excluding opaque definitions from portable semantics.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 756,
+          "title": "feat(solidworks): read saved sketch slots, circular patterns and arc lengths",
+          "url": "https://github.com/TryUniCAD/Kit/pull/756",
+          "claim": "Family-level proposed saved-path slot layouts: nine slot saves received completed-walk checks only; the public document was unchanged, with no native acceptance or writer claim. Exact coverage of each catalogue subtype is not established."
+        },
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Proposes offline compilation of the four standalone slot recipes; native segment roster, constraint solving, edit and reopen remain unmeasured."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "section": "KSketchFields / sgSlotManager",
+          "claim": "The positive slot-array body is refused rather than decoded.",
+          "quote": "\"slots\", \"i32\", BodyValue=( NativeField( \"Fail\", \"alternate sk.sgSlotManager_c.FUN_4c59a5f0 slots\" ), ), CountValue=\"n\", ModeValue=\"Positive\""
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "SketchMarkers",
+          "claim": "The no-endpoint sgSlot_c marker is skipped instead of becoming a slot entity.",
+          "quote": "if Marker.endpoint_indices is None and b\"sgSlot_c\" in Marker.data: continue"
+        },
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage",
+          "claim": "Coverage describes decomposed line/arc reading rather than a slot-entity decoder.",
+          "quote": "`sketch slots`, entities are read only as decomposed lines/arcs without a slot entity decoder"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "section": "KSketchFields",
+          "claim": "The slot-manager layout has an integer field and refuses the positive slot-array body; it does not decode the slot members.",
+          "quote": "\"slots\", \"i32\", BodyValue=( NativeField( \"Fail\", \"alternate sk.sgSlotManager_c.FUN_4c59a5f0 slots\" ), ), CountValue=\"n\", ModeValue=\"Positive\""
+        }
+      ]
+    }
+  ]
+}

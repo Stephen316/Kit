@@ -1,0 +1,118 @@
+{
+  "_meta": {
+    "family": "family:chamfer",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline static search at the pinned revision for chamfer, moChamfer, Chamfer_c, native feature dispatch, recipe IDs, captures, records, writer studies, gotchas, support matrix and reader paths; reviewed offline open-PR metadata and the chamfer-specific proposals in PRs 240 and 121. No native execution or conversion.",
+    "limitations": [
+      "Recipe entries are proposals, not measurements; the selected one-edge research capture does not establish general mode coverage.",
+      "Historical field-program experiments are research records, not evidence that the pinned production writer emits their output.",
+      "Open upstream PRs are separate proposals; their code and reported results are not part of the inspected revision.",
+      "No reserved cases or native parts were opened; search results do not prove that unexamined evidence does not exist."
+    ]
+  },
+  "subfeatures": {
+    "family:chamfer:angle-distance-chamfer": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / chamfer-angle-distance",
+        "kind": "hypothesis",
+        "claim": "The proposed block recipe selects a vertical edge at (40, 20), distance 2 mm, angle 45 degrees.",
+        "quote": "Chamfer the vertical edge at (40, 20) with distance_mm = 2 at 45 degrees."
+      },
+      {
+        "file": "re/automation/Acceptance/CatalogueChamfer/NativeEvidence.md",
+        "section": "Controlled measurements",
+        "kind": "hypothesis",
+        "claim": "The controlled single-edge table predicts 7980 mm3 for a 2 mm baseline and 7955 mm3 for its 3 mm edit; these columns are expected values for the 45-degree case, not readings.",
+        "quote": "| 2 | 3 | 7980.000000000 | 7955.000000000 | 14784 | 1208 |"
+      },
+      {
+        "file": "re/automation/Acceptance/CatalogueChamfer/NativeEvidence.md",
+        "section": "Controlled measurements",
+        "kind": "measured capture",
+        "claim": "The native batch reports type 1, side 0, pi/4, zero second distance and false equal/flip/keep/tangent flags for the selected edge.",
+        "quote": "Native Chamfer type 1, distance getter side 0, fixed pi/4 angle, zero second distance, false equal/flip/ keep/tangent flags and the unique semantic edge at (40,20,z) agree with the input."
+      },
+      {
+        "file": "re/automation/Acceptance/CatalogueChamfer/NativeEvidence.md",
+        "section": "Controlled measurements",
+        "kind": "measured capture",
+        "claim": "The native batch records maximum volume and centroid errors against triangular-prism removal.",
+        "quote": "Maximum observed volume error was `3.637978807091713e-12` mm3 and centroid component error `7.105427357601002e-15` mm; seed bounds were preserved."
+      },
+      {
+        "file": "Documentation/Gotchas/Research/Authoring/ChamferFlipIsPerEntity.md",
+        "section": "Chamfer flip readback requires the selected entity",
+        "kind": "gotcha",
+        "claim": "The zero-argument flip getter does not compile; the reflection signature takes the selected entity.",
+        "quote": "Boolean GetIsFlipped(System.Object Entity), with an integer Side for the distance getter/setter."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Native.py",
+        "section": "Semantic",
+        "kind": "decoder field",
+        "claim": "The generic chamfer dimension mapping labels D1 as distance and D2 as angle; it does not itself prove an angle-distance mode.",
+        "quote": "\"distance\" if Dimension.name.casefold() == \"d1\" else ( \"angle\" if Dimension.name.casefold() == \"d2\" else Dimension.kind"
+      }
+    ],
+    "family:chamfer:distance-distance-chamfer": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / chamfer-distance-distance",
+        "kind": "hypothesis",
+        "claim": "The proposed block recipe selects a vertical edge and assigns distances 2 and 3 along X and Y.",
+        "quote": "Chamfer the vertical edge at (40, 20) with 2 along X and 3 along Y."
+      },
+      {
+        "file": "re/solidworks/archive/Multistream.md",
+        "section": "Edge chamfer",
+        "kind": "measured capture",
+        "claim": "The historical control is a rectangular boss with a 2 mm equal-distance edge treatment, not an unequal-distance measurement.",
+        "quote": "with an equal-distance 2 mm treatment on `Pad.Edge5`. Its SOLIDWORKS control uses `Chamfer_c`, preserves the selection as `(Boss-Extrude1, Edge3)`"
+      },
+      {
+        "file": "re/solidworks/archive/Multistream.md",
+        "section": "Edge chamfer",
+        "kind": "decoder field",
+        "claim": "The historical study identifies a direct surface-selection array owned by Chamfer_c with a tag, long, count and six surface identifiers.",
+        "quote": "unknown 24-byte region is the `Chamfer_c` direct surface-selection array: a tag, a `long`, a `u16` count, and six direct `i32` surface identifiers."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Native.py",
+        "section": "DecodeFinish",
+        "kind": "decoder field",
+        "claim": "The generic finish decoder marks a chamfer operation equal_distance when its first extracted field equals 1.",
+        "quote": "mode=\"equal_distance\" if FeatureType == \"chamfer\" and Fields[0] == 1 else None,"
+      }
+    ],
+    "family:chamfer:vertex-chamfer": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / chamfer-vertex",
+        "kind": "hypothesis",
+        "claim": "The proposed block recipe assigns distance 2 along each edge of the selected vertex.",
+        "quote": "Chamfer the vertex (40, 20, 10) with 2 along each edge."
+      }
+    ],
+    "family:chamfer:offset-face-chamfer": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / chamfer-offset-face",
+        "kind": "hypothesis",
+        "claim": "The proposed block recipe assigns distance 2 on both faces of a vertical edge.",
+        "quote": "Offset-face chamfer the vertical edge at (40, 20) with distance 2 on both faces."
+      }
+    ],
+    "family:chamfer:face-face-chamfer": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / chamfer-face-face",
+        "kind": "hypothesis",
+        "claim": "The proposed block recipe selects the top and y=20 side faces with symmetric distance 2.",
+        "quote": "Face-face chamfer the top face and side face y = 20, symmetric distance 2."
+      }
+    ]
+  }
+}

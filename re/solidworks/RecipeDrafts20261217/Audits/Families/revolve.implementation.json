@@ -1,0 +1,236 @@
+{
+  "_meta": {
+    "family": "family:revolve",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline jq catalogue selection; targeted searches for revolution, revolve, cut, thin, end specification and moRevolution_c/moRevCut_c/moRevEndSpec_c in recipes, coverage, records, writer research, archives, gotchas, changes, references and SOLIDWORKS adapter source. Read matching documents and decoder paths, and upstream PR metadata, file lists and selected change documents. No network, native run, or part inspection.",
+    "limitations": [
+      "No revolve parts or revolve measurement files were opened; source reports are secondary historical observations, not independently checked measurements.",
+      "Reserved and hidden paths were excluded; targeted searches cannot prove a field or implementation absent.",
+      "The support matrix describes a bounded blind-boss output, not revolution; the older payload-removal entry is historical and must not be taken as a complete current adapter description.",
+      "Open PRs are proposals at their own heads, not implementation at the inspected revision or evidence of family-wide acceptance.",
+      "Recipes are proposals. Classifier tokens and a partial reader do not establish complete feature semantics or native acceptance."
+    ]
+  },
+  "subfeatures": [
+    {
+      "id": "family:revolve:boss-base-revolve",
+      "name": "Boss base revolve",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Resolved/Core.py",
+          "function/class": "RevolutionNodes",
+          "verified_by_reading": true,
+          "scope": "Associates discovered end-spec tokens with candidate feature nodes and tries to identify an axis; the rule is bounded and may return no matches.",
+          "quote": "if not BossValue and (not CutValue):\n        return {}\n    Tokens = RevolutionEnd(BlobValue)\n    if not Tokens:\n        return {}"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Native.py",
+          "function/class": "DecodeRevolve",
+          "verified_by_reading": true,
+          "scope": "For recognized revolve types, constructs a native operation with profile, axis source and a dimension-derived angle; cut and join are distinguished by type. Direction and termination are not populated here.",
+          "quote": "angle_degrees=DimensionValue(Feature.dimensions, \"angle\"),"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/BuildRevolve.py",
+          "function/class": "BuildRevolve",
+          "verified_by_reading": true,
+          "scope": "Projects a recognized operation with angle and resolvable axis into a neutral RevolutionFeature; returns None if angle or kind is missing or unrecognized, or if no axis can be resolved.",
+          "quote": "or Operation.kind not in {\"revolve_join\", \"revolve_cut\"}\n        or Operation.angle_degrees is None\n    ):\n        return None"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The matrix describes a bounded straight-loop blind boss output, not a revolution output.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt;"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 244,
+          "title": "feat(solidworks): publish measured principal revolutions",
+          "url": "https://github.com/TryUniCAD/Kit/pull/244",
+          "claim": "Open proposal for two measured one-sided rectangular boss revolutions; other end modes and broader cases remain outside that slice."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/BuildRevolve.py",
+          "section": "BuildRevolve",
+          "claim": "The projection refuses to construct a revolution when the angle is absent or its operation kind is outside join/cut.",
+          "quote": "or Operation.angle_degrees is None\n    ):\n        return None"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Resolved/Core.py",
+          "section": "Revolution",
+          "claim": "The constructed layout sets reverse and end-condition values to None; separate end modes are not represented by these fields.",
+          "quote": "reverse_offset=None,\n        end_condition_offset=None,\n        reversed=None,\n        end_condition_code=None,"
+        }
+      ]
+    },
+    {
+      "id": "family:revolve:cut-revolve",
+      "name": "Cut revolve",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Resolved/Core.py",
+          "function/class": "RevolutionNodes",
+          "verified_by_reading": true,
+          "scope": "Associates discovered end-spec tokens with candidate feature nodes and tries to identify an axis; the rule is bounded and may return no matches.",
+          "quote": "if not BossValue and (not CutValue):\n        return {}\n    Tokens = RevolutionEnd(BlobValue)\n    if not Tokens:\n        return {}"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Native.py",
+          "function/class": "DecodeRevolve",
+          "verified_by_reading": true,
+          "scope": "For recognized revolve types, constructs a native operation with profile, axis source and a dimension-derived angle; cut and join are distinguished by type. Direction and termination are not populated here.",
+          "quote": "angle_degrees=DimensionValue(Feature.dimensions, \"angle\"),"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/BuildRevolve.py",
+          "function/class": "BuildRevolve",
+          "verified_by_reading": true,
+          "scope": "Projects a recognized operation with angle and resolvable axis into a neutral RevolutionFeature; returns None if angle or kind is missing or unrecognized, or if no axis can be resolved.",
+          "quote": "or Operation.kind not in {\"revolve_join\", \"revolve_cut\"}\n        or Operation.angle_degrees is None\n    ):\n        return None"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The matrix describes a bounded straight-loop blind boss output, not a revolution output.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt;"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Open research proposal adds a dedicated cut-revolve capture route; its specified default profile remains unproven."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/BuildRevolve.py",
+          "section": "BuildRevolve",
+          "claim": "The projection refuses to construct a revolution when the angle is absent or its operation kind is outside join/cut.",
+          "quote": "or Operation.angle_degrees is None\n    ):\n        return None"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Resolved/Core.py",
+          "section": "Revolution",
+          "claim": "The constructed layout sets reverse and end-condition values to None; separate end modes are not represented by these fields.",
+          "quote": "reverse_offset=None,\n        end_condition_offset=None,\n        reversed=None,\n        end_condition_code=None,"
+        }
+      ]
+    },
+    {
+      "id": "family:revolve:thin-revolve",
+      "name": "Thin revolve",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The matrix describes a bounded straight-loop blind boss output, not a revolution output.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt;"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 247,
+          "title": "feat(solidworks): publish six measured thin revolutions",
+          "url": "https://github.com/TryUniCAD/Kit/pull/247",
+          "claim": "Open proposal for six partial thin boss revolutions with bounded wall modes and caller-provided measurement receipts."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "re/solidworks/records/Answers.md",
+          "section": "Q3 thin-feature thickness",
+          "claim": "The historical note did not recover thin thickness from the studied class.",
+          "quote": "**Thin thickness: not found.**"
+        }
+      ]
+    },
+    {
+      "id": "family:revolve:surface-revolve",
+      "name": "Surface revolve",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The matrix describes a bounded straight-loop blind boss output, not a revolution output.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt;"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Open research proposal adds a surface-revolve qualification recipe; actual native creation and reopen remain unproven."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "The revolvrefsurf token is classified as a surface, but this token alone does not establish detailed feature decoding.",
+          "quote": "\"revolvrefsurf\": FeatureKind.SURFACE,"
+        }
+      ]
+    },
+    {
+      "id": "family:revolve:two-direction-revolve",
+      "name": "Two direction revolve",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The matrix describes a bounded straight-loop blind boss output, not a revolution output.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt;"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 248,
+          "title": "feat(solidworks): publish measured revolve end modes",
+          "url": "https://github.com/TryUniCAD/Kit/pull/248",
+          "claim": "Open proposal for four ordinary end configurations, including midplane and two-direction, with distinct angular drivers where applicable."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Resolved/Core.py",
+          "section": "Revolution",
+          "claim": "The constructed layout sets reverse and end-condition values to None; separate end modes are not represented by these fields.",
+          "quote": "reverse_offset=None,\n        end_condition_offset=None,\n        reversed=None,\n        end_condition_code=None,"
+        }
+      ]
+    },
+    {
+      "id": "family:revolve:midplane-revolve",
+      "name": "Midplane revolve",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The matrix describes a bounded straight-loop blind boss output, not a revolution output.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt;"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 248,
+          "title": "feat(solidworks): publish measured revolve end modes",
+          "url": "https://github.com/TryUniCAD/Kit/pull/248",
+          "claim": "Open proposal for four ordinary end configurations, including midplane and two-direction, with distinct angular drivers where applicable."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Resolved/Core.py",
+          "section": "Revolution",
+          "claim": "The constructed layout sets reverse and end-condition values to None; separate end modes are not represented by these fields.",
+          "quote": "reverse_offset=None,\n        end_condition_offset=None,\n        reversed=None,\n        end_condition_code=None,"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "_meta": {
+    "family": "family:fillet",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted searches for fillet, edge blend, API names and native fillet classes in the catalogue, recipe specs, corpus, records, archive, research, measurements, acceptance, paired captures, gotchas, changes, references and source reader; read relevant source and offline upstream PR metadata and patches. No CAD or network.",
+    "limitations": [
+      "Searches are targeted, not proof of absence. Recipe entries are proposals, not measurements.",
+      "Historical research runs and upstream PR descriptions are not current conversion acceptance.",
+      "The support matrix predates the inspected revision. The native fillet desktop protocol used forced stops and its decoder outcomes remained unresolved.",
+      "Excludes reserved cases and revolve parts as instructed; no vendor binaries or captured bytes were examined."
+    ]
+  },
+  "subfeatures": {
+    "family:fillet:constant-radius-fillet": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / fillet-constant",
+        "kind": "hypothesis",
+        "claim": "Proposed fixture: Fillet the vertical edge at (40, 20) with radius_mm = 2.",
+        "quote": "Fillet the vertical edge at (40, 20) with radius_mm = 2."
+      },
+      {
+        "file": "re/automation/Acceptance/CatalogueFillet/NativeEvidence.md",
+        "section": "Measured boundary",
+        "kind": "measured capture",
+        "claim": "A four-case research run records 20 archives and 48 lifecycle witnesses; its composed source and desktop protocol are specified in the record.",
+        "quote": "four native-verified cases, 20 saved archives and 48 baseline/rebuild/edit/restore/variant/archive-readback witnesses."
+      },
+      {
+        "file": "re/automation/Acceptance/CatalogueFillet/NativeEvidence.md",
+        "section": "Source scope and unresolved evidence",
+        "kind": "measured capture",
+        "claim": "The four decoder outcomes in that run remained unresolved and portable completeness was false.",
+        "quote": "All four decoder outcomes remain `decode_unresolved`, with 20 deterministic archive reads and `portable_complete: false`."
+      },
+      {
+        "file": "Documentation/Gotchas/Research/Authoring/FilletTopologySelection.md",
+        "section": "Constant-radius fillet selection requires topology evidence",
+        "kind": "gotcha",
+        "claim": "Coordinates alone can match multiple candidate edges; the bounded builder requires a unique straight endpoint match.",
+        "quote": "requires a straight edge and exactly one endpoint-pair match, and refuses zero or multiple matches before fillet creation."
+      },
+      {
+        "file": "re/solidworks/archive/Multistream.md",
+        "section": "Terminal modifiers also require the model-header spatial frame and creation pair",
+        "kind": "measured capture",
+        "claim": "A historical boss-plus-edge-fillet trial records a radius edit and changed volume; it is not general acceptance.",
+        "quote": "`D1@Fillet1` from 2 mm to 3 mm rebuilds successfully and changes the measured volume to 7980.6858347057705 mm³"
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Native.py",
+        "section": "DecodeFinish",
+        "kind": "decoder field",
+        "claim": "The finish operation gets fillet radius from the feature dimensions when routed as fillet.",
+        "quote": "DimensionValue(Feature.dimensions, DimensionKind) if FeatureType == \"fillet\" else None"
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/SavedRefFields.py",
+        "section": "KSaveRefFields / literal classes",
+        "kind": "decoder field",
+        "claim": "The layout enumerates two native fillet surface identity class names; this is not a parameter grammar.",
+        "quote": "(\"literal\", \"moFilletSurfIdRep_c\"), (\"literal\", \"moFilletVertexFaceSurfaceIdRep_c\")"
+      }
+    ],
+    "family:fillet:variable-radius-fillet": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / fillet-variable",
+        "kind": "hypothesis",
+        "claim": "Proposed fixture: Fillet the vertical edge at (40, 20) with radius 1 at z = 0 and 3 at z = 10, straight transition.",
+        "quote": "Fillet the vertical edge at (40, 20) with radius 1 at z = 0 and 3 at z = 10, straight transition."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+        "section": "KFeatureKindByNative",
+        "kind": "decoder field",
+        "claim": "The native name varfillet maps to the general fillet kind; this alone does not decode its radius profile.",
+        "quote": "\"varfillet\": FeatureKind.FILLET"
+      }
+    ],
+    "family:fillet:face-fillet": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / fillet-face",
+        "kind": "hypothesis",
+        "claim": "Proposed fixture: Face-fillet the top face and the side face y = 20 with radius 2.",
+        "quote": "Face-fillet the top face and the side face y = 20 with radius 2."
+      }
+    ],
+    "family:fillet:full-round-fillet": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / fillet-full-round",
+        "kind": "hypothesis",
+        "claim": "Proposed fixture: Full-round fillet with side faces z = 0 and z = 10 and centre face x = 40.",
+        "quote": "Full-round fillet with side faces z = 0 and z = 10 and centre face x = 40."
+      }
+    ],
+    "family:fillet:asymmetric-fillet": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / fillet-asymmetric",
+        "kind": "hypothesis",
+        "claim": "Proposed fixture: Asymmetric-fillet the vertical edge at (40, 20) with distances 2 along X and 4 along Y, elliptic profile.",
+        "quote": "Asymmetric-fillet the vertical edge at (40, 20) with distances 2 along X and 4 along Y, elliptic profile."
+      }
+    ],
+    "family:fillet:partial-edge-fillet": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / fillet-partial",
+        "kind": "hypothesis",
+        "claim": "Proposed fixture: Fillet the top edge along X at y = 20, z = 10 with radius 2, only from x = 10 to x = 30.",
+        "quote": "Fillet the top edge along X at y = 20, z = 10 with radius 2, only from x = 10 to x = 30."
+      }
+    ],
+    "family:fillet:setback-corner": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / fillet-setback",
+        "kind": "hypothesis",
+        "claim": "Proposed fixture: Fillet the three edges at vertex (40, 20, 10) with radius 2 and setback distance 4 on each.",
+        "quote": "Fillet the three edges at vertex (40, 20, 10) with radius 2 and setback distance 4 on each."
+      }
+    ],
+    "family:fillet:filletxpert": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / fillet-xpert",
+        "kind": "hypothesis",
+        "claim": "Proposed fixture: Use FilletXpert to add radius 1 to the four vertical edges.",
+        "quote": "Use FilletXpert to add radius 1 to the four vertical edges."
+      }
+    ]
+  }
+}

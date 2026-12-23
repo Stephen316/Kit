@@ -1,0 +1,203 @@
+{
+  "_meta": {
+    "family": "family:sketch",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline source reading and targeted searches for sketch, sgSketch, moProfileFeature_c, moSketchChain_c, moSketchRegion_c, support, transform, construction, 3D and open/closed/multiple contours in recipe specifications, corpus coverage, records, archive, writer research, measurements, capture and acceptance sources, gotchas, changes, reference and production adapters. Examined open PR metadata, changed-file lists and selected PR-head change entries. No network, native application or conversion was run.",
+    "limitations": [
+      "Targeted searches do not prove absence; empty reader arrays mean no directly applicable reader was identified.",
+      "Research recipes are proposals, not captures; historical captures and reader observations are scoped to their documented cases and revision.",
+      "The older support matrix is a historical bounded claim and is not evidence of family-wide acceptance at the inspected revision.",
+      "Open PR descriptions and head files are proposals outside the inspected revision; their results do not establish current acceptance."
+    ]
+  },
+  "subfeatures": {
+    "family:sketch:planar-sketch": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "sketch-planar",
+        "kind": "hypothesis",
+        "claim": "Proposes a dimensioned XY triangle.",
+        "quote": "On XY, draw lines (0, 0)-(30, 0)-(0, 20)-(0, 0) with base_mm = 30 and height_mm = 20."
+      },
+      {
+        "file": "re/solidworks/records/P04SketchGeometry.md",
+        "section": "P04 generation-19000 sketch geometry",
+        "kind": "measured capture",
+        "claim": "The record describes eleven P04 discovery captures with a strict walk of the first sketch point and line groups, four length dimensions and four logical member relations.",
+        "quote": "The strict configuration archive walk recovers the first `sgSketch` point and line groups, four length dimensions, and four logical member relations in all eleven pinned P04 discovery captures."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Resolved/ProfileSketch.py",
+        "section": "ReadProfileBody",
+        "kind": "decoder field",
+        "claim": "The profile reader takes an sgSketch class reference before parsing the inline sketch.",
+        "quote": "_, _, SketchIndex = Cursor.TakePointer( (\"sgSketch\",), KClassRefKind, CompactOnly=True )"
+      },
+      {
+        "file": "re/solidworks/records/P04SketchResidence.md",
+        "section": "Cross-stream sketch ownership",
+        "kind": "measured capture",
+        "claim": "The P04 record identifies the sketch reference as the sixth direct child of the native profile feature in the resolved stream.",
+        "quote": "The resolved reference is the sixth direct child of `moProfileFeature_c::Serialize` (layout slot 5)."
+      }
+    ],
+    "family:sketch:three-dimensional-sketch": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "sketch-3d",
+        "kind": "hypothesis",
+        "claim": "Proposes a two-segment spatial polyline.",
+        "quote": "In a 3D sketch draw lines (0, 0, 0)-(30, 0, 0)-(30, 20, 10)."
+      },
+      {
+        "file": "re/solidworks/WriterResearch/RectangleRegion.md",
+        "section": "generation 19000 rectangle region",
+        "kind": "decoder field",
+        "claim": "The rectangle study identifies an is3D presentation value in the line-visualization serialization; this alone does not establish 3D sketch semantics.",
+        "quote": "its `is3D` value and presentation point are written at `0x4c591ac9` and `0x4c591af5`"
+      }
+    ],
+    "family:sketch:three-dimensional-sketch-on-plane": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "sketch-3d-on-plane",
+        "kind": "hypothesis",
+        "claim": "Proposes a spatial sketch with an active XZ plane.",
+        "quote": "In a 3D sketch, activate the XZ plane and draw a line from (0, 0, 0) to (20, 0, 15)."
+      },
+      {
+        "file": "re/solidworks/WriterResearch/RectangleRegion.md",
+        "section": "generation 19000 rectangle region",
+        "kind": "decoder field",
+        "claim": "The rectangle study identifies an is3D presentation value in the line-visualization serialization; this alone does not establish 3D sketch semantics.",
+        "quote": "its `is3D` value and presentation point are written at `0x4c591ac9` and `0x4c591af5`"
+      }
+    ],
+    "family:sketch:sketch-support": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "sketch-on-face",
+        "kind": "hypothesis",
+        "claim": "Proposes a circular sketch on a top face.",
+        "quote": "Start a sketch on the top face and draw a circle of diameter 6 at (20, 10)."
+      },
+      {
+        "file": "re/solidworks/records/CircularSketchOnly.md",
+        "section": "Standalone circular sketch framing",
+        "kind": "decoder field",
+        "claim": "For the documented P02 standalone circle history, the saved profile reference resolves an earlier principal datum and its saved axes.",
+        "quote": "The saved profile reference resolves an earlier principal datum and its saved axes."
+      },
+      {
+        "file": "Documentation/Gotchas/Research/Workers/Verification/FaceSupportedSketchRegions.md",
+        "section": "Face-supported sketch regions include the support boundary",
+        "kind": "gotcha",
+        "claim": "The documented face-supported circular profile has two native regions despite one closed contour.",
+        "quote": "Its native region count is two, although the authored profile contains one closed circular contour."
+      }
+    ],
+    "family:sketch:sketch-transform": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "sketch-transform",
+        "kind": "hypothesis",
+        "claim": "Proposes a rotated local sketch axis on an offset plane.",
+        "quote": "Start a sketch on it with the sketch X axis along world +Y, and draw a point at sketch (10, 0)."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Resolved/ProfilePlane.py",
+        "section": "CheckProfileRef",
+        "kind": "decoder field",
+        "claim": "The principal-frame reader checks saved sketch axes are orthonormal.",
+        "quote": "RequireArch(IsOrthonormal(SavedAxes), True, \"orthonormal sketch frame\")"
+      }
+    ],
+    "family:sketch:closed-contour": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "sketch-closed",
+        "kind": "hypothesis",
+        "claim": "Proposes a closed six-edge L contour.",
+        "quote": "On XY, draw lines through (0, 0), (30, 0), (30, 10), (10, 10), (10, 20), (0, 20) and back to (0, 0)."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Sketch/Regions.py",
+        "section": "ReadRegion",
+        "kind": "decoder field",
+        "claim": "The rectangle region reader requires exactly one region and four saved perimeter edges.",
+        "quote": "(Count, len(Edges)), (4, 4), \"one handle for each rectangular region edge\""
+      },
+      {
+        "file": "Documentation/Gotchas/Conversion/Commands/ClosedProfileTagsAreNotClosure.md",
+        "section": "Closed-profile IDs do not prove a closed contour",
+        "kind": "gotcha",
+        "claim": "A closed-profile declaration does not itself prove a finite nondegenerate contour.",
+        "quote": "Neutral definition validation checks the creator's sketch and controls but does not prove that those members form a finite, nondegenerate contour."
+      }
+    ],
+    "family:sketch:open-contour": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "sketch-open",
+        "kind": "hypothesis",
+        "claim": "Proposes an open three-line chain.",
+        "quote": "On XY, draw connected lines (0, 0)-(20, 0)-(20, 10)-(30, 10)."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/TypedResolved/Lines/LineIncidence.py",
+        "section": "LineIncidence",
+        "kind": "decoder field",
+        "claim": "The typed line-ring path requires at least three points and as many lines as points.",
+        "quote": "if SizeValue < 3 or len(LinesValue) != SizeValue: raise ValueError(\"typed line ring has unowned or missing vertices\")"
+      }
+    ],
+    "family:sketch:multiple-contours": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "sketch-multi",
+        "kind": "hypothesis",
+        "claim": "Proposes two separate rectangular contours.",
+        "quote": "On XY, draw two 10 × 10 rectangles with lower-left corners at (0, 0) and (20, 0)."
+      },
+      {
+        "file": "re/solidworks/records/ConcentricSketchOwnership.md",
+        "section": "Saved annular sketch owner",
+        "kind": "measured capture",
+        "claim": "The documented native sketch has two selectable regions, but projected loops do not identify selected region or feature consumption.",
+        "quote": "The native sketch has two selectable regions. The two projected loops do not determine the selected region, whole-sketch consumption or output partition."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/TypedResolved/Lines/LineOrder.py",
+        "section": "LineOrder",
+        "kind": "decoder field",
+        "claim": "The line-ring traversal rejects disconnected loops.",
+        "quote": "raise ValueError(\"typed line ring contains disconnected loops\")"
+      }
+    ],
+    "family:sketch:construction-geometry": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "sketch-construction",
+        "kind": "hypothesis",
+        "claim": "Proposes a construction diagonal in a rectangle.",
+        "quote": "On XY, draw a corner rectangle (0, 0)-(20, 10) and a construction diagonal from (0, 0) to (20, 10)."
+      },
+      {
+        "file": "re/solidworks/records/ConcentricSketchOwnership.md",
+        "section": "Saved annular sketch owner",
+        "kind": "measured capture",
+        "claim": "The documented D22 negative has a second construction arc outside the active contour.",
+        "quote": "D22 (the second member is a construction arc outside the active contour)"
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/CircularSketch.py",
+        "section": "BindOriginProxy",
+        "kind": "decoder field",
+        "claim": "For the bounded circular path, the binder creates a fixed construction point for the origin proxy.",
+        "quote": "PointGeometry(PlaneVector(*(Value * 1000 for Value in Point[\"xy_m\"]))), construction=True, fixed=True,"
+      }
+    ]
+  }
+}

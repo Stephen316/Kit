@@ -1,0 +1,112 @@
+{
+  "_meta": {
+    "family": "family:sketchdimensions",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted searches for sketch dimensions, driving, driven, tolerance, linked, angular, radial, ordinate, arc length, sgCircleDim and sgPntPntDist across catalogue, recipe specs, records, writer research, archive, coverage, measurements, gotchas, change entries, references and adapter sources. Read selected code and offline PR metadata and patches; no CAD, conversion, network or new captures.",
+    "limitations": [
+      "Targeted searches cannot establish absence; empty arrays mean no feature-specific reader was located in the inspected subset.",
+      "Historical captures and open PR proposals do not establish acceptance at this revision.",
+      "Styles are document-level settings, not proof that individual sketch dimension instances are decoded.",
+      "The support matrix is a separate historical publication boundary, not evidence of complete dimensional semantics."
+    ]
+  },
+  "records": [
+    {
+      "item": "Option domains and field ownership remain research axes: units, value, parameter owner, driving state, equation and reference identity.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sketchdimensions / option_domain_status",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sketchdimensions:linear-dimension",
+        "family:sketchdimensions:angular-dimension",
+        "family:sketchdimensions:diameter-dimension",
+        "family:sketchdimensions:radius-dimension",
+        "family:sketchdimensions:arc-length-dimension",
+        "family:sketchdimensions:ordinate-dimension",
+        "family:sketchdimensions:driving-dimension",
+        "family:sketchdimensions:driven-reference-dimension",
+        "family:sketchdimensions:dimension-tolerance",
+        "family:sketchdimensions:linked-dimension"
+      ],
+      "stage": "decode",
+      "quote": "Unverified research axes; not legal value combinations"
+    },
+    {
+      "item": "Individual dimension display placement contains varying fields with no complete serializer established in the P04 study.",
+      "file": "re/solidworks/SketchDimensionByteMap.md",
+      "section": "P04 display link",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sketchdimensions:linear-dimension",
+        "family:sketchdimensions:driving-dimension"
+      ],
+      "stage": "write",
+      "quote": "A complete display serializer is not established."
+    },
+    {
+      "item": "The type-15 single-circle reader does not establish other radius/diameter state layouts.",
+      "file": "src/convert/adapters/solidworks/Sketch/CircularMembers.py",
+      "section": "ReadDiameter",
+      "kind": "bounded reader",
+      "blocking_subfeature_ids": [
+        "family:sketchdimensions:diameter-dimension",
+        "family:sketchdimensions:radius-dimension"
+      ],
+      "stage": "decode",
+      "quote": "\"unsupported G1 diameter state\""
+    },
+    {
+      "item": "Document dimension style settings do not by themselves determine instance-specific tolerance values or their owner.",
+      "file": "re/solidworks/WriterResearch/ConfigDimensionStyles.md",
+      "section": "Config-0 saved dimension styles",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sketchdimensions:dimension-tolerance"
+      ],
+      "stage": "decode",
+      "quote": "Their common base contains alignment, tolerances, text, length and angle formatters, and leader and extension appearance."
+    },
+    {
+      "item": "The current documented publication profile refuses requests containing sketch dimensions before staging; a broader generative route remains open.",
+      "file": "Documentation/Changes/Solidworks/Construction/SolidworksMeasuredPartPublication.md",
+      "section": "Current publication boundary",
+      "kind": "refusal",
+      "blocking_subfeature_ids": [
+        "family:sketchdimensions:linear-dimension",
+        "family:sketchdimensions:angular-dimension",
+        "family:sketchdimensions:diameter-dimension",
+        "family:sketchdimensions:radius-dimension",
+        "family:sketchdimensions:arc-length-dimension",
+        "family:sketchdimensions:ordinate-dimension",
+        "family:sketchdimensions:driving-dimension",
+        "family:sketchdimensions:driven-reference-dimension",
+        "family:sketchdimensions:dimension-tolerance",
+        "family:sketchdimensions:linked-dimension"
+      ],
+      "stage": "write",
+      "quote": "Sketch dimensions and\nrelations require their own profile, and a request containing them refuses\nbefore output staging."
+    },
+    {
+      "item": "Native target lifecycle evidence for each option and dimension kind, including driving edit, recompute and restore, remains to be established for the audited family.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sketchdimensions / acceptance",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sketchdimensions:linear-dimension",
+        "family:sketchdimensions:angular-dimension",
+        "family:sketchdimensions:diameter-dimension",
+        "family:sketchdimensions:radius-dimension",
+        "family:sketchdimensions:arc-length-dimension",
+        "family:sketchdimensions:ordinate-dimension",
+        "family:sketchdimensions:driving-dimension",
+        "family:sketchdimensions:driven-reference-dimension",
+        "family:sketchdimensions:dimension-tolerance",
+        "family:sketchdimensions:linked-dimension"
+      ],
+      "stage": "verify",
+      "quote": "Driving edit, recompute and restore, including suppression and diagnostics."
+    }
+  ]
+}

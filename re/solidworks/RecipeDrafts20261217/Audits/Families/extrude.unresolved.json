@@ -1,0 +1,164 @@
+{
+  "_meta": {
+    "family": "family:extrude",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline pinned-revision search of FeatureRecipeSpecs, CorpusCoverage, records, WriterResearch, archive, measurements, Gotchas, Changes/Solidworks, Reference and SOLIDWORKS adapter code for moExtrusion_c, moICE_c, moExtruThin_c, extrude, cut, end, offset, midplane, thin wall and direction. Inspected open PR metadata and selected changed-file content offline. Excluded reserved paths and revolve parts. No CAD runs or network.",
+    "limitations": [
+      "Static audit of the pinned source and offline open-PR snapshot only; no execution, native measurement, new decoding, writing or acceptance.",
+      "Historical records and proposed PRs are not evidence of current general behavior; distinctions between original sources, old writers and pinned code are retained.",
+      "Recipe and catalogue options are research proposals, not measured results or legal value domains."
+    ]
+  },
+  "records": [
+    {
+      "item": "The origin of noncanonical persisted end-tail values remains unresolved.",
+      "file": "re/solidworks/records/ExtrusionEndTailStaticOwnership.md",
+      "section": "Direct ordinary geometry dispatch",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:extrude:boss-base-extrude",
+        "family:extrude:cut-extrude",
+        "family:extrude:surface-extrude"
+      ],
+      "stage": "decode",
+      "quote": "the origin of noncanonical persisted values."
+    },
+    {
+      "item": "Independent evidence is needed for the up-to-vertex and up-to-body end branches: the documented ordinary blind controls take neither branch.",
+      "file": "re/solidworks/WriterResearch/Display/EndOwner.md",
+      "section": "Owner and route",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:extrude:up-to-geometry-extrude"
+      ],
+      "stage": "decode",
+      "quote": "Neither blind end condition takes its UpToVertex or UpToBody branch."
+    },
+    {
+      "item": "Surface consumer meaning of the CreateSolidFrmCappedMidPlaneSurfExt archival word remains unproved in this study.",
+      "file": "re/solidworks/records/ExtrusionEndTailStaticOwnership.md",
+      "section": "End field table",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:extrude:surface-extrude"
+      ],
+      "stage": "decode",
+      "quote": "CreateSolidFrmCappedMidPlaneSurfExt | The named accessors bind its archival word. The ordinary geometry translator leaves it untransferred. An ordinary or special-surface consumer is unproved here."
+    },
+    {
+      "item": "Independent activity and isolated edit of the second thin wall parameter remain open.",
+      "file": "Documentation/Gotchas/Conversion/Solidworks/Readers/ThinWallSideIsIndependentFromAxialReverse.md",
+      "section": "Thin wall side",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:extrude:thin-extrude"
+      ],
+      "stage": "verify",
+      "quote": "This does not qualify an isolated second-wall edit or two-direction wall mode."
+    },
+    {
+      "item": "Thin mode 3, cap ends, bends, nonblind starts or ends and multiple-line profiles remain outside the described inspection scope.",
+      "file": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksBoundThinIntent.md",
+      "section": "Limitations",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:extrude:thin-extrude"
+      ],
+      "stage": "decode",
+      "quote": "Unknown ancillary meanings, mode 3, cap ends, bends, nonblind starts/ends, multiple-line profiles"
+    },
+    {
+      "item": "The rectangular boss cursor requires a sketch-plane start for a two-direction boss; combined offset-start semantics need separate evidence.",
+      "file": "src/convert/adapters/solidworks/Resolved/BossEntry.py",
+      "section": "ReadRectBoss",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:extrude:two-direction-extrude",
+        "family:extrude:offset-start-extrude"
+      ],
+      "stage": "decode",
+      "quote": "\"witnessed two direction boss starts on its sketch plane\""
+    },
+    {
+      "item": "The legacy reader could choose the offset dimension before the forward-depth dimension after a save or edit.",
+      "file": "Documentation/Gotchas/Conversion/Solidworks/Readers/DimensionEnumerationDoesNotOwnForwardDepth.md",
+      "section": "Actual behavior",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:extrude:offset-start-extrude"
+      ],
+      "stage": "decode",
+      "quote": "After an unchanged save or a driving edit, the legacy reader could choose `D19` first."
+    },
+    {
+      "item": "Draft and scope variants are not established by the bounded inward cut-direction rule.",
+      "file": "Documentation/Gotchas/Conversion/Solidworks/Readers/CutReverseFlagUsesInwardSketchDirection.md",
+      "section": "Workaround",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:extrude:cut-extrude"
+      ],
+      "stage": "decode",
+      "quote": "Do not extend the bounded inward rule to unmeasured direction, face, draft or scope variants."
+    },
+    {
+      "item": "The inspected matrix limits output to its receipt-bound blind-boss profile, leaving broader family-specific output outside that statement.",
+      "file": "Documentation/Reference/Operations/SupportMatrix.md",
+      "section": "File types, versions and feature boundaries",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:extrude:cut-extrude",
+        "family:extrude:thin-extrude",
+        "family:extrude:surface-extrude",
+        "family:extrude:two-direction-extrude",
+        "family:extrude:midplane-extrude",
+        "family:extrude:offset-start-extrude",
+        "family:extrude:up-to-geometry-extrude"
+      ],
+      "stage": "write",
+      "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+    },
+    {
+      "item": "Even within the bounded writer profile, sketch dimensions and relations require another profile and are refused before output staging.",
+      "file": "Documentation/Changes/Solidworks/Construction/SolidworksMeasuredPartPublication.md",
+      "section": "Authored scope",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:extrude:boss-base-extrude"
+      ],
+      "stage": "write",
+      "quote": "Sketch dimensions and relations require their own profile, and a request containing them refuses before output staging."
+    },
+    {
+      "item": "Native conversion acceptance for the thin source domain remains unfinished.",
+      "file": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksBoundThinIntent.md",
+      "section": "Limitations",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:extrude:thin-extrude"
+      ],
+      "stage": "verify",
+      "quote": "native conversion acceptance remain unfinished."
+    },
+    {
+      "item": "Catalogue labels the shared option axes research axes rather than legal combinations.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:extrude option_domain_status",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:extrude:boss-base-extrude",
+        "family:extrude:cut-extrude",
+        "family:extrude:thin-extrude",
+        "family:extrude:surface-extrude",
+        "family:extrude:two-direction-extrude",
+        "family:extrude:midplane-extrude",
+        "family:extrude:offset-start-extrude",
+        "family:extrude:up-to-geometry-extrude"
+      ],
+      "stage": "decode",
+      "quote": "Unverified research axes; not legal value combinations"
+    }
+  ]
+}

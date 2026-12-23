@@ -1,0 +1,132 @@
+{
+  "_meta": {
+    "family": "family:shapedeform",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted searches for dome, freeform, deform, indent, flex, wrap, emboss, their native class and API synonyms and the six recipe IDs across the recipe specs, corpus coverage, records, writer research, archive, measurements, 2026 research, acceptance and paired captures, gotchas, changes, reference documents, Core and Archive source, and supplied open PR titles, bodies and changed paths. Read the dome dispatch, dimension labelling, face-selection guard, neutral projection and fallback; inspected PR 754 documentation. No native execution.",
+    "limitations": [
+      "Searches are targeted, not proof of absence; excluded reserved paths and all part files as required.",
+      "The coverage census counts committed family keyword footprints, not individual feature qualification; its read label is based on type classification.",
+      "The support matrix describes an older revision and its bounded part profile is not evidence of shape deformation publication.",
+      "PR 754 is an open proposal outside the inspected revision, and its new cases still need native capture, rebuild and reopen evidence.",
+      "Recipe entries describe proposals, not measured captures; all inference and missing information remain open."
+    ]
+  },
+  "records": [
+    {
+      "item": "Legal option domains and applicability remain unresolved for type, control curves, trim planes, tool body, clearance, thickness and wrap mode; these are research axes rather than established combinations.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:shapedeform / option_domain_status",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:shapedeform:dome",
+        "family:shapedeform:freeform",
+        "family:shapedeform:deform",
+        "family:shapedeform:indent",
+        "family:shapedeform:flex",
+        "family:shapedeform:wrap"
+      ],
+      "stage": "decode",
+      "quote": "Unverified research axes; not legal value combinations"
+    },
+    {
+      "item": "Dome height and face selection cannot produce an operation when either is absent; the primary-height heuristic and selected face ownership need independent case evidence.",
+      "file": "src/convert/adapters/solidworks/Core/Native.py",
+      "section": "DecodeDome / required input",
+      "kind": "reader restriction",
+      "blocking_subfeature_ids": [
+        "family:shapedeform:dome"
+      ],
+      "stage": "decode",
+      "quote": "if Height is None or not Selections:\n        return None"
+    },
+    {
+      "item": "Freeform control point and control-curve ownership, encoding and legal domains remain unresolved; the recipe only proposes a centre point movement.",
+      "file": "re/automation/FeatureRecipeSpecs.json",
+      "section": "recipes / freeform / build",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:shapedeform:freeform"
+      ],
+      "stage": "decode",
+      "quote": "Freeform the top face: raise the centre control point by 3 mm (in Fusion, a T-spline box form edited the same way)."
+    },
+    {
+      "item": "Point-deform location, displacement, radius and affected-face ownership and encoding remain unresolved; the recipe proposes one example.",
+      "file": "re/automation/FeatureRecipeSpecs.json",
+      "section": "recipes / deform / build",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:shapedeform:deform"
+      ],
+      "stage": "decode",
+      "quote": "Point-deform the top face at (20, 10, 10) by 3 mm in +Z with radius 10."
+    },
+    {
+      "item": "Indent tool-body linkage, thickness and clearance encoding and legal domains remain unresolved; the recipe proposes one example.",
+      "file": "re/automation/FeatureRecipeSpecs.json",
+      "section": "recipes / indent / build",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:shapedeform:indent"
+      ],
+      "stage": "decode",
+      "quote": "Indent BodyA with BodyB as tool, thickness 1, clearance 0."
+    },
+    {
+      "item": "Flex bend parameters and trim-plane ownership and encoding remain unresolved; the recipe proposes one example.",
+      "file": "re/automation/FeatureRecipeSpecs.json",
+      "section": "recipes / flex / build",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:shapedeform:flex"
+      ],
+      "stage": "decode",
+      "quote": "Flex SeedBody with a bend of 90 degrees between trim planes x = 10 and x = 30."
+    },
+    {
+      "item": "Wrap sketch and target-face ownership, emboss depth and mode encoding remain unresolved; the recipe proposes one emboss example.",
+      "file": "re/automation/FeatureRecipeSpecs.json",
+      "section": "recipes / wrap / build",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:shapedeform:wrap"
+      ],
+      "stage": "decode",
+      "quote": "Wrap-emboss it onto the cylinder side face with depth 1."
+    },
+    {
+      "item": "A generative writer for these features remains unestablished; the bounded plain-boss path refuses definitions other than its required create extrusion.",
+      "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/RequireBossDef.py",
+      "section": "RequireBossDef / plain boss",
+      "kind": "reader/writer restriction",
+      "blocking_subfeature_ids": [
+        "family:shapedeform:dome",
+        "family:shapedeform:freeform",
+        "family:shapedeform:deform",
+        "family:shapedeform:indent",
+        "family:shapedeform:flex",
+        "family:shapedeform:wrap"
+      ],
+      "stage": "write",
+      "quote": "raise ValueError(\"plain boss requires an actual create extrusion definition\")"
+    },
+    {
+      "item": "Revision-bound target-application checks with healthy controls, feature tree and geometry or domain semantics remain unestablished for the family; census classification and recipe expectations do not supply them.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:shapedeform / acceptance",
+      "kind": "acceptance missing",
+      "blocking_subfeature_ids": [
+        "family:shapedeform:dome",
+        "family:shapedeform:freeform",
+        "family:shapedeform:deform",
+        "family:shapedeform:indent",
+        "family:shapedeform:flex",
+        "family:shapedeform:wrap"
+      ],
+      "stage": "verify",
+      "quote": "Target application checks with healthy controls, feature tree and geometry or domain semantics."
+    }
+  ]
+}

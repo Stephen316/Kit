@@ -1,0 +1,133 @@
+{
+  "_meta": {
+    "family": "family:faceedit",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline search for family IDs, move/offset/rotate/delete/replace face, delete hole, heal edges, delface, replaceface and related native face classes in recipe specs, corpus coverage, records, writer research, archives, measurements, allowed acceptance/capture results, gotchas, changes, references and adapter sources; read matched source and selected upstream PR head documents. No network, CAD process, binary inspection, capture or output.",
+    "limitations": [
+      "Targeted searches do not establish absence; no reserved inputs were opened. Recipes are proposed cases, not observations.",
+      "The support matrix identifies an older source revision; its historical bounded boss statement is not face-edit acceptance.",
+      "Generic face-reference and plane-offset records concern support geometry, not direct face-edit operation ownership; they are not mapped to this family.",
+      "Upstream PR heads contain inherited proposals outside the inspected revision; offline synthetic checks do not establish native creation or reopening."
+    ]
+  },
+  "records": [
+    {
+      "item": "The proposed axes selected faces, distance, angle, direction, cap behavior, tolerance and replacement support need legal domains and applicability established per operation; the common list alone does not establish valid combinations.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:faceedit subfeature option_domain_status",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:faceedit:move-face",
+        "family:faceedit:offset-face",
+        "family:faceedit:rotate-face",
+        "family:faceedit:delete-face",
+        "family:faceedit:delete-and-patch-face",
+        "family:faceedit:delete-and-fill-face",
+        "family:faceedit:replace-face",
+        "family:faceedit:heal-edges",
+        "family:faceedit:delete-hole"
+      ],
+      "stage": "decode",
+      "quote": "Unverified research axes; not legal value combinations"
+    },
+    {
+      "item": "For all nine operations, revision-bound output and independent target checks including driving edit, recompute, restoration and diagnostics remain to be established.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:faceedit subfeature acceptance",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:faceedit:move-face",
+        "family:faceedit:offset-face",
+        "family:faceedit:rotate-face",
+        "family:faceedit:delete-face",
+        "family:faceedit:delete-and-patch-face",
+        "family:faceedit:delete-and-fill-face",
+        "family:faceedit:replace-face",
+        "family:faceedit:heal-edges",
+        "family:faceedit:delete-hole"
+      ],
+      "stage": "verify",
+      "quote": "Driving edit, recompute and restore, including suppression and diagnostics."
+    },
+    {
+      "item": "Native records and field bindings for face selection, translation/normal offset/rotation and axis ownership remain to be established for these three operations; proposed recipe coordinates are not record evidence.",
+      "file": "re/automation/FeatureRecipeSpecs.json",
+      "section": "recipes[id=rotate-face].build",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:faceedit:move-face",
+        "family:faceedit:offset-face",
+        "family:faceedit:rotate-face"
+      ],
+      "stage": "decode",
+      "quote": "Rotate the face x = 40 by 5 degrees about its bottom edge, leaning out at the top."
+    },
+    {
+      "item": "The native operation and selection representation distinguishing delete, patch and fill remains to be established; the surface classifier token alone does not decode those modes.",
+      "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+      "section": "KFeatureKindByNative / delface",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:faceedit:delete-face",
+        "family:faceedit:delete-and-patch-face",
+        "family:faceedit:delete-and-fill-face"
+      ],
+      "stage": "decode",
+      "quote": "\"delface\": FeatureKind.SURFACE,"
+    },
+    {
+      "item": "Replacement target and replacement surface identity/binding remain to be established beyond the generic surface token.",
+      "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+      "section": "KFeatureKindByNative / replaceface",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:faceedit:replace-face"
+      ],
+      "stage": "decode",
+      "quote": "\"replaceface\": FeatureKind.SURFACE,"
+    },
+    {
+      "item": "Heal-edge inputs and angular-tolerance encoding remain to be established beyond the proposed split-face case.",
+      "file": "re/automation/FeatureRecipeSpecs.json",
+      "section": "recipes[id=heal-edges].build",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:faceedit:heal-edges"
+      ],
+      "stage": "decode",
+      "quote": "Split the top face with a split line at x = 20, then heal edges on the result with angle tolerance 1 degree."
+    },
+    {
+      "item": "Delete-hole selection and operation record ownership remain to be established beyond the proposed through-hole case.",
+      "file": "re/automation/FeatureRecipeSpecs.json",
+      "section": "recipes[id=delete-hole].build",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:faceedit:delete-hole"
+      ],
+      "stage": "decode",
+      "quote": "\"Add a diameter 6 through hole at (20, 10).\",\n        \"Delete the hole from the face.\""
+    },
+    {
+      "item": "An independently constructed native face-edit writer, including selected entity references, remains to be established; the plain-boss candidate rejects selection semantics.",
+      "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/RequirePlainDoc.py",
+      "section": "RequirePlainDoc",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:faceedit:move-face",
+        "family:faceedit:offset-face",
+        "family:faceedit:rotate-face",
+        "family:faceedit:delete-face",
+        "family:faceedit:delete-and-patch-face",
+        "family:faceedit:delete-and-fill-face",
+        "family:faceedit:replace-face",
+        "family:faceedit:heal-edges",
+        "family:faceedit:delete-hole"
+      ],
+      "stage": "write",
+      "quote": "plain boss candidate does not admit extra mesh payload material or selection semantics"
+    }
+  ]
+}

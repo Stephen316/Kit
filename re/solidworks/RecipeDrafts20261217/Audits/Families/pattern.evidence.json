@@ -1,0 +1,188 @@
+{
+  "_meta": {
+    "family": "family:pattern",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline static search at the pinned revision for the eight recipe IDs, linear/circular/curve/sketch/table/fill/variable pattern and mirror terms, native pattern classes, feature-kind dispatch, dimension binding, archive records, corpus, gotchas, changes, reference documents, acceptance and capture inventories; inspected open PR metadata and relevant PR head record separately.",
+    "limitations": [
+      "Restricted paths and revolve parts were not opened; only permitted sources were searched.",
+      "Recipe specifications are hypotheses, not observations.",
+      "Historical generated-writer observations describe a removed recorded-program path, not the pinned production writer.",
+      "Open pull requests are separate proposals and are not evidence of implementation at the inspected revision.",
+      "No native application, new capture, conversion or independent acceptance was run."
+    ]
+  },
+  "subfeatures": {
+    "family:pattern:linear-pattern": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "pattern-linear",
+        "kind": "hypothesis",
+        "claim": "Recipe proposes three X-direction instances at spacing 15.",
+        "quote": "Linear-pattern it to count = 3 along X with spacing 15."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/SavedRefFields.py",
+        "section": "moEntityId_c literal alternatives",
+        "kind": "decoder field",
+        "claim": "The saved reference layout includes moLPatternSurfIdRep_c among literal alternatives; this alone does not decode a complete feature definition.",
+        "quote": "(\"literal\", \"moLPatternSurfIdRep_c\")"
+      },
+      {
+        "file": "re/solidworks/archive/Multistream.md",
+        "section": "Sketch-normal linear pattern",
+        "kind": "measured capture",
+        "claim": "Historical observation reported the controlled generated part at one body, volume 1,500 mm³ and centre Z +7.5 mm; it used the removed research writer, not the current output path.",
+        "quote": "body, and measures 1,500 mm³, 800 mm², with centre of mass at +7.5 mm Z."
+      },
+      {
+        "file": "re/solidworks/archive/Multistream.md",
+        "section": "Sketch-normal linear pattern",
+        "kind": "decoder field",
+        "claim": "The historical linear-pattern study associates the controlled example with moLPattern_c and identifies seed and direction selections.",
+        "quote": "Its SOLIDWORKS counterpart uses `moLPattern_c`, retains the seed and direction selections as `(Boss-Extrude1, Edge4)` and `(Boss-Extrude1, Edge3)`"
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Native.py",
+        "section": "DecodeLinear",
+        "kind": "decoder field",
+        "claim": "The focused reader takes instance count and spacing from feature dimensions.",
+        "quote": "CountValue = DimensionValue(Feature.dimensions, \"instance_count\")\n    SpacingValue = DimensionValue(Feature.dimensions, \"spacing\")"
+      },
+      {
+        "file": "Documentation/Gotchas/Conversion/UnboundPatternDimensions.md",
+        "section": "Unbound pattern dimensions",
+        "kind": "gotcha",
+        "claim": "The documented angle case needs a dimension-scalar span for native measurements; display alone can be misleading.",
+        "quote": "For native measurements, require a dimension-scalar span and read its native unit."
+      }
+    ],
+    "family:pattern:circular-pattern": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "pattern-circular",
+        "kind": "hypothesis",
+        "claim": "Recipe proposes four equally spaced instances about Z.",
+        "quote": "Circular-pattern it to count = 4 about the Z axis, equal spacing."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/SavedRefFields.py",
+        "section": "moEntityId_c literal alternatives",
+        "kind": "decoder field",
+        "claim": "The saved reference layout includes moCirPatternSurfIdRep_c among literal alternatives; this alone does not decode a complete feature definition.",
+        "quote": "(\"literal\", \"moCirPatternSurfIdRep_c\")"
+      },
+      {
+        "file": "re/solidworks/archive/Multistream.md",
+        "section": "Sketch-normal circular pattern",
+        "kind": "measured capture",
+        "claim": "Historical full-circle observation reported one body, volume 1,000 mm³, and centre Z 2.5 mm; the earlier writer is removed.",
+        "quote": "rebuilds to one body, and measures 1,000 mm³, 800 mm², with centre of mass at Z = 2.5 mm."
+      },
+      {
+        "file": "re/solidworks/archive/Multistream.md",
+        "section": "Sketch-normal circular pattern",
+        "kind": "decoder field",
+        "claim": "The historical circular-pattern study reports count and angular span in multiple fields for its controlled example.",
+        "quote": "Occurrence count is stored in one integer and two double fields, angular span in three radian fields"
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Native.py",
+        "section": "DecodeCircular",
+        "kind": "decoder field",
+        "claim": "The focused reader takes instance count and angle from feature dimensions.",
+        "quote": "CountValue = DimensionValue(Feature.dimensions, \"instance_count\")\n    AngleValue = DimensionValue(Feature.dimensions, \"angle\")"
+      },
+      {
+        "file": "Documentation/Gotchas/Conversion/UnboundPatternDimensions.md",
+        "section": "Unbound pattern dimensions",
+        "kind": "gotcha",
+        "claim": "The documented angle case needs a dimension-scalar span for native measurements; display alone can be misleading.",
+        "quote": "For native measurements, require a dimension-scalar span and read its native unit."
+      }
+    ],
+    "family:pattern:curve-driven-pattern": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "pattern-curve",
+        "kind": "hypothesis",
+        "claim": "Recipe proposes three instances along a top edge at spacing 15.",
+        "quote": "Pattern it 3 times along the top edge from (0, 0, 10) to (40, 0, 10), spacing 15."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/SavedRefFields.py",
+        "section": "moEntityId_c literal alternatives",
+        "kind": "decoder field",
+        "claim": "The saved reference layout includes moCurvePatternSurfIdRep_c among literal alternatives; this alone does not decode a complete feature definition.",
+        "quote": "(\"literal\", \"moCurvePatternSurfIdRep_c\")"
+      }
+    ],
+    "family:pattern:sketch-driven-pattern": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "pattern-sketch",
+        "kind": "hypothesis",
+        "claim": "Recipe proposes patterning a hole to two sketch points.",
+        "quote": "On the top face, sketch points at (20, 10) and (30, 10) and pattern the hole to them."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/SavedRefFields.py",
+        "section": "moEntityId_c literal alternatives",
+        "kind": "decoder field",
+        "claim": "The saved reference layout includes moSketchPatternSurfIdRep_c among literal alternatives; this alone does not decode a complete feature definition.",
+        "quote": "(\"literal\", \"moSketchPatternSurfIdRep_c\")"
+      }
+    ],
+    "family:pattern:table-driven-pattern": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "pattern-table",
+        "kind": "hypothesis",
+        "claim": "Recipe proposes two coordinate-table offsets.",
+        "quote": "Pattern it with a coordinate table of offsets (10, 0) and (20, 5)."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/SavedRefFields.py",
+        "section": "moEntityId_c literal alternatives",
+        "kind": "decoder field",
+        "claim": "The saved reference layout includes moTablePatternSurfIdRep_c among literal alternatives; this alone does not decode a complete feature definition.",
+        "quote": "(\"literal\", \"moTablePatternSurfIdRep_c\")"
+      }
+    ],
+    "family:pattern:fill-pattern": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "pattern-fill",
+        "kind": "hypothesis",
+        "claim": "Recipe proposes a square fill layout with specified hole size, spacing, and margin.",
+        "quote": "Fill the top face with diameter 2 holes, depth 2, on a square layout with spacing 6 and margin 3."
+      }
+    ],
+    "family:pattern:variable-pattern": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "pattern-variable",
+        "kind": "hypothesis",
+        "claim": "Recipe proposes two instances with different diameters.",
+        "quote": "Variable-pattern it to x = 20 with diameter 3 and to x = 32 with diameter 4."
+      }
+    ],
+    "family:pattern:mirror-feature": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "pattern-mirror",
+        "kind": "hypothesis",
+        "claim": "Recipe proposes mirroring a boss about a plane.",
+        "quote": "Mirror the boss feature about a plane at x = 20."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/SavedRefFields.py",
+        "section": "moEntityId_c literal alternatives",
+        "kind": "decoder field",
+        "claim": "The saved reference layout includes moMirPatternSurfIdRep_c among literal alternatives; this alone does not decode a complete feature definition.",
+        "quote": "(\"literal\", \"moMirPatternSurfIdRep_c\")"
+      }
+    ]
+  }
+}

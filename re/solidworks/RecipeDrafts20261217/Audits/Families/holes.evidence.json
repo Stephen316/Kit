@@ -1,0 +1,143 @@
+{
+  "_meta": {
+    "family": "family:holes",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted searches for hole, hole wizard, advanced hole, hole series, simple hole, cosmetic thread, stud wizard, thread, and native hole classes in the pinned recipe specs, corpus, records, writer research, archive, measurements, acceptance runs, paired captures, feature ladders, gotchas, change entries, references and adapter source; read matching code and open PR metadata and selected upstream changes. No network or CAD run.",
+    "limitations": [
+      "Targeted searches are not exhaustive; missing matches do not prove absence. Recipe steps are proposed controls, not measurements.",
+      "Historical native authoring results are not portable decoding or conversion acceptance. Support matrix is a historical statement, not evidence of current family-wide operation.",
+      "Open PR descriptions and patches are proposals outside the inspected revision; no new runtime, capture, or target-application check was performed.",
+      "The configuration thread-reference manager has not been tied to a particular thread subfeature by this audit."
+    ]
+  },
+  "subfeatures": {
+    "family:holes:simple-hole": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=hole-simple]",
+        "kind": "hypothesis",
+        "claim": "Proposed flat-bottom hole on a block top face. This is a recipe, not a capture.",
+        "quote": "On the top face at (10, 10), add a simple hole of diameter_mm = 6, depth 5, flat bottom."
+      },
+      {
+        "file": "re/automation/Acceptance/CatalogueSimpleHole/NativeEvidence.md",
+        "section": "Parametric witnesses",
+        "kind": "measured capture",
+        "claim": "The recorded retest tabulates a 4 mm baseline, 4.2 mm edit, five saved archives and 12 measurement witnesses for this case; this is historical research observation, not product conversion evidence.",
+        "quote": "| Diameter (mm) | Edited diameter (mm) | Saved archives | Measurement witnesses |\n| --- | --- | --- | --- |\n| 4 | 4.2 | 5 | 12 |"
+      },
+      {
+        "file": "re/automation/Acceptance/CatalogueSimpleHole/NativeEvidence.md",
+        "section": "Parametric witnesses",
+        "kind": "measured capture",
+        "claim": "The recorded retest states its maximum measured volume and centroid errors.",
+        "quote": "Maximum volume error was `2.7284841053187847e-12` mm3; maximum centroid error was `3.552713678800501e-15` mm."
+      },
+      {
+        "file": "Documentation/Gotchas/Research/Authoring/SimpleHolePlacement.md",
+        "section": "Actual API contract",
+        "kind": "gotcha",
+        "claim": "Hole placement comes from the selected face selection point, not a coordinate argument to SimpleHole2.",
+        "quote": "its position comes from the selected face's selection point."
+      },
+      {
+        "file": "Documentation/Gotchas/Research/Authoring/Hole/TypedBodyScope.md",
+        "section": "Actual behavior",
+        "kind": "gotcha",
+        "claim": "The documented native type identity is SketchHole.",
+        "quote": "Actual behavior: the official GetTypeName2 contract identifies ISimpleHoleFeatureData2\nas SketchHole."
+      },
+      {
+        "file": "Documentation/Gotchas/Research/Authoring/Hole/OwnedSketchRegions.md",
+        "section": "Actual behavior",
+        "kind": "gotcha",
+        "claim": "The earlier simple-hole observations used one owned circular region, while the extrusion control had two.",
+        "quote": "all48 retained simple-hole observations on source823 have one"
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Native.py",
+        "section": "DecodeHole",
+        "kind": "decoder field",
+        "claim": "The native operation obtains length from a feature depth dimension.",
+        "quote": "length_mm=DimensionValue(Feature.dimensions, \"depth\"),"
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Native.py",
+        "section": "ResolveProfile",
+        "kind": "decoder field",
+        "claim": "The profile resolver derives diameter from a sole circle and otherwise leaves it unset.",
+        "quote": "diameter_mm=Circles[0].coordinates[2] * 2.0 if len(Circles) == 1 else None,"
+      }
+    ],
+    "family:holes:hole-wizard": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=hole-wizard]",
+        "kind": "hypothesis",
+        "claim": "Proposed counterbored through hole. This is a recipe, not a capture.",
+        "quote": "On the top face at (30, 10), add a counterbored through hole: hole diameter 5.5, counterbore diameter 10, depth 3."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Native.py",
+        "section": "KHoleClassNames",
+        "kind": "decoder field",
+        "claim": "The native hole dispatch includes moHoleWzd_c and moSketchHole.",
+        "quote": "KHoleClassNames = frozenset({\"moSketchHole\", \"moHoleWzd_c\"})"
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/SavedDimFields.py",
+        "section": "KSavedDimFields / moDisplayRadialDim_c",
+        "kind": "decoder field",
+        "claim": "The saved radial display layout includes a hole-wizard info node; its semantic contents are not identified by this line.",
+        "quote": "NativeField(\"Node\", \"f10a8\", \"moHoleWizardInfo_c\"),"
+      }
+    ],
+    "family:holes:advanced-hole": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=hole-advanced]",
+        "kind": "hypothesis",
+        "claim": "Proposed advanced hole with near-side counterbore and through hole. This is a recipe, not a capture.",
+        "quote": "On the top face at (20, 10), add an advanced hole: near side counterbore diameter 10 depth 3, then a diameter 6 hole through."
+      }
+    ],
+    "family:holes:hole-series": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=hole-series]",
+        "kind": "hypothesis",
+        "claim": "Proposed diameter-6 series through two parts. This is a recipe, not a capture.",
+        "quote": "Add a hole series of diameter 6 at (20, 10) through both parts."
+      }
+    ],
+    "family:holes:thread": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=hole-thread]",
+        "kind": "hypothesis",
+        "claim": "Proposed external modelled metric thread on a cylinder. This is a recipe, not a capture.",
+        "quote": "Add a modelled external thread on the cylinder side face: pitch 2, full length 10, metric profile."
+      }
+    ],
+    "family:holes:cosmetic-thread": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=hole-cosmetic-thread]",
+        "kind": "hypothesis",
+        "claim": "Proposed through hole with full-depth cosmetic M6 thread. This is a recipe, not a capture.",
+        "quote": "Add a diameter 6 through hole at (20, 10), then a cosmetic thread M6 × 1 on it, full depth."
+      }
+    ],
+    "family:holes:stud-wizard": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=hole-stud]",
+        "kind": "hypothesis",
+        "claim": "Proposed M6 threaded stud on the block. This is a recipe, not a capture.",
+        "quote": "On the top face at (20, 10), add a stud of diameter 6 and length 10 with an M6 thread."
+      }
+    ]
+  }
+}

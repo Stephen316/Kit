@@ -1,0 +1,65 @@
+{
+  "_meta": {
+    "family": "family:boundary",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline inspection of the family catalogue, FeatureRecipeSpecs, CorpusCoverage, records, writer research, archive, measurements, P01–P04 capture and acceptance material, 2026 research, gotchas, changes, references, SOLIDWORKS Core and Archive source, and open PR metadata and selected PR 749 files. Targeted searches used boundary boss, boundary cut, boundary surface, boundary blend, NetBlend, moBoundary and moBlend. No native part, CAD runtime or network was used.",
+    "limitations": [
+      "Searches are targeted, not exhaustive; an empty reader list is not proof that no reader exists elsewhere.",
+      "Recipe text is a proposed construction, not a capture. The coverage census is historical and measures its own committed-corpus scope.",
+      "The open PR is not in the inspected revision; its synthetic checks and reported observation are not present-revision implementation or native acceptance.",
+      "No reserved cases, hidden cases, canaries, V8 or P05 paths or revolve parts were opened."
+    ]
+  },
+  "subfeatures": {
+    "family:boundary:boundary-boss-base": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipe boundary-boss build",
+        "kind": "hypothesis",
+        "claim": "The proposed recipe creates a boundary boss using direction 1 only.",
+        "quote": "Create a boundary boss in direction 1 only."
+      },
+      {
+        "file": "re/solidworks/CorpusCoverage.md",
+        "section": "Feature family x SOLIDWORKS version coverage",
+        "kind": "hypothesis",
+        "claim": "The historical census table lists no boundary-family read or write and zero matching samples; this is not a current or exhaustive acceptance result.",
+        "quote": "| boundary family                 | surface       | no        | no           |       0 | -                                 |"
+      }
+    ],
+    "family:boundary:boundary-cut": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipe boundary-cut build",
+        "kind": "hypothesis",
+        "claim": "The proposed recipe creates a boundary cut between the referenced pair of squares.",
+        "quote": "Create a boundary cut between them."
+      },
+      {
+        "file": "re/solidworks/CorpusCoverage.md",
+        "section": "Feature family x SOLIDWORKS version coverage",
+        "kind": "hypothesis",
+        "claim": "The historical census table lists no boundary-family read or write and zero matching samples; this is not a current or exhaustive acceptance result.",
+        "quote": "| boundary family                 | surface       | no        | no           |       0 | -                                 |"
+      }
+    ],
+    "family:boundary:boundary-surface": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipe boundary-surface build",
+        "kind": "hypothesis",
+        "claim": "The proposed recipe creates a boundary surface from two opposite pairs.",
+        "quote": "Create a boundary surface from two opposite pairs."
+      },
+      {
+        "file": "re/solidworks/CorpusCoverage.md",
+        "section": "Feature family x SOLIDWORKS version coverage",
+        "kind": "hypothesis",
+        "claim": "The historical census table lists no boundary-family read or write and zero matching samples; this is not a current or exhaustive acceptance result.",
+        "quote": "| boundary family                 | surface       | no        | no           |       0 | -                                 |"
+      }
+    ]
+  }
+}

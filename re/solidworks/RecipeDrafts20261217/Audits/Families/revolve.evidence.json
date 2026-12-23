@@ -1,0 +1,149 @@
+{
+  "_meta": {
+    "family": "family:revolve",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline jq catalogue selection; targeted searches for revolution, revolve, cut, thin, end specification and moRevolution_c/moRevCut_c/moRevEndSpec_c in recipes, coverage, records, writer research, archives, gotchas, changes, references and SOLIDWORKS adapter source. Read matching documents and decoder paths, and upstream PR metadata, file lists and selected change documents. No network, native run, or part inspection.",
+    "limitations": [
+      "No revolve parts or revolve measurement files were opened; source reports are secondary historical observations, not independently checked measurements.",
+      "Reserved and hidden paths were excluded; targeted searches cannot prove a field or implementation absent.",
+      "The support matrix describes a bounded blind-boss output, not revolution; the older payload-removal entry is historical and must not be taken as a complete current adapter description.",
+      "Open PRs are proposals at their own heads, not implementation at the inspected revision or evidence of family-wide acceptance.",
+      "Recipes are proposals. Classifier tokens and a partial reader do not establish complete feature semantics or native acceptance."
+    ]
+  },
+  "subfeatures": {
+    "family:revolve:boss-base-revolve": [
+      {
+        "file": "re/solidworks/records/BossDisjointRevolve.md",
+        "section": "Independent geometry check",
+        "kind": "measured capture",
+        "claim": "The historical disjoint boss-plus-revolution oracle report recorded two bodies and a volume of 24,730.362696094307 mm³; the underlying part and measurement were not opened.",
+        "quote": "The existing oracle report measured `24,730.362696094307 mm3` and two bodies after SOLIDWORKS\nrebuilt the controlled part."
+      },
+      {
+        "file": "Documentation/Reference/Adapters/SolidworksFeatures.md",
+        "section": "Revolution observations",
+        "kind": "hypothesis",
+        "claim": "The reference describes axis locations relative to the end token for two axis kinds, but warns these are specific to the documented family and token boundary.",
+        "quote": "The study recorded axis references at `token - 145` and `token - 131` for different axis kinds.\nThose locations depend on the documented family and token boundary."
+      },
+      {
+        "file": "re/solidworks/records/Serialize.md",
+        "section": "3. moRevEndSpec_c",
+        "kind": "decoder field",
+        "claim": "The documented modern end-spec getter follows an angle dimension and returns 2π for a null dimension; this is a description of the studied loader, not a family-wide read guarantee.",
+        "quote": "There is **no angle scalar in a modern `moRevEndSpec_c`**. `moRevEndSpec_c::getAngle(i)` reads the\n`moDisplayDim_c` at `0x18 + 8i` and, when it is null, returns the literal `6.2831853071796` —\n2π."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Resolved/Core.py",
+        "section": "RevolutionAxis",
+        "kind": "decoder field",
+        "claim": "The reader accepts an axis candidate only when its ID belongs to the known feature IDs and its stamp is in the configured range.",
+        "quote": "if IdValue not in FeatureIds:\n            continue\n        if not KRevolutionStampLow <= Stamp <= KRevolutionStampHigh:\n            continue"
+      }
+    ],
+    "family:revolve:cut-revolve": [
+      {
+        "file": "src/convert/adapters/solidworks/Core/Native.py",
+        "section": "DecodeRevolve",
+        "kind": "decoder field",
+        "claim": "DecodeRevolve maps the two native cut feature-type spellings to the revolve_cut operation, otherwise selecting revolve_join.",
+        "quote": "\"revolve_cut\"\n            if FeatureType in {\"cut-revolve\", \"revcut\"}\n            else \"revolve_join\""
+      },
+      {
+        "file": "Documentation/Reference/Adapters/SolidworksFeatures.md",
+        "section": "Revolution observations",
+        "kind": "hypothesis",
+        "claim": "The reference describes axis locations relative to the end token for two axis kinds, but warns these are specific to the documented family and token boundary.",
+        "quote": "The study recorded axis references at `token - 145` and `token - 131` for different axis kinds.\nThose locations depend on the documented family and token boundary."
+      },
+      {
+        "file": "re/solidworks/records/Serialize.md",
+        "section": "3. moRevEndSpec_c",
+        "kind": "decoder field",
+        "claim": "The documented modern end-spec getter follows an angle dimension and returns 2π for a null dimension; this is a description of the studied loader, not a family-wide read guarantee.",
+        "quote": "There is **no angle scalar in a modern `moRevEndSpec_c`**. `moRevEndSpec_c::getAngle(i)` reads the\n`moDisplayDim_c` at `0x18 + 8i` and, when it is null, returns the literal `6.2831853071796` —\n2π."
+      },
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipe revolve-cut",
+        "kind": "hypothesis",
+        "claim": "The proposed cut recipe removes material by a full revolution about Z.",
+        "quote": "Cut-revolve it 360 degrees about the Z axis."
+      }
+    ],
+    "family:revolve:thin-revolve": [
+      {
+        "file": "re/solidworks/records/Answers.md",
+        "section": "Q3 thin-feature thickness",
+        "kind": "hypothesis",
+        "claim": "The historical research note attributes thin revolves to a separate moRevolutionThin_c class, but explicitly says its thickness was not found in that study.",
+        "quote": "Thin-feature revolves use a different class: `moRevolutionThin_c`, whose own\n  `Serialize` is `0x4bb9b920` (dumped, not analysed). **Thin thickness: not found.**"
+      },
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipe revolve-thin",
+        "kind": "hypothesis",
+        "claim": "The proposed thin recipe uses a full revolve and 2 mm outward thickness.",
+        "quote": "Thin-revolve it 360 degrees about Z with thickness_mm = 2 outward."
+      }
+    ],
+    "family:revolve:surface-revolve": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipe revolve-surface",
+        "kind": "hypothesis",
+        "claim": "The proposed surface recipe revolves a line by 360 degrees about Z.",
+        "quote": "On XZ, draw a line from (10, 0) to (10, 10) and surface-revolve it 360 degrees about Z."
+      }
+    ],
+    "family:revolve:two-direction-revolve": [
+      {
+        "file": "re/solidworks/records/RevolvePinMidplane.md",
+        "section": "Recovered midplane structure",
+        "kind": "measured capture",
+        "claim": "A reported authored slab contrast records two-direction D1=π/2 and D2=π/4, with SingleEnd zero; this is a bounded historical contrast.",
+        "quote": "| two-direction 90 plus 45 deg |                 13,975 |                            0 | `D1 = pi/2`, `D2 = pi/4` |"
+      },
+      {
+        "file": "re/solidworks/records/Serialize.md",
+        "section": "3. moRevEndSpec_c",
+        "kind": "decoder field",
+        "claim": "The documented modern end-spec getter follows an angle dimension and returns 2π for a null dimension; this is a description of the studied loader, not a family-wide read guarantee.",
+        "quote": "There is **no angle scalar in a modern `moRevEndSpec_c`**. `moRevEndSpec_c::getAngle(i)` reads the\n`moDisplayDim_c` at `0x18 + 8i` and, when it is null, returns the literal `6.2831853071796` —\n2π."
+      },
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipe revolve-two-direction",
+        "kind": "hypothesis",
+        "claim": "The proposed two-direction recipe asks for 90 and 45 degrees in opposite directions.",
+        "quote": "Revolve about Z by angle1_deg = 90 one way and 45 the other."
+      }
+    ],
+    "family:revolve:midplane-revolve": [
+      {
+        "file": "re/solidworks/records/RevolvePinMidplane.md",
+        "section": "Recovered midplane structure",
+        "kind": "measured capture",
+        "claim": "A reported authored slab contrast records midplane D1=π/2 and D2=0, with SingleEnd zero; this is a bounded historical contrast.",
+        "quote": "| midplane 90 degrees          |                 13,975 |                            0 | `D1 = pi/2`, `D2 = 0`    |"
+      },
+      {
+        "file": "re/solidworks/records/Serialize.md",
+        "section": "3. moRevEndSpec_c",
+        "kind": "decoder field",
+        "claim": "The documented modern end-spec getter follows an angle dimension and returns 2π for a null dimension; this is a description of the studied loader, not a family-wide read guarantee.",
+        "quote": "There is **no angle scalar in a modern `moRevEndSpec_c`**. `moRevEndSpec_c::getAngle(i)` reads the\n`moDisplayDim_c` at `0x18 + 8i` and, when it is null, returns the literal `6.2831853071796` —\n2π."
+      },
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipe revolve-midplane",
+        "kind": "hypothesis",
+        "claim": "The proposed midplane recipe asks for a total angle of 90 degrees.",
+        "quote": "On XZ, draw a rectangle from (10, 0) to (20, 10) and revolve it mid-plane about Z with total angle 90."
+      }
+    ]
+  }
+}

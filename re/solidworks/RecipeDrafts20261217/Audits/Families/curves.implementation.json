@@ -1,0 +1,320 @@
+{
+  "_meta": {
+    "family": "family:curves",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline catalogue, recipe and source reading; searches for helix, spiral, projection, composite, XYZ/reference points, split line, intersection and native mo* curve classes across the specified records, writer research, archive, measurements, gotchas, changes, references, adapter and allowed capture directories; inspected open PR metadata, changed-path lists and matching PR-head documents.",
+    "limitations": [
+      "Searches were targeted, not exhaustive; no excluded or reserved examples were opened, no network, CAD, binary analysis, capture, conversion or native application run was used.",
+      "Recipe specifications are proposals, not measured feature results. Historical aggregate replay labels do not distinguish helix from spiral.",
+      "Open PR heads overlap and are separate from the inspected revision; offline compiler and synthetic receipt checks are not native creation or acceptance.",
+      "An empty feature-specific reader list means none was identified in the inspected paths; generic classification and fallback are recorded as gaps rather than readers."
+    ]
+  },
+  "subfeatures": [
+    {
+      "id": "family:curves:helix",
+      "name": "Helix",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types and feature boundaries / SOLIDWORKS",
+        "claim": "The matrix retains opaque native definitions outside portable semantics and describes a bounded straight-loop blind-boss writer, not a reference-curve writer.",
+        "quote": "opaque native definitions remain outside portable semantics | Bounded Front-plane loop of 3–64 straight segments and one blind boss"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "This open head includes research curve baselines and offline compilation/synthetic receipt checks for this subfeature; its own notes leave native creation and geometry open. It is not part of the inspected revision."
+        },
+        {
+          "number": 752,
+          "title": "Check SolidWorks capture API usage before native capture",
+          "url": "https://github.com/TryUniCAD/Kit/pull/752",
+          "claim": "This open head includes research curve baselines and offline compilation/synthetic receipt checks for this subfeature; its own notes leave native creation and geometry open. It is not part of the inspected revision."
+        },
+        {
+          "number": 754,
+          "title": "feat(capture): inventory solidworks features and configure shared inserts",
+          "url": "https://github.com/TryUniCAD/Kit/pull/754",
+          "claim": "This open head includes research curve baselines and offline compilation/synthetic receipt checks for this subfeature; its own notes leave native creation and geometry open. It is not part of the inspected revision."
+        },
+        {
+          "number": 757,
+          "title": "feat(research): run the offline gap supervisor unattended on Windows",
+          "url": "https://github.com/TryUniCAD/Kit/pull/757",
+          "claim": "This open head includes research curve baselines and offline compilation/synthetic receipt checks for this subfeature; its own notes leave native creation and geometry open. It is not part of the inspected revision."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature / final fallback",
+          "claim": "The inspected feature builder falls back to a native definition when its preceding typed cases do not apply; this fallback does not decode this curve subfeature.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "The classifier maps the helix token to a feature kind; it does not by itself decode helix fields.",
+          "quote": "\"helix\": FeatureKind.HELIX,"
+        }
+      ]
+    },
+    {
+      "id": "family:curves:spiral",
+      "name": "Spiral",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types and feature boundaries / SOLIDWORKS",
+        "claim": "The matrix retains opaque native definitions outside portable semantics and describes a bounded straight-loop blind-boss writer, not a reference-curve writer.",
+        "quote": "opaque native definitions remain outside portable semantics | Bounded Front-plane loop of 3–64 straight segments and one blind boss"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "This open head includes research curve baselines and offline compilation/synthetic receipt checks for this subfeature; its own notes leave native creation and geometry open. It is not part of the inspected revision."
+        },
+        {
+          "number": 752,
+          "title": "Check SolidWorks capture API usage before native capture",
+          "url": "https://github.com/TryUniCAD/Kit/pull/752",
+          "claim": "This open head includes research curve baselines and offline compilation/synthetic receipt checks for this subfeature; its own notes leave native creation and geometry open. It is not part of the inspected revision."
+        },
+        {
+          "number": 754,
+          "title": "feat(capture): inventory solidworks features and configure shared inserts",
+          "url": "https://github.com/TryUniCAD/Kit/pull/754",
+          "claim": "This open head includes research curve baselines and offline compilation/synthetic receipt checks for this subfeature; its own notes leave native creation and geometry open. It is not part of the inspected revision."
+        },
+        {
+          "number": 757,
+          "title": "feat(research): run the offline gap supervisor unattended on Windows",
+          "url": "https://github.com/TryUniCAD/Kit/pull/757",
+          "claim": "This open head includes research curve baselines and offline compilation/synthetic receipt checks for this subfeature; its own notes leave native creation and geometry open. It is not part of the inspected revision."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature / final fallback",
+          "claim": "The inspected feature builder falls back to a native definition when its preceding typed cases do not apply; this fallback does not decode this curve subfeature.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "The combined helix/spiral token is mapped to a feature kind; the token alone does not distinguish spiral parameters.",
+          "quote": "\"helix/spiral\": FeatureKind.HELIX,"
+        }
+      ]
+    },
+    {
+      "id": "family:curves:projected-curve",
+      "name": "Projected curve",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types and feature boundaries / SOLIDWORKS",
+        "claim": "The matrix retains opaque native definitions outside portable semantics and describes a bounded straight-loop blind-boss writer, not a reference-curve writer.",
+        "quote": "opaque native definitions remain outside portable semantics | Bounded Front-plane loop of 3–64 straight segments and one blind boss"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature / final fallback",
+          "claim": "The inspected feature builder falls back to a native definition when its preceding typed cases do not apply; this fallback does not decode this curve subfeature.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        }
+      ]
+    },
+    {
+      "id": "family:curves:composite-curve",
+      "name": "Composite curve",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types and feature boundaries / SOLIDWORKS",
+        "claim": "The matrix retains opaque native definitions outside portable semantics and describes a bounded straight-loop blind-boss writer, not a reference-curve writer.",
+        "quote": "opaque native definitions remain outside portable semantics | Bounded Front-plane loop of 3–64 straight segments and one blind boss"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "This open head includes research curve baselines and offline compilation/synthetic receipt checks for this subfeature; its own notes leave native creation and geometry open. It is not part of the inspected revision."
+        },
+        {
+          "number": 752,
+          "title": "Check SolidWorks capture API usage before native capture",
+          "url": "https://github.com/TryUniCAD/Kit/pull/752",
+          "claim": "This open head includes research curve baselines and offline compilation/synthetic receipt checks for this subfeature; its own notes leave native creation and geometry open. It is not part of the inspected revision."
+        },
+        {
+          "number": 754,
+          "title": "feat(capture): inventory solidworks features and configure shared inserts",
+          "url": "https://github.com/TryUniCAD/Kit/pull/754",
+          "claim": "This open head includes research curve baselines and offline compilation/synthetic receipt checks for this subfeature; its own notes leave native creation and geometry open. It is not part of the inspected revision."
+        },
+        {
+          "number": 757,
+          "title": "feat(research): run the offline gap supervisor unattended on Windows",
+          "url": "https://github.com/TryUniCAD/Kit/pull/757",
+          "claim": "This open head includes research curve baselines and offline compilation/synthetic receipt checks for this subfeature; its own notes leave native creation and geometry open. It is not part of the inspected revision."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature / final fallback",
+          "claim": "The inspected feature builder falls back to a native definition when its preceding typed cases do not apply; this fallback does not decode this curve subfeature.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "The compositecurve token is classified as a reference; the classification does not decode its constituents.",
+          "quote": "\"compositecurve\": FeatureKind.REFERENCE,"
+        }
+      ]
+    },
+    {
+      "id": "family:curves:curve-through-xyz-points",
+      "name": "Curve through XYZ points",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types and feature boundaries / SOLIDWORKS",
+        "claim": "The matrix retains opaque native definitions outside portable semantics and describes a bounded straight-loop blind-boss writer, not a reference-curve writer.",
+        "quote": "opaque native definitions remain outside portable semantics | Bounded Front-plane loop of 3–64 straight segments and one blind boss"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "This open head includes research curve baselines and offline compilation/synthetic receipt checks for this subfeature; its own notes leave native creation and geometry open. It is not part of the inspected revision."
+        },
+        {
+          "number": 752,
+          "title": "Check SolidWorks capture API usage before native capture",
+          "url": "https://github.com/TryUniCAD/Kit/pull/752",
+          "claim": "This open head includes research curve baselines and offline compilation/synthetic receipt checks for this subfeature; its own notes leave native creation and geometry open. It is not part of the inspected revision."
+        },
+        {
+          "number": 754,
+          "title": "feat(capture): inventory solidworks features and configure shared inserts",
+          "url": "https://github.com/TryUniCAD/Kit/pull/754",
+          "claim": "This open head includes research curve baselines and offline compilation/synthetic receipt checks for this subfeature; its own notes leave native creation and geometry open. It is not part of the inspected revision."
+        },
+        {
+          "number": 757,
+          "title": "feat(research): run the offline gap supervisor unattended on Windows",
+          "url": "https://github.com/TryUniCAD/Kit/pull/757",
+          "claim": "This open head includes research curve baselines and offline compilation/synthetic receipt checks for this subfeature; its own notes leave native creation and geometry open. It is not part of the inspected revision."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature / final fallback",
+          "claim": "The inspected feature builder falls back to a native definition when its preceding typed cases do not apply; this fallback does not decode this curve subfeature.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        }
+      ]
+    },
+    {
+      "id": "family:curves:curve-through-reference-points",
+      "name": "Curve through reference points",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types and feature boundaries / SOLIDWORKS",
+        "claim": "The matrix retains opaque native definitions outside portable semantics and describes a bounded straight-loop blind-boss writer, not a reference-curve writer.",
+        "quote": "opaque native definitions remain outside portable semantics | Bounded Front-plane loop of 3–64 straight segments and one blind boss"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "This open head includes research curve baselines and offline compilation/synthetic receipt checks for this subfeature; its own notes leave native creation and geometry open. It is not part of the inspected revision."
+        },
+        {
+          "number": 752,
+          "title": "Check SolidWorks capture API usage before native capture",
+          "url": "https://github.com/TryUniCAD/Kit/pull/752",
+          "claim": "This open head includes research curve baselines and offline compilation/synthetic receipt checks for this subfeature; its own notes leave native creation and geometry open. It is not part of the inspected revision."
+        },
+        {
+          "number": 754,
+          "title": "feat(capture): inventory solidworks features and configure shared inserts",
+          "url": "https://github.com/TryUniCAD/Kit/pull/754",
+          "claim": "This open head includes research curve baselines and offline compilation/synthetic receipt checks for this subfeature; its own notes leave native creation and geometry open. It is not part of the inspected revision."
+        },
+        {
+          "number": 757,
+          "title": "feat(research): run the offline gap supervisor unattended on Windows",
+          "url": "https://github.com/TryUniCAD/Kit/pull/757",
+          "claim": "This open head includes research curve baselines and offline compilation/synthetic receipt checks for this subfeature; its own notes leave native creation and geometry open. It is not part of the inspected revision."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature / final fallback",
+          "claim": "The inspected feature builder falls back to a native definition when its preceding typed cases do not apply; this fallback does not decode this curve subfeature.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        }
+      ]
+    },
+    {
+      "id": "family:curves:split-line",
+      "name": "Split line",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types and feature boundaries / SOLIDWORKS",
+        "claim": "The matrix retains opaque native definitions outside portable semantics and describes a bounded straight-loop blind-boss writer, not a reference-curve writer.",
+        "quote": "opaque native definitions remain outside portable semantics | Bounded Front-plane loop of 3–64 straight segments and one blind boss"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature / final fallback",
+          "claim": "The inspected feature builder falls back to a native definition when its preceding typed cases do not apply; this fallback does not decode this curve subfeature.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        }
+      ]
+    },
+    {
+      "id": "family:curves:intersection-curve",
+      "name": "Intersection curve",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types and feature boundaries / SOLIDWORKS",
+        "claim": "The matrix retains opaque native definitions outside portable semantics and describes a bounded straight-loop blind-boss writer, not a reference-curve writer.",
+        "quote": "opaque native definitions remain outside portable semantics | Bounded Front-plane loop of 3–64 straight segments and one blind boss"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature / final fallback",
+          "claim": "The inspected feature builder falls back to a native definition when its preceding typed cases do not apply; this fallback does not decode this curve subfeature.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        }
+      ]
+    }
+  ]
+}
