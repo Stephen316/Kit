@@ -99,6 +99,7 @@ another reader revision withdrew results; the stop marker ended the run.
 - Finished reads and attempt folders are never deleted. A long run needs disk space.
 - On Linux a process is recognised by its number and start tick, which a reboot can
   repeat. Windows uses the absolute creation time.
-- Windows is untested, including the scheduled task and the operator's staged
-  supervisor. Compare that copy before installing this one.
+- On Windows this check passed ten of ten at `5a85b9a721`, and a scheduled task
+  restarted a killed supervisor. Starting again after a computer restart is
+  untested. See [the Windows result](GapSupervisorEvidenceAndWindows.md).
 - While one intake step is held, no other gap work runs.

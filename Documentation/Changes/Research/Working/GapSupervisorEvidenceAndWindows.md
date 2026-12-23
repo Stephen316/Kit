@@ -61,7 +61,8 @@ The first runs failed and led to these repairs:
 - A virtual environment's `python.exe` starts a second process, so the check no
   longer compares the launched process number with the supervisor's own.
 - Check deadlines allow for slow ledger writes. On a busy hard disk one recovery
-  took about 27 seconds. Keep the store on a fast drive.
+  took about 27 seconds. Keep the store, checkout, reader and Python environment
+  on a fast drive.
 
 A restart of the whole computer still interrupts the running experiment. That one
 item is held for inspection and other work continues. No SOLIDWORKS process or
