@@ -407,8 +407,9 @@ def reason(item, row, workers):
     return None
 
 
-def status(store, items, workers, stop_marker, busy=None):
-    with Ledger(store) as ledger:
+def status(store, items, workers, stop_marker, busy=None, open_ledger=Ledger, by_item=None):
+    """open_ledger lets a reader work on a private copy; by_item, when given, receives the state of every item."""
+    with open_ledger(store) as ledger:
         ledger.refresh()
         jobs = {r['id']: dict(r) for r in ledger.db.execute("SELECT * FROM jobs WHERE kind LIKE 'gap.%'")}
         sessions = {r['job']: dict(r) for r in ledger.db.execute('SELECT * FROM gap_sessions')}
@@ -449,6 +450,8 @@ def status(store, items, workers, stop_marker, busy=None):
             elif state == 'queued' and next_item is None:
                 next_item = entry
             states[state] += 1
+            if by_item is not None:
+                by_item[item['id']] = state
         # A repeat is a reason to wake, or a drained supervisor would wait for a new part with a withdrawn result.
         next_item = next_item or repeat
         stopped = Path(stop_marker).exists()
