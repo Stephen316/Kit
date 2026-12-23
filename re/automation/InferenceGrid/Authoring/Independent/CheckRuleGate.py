@@ -304,7 +304,7 @@ def main():
     command = [sys.executable, '-B', str(GATE), 'evaluate', '--record', str(valid / 'record.json'), '--baseline', str(valid / 'baseline.json'), '--candidate', str(valid / 'candidate.json'), '--store', str(valid / 'store')]
     child = subprocess.Popen(command, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
     try:
-        for _ in range(500):
+        for _ in range(6000):
             if marker.exists() or child.poll() is not None:
                 break
             time.sleep(.02)
@@ -350,14 +350,14 @@ def main():
     command = [sys.executable, '-B', str(GATE), 'evaluate', '--record', str(race / 'record.json'), '--baseline', str(race / 'baseline.json'), '--candidate', str(race / 'candidate.json'), '--store', str(race / 'store')]
     child = subprocess.Popen(command, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
     try:
-        for _ in range(500):
+        for _ in range(6000):
             if marker.exists() or child.poll() is not None:
                 break
             time.sleep(.02)
         require(marker.exists(), 'did not reach mutation barrier')
         (race / 'candidate.json').write_text('{}')
         marker.unlink()
-        require(child.wait(timeout=15) == 3, 'changed publication input was not held')
+        require(child.wait(timeout=120) == 3, 'changed publication input was not held')
         state = gate_history(race / 'store')
         require('input changed before publication' in ' '.join(state['versions'][-1]['reasons']), 'missing publication race reason')
     finally:

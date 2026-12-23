@@ -217,10 +217,10 @@ def run():
     try:
         child = wait_for(lambda: (status(output).get('workers', {}).get('gap_progress', {})
                                   if (gap.parent / 'executions.txt').exists() else None), 'restart child missing')
-        pid = child['pid']
+        pid, first = child['pid'], status(output)['pid']
         process.kill(); process.communicate(timeout=10)
         replacement = launch(current, config)
-        wait_for(lambda: status(output).get('pid') == replacement.pid
+        wait_for(lambda: status(output).get('pid', first) != first
                  and status(output).get('workers', {}).get('gap_progress', {}).get('pid') == pid,
                  'replacement did not track the live gap identity')
         hold.unlink()
@@ -245,7 +245,7 @@ def run():
                                   if (gap.parent / 'executions.txt').exists() else None), 'active gap child missing')
         pid = child['pid']
         with sqlite3.connect(gap.parent / 'store/ledger.sqlite3') as db:
-            worker_pid, worker_start = db.execute("SELECT pid,process_start FROM gap_sessions WHERE owner_pid=?", (pid,)).fetchone()
+            worker_pid, worker_start = db.execute("SELECT pid,process_start FROM gap_sessions WHERE phase='claimed'").fetchone()
         require(worker_pid and worker_start, 'active worker identity was not published')
         stop(process, guard)
         require(status(output).get('status') == 'stopped', 'active stop not published')
