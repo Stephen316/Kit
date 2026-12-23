@@ -17,19 +17,25 @@ LEDGERS = ROOT / 'Citations'
 REPO = ROOT.parents[3]
 REVISION = '218701b09e38ac8832d59273a0183dc17b3a5c55'
 LEGACY = ('evidence-index', 'implementation-audit', 'unresolved-fields')
+ELSEWHERE = []
 VERDICTS = {'checked', 'corrected', 'removed'}
 MENTION = re.compile(r'(?<![\w./-])((?:re|src|Documentation|tools|tests)/[\w./ -]*?\.(?:json|jsonl|md|py|cs|ps1|yml|sql))(?![\w])')
 
 
 @lru_cache(maxsize=None)
-def content(name):
+def content(name, revision=REVISION):
     """The cited revision, with white space folded so that a line break inside a quote does not matter."""
-    result = subprocess.run(['git', '-C', str(REPO), 'show', f'{REVISION}:{name}'], capture_output=True)
+    result = subprocess.run(['git', '-C', str(REPO), 'show', f'{revision}:{name}'], capture_output=True)
     return ' '.join(result.stdout.decode('utf-8', 'replace').split()) if result.returncode == 0 else None
 
 
-def holds(name, quote):
-    text = content(name)
+@lru_cache(maxsize=None)
+def available(revision):
+    return subprocess.run(['git', '-C', str(REPO), 'cat-file', '-e', revision + '^{commit}'], capture_output=True).returncode == 0
+
+
+def holds(name, quote, revision=REVISION):
+    text = content(name, revision)
     return text is not None and len(quote) >= 8 and ' '.join(quote.split()) in text
 
 
@@ -96,11 +102,12 @@ def audit(slug):
 
 def ledger(slug, paths):
     errors, count = [], 0
-    path = LEDGERS / (slug + '.json')
-    if not path.is_file():
+    # A long ledger may be split into parts named slug.part.json.
+    parts = [p for p in (LEDGERS / (slug + '.json'), *sorted(LEDGERS.glob(slug + '.*.json'))) if p.is_file()]
+    if not parts:
         total = sum(len(list(citations(json.loads(p.read_text(encoding='utf-8'))))) for p in paths)
         return ([f'{slug}: no ledger for {total} citations'] if total else []), 0
-    rows = json.loads(path.read_text(encoding='utf-8'))['citations']
+    rows = [row for path in dict.fromkeys(parts) for row in json.loads(path.read_text(encoding='utf-8'))['citations']]
     known = {}
     for row in rows:
         if row.get('verdict') not in VERDICTS:
@@ -112,7 +119,13 @@ def ledger(slug, paths):
             continue
         count += 1
         known[row['owner'], row['pointer'], row['file']] = row
-        if not holds(row['file'], str(row.get('quote', ''))):
+        # A file of an open pull request is not in this repository's history, so its quote can only be checked where that head was fetched.
+        head = row.get('pull_request_head')
+        if head is not None and (not re.fullmatch('[0-9a-f]{40}', str(head)) or content(row['file']) is not None):
+            errors.append(f"{slug}: {row['file']} exists at the inspected revision or its pull request head is not a full hash")
+        elif head is not None and not available(head):
+            ELSEWHERE.append(row['file'])
+        elif not holds(row['file'], str(row.get('quote', '')), head or REVISION):
             errors.append(f"{slug}: quote not found in {row['file']} for {row['owner']}{row['pointer']}")
     for owner in paths:
         name = owner.relative_to(ROOT.parent).as_posix()
@@ -125,6 +138,7 @@ def ledger(slug, paths):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--family', help='one family, or legacy for the three top-level audits')
+    parser.add_argument('--audit-only', action='store_true', help='skip the ledgers of drafts and older audits')
     parser.add_argument('--list', action='store_true', help='print the citations that need a ledger entry')
     args = parser.parse_args()
     found = owners()
@@ -139,10 +153,10 @@ def main():
             more, n = audit(slug)
             errors, count = errors + more, count + n
     for slug, paths in sorted(found.items()):
-        if args.family in (None, slug):
+        if args.family in (None, slug) and not args.audit_only:
             more, n = ledger(slug, paths)
             errors, count = errors + more, count + n
-    print(f'citations={count} errors={len(errors)}')
+    print(f'citations={count} errors={len(errors)}' + (f' from_unfetched_pull_requests={len(ELSEWHERE)}' if ELSEWHERE else ''))
     for error in errors:
         print('ERROR:', error)
     return bool(errors)
