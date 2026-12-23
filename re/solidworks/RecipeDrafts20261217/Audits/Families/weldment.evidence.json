@@ -1,0 +1,198 @@
+{
+  "_meta": {
+    "family": "family:weldment",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted case-insensitive searches for weldment, structural member, gusset, end cap, trim extend, weld and bead names and moWeld/moStructure across recipe specifications, corpus coverage, records, writer research, archive, measurements, gotchas, changes, reference and production adapter. Read matching sources and classifier use, support matrix and catalogue. Inspected the supplied open-PR inventory, changed-file lists, and the stacked weldment proposal in each related PR ref. Reserved paths and parts were excluded.",
+    "limitations": [
+      "Catalogue options are research axes, not demonstrated legal combinations or decoded fields.",
+      "The feature recipe specification explicitly excludes weldments; its sheet-metal gusset is a different catalogue family.",
+      "Corpus coverage is a historical family-level inventory, not a per-feature measurement or native output result.",
+      "The native-name map is a classifier, not a feature-specific semantic reader; name similarity alone does not establish a native alias.",
+      "PR information is an offline snapshot, and stacked PRs share the same inherited proposal; their status may have changed.",
+      "No CAD process, conversion, native output or empirical acceptance was performed. Reserved examples were not examined."
+    ]
+  },
+  "subfeatures": {
+    "family:weldment:weldment-feature": [
+      {
+        "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "section": "families[family:weldment].subfeatures[family:weldment:weldment-feature]",
+        "kind": "hypothesis",
+        "claim": "The planning catalogue names Weldment feature; its option axes are research targets rather than evidence of native behavior.",
+        "quote": "\"id\": \"family:weldment:weldment-feature\",\n          \"name\": \"Weldment feature\""
+      },
+      {
+        "file": "re/solidworks/CorpusCoverage.md",
+        "section": "Feature family x SOLIDWORKS version coverage > Table",
+        "kind": "hypothesis",
+        "claim": "The historical family-level inventory labels weldment framework partial, lists no writer and zero samples; this is not subfeature-specific proof.",
+        "quote": "| weldment framework              | manufacturing | partial   | no           |       0 | -                                 |"
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+        "section": "KFeatureKindByNative",
+        "kind": "hypothesis",
+        "claim": "The native-name classifier maps weldmentfeature to NATIVE; the correspondence and mapping alone do not establish a feature-specific field decoder.",
+        "quote": "\"weldmentfeature\": FeatureKind.NATIVE,"
+      }
+    ],
+    "family:weldment:structural-member": [
+      {
+        "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "section": "families[family:weldment].subfeatures[family:weldment:structural-member]",
+        "kind": "hypothesis",
+        "claim": "The planning catalogue names Structural member; its option axes are research targets rather than evidence of native behavior.",
+        "quote": "\"id\": \"family:weldment:structural-member\",\n          \"name\": \"Structural member\""
+      },
+      {
+        "file": "re/solidworks/CorpusCoverage.md",
+        "section": "Feature family x SOLIDWORKS version coverage > Table",
+        "kind": "hypothesis",
+        "claim": "The historical family-level inventory labels weldment framework partial, lists no writer and zero samples; this is not subfeature-specific proof.",
+        "quote": "| weldment framework              | manufacturing | partial   | no           |       0 | -                                 |"
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+        "section": "KFeatureKindByNative",
+        "kind": "hypothesis",
+        "claim": "The native-name classifier maps weldmemberfeat to SWEEP; the correspondence and mapping alone do not establish a feature-specific field decoder.",
+        "quote": "\"weldmemberfeat\": FeatureKind.SWEEP,"
+      }
+    ],
+    "family:weldment:structural-member-group": [
+      {
+        "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "section": "families[family:weldment].subfeatures[family:weldment:structural-member-group]",
+        "kind": "hypothesis",
+        "claim": "The planning catalogue names Structural member group; its option axes are research targets rather than evidence of native behavior.",
+        "quote": "\"id\": \"family:weldment:structural-member-group\",\n          \"name\": \"Structural member group\""
+      },
+      {
+        "file": "re/solidworks/CorpusCoverage.md",
+        "section": "Feature family x SOLIDWORKS version coverage > Table",
+        "kind": "hypothesis",
+        "claim": "The historical family-level inventory labels weldment framework partial, lists no writer and zero samples; this is not subfeature-specific proof.",
+        "quote": "| weldment framework              | manufacturing | partial   | no           |       0 | -                                 |"
+      }
+    ],
+    "family:weldment:trim-extend": [
+      {
+        "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "section": "families[family:weldment].subfeatures[family:weldment:trim-extend]",
+        "kind": "hypothesis",
+        "claim": "The planning catalogue names Trim extend; its option axes are research targets rather than evidence of native behavior.",
+        "quote": "\"id\": \"family:weldment:trim-extend\",\n          \"name\": \"Trim extend\""
+      },
+      {
+        "file": "re/solidworks/CorpusCoverage.md",
+        "section": "Feature family x SOLIDWORKS version coverage > Table",
+        "kind": "hypothesis",
+        "claim": "The historical family-level inventory labels weldment framework partial, lists no writer and zero samples; this is not subfeature-specific proof.",
+        "quote": "| weldment framework              | manufacturing | partial   | no           |       0 | -                                 |"
+      }
+    ],
+    "family:weldment:gusset": [
+      {
+        "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "section": "families[family:weldment].subfeatures[family:weldment:gusset]",
+        "kind": "hypothesis",
+        "claim": "The planning catalogue names Gusset; its option axes are research targets rather than evidence of native behavior.",
+        "quote": "\"id\": \"family:weldment:gusset\",\n          \"name\": \"Gusset\""
+      },
+      {
+        "file": "re/solidworks/CorpusCoverage.md",
+        "section": "Feature family x SOLIDWORKS version coverage > Table",
+        "kind": "hypothesis",
+        "claim": "The historical family-level inventory labels weldment framework partial, lists no writer and zero samples; this is not subfeature-specific proof.",
+        "quote": "| weldment framework              | manufacturing | partial   | no           |       0 | -                                 |"
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+        "section": "KFeatureKindByNative",
+        "kind": "hypothesis",
+        "claim": "The native-name classifier maps gusset to EXTRUSION; the correspondence and mapping alone do not establish a feature-specific field decoder.",
+        "quote": "\"gusset\": FeatureKind.EXTRUSION,"
+      }
+    ],
+    "family:weldment:end-cap": [
+      {
+        "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "section": "families[family:weldment].subfeatures[family:weldment:end-cap]",
+        "kind": "hypothesis",
+        "claim": "The planning catalogue names End cap; its option axes are research targets rather than evidence of native behavior.",
+        "quote": "\"id\": \"family:weldment:end-cap\",\n          \"name\": \"End cap\""
+      },
+      {
+        "file": "re/solidworks/CorpusCoverage.md",
+        "section": "Feature family x SOLIDWORKS version coverage > Table",
+        "kind": "hypothesis",
+        "claim": "The historical family-level inventory labels weldment framework partial, lists no writer and zero samples; this is not subfeature-specific proof.",
+        "quote": "| weldment framework              | manufacturing | partial   | no           |       0 | -                                 |"
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+        "section": "KFeatureKindByNative",
+        "kind": "hypothesis",
+        "claim": "The native-name classifier maps endcap to EXTRUSION; the correspondence and mapping alone do not establish a feature-specific field decoder.",
+        "quote": "\"endcap\": FeatureKind.EXTRUSION,"
+      }
+    ],
+    "family:weldment:fillet-bead": [
+      {
+        "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "section": "families[family:weldment].subfeatures[family:weldment:fillet-bead]",
+        "kind": "hypothesis",
+        "claim": "The planning catalogue names Fillet bead; its option axes are research targets rather than evidence of native behavior.",
+        "quote": "\"id\": \"family:weldment:fillet-bead\",\n          \"name\": \"Fillet bead\""
+      },
+      {
+        "file": "re/solidworks/CorpusCoverage.md",
+        "section": "Feature family x SOLIDWORKS version coverage > Table",
+        "kind": "hypothesis",
+        "claim": "The historical family-level inventory labels weldment framework partial, lists no writer and zero samples; this is not subfeature-specific proof.",
+        "quote": "| weldment framework              | manufacturing | partial   | no           |       0 | -                                 |"
+      }
+    ],
+    "family:weldment:weld-bead": [
+      {
+        "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "section": "families[family:weldment].subfeatures[family:weldment:weld-bead]",
+        "kind": "hypothesis",
+        "claim": "The planning catalogue names Weld bead; its option axes are research targets rather than evidence of native behavior.",
+        "quote": "\"id\": \"family:weldment:weld-bead\",\n          \"name\": \"Weld bead\""
+      },
+      {
+        "file": "re/solidworks/CorpusCoverage.md",
+        "section": "Feature family x SOLIDWORKS version coverage > Table",
+        "kind": "hypothesis",
+        "claim": "The historical family-level inventory labels weldment framework partial, lists no writer and zero samples; this is not subfeature-specific proof.",
+        "quote": "| weldment framework              | manufacturing | partial   | no           |       0 | -                                 |"
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+        "section": "KFeatureKindByNative",
+        "kind": "hypothesis",
+        "claim": "The native-name classifier maps weldbeadfeat to NATIVE; the correspondence and mapping alone do not establish a feature-specific field decoder.",
+        "quote": "\"weldbeadfeat\": FeatureKind.NATIVE,"
+      }
+    ],
+    "family:weldment:groove-bead": [
+      {
+        "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "section": "families[family:weldment].subfeatures[family:weldment:groove-bead]",
+        "kind": "hypothesis",
+        "claim": "The planning catalogue names Groove bead; its option axes are research targets rather than evidence of native behavior.",
+        "quote": "\"id\": \"family:weldment:groove-bead\",\n          \"name\": \"Groove bead\""
+      },
+      {
+        "file": "re/solidworks/CorpusCoverage.md",
+        "section": "Feature family x SOLIDWORKS version coverage > Table",
+        "kind": "hypothesis",
+        "claim": "The historical family-level inventory labels weldment framework partial, lists no writer and zero samples; this is not subfeature-specific proof.",
+        "quote": "| weldment framework              | manufacturing | partial   | no           |       0 | -                                 |"
+      }
+    ]
+  }
+}

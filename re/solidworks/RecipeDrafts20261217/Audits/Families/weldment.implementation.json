@@ -1,0 +1,616 @@
+{
+  "_meta": {
+    "family": "family:weldment",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted case-insensitive searches for weldment, structural member, gusset, end cap, trim extend, weld and bead names and moWeld/moStructure across recipe specifications, corpus coverage, records, writer research, archive, measurements, gotchas, changes, reference and production adapter. Read matching sources and classifier use, support matrix and catalogue. Inspected the supplied open-PR inventory, changed-file lists, and the stacked weldment proposal in each related PR ref. Reserved paths and parts were excluded.",
+    "limitations": [
+      "Catalogue options are research axes, not demonstrated legal combinations or decoded fields.",
+      "The feature recipe specification explicitly excludes weldments; its sheet-metal gusset is a different catalogue family.",
+      "Corpus coverage is a historical family-level inventory, not a per-feature measurement or native output result.",
+      "The native-name map is a classifier, not a feature-specific semantic reader; name similarity alone does not establish a native alias.",
+      "PR information is an offline snapshot, and stacked PRs share the same inherited proposal; their status may have changed.",
+      "No CAD process, conversion, native output or empirical acceptance was performed. Reserved examples were not examined."
+    ]
+  },
+  "subfeatures": [
+    {
+      "id": "family:weldment:weldment-feature",
+      "name": "Weldment feature",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries > SOLIDWORKS",
+        "claim": "The matrix describes a bounded straight-segment loop and blind boss write boundary, not weldment generation.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt; sketch constraints/dimensions outside that profile refuse."
+      },
+      "open_upstream_prs": [
+        {
+          "number": 600,
+          "title": "consolidate research automation and evidence deliveries",
+          "url": "https://github.com/TryUniCAD/Kit/pull/600",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 750,
+          "title": "feat(research): select retained extrusion counterexamples",
+          "url": "https://github.com/TryUniCAD/Kit/pull/750",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 752,
+          "title": "Check SolidWorks capture API usage before native capture",
+          "url": "https://github.com/TryUniCAD/Kit/pull/752",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 754,
+          "title": "feat(capture): inventory solidworks features and configure shared inserts",
+          "url": "https://github.com/TryUniCAD/Kit/pull/754",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 757,
+          "title": "feat(research): run the offline gap supervisor unattended on Windows",
+          "url": "https://github.com/TryUniCAD/Kit/pull/757",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "FeatureKindA",
+          "claim": "Generic classification defaults unknown native names to NATIVE; this fallback does not decode weldment feature parameters.",
+          "quote": "return KFeatureKindByNative.get(Feature.kind.casefold().strip(), FeatureKind.NATIVE)"
+        },
+        {
+          "file": "re/solidworks/WriterResearch/ConfigSplitEdges.py",
+          "section": "ReadFirstSplitEnd",
+          "claim": "This research-only split reader requires the ordinary part without weldment marker to be zero; it does not read a populated weldment there.",
+          "quote": "RequireArch(Cursor.ReadInts(\"<i\"), (0,), \"ordinary part without weldment\")"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "The map assigns weldmentfeature to NATIVE; this is classification only, not a feature-specific reader.",
+          "quote": "\"weldmentfeature\": FeatureKind.NATIVE,"
+        }
+      ]
+    },
+    {
+      "id": "family:weldment:structural-member",
+      "name": "Structural member",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries > SOLIDWORKS",
+        "claim": "The matrix describes a bounded straight-segment loop and blind boss write boundary, not weldment generation.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt; sketch constraints/dimensions outside that profile refuse."
+      },
+      "open_upstream_prs": [
+        {
+          "number": 600,
+          "title": "consolidate research automation and evidence deliveries",
+          "url": "https://github.com/TryUniCAD/Kit/pull/600",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 750,
+          "title": "feat(research): select retained extrusion counterexamples",
+          "url": "https://github.com/TryUniCAD/Kit/pull/750",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 752,
+          "title": "Check SolidWorks capture API usage before native capture",
+          "url": "https://github.com/TryUniCAD/Kit/pull/752",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 754,
+          "title": "feat(capture): inventory solidworks features and configure shared inserts",
+          "url": "https://github.com/TryUniCAD/Kit/pull/754",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 757,
+          "title": "feat(research): run the offline gap supervisor unattended on Windows",
+          "url": "https://github.com/TryUniCAD/Kit/pull/757",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "FeatureKindA",
+          "claim": "Generic classification defaults unknown native names to NATIVE; this fallback does not decode weldment feature parameters.",
+          "quote": "return KFeatureKindByNative.get(Feature.kind.casefold().strip(), FeatureKind.NATIVE)"
+        },
+        {
+          "file": "re/solidworks/WriterResearch/ConfigSplitEdges.py",
+          "section": "ReadFirstSplitEnd",
+          "claim": "This research-only split reader requires the ordinary part without weldment marker to be zero; it does not read a populated weldment there.",
+          "quote": "RequireArch(Cursor.ReadInts(\"<i\"), (0,), \"ordinary part without weldment\")"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "The map assigns weldmemberfeat to SWEEP; this is classification only, not a feature-specific reader.",
+          "quote": "\"weldmemberfeat\": FeatureKind.SWEEP,"
+        }
+      ]
+    },
+    {
+      "id": "family:weldment:structural-member-group",
+      "name": "Structural member group",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries > SOLIDWORKS",
+        "claim": "The matrix describes a bounded straight-segment loop and blind boss write boundary, not weldment generation.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt; sketch constraints/dimensions outside that profile refuse."
+      },
+      "open_upstream_prs": [
+        {
+          "number": 600,
+          "title": "consolidate research automation and evidence deliveries",
+          "url": "https://github.com/TryUniCAD/Kit/pull/600",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 750,
+          "title": "feat(research): select retained extrusion counterexamples",
+          "url": "https://github.com/TryUniCAD/Kit/pull/750",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 752,
+          "title": "Check SolidWorks capture API usage before native capture",
+          "url": "https://github.com/TryUniCAD/Kit/pull/752",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 754,
+          "title": "feat(capture): inventory solidworks features and configure shared inserts",
+          "url": "https://github.com/TryUniCAD/Kit/pull/754",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 757,
+          "title": "feat(research): run the offline gap supervisor unattended on Windows",
+          "url": "https://github.com/TryUniCAD/Kit/pull/757",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "FeatureKindA",
+          "claim": "Generic classification defaults unknown native names to NATIVE; this fallback does not decode weldment feature parameters.",
+          "quote": "return KFeatureKindByNative.get(Feature.kind.casefold().strip(), FeatureKind.NATIVE)"
+        },
+        {
+          "file": "re/solidworks/WriterResearch/ConfigSplitEdges.py",
+          "section": "ReadFirstSplitEnd",
+          "claim": "This research-only split reader requires the ordinary part without weldment marker to be zero; it does not read a populated weldment there.",
+          "quote": "RequireArch(Cursor.ReadInts(\"<i\"), (0,), \"ordinary part without weldment\")"
+        }
+      ]
+    },
+    {
+      "id": "family:weldment:trim-extend",
+      "name": "Trim extend",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries > SOLIDWORKS",
+        "claim": "The matrix describes a bounded straight-segment loop and blind boss write boundary, not weldment generation.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt; sketch constraints/dimensions outside that profile refuse."
+      },
+      "open_upstream_prs": [
+        {
+          "number": 600,
+          "title": "consolidate research automation and evidence deliveries",
+          "url": "https://github.com/TryUniCAD/Kit/pull/600",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 750,
+          "title": "feat(research): select retained extrusion counterexamples",
+          "url": "https://github.com/TryUniCAD/Kit/pull/750",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 752,
+          "title": "Check SolidWorks capture API usage before native capture",
+          "url": "https://github.com/TryUniCAD/Kit/pull/752",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 754,
+          "title": "feat(capture): inventory solidworks features and configure shared inserts",
+          "url": "https://github.com/TryUniCAD/Kit/pull/754",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 757,
+          "title": "feat(research): run the offline gap supervisor unattended on Windows",
+          "url": "https://github.com/TryUniCAD/Kit/pull/757",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "FeatureKindA",
+          "claim": "Generic classification defaults unknown native names to NATIVE; this fallback does not decode weldment feature parameters.",
+          "quote": "return KFeatureKindByNative.get(Feature.kind.casefold().strip(), FeatureKind.NATIVE)"
+        },
+        {
+          "file": "re/solidworks/WriterResearch/ConfigSplitEdges.py",
+          "section": "ReadFirstSplitEnd",
+          "claim": "This research-only split reader requires the ordinary part without weldment marker to be zero; it does not read a populated weldment there.",
+          "quote": "RequireArch(Cursor.ReadInts(\"<i\"), (0,), \"ordinary part without weldment\")"
+        }
+      ]
+    },
+    {
+      "id": "family:weldment:gusset",
+      "name": "Gusset",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries > SOLIDWORKS",
+        "claim": "The matrix describes a bounded straight-segment loop and blind boss write boundary, not weldment generation.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt; sketch constraints/dimensions outside that profile refuse."
+      },
+      "open_upstream_prs": [
+        {
+          "number": 600,
+          "title": "consolidate research automation and evidence deliveries",
+          "url": "https://github.com/TryUniCAD/Kit/pull/600",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 750,
+          "title": "feat(research): select retained extrusion counterexamples",
+          "url": "https://github.com/TryUniCAD/Kit/pull/750",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 752,
+          "title": "Check SolidWorks capture API usage before native capture",
+          "url": "https://github.com/TryUniCAD/Kit/pull/752",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 754,
+          "title": "feat(capture): inventory solidworks features and configure shared inserts",
+          "url": "https://github.com/TryUniCAD/Kit/pull/754",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 757,
+          "title": "feat(research): run the offline gap supervisor unattended on Windows",
+          "url": "https://github.com/TryUniCAD/Kit/pull/757",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "FeatureKindA",
+          "claim": "Generic classification defaults unknown native names to NATIVE; this fallback does not decode weldment feature parameters.",
+          "quote": "return KFeatureKindByNative.get(Feature.kind.casefold().strip(), FeatureKind.NATIVE)"
+        },
+        {
+          "file": "re/solidworks/WriterResearch/ConfigSplitEdges.py",
+          "section": "ReadFirstSplitEnd",
+          "claim": "This research-only split reader requires the ordinary part without weldment marker to be zero; it does not read a populated weldment there.",
+          "quote": "RequireArch(Cursor.ReadInts(\"<i\"), (0,), \"ordinary part without weldment\")"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "The map assigns gusset to EXTRUSION; this is classification only, not a feature-specific reader.",
+          "quote": "\"gusset\": FeatureKind.EXTRUSION,"
+        }
+      ]
+    },
+    {
+      "id": "family:weldment:end-cap",
+      "name": "End cap",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries > SOLIDWORKS",
+        "claim": "The matrix describes a bounded straight-segment loop and blind boss write boundary, not weldment generation.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt; sketch constraints/dimensions outside that profile refuse."
+      },
+      "open_upstream_prs": [
+        {
+          "number": 600,
+          "title": "consolidate research automation and evidence deliveries",
+          "url": "https://github.com/TryUniCAD/Kit/pull/600",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 750,
+          "title": "feat(research): select retained extrusion counterexamples",
+          "url": "https://github.com/TryUniCAD/Kit/pull/750",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 752,
+          "title": "Check SolidWorks capture API usage before native capture",
+          "url": "https://github.com/TryUniCAD/Kit/pull/752",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 754,
+          "title": "feat(capture): inventory solidworks features and configure shared inserts",
+          "url": "https://github.com/TryUniCAD/Kit/pull/754",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 757,
+          "title": "feat(research): run the offline gap supervisor unattended on Windows",
+          "url": "https://github.com/TryUniCAD/Kit/pull/757",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "FeatureKindA",
+          "claim": "Generic classification defaults unknown native names to NATIVE; this fallback does not decode weldment feature parameters.",
+          "quote": "return KFeatureKindByNative.get(Feature.kind.casefold().strip(), FeatureKind.NATIVE)"
+        },
+        {
+          "file": "re/solidworks/WriterResearch/ConfigSplitEdges.py",
+          "section": "ReadFirstSplitEnd",
+          "claim": "This research-only split reader requires the ordinary part without weldment marker to be zero; it does not read a populated weldment there.",
+          "quote": "RequireArch(Cursor.ReadInts(\"<i\"), (0,), \"ordinary part without weldment\")"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "The map assigns endcap to EXTRUSION; this is classification only, not a feature-specific reader.",
+          "quote": "\"endcap\": FeatureKind.EXTRUSION,"
+        }
+      ]
+    },
+    {
+      "id": "family:weldment:fillet-bead",
+      "name": "Fillet bead",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries > SOLIDWORKS",
+        "claim": "The matrix describes a bounded straight-segment loop and blind boss write boundary, not weldment generation.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt; sketch constraints/dimensions outside that profile refuse."
+      },
+      "open_upstream_prs": [
+        {
+          "number": 600,
+          "title": "consolidate research automation and evidence deliveries",
+          "url": "https://github.com/TryUniCAD/Kit/pull/600",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 750,
+          "title": "feat(research): select retained extrusion counterexamples",
+          "url": "https://github.com/TryUniCAD/Kit/pull/750",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 752,
+          "title": "Check SolidWorks capture API usage before native capture",
+          "url": "https://github.com/TryUniCAD/Kit/pull/752",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 754,
+          "title": "feat(capture): inventory solidworks features and configure shared inserts",
+          "url": "https://github.com/TryUniCAD/Kit/pull/754",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 757,
+          "title": "feat(research): run the offline gap supervisor unattended on Windows",
+          "url": "https://github.com/TryUniCAD/Kit/pull/757",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "FeatureKindA",
+          "claim": "Generic classification defaults unknown native names to NATIVE; this fallback does not decode weldment feature parameters.",
+          "quote": "return KFeatureKindByNative.get(Feature.kind.casefold().strip(), FeatureKind.NATIVE)"
+        },
+        {
+          "file": "re/solidworks/WriterResearch/ConfigSplitEdges.py",
+          "section": "ReadFirstSplitEnd",
+          "claim": "This research-only split reader requires the ordinary part without weldment marker to be zero; it does not read a populated weldment there.",
+          "quote": "RequireArch(Cursor.ReadInts(\"<i\"), (0,), \"ordinary part without weldment\")"
+        }
+      ]
+    },
+    {
+      "id": "family:weldment:weld-bead",
+      "name": "Weld bead",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries > SOLIDWORKS",
+        "claim": "The matrix describes a bounded straight-segment loop and blind boss write boundary, not weldment generation.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt; sketch constraints/dimensions outside that profile refuse."
+      },
+      "open_upstream_prs": [
+        {
+          "number": 600,
+          "title": "consolidate research automation and evidence deliveries",
+          "url": "https://github.com/TryUniCAD/Kit/pull/600",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 750,
+          "title": "feat(research): select retained extrusion counterexamples",
+          "url": "https://github.com/TryUniCAD/Kit/pull/750",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 752,
+          "title": "Check SolidWorks capture API usage before native capture",
+          "url": "https://github.com/TryUniCAD/Kit/pull/752",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 754,
+          "title": "feat(capture): inventory solidworks features and configure shared inserts",
+          "url": "https://github.com/TryUniCAD/Kit/pull/754",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 757,
+          "title": "feat(research): run the offline gap supervisor unattended on Windows",
+          "url": "https://github.com/TryUniCAD/Kit/pull/757",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "FeatureKindA",
+          "claim": "Generic classification defaults unknown native names to NATIVE; this fallback does not decode weldment feature parameters.",
+          "quote": "return KFeatureKindByNative.get(Feature.kind.casefold().strip(), FeatureKind.NATIVE)"
+        },
+        {
+          "file": "re/solidworks/WriterResearch/ConfigSplitEdges.py",
+          "section": "ReadFirstSplitEnd",
+          "claim": "This research-only split reader requires the ordinary part without weldment marker to be zero; it does not read a populated weldment there.",
+          "quote": "RequireArch(Cursor.ReadInts(\"<i\"), (0,), \"ordinary part without weldment\")"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "The map assigns weldbeadfeat to NATIVE; this is classification only, not a feature-specific reader.",
+          "quote": "\"weldbeadfeat\": FeatureKind.NATIVE,"
+        }
+      ]
+    },
+    {
+      "id": "family:weldment:groove-bead",
+      "name": "Groove bead",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries > SOLIDWORKS",
+        "claim": "The matrix describes a bounded straight-segment loop and blind boss write boundary, not weldment generation.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt; sketch constraints/dimensions outside that profile refuse."
+      },
+      "open_upstream_prs": [
+        {
+          "number": 600,
+          "title": "consolidate research automation and evidence deliveries",
+          "url": "https://github.com/TryUniCAD/Kit/pull/600",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 750,
+          "title": "feat(research): select retained extrusion counterexamples",
+          "url": "https://github.com/TryUniCAD/Kit/pull/750",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 752,
+          "title": "Check SolidWorks capture API usage before native capture",
+          "url": "https://github.com/TryUniCAD/Kit/pull/752",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 754,
+          "title": "feat(capture): inventory solidworks features and configure shared inserts",
+          "url": "https://github.com/TryUniCAD/Kit/pull/754",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        },
+        {
+          "number": 757,
+          "title": "feat(research): run the offline gap supervisor unattended on Windows",
+          "url": "https://github.com/TryUniCAD/Kit/pull/757",
+          "claim": "The changed-file list and PR ref contain an inherited nine-subfeature weldment recipe draft described as offline research proposals only, not native capture or output."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "FeatureKindA",
+          "claim": "Generic classification defaults unknown native names to NATIVE; this fallback does not decode weldment feature parameters.",
+          "quote": "return KFeatureKindByNative.get(Feature.kind.casefold().strip(), FeatureKind.NATIVE)"
+        },
+        {
+          "file": "re/solidworks/WriterResearch/ConfigSplitEdges.py",
+          "section": "ReadFirstSplitEnd",
+          "claim": "This research-only split reader requires the ordinary part without weldment marker to be zero; it does not read a populated weldment there.",
+          "quote": "RequireArch(Cursor.ReadInts(\"<i\"), (0,), \"ordinary part without weldment\")"
+        }
+      ]
+    }
+  ]
+}

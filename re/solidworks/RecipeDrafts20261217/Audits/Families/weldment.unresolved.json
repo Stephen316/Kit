@@ -1,0 +1,228 @@
+{
+  "_meta": {
+    "family": "family:weldment",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted case-insensitive searches for weldment, structural member, gusset, end cap, trim extend, weld and bead names and moWeld/moStructure across recipe specifications, corpus coverage, records, writer research, archive, measurements, gotchas, changes, reference and production adapter. Read matching sources and classifier use, support matrix and catalogue. Inspected the supplied open-PR inventory, changed-file lists, and the stacked weldment proposal in each related PR ref. Reserved paths and parts were excluded.",
+    "limitations": [
+      "Catalogue options are research axes, not demonstrated legal combinations or decoded fields.",
+      "The feature recipe specification explicitly excludes weldments; its sheet-metal gusset is a different catalogue family.",
+      "Corpus coverage is a historical family-level inventory, not a per-feature measurement or native output result.",
+      "The native-name map is a classifier, not a feature-specific semantic reader; name similarity alone does not establish a native alias.",
+      "PR information is an offline snapshot, and stacked PRs share the same inherited proposal; their status may have changed.",
+      "No CAD process, conversion, native output or empirical acceptance was performed. Reserved examples were not examined."
+    ]
+  },
+  "records": [
+    {
+      "item": "The catalogue lists profile as a common research axis; its applicable subfeatures, legal values, native ownership, encoding and references remain unresolved.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[family:weldment].subfeatures[].options",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:weldment:weldment-feature",
+        "family:weldment:structural-member",
+        "family:weldment:structural-member-group",
+        "family:weldment:trim-extend",
+        "family:weldment:gusset",
+        "family:weldment:end-cap",
+        "family:weldment:fillet-bead",
+        "family:weldment:weld-bead",
+        "family:weldment:groove-bead"
+      ],
+      "stage": "decode",
+      "quote": "\"profile\",\n          \"standard\""
+    },
+    {
+      "item": "The catalogue lists standard as a common research axis; its applicable subfeatures, legal values, native ownership, encoding and references remain unresolved.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[family:weldment].subfeatures[].options",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:weldment:weldment-feature",
+        "family:weldment:structural-member",
+        "family:weldment:structural-member-group",
+        "family:weldment:trim-extend",
+        "family:weldment:gusset",
+        "family:weldment:end-cap",
+        "family:weldment:fillet-bead",
+        "family:weldment:weld-bead",
+        "family:weldment:groove-bead"
+      ],
+      "stage": "decode",
+      "quote": "\"standard\",\n          \"type\""
+    },
+    {
+      "item": "The catalogue lists type as a common research axis; its applicable subfeatures, legal values, native ownership, encoding and references remain unresolved.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[family:weldment].subfeatures[].options",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:weldment:weldment-feature",
+        "family:weldment:structural-member",
+        "family:weldment:structural-member-group",
+        "family:weldment:trim-extend",
+        "family:weldment:gusset",
+        "family:weldment:end-cap",
+        "family:weldment:fillet-bead",
+        "family:weldment:weld-bead",
+        "family:weldment:groove-bead"
+      ],
+      "stage": "decode",
+      "quote": "\"type\",\n          \"size\""
+    },
+    {
+      "item": "The catalogue lists size as a common research axis; its applicable subfeatures, legal values, native ownership, encoding and references remain unresolved.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[family:weldment].subfeatures[].options",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:weldment:weldment-feature",
+        "family:weldment:structural-member",
+        "family:weldment:structural-member-group",
+        "family:weldment:trim-extend",
+        "family:weldment:gusset",
+        "family:weldment:end-cap",
+        "family:weldment:fillet-bead",
+        "family:weldment:weld-bead",
+        "family:weldment:groove-bead"
+      ],
+      "stage": "decode",
+      "quote": "\"size\",\n          \"path groups\""
+    },
+    {
+      "item": "The catalogue lists path groups as a common research axis; its applicable subfeatures, legal values, native ownership, encoding and references remain unresolved.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[family:weldment].subfeatures[].options",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:weldment:weldment-feature",
+        "family:weldment:structural-member",
+        "family:weldment:structural-member-group",
+        "family:weldment:trim-extend",
+        "family:weldment:gusset",
+        "family:weldment:end-cap",
+        "family:weldment:fillet-bead",
+        "family:weldment:weld-bead",
+        "family:weldment:groove-bead"
+      ],
+      "stage": "decode",
+      "quote": "\"path groups\",\n          \"corner treatment\""
+    },
+    {
+      "item": "The catalogue lists corner treatment as a common research axis; its applicable subfeatures, legal values, native ownership, encoding and references remain unresolved.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[family:weldment].subfeatures[].options",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:weldment:weldment-feature",
+        "family:weldment:structural-member",
+        "family:weldment:structural-member-group",
+        "family:weldment:trim-extend",
+        "family:weldment:gusset",
+        "family:weldment:end-cap",
+        "family:weldment:fillet-bead",
+        "family:weldment:weld-bead",
+        "family:weldment:groove-bead"
+      ],
+      "stage": "decode",
+      "quote": "\"corner treatment\",\n          \"gap\""
+    },
+    {
+      "item": "The catalogue lists gap as a common research axis; its applicable subfeatures, legal values, native ownership, encoding and references remain unresolved.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[family:weldment].subfeatures[].options",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:weldment:weldment-feature",
+        "family:weldment:structural-member",
+        "family:weldment:structural-member-group",
+        "family:weldment:trim-extend",
+        "family:weldment:gusset",
+        "family:weldment:end-cap",
+        "family:weldment:fillet-bead",
+        "family:weldment:weld-bead",
+        "family:weldment:groove-bead"
+      ],
+      "stage": "decode",
+      "quote": "\"gap\",\n          \"trim order\""
+    },
+    {
+      "item": "The catalogue lists trim order as a common research axis; its applicable subfeatures, legal values, native ownership, encoding and references remain unresolved.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[family:weldment].subfeatures[].options",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:weldment:weldment-feature",
+        "family:weldment:structural-member",
+        "family:weldment:structural-member-group",
+        "family:weldment:trim-extend",
+        "family:weldment:gusset",
+        "family:weldment:end-cap",
+        "family:weldment:fillet-bead",
+        "family:weldment:weld-bead",
+        "family:weldment:groove-bead"
+      ],
+      "stage": "decode",
+      "quote": "\"trim order\",\n          \"weld path\""
+    },
+    {
+      "item": "The catalogue lists weld path as a common research axis; its applicable subfeatures, legal values, native ownership, encoding and references remain unresolved.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[family:weldment].subfeatures[].options",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:weldment:weldment-feature",
+        "family:weldment:structural-member",
+        "family:weldment:structural-member-group",
+        "family:weldment:trim-extend",
+        "family:weldment:gusset",
+        "family:weldment:end-cap",
+        "family:weldment:fillet-bead",
+        "family:weldment:weld-bead",
+        "family:weldment:groove-bead"
+      ],
+      "stage": "decode",
+      "quote": "\"trim order\",\n          \"weld path\""
+    },
+    {
+      "item": "Generative weldment output and its feature dependencies remain outside the described bounded straight-loop and blind-boss write boundary.",
+      "file": "Documentation/Reference/Operations/SupportMatrix.md",
+      "section": "File types, versions and feature boundaries > SOLIDWORKS",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:weldment:weldment-feature",
+        "family:weldment:structural-member",
+        "family:weldment:structural-member-group",
+        "family:weldment:trim-extend",
+        "family:weldment:gusset",
+        "family:weldment:end-cap",
+        "family:weldment:fillet-bead",
+        "family:weldment:weld-bead",
+        "family:weldment:groove-bead"
+      ],
+      "stage": "write",
+      "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt; sketch constraints/dimensions outside that profile refuse."
+    },
+    {
+      "item": "Revision-bound native output checks and driving-edit, recompute and restore evidence remain unresolved for this family.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[family:weldment].acceptance",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:weldment:weldment-feature",
+        "family:weldment:structural-member",
+        "family:weldment:structural-member-group",
+        "family:weldment:trim-extend",
+        "family:weldment:gusset",
+        "family:weldment:end-cap",
+        "family:weldment:fillet-bead",
+        "family:weldment:weld-bead",
+        "family:weldment:groove-bead"
+      ],
+      "stage": "verify",
+      "quote": "Driving edit, recompute and restore, including suppression and diagnostics."
+    }
+  ]
+}
