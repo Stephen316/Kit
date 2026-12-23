@@ -153,6 +153,10 @@ def CheckRelation(CaseValue, Observed):
     Require(len(Relations) == 1, "requested native relation is missing or repeated")
     Relation = Relations[0]
     Operands = Relation["entities"]
+    if any(Entity is None for Entity in Operands):
+        Operands = Relation.get("definition_entities", [])
+        Require(Operands and all(isinstance(Entity, dict) for Entity in Operands),
+                "relation definition operands are incomplete")
     ExpectedOperands = ExpectedKinds + (
         ["point"]
         if Recipe in ("rel-coincident", "rel-midpoint", "rel-pierce")

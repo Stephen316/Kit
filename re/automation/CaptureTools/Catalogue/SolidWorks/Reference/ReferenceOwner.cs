@@ -33,9 +33,7 @@ public static class ReferenceOwner
         int Session=Process.GetCurrentProcess().SessionId;
         var Clock=Stopwatch.StartNew();
         while(Clock.Elapsed.TotalSeconds<120) {
-            if(Owned.HasExited || Owned.StartTime.ToUniversalTime().ToFileTimeUtc()!=Created || Owned.SessionId!=Session ||
-                !String.Equals(Path.GetFullPath(Owned.MainModule.FileName),Path.GetFullPath(Executable),StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException("Owned reference process identity changed before attachment");
+            SolidOwner.Verify(Owned,Executable,Created,Session);
             IRunningObjectTable Table=null; IMoniker Moniker=null; object Found=null;
             try {
                 Marshal.ThrowExceptionForHR(GetRunningObjectTable(0,out Table));
@@ -138,9 +136,14 @@ public static class ReferenceOwner
     {
         Owned.Refresh();
         if(Owned.HasExited) return false;
-        if(Owned.StartTime.ToUniversalTime().ToFileTimeUtc()!=Created || Owned.SessionId!=Session ||
-            !String.Equals(Path.GetFullPath(Owned.MainModule.FileName),Path.GetFullPath(Executable),StringComparison.OrdinalIgnoreCase))
-            throw new InvalidOperationException("Owned lifetime observation identity changed");
+        try { SolidOwner.Verify(Owned,Executable,Created,Session); }
+        catch(Win32Exception) {
+            if(Owned.HasExited) return false;
+            throw;
+        } catch(InvalidOperationException Error) {
+            if(Owned.HasExited) return false;
+            throw new InvalidOperationException("Owned lifetime observation identity changed",Error);
+        }
         return true;
     }
 

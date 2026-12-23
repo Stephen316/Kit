@@ -33,6 +33,32 @@ public sealed partial class SolidWorksCapture
 
     void ProgramFirst()
     {
+        RunProgramPhase(ProgramFirstCore);
+    }
+
+    void ProgramSecond()
+    {
+        RunProgramPhase(ProgramSecondCore);
+    }
+
+    static bool UsesBoundarySelections(Dictionary<string,object> Program)
+    {
+        object Value;
+        if(!Program.TryGetValue("operation",out Value)) return false;
+        var Operation=MapValue(Value);
+        string Kind=TextValue(Operation,"kind");
+        return Kind=="boundary_pair" || (Kind=="square_patch" && TextValue(Operation,"method")=="boundary")
+            || (Kind=="feature_insert" && TextValue(Operation,"member")=="FeatureFillPattern");
+    }
+
+    void RunProgramPhase(Action Phase)
+    {
+        if(UsesBoundarySelections(ProgramData())) WithVisiblePartContext(Frame=>Phase());
+        else Phase();
+    }
+
+    void ProgramFirstCore()
+    {
         string Recipe=TextValue(configuredCase,"recipe"), DirectoryName=Path.Combine(output,Recipe);
         Directory.CreateDirectory(DirectoryName);
         MarkStage("healthy_control_before");
@@ -55,7 +81,7 @@ public sealed partial class SolidWorksCapture
         Check((DesktopRetain ? app.GetDocumentCount()==DesktopRetained.Count : app.GetDocumentCount()==0),"Recipe first phase retained a document");
     }
 
-    void ProgramSecond()
+    void ProgramSecondCore()
     {
         string Recipe=TextValue(configuredCase,"recipe"), DirectoryName=Path.Combine(output,Recipe);
         var First=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(Path.Combine(DirectoryName,"first.json")));

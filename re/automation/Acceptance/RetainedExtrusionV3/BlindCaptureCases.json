@@ -1,0 +1,12 @@
+[
+  {
+    "recipe": "P03",
+    "parameters": {"width_mm": 43.7, "height_mm": 26.3, "depth_mm": 13.1},
+    "options": {"native_depth_name": true}
+  },
+  {
+    "recipe": "P03",
+    "parameters": {"width_mm": 43.7, "height_mm": 26.3, "depth_mm": 14.41},
+    "options": {"native_depth_name": true}
+  }
+]

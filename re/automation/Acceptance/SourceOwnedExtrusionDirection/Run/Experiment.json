@@ -1,0 +1,6833 @@
+{
+  "counts": {
+    "negative": {
+      "contradicted": 0,
+      "held": 222,
+      "matched": 0,
+      "rows": 222
+    },
+    "regression": {
+      "contradicted": 0,
+      "held": 69,
+      "matched": 0,
+      "rows": 69
+    },
+    "training": {
+      "contradicted": 0,
+      "held": 111,
+      "matched": 0,
+      "rows": 111
+    },
+    "validation": {
+      "contradicted": 0,
+      "held": 31,
+      "matched": 0,
+      "rows": 31
+    }
+  },
+  "freeze_commit": "35472d494",
+  "measurement_limit": "Native mass centroids lack independently measured sketch-plane origin and normal.",
+  "native_acceptance": "not_established",
+  "observations": {
+    "001fcd42ec7e0d181cd3c43c0d52158ed83972678004c4de9cf13f8d85539826": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "regression"
+    },
+    "00aadc5849c6bad328c56a169764cce7cc38368a40abd7d92ed2ac156e2c9c8d": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -5.0,
+        6.5,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "02efe9e19c41f6738810e8649322d25da30505dfcb6781b72868350e3fe21326": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        5.0
+      ],
+      "role": "regression"
+    },
+    "042d1907cbbd82d066b419dd60272c75a212ee9307fcce6b57c77585f52f0ba7": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        6.5,
+        -5.0
+      ],
+      "role": "validation"
+    },
+    "04467d922f716f8fb0cec397f09f6308d8af1d4334748643352cec8d073e2e68": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        -5.0
+      ],
+      "role": "regression"
+    },
+    "059978a07c7bc1ddcffd5834f983e85b53083996008ee8a9f090f5701f1520c2": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        11.500000000000002,
+        10.0,
+        -5.0
+      ],
+      "role": "validation"
+    },
+    "0682143df585cf905d71af6c9e6aa22a9220aa18f59137f56be524852362e378": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        5.0
+      ],
+      "role": "validation"
+    },
+    "0865d228dfd69e7a246ca7cccefe682b70e6376df22e7ce03b6c4eae7498fe00": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "08e465258bb52064ef70176aa75c0390f76b2ff9afc0d0fa9d9714762040e942": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "regression"
+    },
+    "0c4f597e75b12355415a7589d767cf2e2ea2cabe46f16d2561113cba0a7221d3": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "regression"
+    },
+    "0cefb49ca16a2337e2d7da4dbb9239fb83b520597a9aff3dd6f57e87f46ab6db": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -3.1499999999999995,
+        9.999999999999998,
+        -19.999999999999996
+      ],
+      "role": "regression"
+    },
+    "0dbb277ba2291ea14a837c58ffaf8fa6c652da318d7f5aa4a7341eb8ef079433": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        10.0,
+        -11.5
+      ],
+      "role": "training"
+    },
+    "0e8b2d941e7e698dda83a1f9398064174e1ef59b334973a878376093c858de24": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        -5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "0f820a45116f4715e4d862cec2f6d3f0062c2069f2382948f3c77a2608b96ca6": {
+      "candidate": null,
+      "native_centroid_mm": [
+        19.999999999999996,
+        3.1499999999999995,
+        -9.999999999999998
+      ],
+      "role": "regression"
+    },
+    "109fa952a4a11fff41502b23af9a1a6a60fbfcf31d041523862a809e3f539489": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        -5.0
+      ],
+      "role": "regression"
+    },
+    "113a9a5ce49f06e2bf8a473097f478a019a065170fe04fd4d099a9d053259a43": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        5.0,
+        -14.5
+      ],
+      "role": "training"
+    },
+    "116ac2434ed621564da43165480a9a39ac8189b6d20c3511cacae60f78e42ba6": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        -5.0
+      ],
+      "role": "training"
+    },
+    "11fa94d4cd91dbacc7dcf8bfc7bcf4791dc35040bb80eebf1556c87766d3204f": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        5.0
+      ],
+      "role": "validation"
+    },
+    "142d21eb7da20b505e57bf076e8335b5204e25b8ea866c9fa522514968d75236": {
+      "candidate": null,
+      "native_centroid_mm": [
+        15.5,
+        5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "146ed278a3ac9f105ac16f53428cedefe256d9cbe96238bf2611363870da0160": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        -5.0,
+        -10.0
+      ],
+      "role": "regression"
+    },
+    "147cbe5cb8e5d26098832e426de6fc758998d2a368de498cdd2cac566e85f62b": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        5.0
+      ],
+      "role": "validation"
+    },
+    "151932601b0f9301d3516efedc7852b9cf858ae1eb44f71732fbd76727f0fcd3": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        5.0,
+        -10.0
+      ],
+      "role": "regression"
+    },
+    "15314077c939299b4aeaf8dcc9144abec313e6783b533996110ec0696cee568c": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "16dbeca98a0ee33ceb6873b8710364a9b7e433c6c3a3270e411b17e39067cd14": {
+      "candidate": null,
+      "native_centroid_mm": [
+        2.0000000000000004,
+        10.000000000000002,
+        -20.000000000000004
+      ],
+      "role": "training"
+    },
+    "18754acbe01da28ee916cdad9d1cd092d4adff5c321b436ccbec7b819e3cb3eb": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        -5.0
+      ],
+      "role": "training"
+    },
+    "19a827476432b5c5df6d66a298bd8b1f02ad85de0a4156d4bde08388e4473896": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "regression"
+    },
+    "1a8ef7b65627ebd75fca13b8057b0ede9ed4ed1242ec339bd636a7dce1c24cab": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "1b0e968565c9fa1ad37caf3eb9fcb9619188e7176b1418516d0fe76eab12a1b5": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -5.0,
+        10.0,
+        -15.5
+      ],
+      "role": "training"
+    },
+    "1b4f210644c2c51884052d254255a34794090dae3c6ac2511cb2c7a7ad024b3b": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        -5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "1b6a7615ad878569235d8a7cd5d863a8b41ad332a5abbc3b1fd46bc0778bf5c6": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        5.0
+      ],
+      "role": "regression"
+    },
+    "1d933a763a0a611f817f7db45d536d95d9439eee9cb1e89ac404bcee02d0d31e": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "1dda4997ceb928a3875ada1dd2082bc24d8120d14af14805d469e04fd86754d2": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        -5.0
+      ],
+      "role": "training"
+    },
+    "1e445b0323bdd11ff1e1d3577dc9af0b66bc0cf4f802de849c18250ea3a6080c": {
+      "candidate": null,
+      "native_centroid_mm": [
+        36.55,
+        5.0,
+        -10.0
+      ],
+      "role": "regression"
+    },
+    "2033ac1e8c1466467b7808f6588be7672c8ddf675735154e4f1e9cc736d0383d": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "22e12aa582b5e3c7e9ed1020db0f86081494413672a2a3241a74ae7899b0c601": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        18.5,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "248be34f611fc923604f58488b9c2dcddd2dcf995ed146abd95d59ba5b025356": {
+      "candidate": null,
+      "native_centroid_mm": [
+        8.1,
+        -5.0,
+        -10.0
+      ],
+      "role": "regression"
+    },
+    "24967c789e3ee75eb99152d2aca2dd7b289074fa5b037a4ac6fd4fb2c417f6c7": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "24f233cd4e25542ebe24f4114b017bd7ec52dec001731dc2b8cbd7b93d15b427": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "256c19c7ab7e95f2e0b40c423262faf4494cf3a6263d5351cffa34261ff0a7de": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "regression"
+    },
+    "26db46300ef7600e8608ff2f44fad2462d3f85a530e395812b14a5d28b062ad7": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "2953942d08a729d38b9842d1226aff3c74682f91b7689cbbe157fca494629c26": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        5.0,
+        -6.5
+      ],
+      "role": "training"
+    },
+    "2a16e2a5518c4cc0653294b4d170b27555b7d437e5de74565ba882e19d1c87c8": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "2c8b2ac6e9ccd4f843f80b47a6ab5fb4077cab9aab01631c0b854b3be45303b2": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "2cce60892b8f87e9f24d08f5d4b05233063372247a292a9c5c2f41f6dbc93c0d": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        -9.5,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "322377dc0254160ad18ec38842d41b55c6f49efe5c7715510d2de86f593829fa": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "regression"
+    },
+    "3242cba812cf0fba31f63c8c7660cf65d50b4111b9f5e39dce7f7ead477710b0": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "regression"
+    },
+    "32d6e8773b070098d33ad1c1700f38703abd9a5b50949a22259b5a5eb4f20b0f": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "33e08b62d62cf3e28938233969ea32ff62233710bfedffd1240832ddf35afdfd": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        -5.0,
+        -10.0
+      ],
+      "role": "regression"
+    },
+    "343131f540991ad2152156b73b0d02237ce15042049703409d8a83ee03a7e8ae": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        18.5,
+        5.0
+      ],
+      "role": "validation"
+    },
+    "34b9831c0fea2655a1fbf092673707b39e10567194c9b1e2c090dda771f2c59e": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        -5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "35f6918a6abc9ddf8b8e7bc69f7360df6aeaf0bd5e008294aa6946fd55072713": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        -9.5
+      ],
+      "role": "training"
+    },
+    "3877b0ace9b25748b2a0cbfc22588295a8b53219db38f1c4cb028c93a6b9fe25": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "39e7d8af8fae990c7a63e41ad365b5a7151ab0b8ac300d5e91ffe7214ce66770": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "3a2e147c9c2d54533b32becd6117f71e976eecbdad144c14d9e9f531f5ddcbcb": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        -5.0,
+        -10.0
+      ],
+      "role": "regression"
+    },
+    "3c256bcd0406126a0dd97744ad19bc388f2f12c4c16b6b009b7076c62cf79000": {
+      "candidate": null,
+      "native_centroid_mm": [
+        15.5,
+        -5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "3f5088d80cc23cecbe56f8980bb01d3d1d3eac37c4abc32aad62941e22e684c6": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        6.5,
+        5.0
+      ],
+      "role": "validation"
+    },
+    "3f83e01bce1d1dd079cbc348767eaf32dd8045632b4cb348c06175d7406250af": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "46660387d289165111a0539820c1f5e4bf0fcf532f48007923420e68159ba256": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "46998c93cad0120fc64ff79facdd67b2b07024cb6461a929eac4a782fbd434d2": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        5.0
+      ],
+      "role": "regression"
+    },
+    "479d24f46a532f2735f331f52a62699151c2a4e80820919b0dda0b94a88fb6ab": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        19.999999999999996,
+        9.999999999999998,
+        3.1499999999999995
+      ],
+      "role": "regression"
+    },
+    "489e91d7731f7545455c05d6de105488e1cb825e02ef06cc6b89747d88a8486e": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "48e652bcc1c000fb44fb228143c5986f66ab6addffa012574ae9fd4ab1ee42b7": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        -5.0
+      ],
+      "role": "regression"
+    },
+    "4d375345a9cde101763180986de1e46e28a96d0c45456bb5528184f05bbb05bb": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.000000000000004,
+        -2.0,
+        -10.000000000000002
+      ],
+      "role": "training"
+    },
+    "4db83ba820253fd093d5c54793fd3284d6691a12a40f2115f8a890b8446bda1c": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        -5.0
+      ],
+      "role": "validation"
+    },
+    "507f4bf64466e12fe69d9342aaa9c40e0dc9f6b1cd5ef6d4a136e8c73537e1de": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        36.55,
+        10.0,
+        5.0
+      ],
+      "role": "regression"
+    },
+    "510bd39b42e77bd4ba3b9225c5878507c2fa0c0af9727ccd3238da2bbc7afc14": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        -5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "52573b9f95a23b7b597fab120534d7b369c551913fa8008f008513dffd25c8e0": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        6.5,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "5316e35e7547d2f75ec2f5153da9727479a4e3c47d0aea6c28ef2e3d642656a7": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        28.5,
+        10.0,
+        -5.0
+      ],
+      "role": "validation"
+    },
+    "5439fabd4da45bee6ebce3e6c4b565bd2142172462d09397a5f50bea0a491036": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "5476b45de148cf0aa7067f799d0ac6612ca5b9ee9da7c45fb1ad26a1aa98208a": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        -5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "582871378893c554edae6c30ea856adfd4cb37e1368aa6bdaca39dfeff44cfdf": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "59395be0cc3e2c8f2a567788e56b1e5342bb5a37eff646f18a7078a209baed9e": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        -5.0,
+        -6.5
+      ],
+      "role": "training"
+    },
+    "5944f98a135317bf00db706331b3a0b02d11e6d9616833381b49c8debda2ba37": {
+      "candidate": null,
+      "native_centroid_mm": [
+        19.999999999999996,
+        -3.1499999999999995,
+        -9.999999999999998
+      ],
+      "role": "regression"
+    },
+    "5abac8873bbd3d6ceccbbac63607a2fc3c992768d6cb2010c5c389cab2a3dfcb": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        -5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "5aff140cbf4a32f04d07336fa2b421401b6f87c862ec7823a13da0f4eb16ea0f": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        -5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "5dd51a387dfd782cd17aeb7d57ac44eba4a1dc912c29e23b111b956aabdc2ee3": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        15.5,
+        10.0,
+        5.0
+      ],
+      "role": "validation"
+    },
+    "5e85fcad3eefa762f6b7785443835b711192bbaecf61cb5c274fc473c4c3c4ab": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        -5.0
+      ],
+      "role": "training"
+    },
+    "5f31745f07b2ec87ea49480b36259454377523a7dc3279b4e039d8725645bee1": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        14.5,
+        5.0
+      ],
+      "role": "validation"
+    },
+    "63571e244260f17f27abd58d7eebd17769ea7da1f7121413b4c215db1ce790eb": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        10.0,
+        -36.55
+      ],
+      "role": "regression"
+    },
+    "647cc45002f94b3ee3f96bc27eba565f15cc7d1473afc9029382bbd9292f1679": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        -5.0
+      ],
+      "role": "training"
+    },
+    "668caeeb1184f10d72ab2bfa03c0c7c5bf3790460acdc8c0f3e2f69f848167b7": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -5.0,
+        10.0,
+        -36.55
+      ],
+      "role": "regression"
+    },
+    "68dd71b99d776977b699b05c6233215c1fe9ef63d9e1f60433438fcbaa5bc5a0": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -5.0,
+        14.5,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "6ac50d21f5333d3bce325945c17ebad749f655f12ecc0e475fe5aca36b2373d9": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        -5.0
+      ],
+      "role": "training"
+    },
+    "6d149da3019d653cd5ca8c23e9027c7e5d2ee661b416f093ef005cbedd080b17": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        5.0,
+        -10.0
+      ],
+      "role": "regression"
+    },
+    "6e4e3c552e8dadb72c7d3828f73c26c693ac22bfc7bcf1baffc3ac5b5195b9dc": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "6ea808a5a8c137de5b1d81784570e4f12bbe2548fc37c0a50f25ebe9725d008b": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        10.0,
+        -28.5
+      ],
+      "role": "training"
+    },
+    "6eec73f21c2e4944af38d029084d59f43b42bfb1d59f98767632af9b2d5fe8bb": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        -5.0,
+        -10.0
+      ],
+      "role": "regression"
+    },
+    "6f8425b29f1c5582e9053529b7b9cdd4b7084b95ade6b8d07f35207a7acd14a9": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "713be23577820371858abaa7047f7d90f0175e9275a6bac9fc3e4cf60c876528": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        9.5
+      ],
+      "role": "validation"
+    },
+    "71ceb35660016078e6b04eadb1db6e6d6ce70ae25751d1d2dfc99dd5957aa721": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        19.999999999999996,
+        9.999999999999998,
+        -3.1499999999999995
+      ],
+      "role": "regression"
+    },
+    "74f9d9e67c535affaba0a892bdf3bd126b05cc8cfd6e10db704bd35e0ffe9073": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "75cff5e0c0fac48218ea352c8bb0bd7fbb64339626d3a346d826fc92da450263": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        5.0
+      ],
+      "role": "regression"
+    },
+    "77bece026063b3db42d5b00c06dfed9f8dbfd0ecd8105cb85d223bea313859a6": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "79be480b8d8b4a433d6cc95bf216544f6a16aea284f0861e96fb8ea89f314758": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.000000000000004,
+        10.000000000000002,
+        -2.0000000000000004
+      ],
+      "role": "training"
+    },
+    "7b3ae4ba62d700583d59fd54875c634ffd0845f3addc3a1af8a9c80802d154eb": {
+      "candidate": null,
+      "native_centroid_mm": [
+        9.5,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "7b6f0e1ee5fda35a8224ec60f07db673fb087571aed7a1deb30d568280c8512c": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "7f51570ea013ff4a3a847ebb6017a40a7bde3cb0d203ddad02d1f8001e41e6e0": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        -5.0,
+        -14.5
+      ],
+      "role": "training"
+    },
+    "7f93e4322884133ea8a19e827b7aa98cd2c9303c23bac93319c7b10a093c17ff": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        10.0,
+        -8.1
+      ],
+      "role": "regression"
+    },
+    "7fc0d0f1b5a9df954358f5c6f1caf64022734688ac3b6d44e1b58bbae916facb": {
+      "candidate": null,
+      "native_centroid_mm": [
+        8.1,
+        5.0,
+        -10.0
+      ],
+      "role": "regression"
+    },
+    "7fed64d0784b56e8d84e6f1b0b05b037d81c703be5aa4617a4a34d8108bdcbc5": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -5.0,
+        11.85,
+        -20.0
+      ],
+      "role": "regression"
+    },
+    "826eb5029f08ee43354c0292cfce2c1e35f52b22e34f06bc3d050de15c833cf5": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "85f57e80b681ac75a1127ed8abf553fd59b80b4816be0b0c651f567fde6238c2": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "88565c77b8266fa0ef2bde95ba95b283acdd0149a9bbaf9c3abc587f3f5c5ca5": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "regression"
+    },
+    "88e9b8bdab7329ec9cf9738b9c8e49e0a9ef492c990efdc33a06cd684f4c3f22": {
+      "candidate": null,
+      "native_centroid_mm": [
+        11.5,
+        5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "897b7bf4e722d406c2dacea48dc91bb208b8564c703d6dc6ab45897c94fc804e": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        5.0
+      ],
+      "role": "validation"
+    },
+    "8a381fc1c634db9dd11d08cd7ce8309745ef44190fcb734e9906d3866a50ec46": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        11.85,
+        -5.0
+      ],
+      "role": "regression"
+    },
+    "8d583813ca9ce1cfec65e0baf83db289fdf664e2f3cd08ae779e3dafda5f4e27": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        5.0,
+        -10.0
+      ],
+      "role": "regression"
+    },
+    "8df679c407811e3e25af9b02b3db343cc743f391e4efb8359562e5d05e7af7fc": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        -5.0
+      ],
+      "role": "validation"
+    },
+    "8eb6a0a36ee918458e1ee727b10177c234ce3741d7cb3f4b626ed76d76170274": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        -5.0
+      ],
+      "role": "validation"
+    },
+    "929fb9559b13a76d79a91c43cbd0bf500425771053374be634d0cf42dae1a63f": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        11.85,
+        -20.0
+      ],
+      "role": "regression"
+    },
+    "93a65beedd138b1d9e0f6a6708fda3eb6ca5f0b5585db5ba94157e408b43247b": {
+      "candidate": null,
+      "native_centroid_mm": [
+        36.55,
+        -5.0,
+        -10.0
+      ],
+      "role": "regression"
+    },
+    "9404b625eb6b0900bfc4c94fc6c5d6ef0011457ce346e5078d568c835a4a07e7": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        14.5,
+        -5.0
+      ],
+      "role": "training"
+    },
+    "94d422487d1d1bafdd80b38dae27ae871d077029dc9950dfe33da6541121853c": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        5.0
+      ],
+      "role": "validation"
+    },
+    "94f753924c816b3221afbc73ac04bf9538b3bb93be07fe4b50a5b63dee51b1a4": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "regression"
+    },
+    "96199df535704de7523ac3dbc81e91923b397c8cb7d80bbcb3df254717c4ec9b": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        14.5,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "9807091d342bc1bac02918116941f3637b8cefccd4c4aa77514d4e7a43dde7af": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "98b09ea72bca92b8679cd255790a26a5749be964a74e874befc18e6d1cad7dc3": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        28.5,
+        10.0,
+        5.0
+      ],
+      "role": "validation"
+    },
+    "99242f0a60bdb1603295c3b637d3ba62dc59082d9b942a7058742b790b455e1c": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.000000000000004,
+        10.000000000000002,
+        2.0000000000000004
+      ],
+      "role": "validation"
+    },
+    "9940319fa73e67adcabc2ba8cdc0bd7a9fd578a2d0570565fc9d17bfdd0f8270": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        5.0
+      ],
+      "role": "regression"
+    },
+    "99736f720369610cc53b08e0eb0b31aa6c0435ba1f4bd8a065eb73eb1dd6c8e0": {
+      "candidate": null,
+      "native_centroid_mm": [
+        28.5,
+        -5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "99e29d617e238f8c71a29281eb9f750ae58b50a05066f8583ed144636f79d11f": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        -5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "9d3a168a14cb0dd589f501511f13ec682040d46086753c30d401524b9e1d9f64": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "9f035942101f91182b144fb9972dfbf072407cf8d5e5d00febf5e3437abb9ae6": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        -5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "9f3248cfc94186c69af91dea2faa137f82212224aeb5405be8c905b66f0e4183": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -9.5,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "9f4cadabb13b01bb96bb43060250c9b79b4eedb9ebe839f1da45453bc9f46751": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "9febbe66196b00744e734ad0d5d60cd30715dcf7d25ccdb8f4a565841f988f19": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -5.0,
+        10.0,
+        -28.5
+      ],
+      "role": "training"
+    },
+    "a11b4b51b2391eaa679031b4e43eb4e889822b022d79c567b62679e1e64104d3": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.000000000000004,
+        2.0,
+        -10.000000000000002
+      ],
+      "role": "training"
+    },
+    "a2137a12e1cd3f9ed8824b8125f67b465c2247be2dfeae7e03b0de5f7528f32e": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "regression"
+    },
+    "a2b212613db3b78b8ed8e25ffc008fcd9db16defe489d9532ae8be0fd9c1a0af": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        -5.0
+      ],
+      "role": "regression"
+    },
+    "a3c0f7e8bbab00e1ebde2981e8bededb1532690e168b5f774c2778138f64663f": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -5.0,
+        10.0,
+        -11.5
+      ],
+      "role": "training"
+    },
+    "a4201124719ae9290d9136cd4846c613420d94f21bfb6e5ff5f9073dc21126ab": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        -5.0,
+        -10.0
+      ],
+      "role": "regression"
+    },
+    "a432f26fbbece14e5db87f1c147845a19baf32586e49c961e259ab09eaff0eaf": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        -5.0,
+        -10.0
+      ],
+      "role": "regression"
+    },
+    "a5755ef803daeb1a5f305cca31f1282bfba14ac174efe8a86651fb7f2231d6be": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        36.55,
+        10.0,
+        -5.0
+      ],
+      "role": "regression"
+    },
+    "a87540720e28f7f1587a3ca4585c5b010bddc1f4f04b7ad1880becdf5295bf20": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        5.0
+      ],
+      "role": "validation"
+    },
+    "ad407c2f22e4839683101e0162765952a8db088cba4448458487372e380c1751": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        9.5,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "aebdfc74fc63f2a2245c1688e93e40008afb0298a110106671dce7dd523bb6f6": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        5.0,
+        -10.0
+      ],
+      "role": "regression"
+    },
+    "aef80ca8a8ed59d733f2f93bf84e97fc6b12134b6bae87b3c98906009dade7ba": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "afc9fcbcf8cbe3fc084a552734a268d83b32636ca648945cce28a43973a0cb20": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        -5.0
+      ],
+      "role": "training"
+    },
+    "b19de65f297d1bb6089ae1d2b0b764150bb4828a29ff2ef81815a6f7644552e3": {
+      "candidate": null,
+      "native_centroid_mm": [
+        3.1499999999999995,
+        9.999999999999998,
+        -19.999999999999996
+      ],
+      "role": "regression"
+    },
+    "b26247698eeeeebb92fb39056ad77807c67bb52c6e60b6611b13276cae75ff52": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        5.0,
+        -10.0
+      ],
+      "role": "regression"
+    },
+    "b30646bfd4fe770d58a32faa60c9bd8c0f2b51ae8a71064d35a804d47ee65cab": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "b4ba78ef690cc4f007f9f7134389ba8e876c31477ee67d4b48b42dcbbc69d747": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        -5.0,
+        -10.0
+      ],
+      "role": "regression"
+    },
+    "b5987323eabf74a43755a317dfd5113189b339a3594b28b81c1db811bb776de2": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "regression"
+    },
+    "b6aa0d0abc275f2fa736cdeb447367f1b291fdc3148806860528b37def7d3664": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        5.0
+      ],
+      "role": "validation"
+    },
+    "b7102dd89dd6b96b01757ab93ecad7e8cdeff7a76118ba742f753a853a611637": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        -5.0
+      ],
+      "role": "training"
+    },
+    "b7708fa5385841d4d0abb304fc5540ed7370b029658b55d8ba668215186fa4cd": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "b83f81a13baf06600b85260d3316a336fd39d200b5b91a0d1b11643dc8007d10": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "b8f8011379258253b7410c1f47bfdfd001b5b823dfe352665142beaedb43751d": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -2.0000000000000004,
+        10.000000000000002,
+        -20.000000000000004
+      ],
+      "role": "training"
+    },
+    "bb6ca988fa88fe0082760b13b349277efc7dd98a98cc5c56dd4edcbef5eded43": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        5.0,
+        -11.85
+      ],
+      "role": "regression"
+    },
+    "bef56a9d3060ebc41513aa5fc16b513da78fedbcb5cb3b7d7f9eba56036c7ff2": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "c042b134908e5adcf4de2afb773de5270050dd3e31c22afb06ebf97ea7370e7e": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "c061b7bff9dc15f72bc2165042b8d2b78ac77e2d1de9c535e2c9ad53d093438c": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        18.5,
+        -5.0
+      ],
+      "role": "training"
+    },
+    "c0f531b249efe604474948d5fa42f0670632afce36781aa16d97cf7e10d4fdaa": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        -5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "c1085720fefa58934ec307192c8ff3cbc236d8254f1263d6706d394ef37e3683": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        5.0,
+        -18.5
+      ],
+      "role": "training"
+    },
+    "c288a8f09c7238ec26f0f7f8340bcdb70e3cfe1adb633f88ea71348b88f07771": {
+      "candidate": null,
+      "native_centroid_mm": [
+        28.5,
+        5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "c2da8805532f01288c6c06b551b83ed1192f46500c085b78453ebd9b6ec3f371": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "c644a4e94ab026373d6617827d5fe9da489eef1269d58ed3e9357b7c3a149f77": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "c71eafb3ccf9467f7caff69742e6e5920b43aee61facf4013260a90a31160525": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "c78ac07d0e0a2e06caa7b44cbe20e3ada93972a6720c47e6e8398a52153694c8": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "c79787925cc271c1ad79f6b44288527a14f62864fa4d77eaad824f1f367870ac": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        8.1,
+        10.0,
+        5.0
+      ],
+      "role": "regression"
+    },
+    "c7c6aa1e8d2c6c1747ede6e626820ad3fa8b4afa8027cc6dc28f5f7ad322806f": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "c7dfac317b42b6ea86d2c96581e50c12f121f5f88d08863c1a42e96f97bd5966": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        10.0,
+        -15.5
+      ],
+      "role": "training"
+    },
+    "c8ca2515c33b1b96a71bcdcb205f03b750fe469112e470779bab542c54fcb576": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "ca7bb5e6f7cc862048808b3ba28ba849116b2fad1ccf2c1b10991c6288e4d373": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        5.0,
+        -10.0
+      ],
+      "role": "regression"
+    },
+    "cdd31bd5fb1266d33dbfa5da185eed1f06cf77634b63c2521c85a808c0152925": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        -5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "ce242afeded7cf17e56677255d3818a3f999314c92137b84e3b521f1c53a6c4a": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        -5.0
+      ],
+      "role": "validation"
+    },
+    "ce82543eabde7d4c619678bc10bb17762b525283b0da2887d25e2e8cb7f2de64": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        11.85,
+        5.0
+      ],
+      "role": "regression"
+    },
+    "cedbddf937a843339c018e466f19b5a81e559d7416068b9604e8f148dc9fc4ed": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        5.0
+      ],
+      "role": "validation"
+    },
+    "d02c383500d06d29b41b364efb1c7bfc3c4486299f67d685ec313eed2e5bfe2b": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        -5.0,
+        -10.0
+      ],
+      "role": "regression"
+    },
+    "d0f7d31c4749ca43ee9b3a1ab5c5ff6388a37bc84465ddd6199bdca41cfab58d": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "d36d4dcd4d93c19d0e1a4ed6aa2a4ffab46f4f913ee6a4dc1988d4353620be36": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        -5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "d4dd8f4c33db61a88028403156633f7aa26bfe1c06d657ea8ce6fee839d74b7d": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        5.0
+      ],
+      "role": "regression"
+    },
+    "d6d375d7fd97a2fa32ee88db3599e7232001b39726495173efff2db8280bb42d": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        -5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "d77d0dc93285c00296c027e2401da51f241080fb3fc99399e43a85c9b790cd73": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        5.0
+      ],
+      "role": "validation"
+    },
+    "d7caa5d976efef93b1cd83bd34edaff1655ba8534739d225a546ecb200fe5a5d": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        5.0
+      ],
+      "role": "validation"
+    },
+    "d8bd947bdf4f6603223be6d64d3407db86efb1282ea6ff85e14a78ca35095f82": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "d8cfdc6e960aca794792fe310938c9fa6bef6155b3cbcab6c9fc8fdea65551ba": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        8.1,
+        10.0,
+        -5.0
+      ],
+      "role": "regression"
+    },
+    "dbb4c93e66b59cedbaf07cb3ba5fa7bdecec566022737341f5b15345bf30d8a1": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        -5.0
+      ],
+      "role": "regression"
+    },
+    "dc714eee21c4b7a75cfbbafde6d3aba9b9df1337ca9e755d5339c0f964d2ab1f": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        5.0
+      ],
+      "role": "validation"
+    },
+    "dcd48e3032be86cc677ceeb982f5a822a0e33d3b56380fe24d5df8e0a2c2dc09": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        -5.0
+      ],
+      "role": "training"
+    },
+    "ddb93def6febaeca40eac2d820df9a0fbdfd7b91314dd2af89ec226b8c2f29e2": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        -5.0
+      ],
+      "role": "validation"
+    },
+    "ddc545ed6460beeb599008f2f6e5227e10410f3beef3b67214aafde9849494c0": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        5.0,
+        -10.0
+      ],
+      "role": "regression"
+    },
+    "de6cc762c51d8d132f2bf95ed50a5c36903fb4efcdb79cb6d37c8b96b0035d6c": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        -5.0
+      ],
+      "role": "regression"
+    },
+    "e00f58806d633d276d84b7db04f36ca843d6ccb75336a38d7b11698dccc882b2": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "regression"
+    },
+    "e162b40d6e9e1ce2dd52283f421297278eb6c4732ed92c27d25eed417bf03618": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        -5.0
+      ],
+      "role": "validation"
+    },
+    "e2e69d22509d2627f2b06050a6221fc9eccb0ebfca4e9163ad78f6c9e3777513": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        15.5,
+        10.0,
+        -5.0
+      ],
+      "role": "training"
+    },
+    "e2ea643c1ff677b169bb7593828b7ea7f23040883367684915ce1d86412b2236": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        -5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "e873f95ae9f2a7b6da84307125e2dd233d83f8b80dd78298115d1945a06f058e": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "e92b0a2e1c7d92653a7b012525286a0f16ca1971dd393bd0343f0092e077fa57": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        5.0,
+        -10.0
+      ],
+      "role": "regression"
+    },
+    "e94c8111068e6b609bd7921d6548deec79147c8c18187bae9ba7fe923ebf5b40": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        -5.0,
+        -11.85
+      ],
+      "role": "regression"
+    },
+    "e999c6bed8b4743ad7db4f423425169273b66e251028a3ec493238151eab8fcc": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "edc775baa858ea9b43655f49fb89bf635f9fd42d51b54526de98c36fdcdec686": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "regression"
+    },
+    "ee474af31741fe1698911ec9b3c12bbc20870aa14e430f3268cbffe04839ef05": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "f01db2bd472f77c8bfab5345cdd167346a90b5ffd789ed65f684b6af4af864c1": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        5.0
+      ],
+      "role": "validation"
+    },
+    "f045ab8507b3941bc24a5954732f3ca5e28374709d695306d9910d4c905aa9da": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "f09738f85e84bc1316d6d73907abdfc920d11fed71e6effa09ee14a0d4b6aaf5": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        -5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "f1d734b57a58f2ea949b44745ce46b1d1ad6c261f4c80e14a8a6bc7f9961838b": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -5.0,
+        18.5,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "f284d6d93e385f4742b9c889f0a4d6cf86a04fdade730a55b0909b1f3543c938": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        5.0
+      ],
+      "role": "validation"
+    },
+    "f31da4b16079f2d9622df484f9568f503ffe3bd931f958b013fb9d77f27842e4": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        5.0
+      ],
+      "role": "validation"
+    },
+    "f383e576ec3d362ec83f9a5abd82c13c2da335222675cc9bbf4c8bfa49b0d1a2": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        -5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "f3ff7a7c29bdac39a32a93f73dc0e14c79a6e0dbadc55b3ea9c31bd672708eba": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        5.0
+      ],
+      "role": "regression"
+    },
+    "f47c71f04b943ddc279601db9a549ba7ee8977555df81bae5016fd72fd9d04df": {
+      "candidate": null,
+      "native_centroid_mm": [
+        11.5,
+        -5.0,
+        -10.0
+      ],
+      "role": "training"
+    },
+    "f5a6c69e3678fd811fb090f63edf46b6ce4eda97239e76ca313ae18864fcece3": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        -5.0
+      ],
+      "role": "regression"
+    },
+    "f5fb1280efcdb0f4a1d1fb15e4cca3e1a89df2146bc3ecd7fea5aa9620bc4887": {
+      "candidate": null,
+      "native_centroid_mm": [
+        -5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "f60f06b2ce715b209cd0bef409036436042e5052eb39bda41e1379bcb5536fd2": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "training"
+    },
+    "f66e74e13d8161780aa14f513451ad9eb9c6025eea572c6bad5b327ab757c8c2": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        5.0
+      ],
+      "role": "validation"
+    },
+    "f8b4612776b8b058ab52a8580c3943b9bb8d39ec7c9bafd5ab8b8bec7acf5316": {
+      "candidate": null,
+      "native_centroid_mm": [
+        5.0,
+        10.0,
+        -20.0
+      ],
+      "role": "regression"
+    },
+    "f8f831664542dc78cd12e7ad8127dee233f1ca6b95c0cd09de249008a4fa600f": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        -5.0
+      ],
+      "role": "regression"
+    },
+    "fa4d2e474055778a75e305add7aff4d669decf5aa9af7c30c1f11ed660e2587d": {
+      "candidate": {
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        5.0
+      ],
+      "role": "regression"
+    },
+    "fc891a66dbfe8ab84ba34f21969dff22fc5d5c0fda965bdcdf661441e93936e3": {
+      "candidate": null,
+      "native_centroid_mm": [
+        20.0,
+        -5.0,
+        -18.5
+      ],
+      "role": "training"
+    },
+    "fe4e6beec2c7349b87d3dd0abe03d47a95a2df513af9e484e0588ce719eac574": {
+      "candidate": {
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_provenance": {
+          "classes": [
+            {
+              "class_index": 215,
+              "definition_offset": 8332,
+              "end": 11365,
+              "name": "moExtrusion_c",
+              "schema": 1,
+              "start": 8332,
+              "tag_kind": "definition",
+              "tag_offset": 8332
+            },
+            {
+              "class_index": 254,
+              "definition_offset": 9325,
+              "end": 11353,
+              "name": "moEndSpec_c",
+              "schema": 1,
+              "start": 9325,
+              "tag_kind": "definition",
+              "tag_offset": 9325
+            },
+            {
+              "class_index": 173,
+              "definition_offset": 5554,
+              "end": 8332,
+              "name": "moProfileFeature_c",
+              "schema": 1,
+              "start": 5554,
+              "tag_kind": "definition",
+              "tag_offset": 5554
+            },
+            {
+              "class_index": 170,
+              "definition_offset": 5369,
+              "end": 8268,
+              "name": "moCompRefPlane_c",
+              "schema": 1,
+              "start": 8167,
+              "tag_kind": "classref",
+              "tag_offset": 8167
+            },
+            {
+              "class_index": 150,
+              "definition_offset": 2944,
+              "end": 3483,
+              "name": "moRefPlane_c",
+              "schema": 1,
+              "start": 2944,
+              "tag_kind": "definition",
+              "tag_offset": 2944
+            }
+          ],
+          "field": "f8c",
+          "length": 4,
+          "normal_source": "typed local datum and matching profile transform",
+          "offset": 9352,
+          "plane_id": 2,
+          "profile_id": 26,
+          "record_class": "moEndSpec_c",
+          "record_end": 11353,
+          "record_offset": 9325,
+          "stream": "Contents/Config-0-ResolvedFeatures"
+        }
+      },
+      "native_centroid_mm": [
+        20.0,
+        10.0,
+        -5.0
+      ],
+      "role": "training"
+    }
+  },
+  "publication": false
+}

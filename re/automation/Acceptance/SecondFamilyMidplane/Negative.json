@@ -1,0 +1,119 @@
+{
+  "family": "midplane-extrusion",
+  "harness_and_dependencies": [
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/RunSecondFamilyMidplane.py",
+      "sha256": "b6bf9895c83d0b938c2001319479d39d75ce78e814b9230b4bd335fd80cca9f2"
+    }
+  ],
+  "implementation": [
+    {
+      "path": "re/automation/InferenceGrid/Authoring/DecodeCapture.py",
+      "sha256": "ebbd322c0128a78c579d31d2c9e570f7c9ba044bc84e7ae13c1f5919ba0dd4c9"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/BossDirectionState.py",
+      "sha256": "a26c27b099fd44d0fcf68b713d39dd2887a5f6b6ff09cdcdf5e07920327c5844"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/BossMergeResult.py",
+      "sha256": "dc48c3cfeab43bd02267916ed30ece9a62c2777cdda05f688f120a16bd26a469"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/BossMidplaneDepth.py",
+      "sha256": "492d26a3216131b4295cb58dc75eda9ecc6910972c3f3af68e1f9f1b76ce0e1d"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/BossTwoDirectionDepth.py",
+      "sha256": "0fe313a7bbdd53ca857687e058bed79bf9618c08553bcf6cd1395327af96f495"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/SecondFamilyMidplane.py",
+      "sha256": "8090343a5f969c9d7f8405d3a3e38b9fe74befbb4760ec8c7a63d0170fea9b49"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/UpToPlaneEnd.py",
+      "sha256": "aaab324d1cfb42095c7b6c3c514ddf8ed2532431b769e1f34888a11e09fb4029"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Mirror/Decode.py",
+      "sha256": "a7c3857b9d93b67a24b4289890b4257b6eaeb1d85ca7e9715138f9ba5e299c0d"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Mirror/Grammar.py",
+      "sha256": "499c91bf34a2fbaddd99d321d3bf271eca5315bf62f17ae02f3d31fd712ef7ef"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Mirror/ReadGraph.py",
+      "sha256": "f70ff7265079bbe176d2a3c168e4a2b7392256c4b15e49a8f3557b124b8b6bf6"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/OperationFields.py",
+      "sha256": "adf402277acacfd215ef74c1b5fa336d486b184f1d91bd16491c60d4dc74db17"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/ReadNative.py",
+      "sha256": "bc38b881372b94013752aa7600a2a90ecc0aaa016c2fa079610e39294dd7e399"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/ReplayRetained.py",
+      "sha256": "4436bfaa5bbc2977778d63b55f1971b6c97fe005bd12a1cfbb8650fb233cbd34"
+    },
+    {
+      "path": "re/automation/InferenceInputs.py",
+      "sha256": "78ea399c05447547e8044cf59d4ef6d9ddeac68c779ccc32fb8e67a7b9224d8a"
+    },
+    {
+      "path": "re/automation/NativeAcceptance/Records.py",
+      "sha256": "3d2f815f8c4c4f89a15ae2e83ea56ce10291fe0a5879f05793186d7573ce3e0e"
+    },
+    {
+      "path": "re/automation/NativeSourceEvidence.py",
+      "sha256": "3ed2389dbffc8a57e5db3948ab8beb909fdbe2d871d094411934a601c332c245"
+    },
+    {
+      "path": "re/automation/ReaderEvidence.py",
+      "sha256": "2c879439ead123dbdec729ac7e1a56da0009705818005c9c6ae67024b8673c26"
+    },
+    {
+      "path": "re/automation/Records.py",
+      "sha256": "aceb91509339569db6a8bf06a688def338f2590ae87e30aaabb3cb407a03c311"
+    }
+  ],
+  "lineage": "P03 and first midplane capture",
+  "native_acceptance": "not_established",
+  "publication": false,
+  "reader_revision": "1a79a30326a9d241f4a913b9d3ac23ccf77114a8",
+  "role": "negative",
+  "roster": [
+    "db1390476325f5817e6f80fb4067a3c6df5cc063315604c133ccbeaafdeac357",
+    "47121befd9e321eda523fdc8697ee0587fe909d98ea6ded87b38f4476527bb84"
+  ],
+  "rows": [
+    {
+      "field": "reject-blind-as-midplane",
+      "matched": true,
+      "measured": 0,
+      "measurement_path": "re/automation/PairedCaptures/P03/solidworks-db1390476325/measurements.json",
+      "measurement_sha256": "7d39e0e206340b1c699969064cb343f9ec3b66bd530b98e1bb6498367f6aba85",
+      "predicted": 6,
+      "reason": "outside source-owned midplane boss scope",
+      "source_path": "re/automation/PairedCaptures/P03/solidworks-db1390476325/P03-solidworks-baseline-a.SLDPRT",
+      "source_sha256": "db1390476325f5817e6f80fb4067a3c6df5cc063315604c133ccbeaafdeac357"
+    },
+    {
+      "field": "reject-half-depth-as-authored",
+      "matched": true,
+      "measured": 0.01,
+      "measurement_path": "re/solidworks/CatalogueEndModes/Fixtures/Evidence.json",
+      "measurement_sha256": "69c68182343e6f61ec2953ad75ab4a132a64206ddc256c7fcd15d59cbdc13ff4",
+      "predicted": 0.005,
+      "reason": "half-depth disagrees with native total depth",
+      "source_path": "re/solidworks/CatalogueEndModes/Fixtures/Baseline.SLDPRT",
+      "source_sha256": "47121befd9e321eda523fdc8697ee0587fe909d98ea6ded87b38f4476527bb84"
+    }
+  ],
+  "rule_id": "source-owned-midplane",
+  "rule_sha256": "0d1cffe966c277d720083f7ae6b7a2394403b75737e66c7c77992ba3099a6b01",
+  "schema_version": 1
+}

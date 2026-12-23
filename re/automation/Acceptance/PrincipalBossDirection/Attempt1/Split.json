@@ -1,0 +1,340 @@
+{
+  "excluded": {
+    "cases": {
+      "060": "file inspected for direction earlier",
+      "061": "file inspected for direction earlier"
+    },
+    "feature_ladders_2026": "validation cohort of the earlier held rule source-owned-extrusion-direction",
+    "native_placement_020": "capture failed",
+    "other_edits": "44 width or height edits: their measurements cannot decide a direction"
+  },
+  "lineage": {
+    "training": "P03 paired capture from PairSpecs.json",
+    "validation": "native-placement-2026 and feature-ladder-recovery single-boss script"
+  },
+  "schema_version": 1,
+  "training": [
+    {
+      "measurement": {
+        "path": "re/automation/PairedCaptures/P03/solidworks-db1390476325/measurements.json",
+        "sha256": "7d39e0e206340b1c699969064cb343f9ec3b66bd530b98e1bb6498367f6aba85"
+      },
+      "sources": [
+        {
+          "path": "re/automation/PairedCaptures/P03/solidworks-db1390476325/P03-solidworks-baseline-a.SLDPRT",
+          "sha256": "db1390476325f5817e6f80fb4067a3c6df5cc063315604c133ccbeaafdeac357"
+        },
+        {
+          "path": "re/automation/PairedCaptures/P03/solidworks-db1390476325/P03-solidworks-baseline-b.SLDPRT",
+          "sha256": "21624e4c194c8c7efd93df680fde35819e605fd9d26a710384accea24b62f5a5"
+        },
+        {
+          "path": "re/automation/PairedCaptures/P03/solidworks-db1390476325/P03-solidworks-direction-negative.SLDPRT",
+          "sha256": "188872f26f80a71cf784db2622255c57540f02c7db60f85c3e08d6e005491112"
+        },
+        {
+          "path": "re/automation/PairedCaptures/P03/solidworks-db1390476325/P03-solidworks-edit-depth_mm-12.SLDPRT",
+          "sha256": "fbb7e64901270cb4e7e9e6906590d94cba12d0d94c13fbe3c25426513ae1df43"
+        },
+        {
+          "path": "re/automation/PairedCaptures/P03/solidworks-db1390476325/P03-solidworks-edit-height_mm-23.SLDPRT",
+          "sha256": "b2b06e6d22b4cd1da5f354a63306b5990c4ffd97dc59353696d90e48ec9a6c3e"
+        },
+        {
+          "path": "re/automation/PairedCaptures/P03/solidworks-db1390476325/P03-solidworks-edit-width_mm-41.SLDPRT",
+          "sha256": "282cb1feca699fc8d51a638b474624ed9ef935ddbb56f257f33a1069fc492abd"
+        },
+        {
+          "path": "re/automation/PairedCaptures/P03/solidworks-db1390476325/P03-solidworks-plane-yz.SLDPRT",
+          "sha256": "ef0140048ad24a48cb35749083548625513064840a9b38829a3f94f1415af4c5"
+        },
+        {
+          "path": "re/automation/PairedCaptures/P03/solidworks-db1390476325/P03-solidworks-units-inch.SLDPRT",
+          "sha256": "91c38fef2d7140a42604d5800c04279c59eed18fb0e5f113a5a0832f21088c84"
+        }
+      ]
+    }
+  ],
+  "validation": [
+    {
+      "measurement": {
+        "path": "re/NativePlacement2026/Cases/solidworks-002/GroundTruth.json",
+        "sha256": "2efc763d3dc6fd03d45b91a446c1578119d8998aa41fe2dd774fa3ea5bd3583a"
+      },
+      "sources": [
+        {
+          "path": "re/NativePlacement2026/Cases/solidworks-002/control-before.SLDPRT",
+          "sha256": "fa4d2e474055778a75e305add7aff4d669decf5aa9af7c30c1f11ed660e2587d"
+        },
+        {
+          "path": "re/NativePlacement2026/Cases/solidworks-002/variation.SLDPRT",
+          "sha256": "479d24f46a532f2735f331f52a62699151c2a4e80820919b0dda0b94a88fb6ab"
+        },
+        {
+          "path": "re/NativePlacement2026/Cases/solidworks-002/control-after.SLDPRT",
+          "sha256": "02efe9e19c41f6738810e8649322d25da30505dfcb6781b72868350e3fe21326"
+        }
+      ]
+    },
+    {
+      "measurement": {
+        "path": "re/NativePlacement2026/Cases/solidworks-006/GroundTruth.json",
+        "sha256": "5cd2a570b20813f7597f5f2933bc42156d8f3e0eb2f3d6fe4bfc2f91dfd19246"
+      },
+      "sources": [
+        {
+          "path": "re/NativePlacement2026/Cases/solidworks-006/control-before.SLDPRT",
+          "sha256": "f5a6c69e3678fd811fb090f63edf46b6ce4eda97239e76ca313ae18864fcece3"
+        },
+        {
+          "path": "re/NativePlacement2026/Cases/solidworks-006/variation.SLDPRT",
+          "sha256": "71ceb35660016078e6b04eadb1db6e6d6ce70ae25751d1d2dfc99dd5957aa721"
+        },
+        {
+          "path": "re/NativePlacement2026/Cases/solidworks-006/control-after.SLDPRT",
+          "sha256": "a2b212613db3b78b8ed8e25ffc008fcd9db16defe489d9532ae8be0fd9c1a0af"
+        }
+      ]
+    },
+    {
+      "measurement": {
+        "path": "re/NativePlacement2026/Cases/solidworks-010/GroundTruth.json",
+        "sha256": "d58df9ac551f9c2709803c88043e0b589e3f96c22128861681463acedb3ff590"
+      },
+      "sources": [
+        {
+          "path": "re/NativePlacement2026/Cases/solidworks-010/control-before.SLDPRT",
+          "sha256": "e92b0a2e1c7d92653a7b012525286a0f16ca1971dd393bd0343f0092e077fa57"
+        },
+        {
+          "path": "re/NativePlacement2026/Cases/solidworks-010/variation.SLDPRT",
+          "sha256": "0f820a45116f4715e4d862cec2f6d3f0062c2069f2382948f3c77a2608b96ca6"
+        },
+        {
+          "path": "re/NativePlacement2026/Cases/solidworks-010/control-after.SLDPRT",
+          "sha256": "8d583813ca9ce1cfec65e0baf83db289fdf664e2f3cd08ae779e3dafda5f4e27"
+        }
+      ]
+    },
+    {
+      "measurement": {
+        "path": "re/NativePlacement2026/Cases/solidworks-014/GroundTruth.json",
+        "sha256": "39b26962e98f42f465e7a3ae056df873aa802dc4c606d291311040caca4a795c"
+      },
+      "sources": [
+        {
+          "path": "re/NativePlacement2026/Cases/solidworks-014/control-before.SLDPRT",
+          "sha256": "a432f26fbbece14e5db87f1c147845a19baf32586e49c961e259ab09eaff0eaf"
+        },
+        {
+          "path": "re/NativePlacement2026/Cases/solidworks-014/variation.SLDPRT",
+          "sha256": "5944f98a135317bf00db706331b3a0b02d11e6d9616833381b49c8debda2ba37"
+        },
+        {
+          "path": "re/NativePlacement2026/Cases/solidworks-014/control-after.SLDPRT",
+          "sha256": "3a2e147c9c2d54533b32becd6117f71e976eecbdad144c14d9e9f531f5ddcbcb"
+        }
+      ]
+    },
+    {
+      "measurement": {
+        "path": "re/NativePlacement2026/Cases/solidworks-018/GroundTruth.json",
+        "sha256": "9cbc089a10e856e743644196aebee6fc891b116a67ce0a10b5155ca4580c1cb6"
+      },
+      "sources": [
+        {
+          "path": "re/NativePlacement2026/Cases/solidworks-018/control-before.SLDPRT",
+          "sha256": "256c19c7ab7e95f2e0b40c423262faf4494cf3a6263d5351cffa34261ff0a7de"
+        },
+        {
+          "path": "re/NativePlacement2026/Cases/solidworks-018/variation.SLDPRT",
+          "sha256": "b19de65f297d1bb6089ae1d2b0b764150bb4828a29ff2ef81815a6f7644552e3"
+        },
+        {
+          "path": "re/NativePlacement2026/Cases/solidworks-018/control-after.SLDPRT",
+          "sha256": "e00f58806d633d276d84b7db04f36ca843d6ccb75336a38d7b11698dccc882b2"
+        }
+      ]
+    },
+    {
+      "measurement": {
+        "path": "re/NativePlacement2026/Cases/solidworks-022/GroundTruth.json",
+        "sha256": "2db7790371e0f0a04cbe48dbc96a523a902f35d0f0921924ca1ee471ec11407b"
+      },
+      "sources": [
+        {
+          "path": "re/NativePlacement2026/Cases/solidworks-022/control-before.SLDPRT",
+          "sha256": "94f753924c816b3221afbc73ac04bf9538b3bb93be07fe4b50a5b63dee51b1a4"
+        },
+        {
+          "path": "re/NativePlacement2026/Cases/solidworks-022/variation.SLDPRT",
+          "sha256": "0cefb49ca16a2337e2d7da4dbb9239fb83b520597a9aff3dd6f57e87f46ab6db"
+        },
+        {
+          "path": "re/NativePlacement2026/Cases/solidworks-022/control-after.SLDPRT",
+          "sha256": "edc775baa858ea9b43655f49fb89bf635f9fd42d51b54526de98c36fdcdec686"
+        }
+      ]
+    },
+    {
+      "measurement": {
+        "path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-068/GroundTruth.json",
+        "sha256": "35ebe9ba7f41212db62c68d80d9fea24f8c9d659d0ae8589c5eace2127f7caf6"
+      },
+      "sources": [
+        {
+          "path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-068/control-before.SLDPRT",
+          "sha256": "6e4e3c552e8dadb72c7d3828f73c26c693ac22bfc7bcf1baffc3ac5b5195b9dc"
+        },
+        {
+          "path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-068/variation.SLDPRT",
+          "sha256": "a11b4b51b2391eaa679031b4e43eb4e889822b022d79c567b62679e1e64104d3"
+        },
+        {
+          "path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-068/control-after.SLDPRT",
+          "sha256": "b83f81a13baf06600b85260d3316a336fd39d200b5b91a0d1b11643dc8007d10"
+        }
+      ]
+    },
+    {
+      "measurement": {
+        "path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-069/GroundTruth.json",
+        "sha256": "3abe4214972b96d6211d1079adae1524412bc96d1123395b350d87e5ebc17e87"
+      },
+      "sources": [
+        {
+          "path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-069/control-before.SLDPRT",
+          "sha256": "ee474af31741fe1698911ec9b3c12bbc20870aa14e430f3268cbffe04839ef05"
+        },
+        {
+          "path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-069/variation.SLDPRT",
+          "sha256": "ad407c2f22e4839683101e0162765952a8db088cba4448458487372e380c1751"
+        },
+        {
+          "path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-069/control-after.SLDPRT",
+          "sha256": "46660387d289165111a0539820c1f5e4bf0fcf532f48007923420e68159ba256"
+        }
+      ]
+    },
+    {
+      "measurement": {
+        "path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-076/GroundTruth.json",
+        "sha256": "b464509948aac6931372f04dc900094df55616caa896eeab68b783989b7c7678"
+      },
+      "sources": [
+        {
+          "path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-076/control-before.SLDPRT",
+          "sha256": "e2ea643c1ff677b169bb7593828b7ea7f23040883367684915ce1d86412b2236"
+        },
+        {
+          "path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-076/variation.SLDPRT",
+          "sha256": "4d375345a9cde101763180986de1e46e28a96d0c45456bb5528184f05bbb05bb"
+        },
+        {
+          "path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-076/control-after.SLDPRT",
+          "sha256": "34b9831c0fea2655a1fbf092673707b39e10567194c9b1e2c090dda771f2c59e"
+        }
+      ]
+    },
+    {
+      "measurement": {
+        "path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-077/GroundTruth.json",
+        "sha256": "d03fe3db2e98ed625aff4f90c62d32b8a29a7a58c48a75ef1cfdc3f16ad99e97"
+      },
+      "sources": [
+        {
+          "path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-077/control-before.SLDPRT",
+          "sha256": "d6d375d7fd97a2fa32ee88db3599e7232001b39726495173efff2db8280bb42d"
+        },
+        {
+          "path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-077/variation.SLDPRT",
+          "sha256": "2cce60892b8f87e9f24d08f5d4b05233063372247a292a9c5c2f41f6dbc93c0d"
+        },
+        {
+          "path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-077/control-after.SLDPRT",
+          "sha256": "99e29d617e238f8c71a29281eb9f750ae58b50a05066f8583ed144636f79d11f"
+        }
+      ]
+    },
+    {
+      "measurement": {
+        "path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-084/GroundTruth.json",
+        "sha256": "ea9f8d63153eaeee76696cab871ea41e3fddeac3bc900b01dd768c23af6d3dbd"
+      },
+      "sources": [
+        {
+          "path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-084/control-before.SLDPRT",
+          "sha256": "5439fabd4da45bee6ebce3e6c4b565bd2142172462d09397a5f50bea0a491036"
+        },
+        {
+          "path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-084/variation.SLDPRT",
+          "sha256": "16dbeca98a0ee33ceb6873b8710364a9b7e433c6c3a3270e411b17e39067cd14"
+        },
+        {
+          "path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-084/control-after.SLDPRT",
+          "sha256": "3f83e01bce1d1dd079cbc348767eaf32dd8045632b4cb348c06175d7406250af"
+        }
+      ]
+    },
+    {
+      "measurement": {
+        "path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-085/GroundTruth.json",
+        "sha256": "84ac40123ba1de895e9f59d918e55494e4ec7544cea5e79d5cde2489fd99c4eb"
+      },
+      "sources": [
+        {
+          "path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-085/control-before.SLDPRT",
+          "sha256": "26db46300ef7600e8608ff2f44fad2462d3f85a530e395812b14a5d28b062ad7"
+        },
+        {
+          "path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-085/variation.SLDPRT",
+          "sha256": "7b3ae4ba62d700583d59fd54875c634ffd0845f3addc3a1af8a9c80802d154eb"
+        },
+        {
+          "path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-085/control-after.SLDPRT",
+          "sha256": "826eb5029f08ee43354c0292cfce2c1e35f52b22e34f06bc3d050de15c833cf5"
+        }
+      ]
+    },
+    {
+      "measurement": {
+        "path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-092/GroundTruth.json",
+        "sha256": "6f6079280796b9d5862e1351e0139b3292505b1158ca2cbf0e68ec3bceca2f59"
+      },
+      "sources": [
+        {
+          "path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-092/control-before.SLDPRT",
+          "sha256": "39e7d8af8fae990c7a63e41ad365b5a7151ab0b8ac300d5e91ffe7214ce66770"
+        },
+        {
+          "path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-092/variation.SLDPRT",
+          "sha256": "b8f8011379258253b7410c1f47bfdfd001b5b823dfe352665142beaedb43751d"
+        },
+        {
+          "path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-092/control-after.SLDPRT",
+          "sha256": "c8ca2515c33b1b96a71bcdcb205f03b750fe469112e470779bab542c54fcb576"
+        }
+      ]
+    },
+    {
+      "measurement": {
+        "path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-093/GroundTruth.json",
+        "sha256": "031bd5e6890b678ef8c1e824c1580491d5c4808a83a536f61c689c94c628bf6d"
+      },
+      "sources": [
+        {
+          "path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-093/control-before.SLDPRT",
+          "sha256": "582871378893c554edae6c30ea856adfd4cb37e1368aa6bdaca39dfeff44cfdf"
+        },
+        {
+          "path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-093/variation.SLDPRT",
+          "sha256": "9f3248cfc94186c69af91dea2faa137f82212224aeb5405be8c905b66f0e4183"
+        },
+        {
+          "path": "re/solidworks/FeatureLadderRecovery/Cases/solidworks-093/control-after.SLDPRT",
+          "sha256": "24967c789e3ee75eb99152d2aca2dd7b289074fa5b037a4ac6fd4fb2c417f6c7"
+        }
+      ]
+    }
+  ]
+}

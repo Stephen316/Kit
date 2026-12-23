@@ -17,8 +17,12 @@ public sealed partial class SolidWorksCapture
     IModelDoc2 BuildProgram(Dictionary<string,object> Program,string BasisName,bool Reverse)
     {
         if(IsReferenceProgram(Program)) return BuildReference(ReferenceProgramCase(Program));
-        if(IsSketchProgram(Program)) return BuildSketchPart(SketchPart=>SketchBuild(SketchPart,Program));
-        if(IsSketchBlockProgram(Program)) return BuildSketchPart(SketchPart=>SketchBlockBuild(SketchPart,Program));
+        if(IsSketchProgram(Program)) return BuildVisiblePart(SketchPart=>SketchBuild(SketchPart,Program));
+        if(IsSketchBlockProgram(Program)) return BuildVisiblePart(SketchPart=>SketchBlockBuild(SketchPart,Program));
+        if(IsSquarePatchProgram(Program)) return BuildVisiblePart(Part=>SquarePatchBuild(Part,Program));
+        if(IsLoftPairProgram(Program)) return BuildVisiblePart(Part=>LoftPairBuild(Part,Program));
+        if(IsFeatureInsertProgram(Program) && UsesBoundarySelections(Program))
+            return BuildVisiblePart(Part=>FeatureInsertBuild(Part,Program));
         var Document=(IModelDoc2)app.INewDocument2(template,0,0,0);
         Check(Document!=null,"Create typed recipe part");
         try {
@@ -28,8 +32,6 @@ public sealed partial class SolidWorksCapture
             if(IsSheetFlatPatternProgram(Program)) { SheetFlatPatternBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsSheetEdgeFlangeProgram(Program)) { SheetEdgeFlangeBuild(Document); Rebuild(Document); return Document; }
             if(IsCircularLoftProgram(Program)) { CircularLoftBuild(Document,Program); Rebuild(Document); return Document; }
-            if(IsSquarePatchProgram(Program)) { SquarePatchBuild(Document,Program); Rebuild(Document); return Document; }
-            if(IsLoftPairProgram(Program)) { LoftPairBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsCurveProgram(Program)) { CurveBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsGuidedPatternProgram(Program)) { GuidedPatternBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsCutSweepProgram(Program)) { CutSweepBuild(Document); Rebuild(Document); return Document; }
@@ -112,7 +114,7 @@ public sealed partial class SolidWorksCapture
         } catch(Exception failure) { CloseAfterFailure(Document,failure); throw; }
     }
 
-    IModelDoc2 BuildSketchPart(Action<IModelDoc2> Build)
+    void WithVisiblePartContext(Action<IFrame> Action)
     {
         const int Part=(int)swDocumentTypes_e.swDocPART;
         bool ApplicationVisible=app.Visible;
@@ -120,59 +122,67 @@ public sealed partial class SolidWorksCapture
         bool Background=app.UserControlBackground;
         bool UserControl=app.UserControl;
         var Frame=app.Frame() as IFrame;
-        Check(Frame!=null,"Sketch authoring requires a main application frame");
+        Check(Frame!=null,"Visible part operation requires a main application frame");
         bool KeepInvisible=Frame.KeepInvisible;
         int FrameState=app.FrameState;
+        try {
+            Frame.KeepInvisible=false;
+            app.UserControlBackground=false;
+            app.UserControl=true;
+            app.Visible=true;
+            if(app.FrameState==(int)swWindowState_e.swWindowMinimized)
+                app.FrameState=(int)swWindowState_e.swWindowNormal;
+            app.DocumentVisible(true,Part);
+            Action(Frame);
+        } finally {
+            try { app.DocumentVisible(PartVisible,Part); }
+            finally {
+                try {
+                    if(app.FrameState!=FrameState) app.FrameState=FrameState;
+                    if(app.UserControl!=UserControl) app.UserControl=UserControl;
+                    if(app.UserControlBackground!=Background) app.UserControlBackground=Background;
+                    if(app.Visible!=ApplicationVisible) app.Visible=ApplicationVisible;
+                } finally { Frame.KeepInvisible=KeepInvisible; }
+            }
+        }
+        bool RestoredVisible=app.Visible;
+        bool RestoredPartVisible=app.GetDocumentVisible(Part);
+        bool RestoredBackground=app.UserControlBackground;
+        bool RestoredUserControl=app.UserControl;
+        bool RestoredKeepInvisible=Frame.KeepInvisible;
+        Check(RestoredVisible==ApplicationVisible && RestoredPartVisible==PartVisible
+            && RestoredBackground==Background && RestoredUserControl==UserControl
+            && RestoredKeepInvisible==KeepInvisible,
+            "Restore part operation visibility and background lifetime: visible="+RestoredVisible+" expected="+ApplicationVisible
+            +" part_visible="+RestoredPartVisible+" expected="+PartVisible
+            +" background="+RestoredBackground+" expected="+Background
+            +" user_control="+RestoredUserControl+" expected="+UserControl
+            +" keep_invisible="+RestoredKeepInvisible+" expected="+KeepInvisible);
+    }
+
+    IModelDoc2 BuildVisiblePart(Action<IModelDoc2> Build)
+    {
+        bool HideAfterBuild=!app.Visible || !app.GetDocumentVisible((int)swDocumentTypes_e.swDocPART);
         IModelDoc2 Document=null;
         try {
-            try {
-                Frame.KeepInvisible=false;
-                app.UserControlBackground=false;
-                app.UserControl=true;
-                app.Visible=true;
-                if(app.FrameState==(int)swWindowState_e.swWindowMinimized)
-                    app.FrameState=(int)swWindowState_e.swWindowNormal;
-                app.DocumentVisible(true,Part);
-                Document=app.INewDocument2(template,0,0,0);
-                Check(Document!=null,"Create typed sketch part");
-                ActivateSketchModelWindow(Frame,Document);
-                bool ActualUserControl=app.UserControl;
-                bool ActualBackground=app.UserControlBackground;
-                bool ActualKeepInvisible=Frame.KeepInvisible;
-                bool ActualApplicationVisible=app.Visible;
-                bool ActualDocumentVisible=Document.Visible;
-                bool ActualActive=Object.ReferenceEquals(app.IActiveDoc2,Document);
-                Check(ActualUserControl && !ActualKeepInvisible
-                    && ActualApplicationVisible && ActualDocumentVisible && ActualActive,
-                    "Sketch authoring requires a foreground active part created with a graphics window"
-                    + ": UserControl="+ActualUserControl+", UserControlBackground="+ActualBackground
-                    + ", KeepInvisible="+ActualKeepInvisible+", application Visible="+ActualApplicationVisible
-                    + ", document Visible="+ActualDocumentVisible+", active document reference matches="+ActualActive);
-                Units(Document,5);
-                Build(Document);
-                Rebuild(Document);
-            } finally {
+            WithVisiblePartContext(Frame=> {
                 try {
-                    if(Document!=null && (!ApplicationVisible || !PartVisible)) {
-                        Document.Visible=false;
-                        if(Document.Visible) throw new InvalidOperationException("Restore hidden sketch document after authoring");
-                    }
+                    Document=app.INewDocument2(template,0,0,0);
+                    Check(Document!=null,"Create typed visible part");
+                    ActivateVisiblePartModelWindow(Frame,Document);
+                    Check(app.UserControl && !Frame.KeepInvisible && app.Visible && Document.Visible
+                        && Object.ReferenceEquals(app.IActiveDoc2,Document),
+                        "Selection-driven authoring requires a foreground active part created with a graphics window");
+                    Units(Document,5);
+                    Build(Document);
+                    Rebuild(Document);
                 } finally {
-                    try { app.DocumentVisible(PartVisible,Part); }
-                    finally {
-                        try {
-                            if(app.FrameState!=FrameState) app.FrameState=FrameState;
-                            if(app.UserControl!=UserControl) app.UserControl=UserControl;
-                            if(app.UserControlBackground!=Background) app.UserControlBackground=Background;
-                            if(app.Visible!=ApplicationVisible) app.Visible=ApplicationVisible;
-                        } finally { Frame.KeepInvisible=KeepInvisible; }
+                    if(Document!=null && HideAfterBuild) {
+                        Document.Visible=false;
+                        Check(!Document.Visible,"Restore hidden part document after authoring");
                     }
                 }
-            }
-            Check(app.Visible==ApplicationVisible && app.GetDocumentVisible(Part)==PartVisible
-                && app.UserControlBackground==Background && app.UserControl==UserControl
-                && Frame.KeepInvisible==KeepInvisible,
-                "Restore sketch authoring visibility and background lifetime");
+            });
             return Document;
         } catch(Exception failure) {
             if(Document!=null) CloseAfterFailure(Document,failure);
@@ -180,9 +190,9 @@ public sealed partial class SolidWorksCapture
         }
     }
 
-    void ActivateSketchModelWindow(IFrame Frame,IModelDoc2 Document)
+    void ActivateVisiblePartModelWindow(IFrame Frame,IModelDoc2 Document)
     {
-        Check(Object.ReferenceEquals(app.IActiveDoc2,Document),"Sketch model window requires the active document");
+        Check(Object.ReferenceEquals(app.IActiveDoc2,Document),"Part model window requires the active document");
         var Windows=Array(Frame.ModelWindows).OfType<ModelWindow>()
             .Where(Window=>Object.ReferenceEquals(Window.ModelDoc,Document)).ToArray();
         if(Windows.Length==0) {
@@ -190,11 +200,11 @@ public sealed partial class SolidWorksCapture
             Windows=Array(Frame.ModelWindows).OfType<ModelWindow>()
                 .Where(Window=>Object.ReferenceEquals(Window.ModelDoc,Document)).ToArray();
         }
-        Check(Windows.Length!=0,"No client model window for the active sketch document");
+        Check(Windows.Length!=0,"No client model window for the active part document");
         Frame.ShowModelWindow(Windows[0]);
         Windows[0].Activate();
         var View=Document.IActiveView;
-        Check(View!=null,"Activated sketch model window has no view");
+        Check(View!=null,"Activated part model window has no view");
         if(View.FrameState==(int)swWindowState_e.swWindowMinimized)
             View.FrameState=(int)swWindowState_e.swWindowNormal;
         View.Activate();
@@ -202,7 +212,7 @@ public sealed partial class SolidWorksCapture
         Check(Object.ReferenceEquals(app.IActiveDoc2,Document) && View.GetViewHWndx64()!=0
             && app.FrameState!=(int)swWindowState_e.swWindowMinimized
             && View.FrameState!=(int)swWindowState_e.swWindowMinimized,
-            "Sketch client window is not active and drawable: frame_state="+app.FrameState
+            "Part client window is not active and drawable: frame_state="+app.FrameState
             +" view_frame_state="+View.FrameState+" view_handle="+View.GetViewHWndx64());
     }
 

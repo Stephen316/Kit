@@ -47,6 +47,8 @@ public sealed partial class SolidWorksCapture
                 "relations",Array(Sketch.RelationManager.GetRelations(0)).Cast<ISketchRelation>().Select(Relation=> {
                     var Type=Relation.GetRelationType(); var Types=Relation.GetEntitiesType(); var Current=Relation.GetEntities();
                     var Result=Row("type",Type,"entity_types",Types,"entities",RelationEntities(Relation,Current,Types));
+                    if(Array(Current).Any(Entity=>Entity==null))
+                        Result["definition_entities"]=Array(Relation.GetDefinitionEntities2()).Select(Entity=>Entity==null?null:RelationEntity(Entity)).ToArray();
                     Result["owner_observations"]=RelationOwnerObservations(Document,Relation,Current);
                     return Result;
                 }).ToArray()));
@@ -66,6 +68,7 @@ public sealed partial class SolidWorksCapture
     {
         var Types=Array(EntityTypes);
         return Array(Current).Select((Entity,Index)=> {
+            if(Entity==null) return null;
             try { return RelationEntity(Entity); }
             catch(Exception Error) {
                 throw new InvalidOperationException("Relation operand measurement failed: relation_type="+Relation.GetRelationType()+

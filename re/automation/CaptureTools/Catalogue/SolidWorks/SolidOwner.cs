@@ -53,7 +53,16 @@ public static class SolidOwner
         }
     }
 
-    static void Verify(Process process, string expected, long created, int session)
+    internal static string ReadImage(Process process)
+    {
+        var image=new StringBuilder(32768);
+        int length=image.Capacity;
+        if(!QueryFullProcessImageNameW(process.SafeHandle,0,image,ref length))
+            throw new Win32Exception(Marshal.GetLastWin32Error(),"Could not read the held SOLIDWORKS process image");
+        return Path.GetFullPath(image.ToString());
+    }
+
+    internal static void Verify(Process process, string expected, long created, int session)
     {
         if(process.HasExited)
             throw new InvalidOperationException("The held SOLIDWORKS process exited during passive attachment pid="+process.Id+
@@ -66,14 +75,11 @@ public static class SolidOwner
         if(observedSession!=session)
             throw new InvalidOperationException("The held SOLIDWORKS process session changed during passive attachment pid="+process.Id+
                 " expected="+session+" observed="+observedSession);
-        var image=new StringBuilder(32768);
-        int length=image.Capacity;
-        if(!QueryFullProcessImageNameW(process.SafeHandle,0,image,ref length))
-            throw new Win32Exception(Marshal.GetLastWin32Error(),"Could not read the held SOLIDWORKS process image");
-        if(!String.Equals(Path.GetFullPath(image.ToString()),Path.GetFullPath(expected),
+        string image=ReadImage(process);
+        if(!String.Equals(image,Path.GetFullPath(expected),
             StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException("The held SOLIDWORKS process image changed during passive attachment pid="+process.Id+
-                " expected="+Path.GetFullPath(expected)+" observed="+Path.GetFullPath(image.ToString()));
+                " expected="+Path.GetFullPath(expected)+" observed="+image);
     }
 
     public static ISldWorks AttachOwned(Process process, string executable, int timeoutSeconds)

@@ -120,7 +120,10 @@ def offset_ancestry(part, model, link, following, planes, bind):
 def origin_chain(link, extrusion, planes, bind):
     from convert.adapters.solidworks.Core.TypedResolved.ReadParents import ReadParents
 
-    profile, = ReadParents(extrusion)
+    parents = ReadParents(extrusion)
+    if len(parents) != 1:
+        raise ValueError(f"origin chain extrusion requires exactly one profile parent; found {len(parents)}")
+    profile, = parents
     evidence = profile_chain(link, profile, extrusion.StartOffset, planes, bind)
     owner = bind(extrusion)
     if owner.native_offset == extrusion.StartOffset:
@@ -141,7 +144,10 @@ def profile_chain(link, profile, owner_start, planes, bind):
     fields = RequireNative(profile.FieldsValue["pd_f80"], "sgSketch").FieldsValue
     points = NativeRows(fields["points"])
     dims = NativeRecord(fields["dims"])
-    relation, = NativeRows(dims["log_g2"])
+    relations = NativeRows(dims["log_g2"])
+    if len(relations) != 1:
+        raise ValueError(f"origin chain profile requires exactly one binary relation; found {len(relations)}")
+    relation, = relations
     rule = NativeRecord(relation["d"])
     if (rule["f80"] != 9 or rule["f68"] != 0 or rule["f54"] != 0 or rule["f50"] != -1
             or any(rule[k] is not None for k in ("f28", "ext1", "ext2", "ext3")) or dims.get("log_g3")):
@@ -150,8 +156,12 @@ def profile_chain(link, profile, owner_start, planes, bind):
     slots = [LocalPointSlot(h) for h in handles]
     if len(set(slots)) != 2 or not all(0 <= i < len(points) for i in slots):
         raise ValueError("invalid coincidence operands")
-    local, = [i for i in slots if points[i]["kind"] == 0]
-    proxy, = [i for i in slots if points[i]["kind"] == 1]
+    locals_ = [i for i in slots if points[i]["kind"] == 0]
+    proxies = [i for i in slots if points[i]["kind"] == 1]
+    if len(locals_) != 1 or len(proxies) != 1:
+        raise ValueError(f"origin coincidence requires one local and one proxy point; found {len(locals_)} and {len(proxies)}")
+    local, = locals_
+    proxy, = proxies
     vertex, peer = (NativeRecord(points[i]["point"]) for i in (local, proxy))
     centre = ReadPointValue(vertex)
     if (vertex["ext"] is not None or vertex["fe4"] != 0 or peer["fe4"] != 6 or peer["f20"] != 1

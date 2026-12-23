@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "rule_id": "source-owned-midplane",
+  "family": "midplane-extrusion",
+  "purpose": "read",
+  "entry": {"path": "re/automation/InferenceGrid/Authoring/Independent/SecondFamilyMidplane.py", "function": "observe", "input": "source_bytes"},
+  "owner": {"definition": "ExtrusionFeature", "provenance": "end_provenance"},
+  "fields": {
+    "end_condition": {"target": "end_condition", "provenance": "end_provenance", "unit": "enum", "enum": "ExtrusionEndCondition", "values": {"6": "mid_plane"}},
+    "depth_m": {"target": "length", "provenance": "depth_provenance", "unit": "m", "parameter": "length", "document_unit": "mm", "scale": 1000}
+  }
+}

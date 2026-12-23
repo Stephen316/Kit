@@ -107,9 +107,12 @@ public sealed partial class SolidWorksCapture
             Observations["native_edit"]=Row("parameter",Name,"full_name",Dimension.FullName,"initial_system_value",Initial,"edited_system_value",Requested,"restored_system_value",Dimension.SystemValue);
         } finally { Close(Document); }
         ReferenceRehash(DirectoryName,Saves);
+        string Binary;
+        using(var Owner=System.Diagnostics.Process.GetProcessById(app.GetProcessID()))
+            Binary=System.Diagnostics.FileVersionInfo.GetVersionInfo(SolidOwner.ReadImage(Owner)).FileVersion;
         Write(Path.Combine(DirectoryName,"measurements.json"),Row("case",Case,"manifest_sha256",ManifestPin,"observations",Observations,"saves",Saves,
             "api_calls",First["api_calls"],"authoring_process_id",First["authoring_process_id"],"reopen_process_id",app.GetProcessID(),"application_build",app.RevisionNumber(),
-            "executable_file_version",System.Diagnostics.Process.GetProcessById(app.GetProcessID()).MainModule.FileVersionInfo.FileVersion));
+            "executable_file_version",Binary));
     }
 
     void ReferenceThird(Dictionary<string,object> Case,string ManifestPin)

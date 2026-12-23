@@ -1,0 +1,287 @@
+{
+  "family": "extrusion-direction",
+  "harness_and_dependencies": [
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/GapRanking.py",
+      "sha256": "feb1c63973506f0075dfde36c7bb959d326ceb9d797fed187fe7751c2f4ce9dd"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/RuleContract.py",
+      "sha256": "f3cd20c35f8fbac4d35f36af5d17b6423b677b5fa46a200b81f8234c58ecdaa0"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/RuleGate.py",
+      "sha256": "02dfa0e8deff17f69668b2d87c747f5c3949643332afa7669d435615d1aa91b3"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/SourceConditions.py",
+      "sha256": "3199c790b5c54c32a3606a28bb06fda8ed67448ffd4c6d75124445fd4737a2cf"
+    },
+    {
+      "path": "re/automation/NativeAcceptance/CompareDocument.py",
+      "sha256": "47434b45b10012dfc2438409a6ff84b251fe2556954d8b2d537fad79cd262b2e"
+    },
+    {
+      "path": "re/automation/NativeAcceptance/NeutralBrep.py",
+      "sha256": "404b1eaf729793167075ff0847ab046f5ab4e8015d81d291c8928204bb5e573c"
+    },
+    {
+      "path": "re/automation/NativeAcceptance/NeutralSemantics.py",
+      "sha256": "2290dc1963da38f1b5b0022e77951485baebd171533a67d119643af2a855c4db"
+    },
+    {
+      "path": "re/automation/NativeAcceptance/SolidWorksProjection.py",
+      "sha256": "4099016899aef599cbe24db0c390aefab3286e6578838172e1174dec6dc0bfee"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/RunPrincipalBossDirection.py",
+      "sha256": "a8324b9986037c003fa171dd78dfd38373bc8f45f6ff1d07cf87dd66432c814c"
+    },
+    {
+      "path": "re/automation/Acceptance/PrincipalBossDirection/Split.json",
+      "sha256": "0a6b39ac63b77a3a5d70aa43f7586fe411f4145f3f480a527973bb09bb3ecb40"
+    }
+  ],
+  "implementation": [
+    {
+      "path": "re/automation/InferenceGrid/Authoring/DecodeCapture.py",
+      "sha256": "ebbd322c0128a78c579d31d2c9e570f7c9ba044bc84e7ae13c1f5919ba0dd4c9"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/BossDirectionState.py",
+      "sha256": "a26c27b099fd44d0fcf68b713d39dd2887a5f6b6ff09cdcdf5e07920327c5844"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/BossMergeResult.py",
+      "sha256": "dc48c3cfeab43bd02267916ed30ece9a62c2777cdda05f688f120a16bd26a469"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/PrincipalBossDirection.py",
+      "sha256": "c6d46cfe13ecb83fb87b51a1ca6ed55a5085677d9509ad8aeb034e62d7cbfa9a"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/SketchExternalRef.py",
+      "sha256": "4a06c6c6bee6be0ef79833612b4288b4647954c8968fc1a3bdbe2ef04ce460dc"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/UpToPlaneEnd.py",
+      "sha256": "aaab324d1cfb42095c7b6c3c514ddf8ed2532431b769e1f34888a11e09fb4029"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Mirror/Decode.py",
+      "sha256": "a7c3857b9d93b67a24b4289890b4257b6eaeb1d85ca7e9715138f9ba5e299c0d"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Mirror/Grammar.py",
+      "sha256": "499c91bf34a2fbaddd99d321d3bf271eca5315bf62f17ae02f3d31fd712ef7ef"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Mirror/ReadGraph.py",
+      "sha256": "f70ff7265079bbe176d2a3c168e4a2b7392256c4b15e49a8f3557b124b8b6bf6"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/OperationFields.py",
+      "sha256": "adf402277acacfd215ef74c1b5fa336d486b184f1d91bd16491c60d4dc74db17"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/ReadNative.py",
+      "sha256": "bc38b881372b94013752aa7600a2a90ecc0aaa016c2fa079610e39294dd7e399"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/ReplayRetained.py",
+      "sha256": "4436bfaa5bbc2977778d63b55f1971b6c97fe005bd12a1cfbb8650fb233cbd34"
+    },
+    {
+      "path": "re/automation/InferenceInputs.py",
+      "sha256": "78ea399c05447547e8044cf59d4ef6d9ddeac68c779ccc32fb8e67a7b9224d8a"
+    },
+    {
+      "path": "re/automation/NativeAcceptance/Records.py",
+      "sha256": "3d2f815f8c4c4f89a15ae2e83ea56ce10291fe0a5879f05793186d7573ce3e0e"
+    },
+    {
+      "path": "re/automation/NativeSourceEvidence.py",
+      "sha256": "3ed2389dbffc8a57e5db3948ab8beb909fdbe2d871d094411934a601c332c245"
+    },
+    {
+      "path": "re/automation/ReaderEvidence.py",
+      "sha256": "2c879439ead123dbdec729ac7e1a56da0009705818005c9c6ae67024b8673c26"
+    },
+    {
+      "path": "re/automation/Records.py",
+      "sha256": "aceb91509339569db6a8bf06a688def338f2590ae87e30aaabb3cb407a03c311"
+    }
+  ],
+  "lineage": "P03 paired capture from PairSpecs.json",
+  "native_acceptance": "not_established",
+  "publication": false,
+  "reader_revision": "1a79a30326a9d241f4a913b9d3ac23ccf77114a8",
+  "role": "training",
+  "roster": [
+    "db1390476325f5817e6f80fb4067a3c6df5cc063315604c133ccbeaafdeac357",
+    "21624e4c194c8c7efd93df680fde35819e605fd9d26a710384accea24b62f5a5",
+    "188872f26f80a71cf784db2622255c57540f02c7db60f85c3e08d6e005491112",
+    "fbb7e64901270cb4e7e9e6906590d94cba12d0d94c13fbe3c25426513ae1df43",
+    "b2b06e6d22b4cd1da5f354a63306b5990c4ffd97dc59353696d90e48ec9a6c3e",
+    "282cb1feca699fc8d51a638b474624ed9ef935ddbb56f257f33a1069fc492abd",
+    "ef0140048ad24a48cb35749083548625513064840a9b38829a3f94f1415af4c5",
+    "91c38fef2d7140a42604d5800c04279c59eed18fb0e5f113a5a0832f21088c84"
+  ],
+  "rows": [
+    {
+      "field": "direction",
+      "matched": true,
+      "measured": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "measurement_path": "re/automation/PairedCaptures/P03/solidworks-db1390476325/measurements.json",
+      "measurement_sha256": "7d39e0e206340b1c699969064cb343f9ec3b66bd530b98e1bb6498367f6aba85",
+      "predicted": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reason": null,
+      "source_path": "re/automation/PairedCaptures/P03/solidworks-db1390476325/P03-solidworks-baseline-a.SLDPRT",
+      "source_sha256": "db1390476325f5817e6f80fb4067a3c6df5cc063315604c133ccbeaafdeac357"
+    },
+    {
+      "field": "direction",
+      "matched": true,
+      "measured": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "measurement_path": "re/automation/PairedCaptures/P03/solidworks-db1390476325/measurements.json",
+      "measurement_sha256": "7d39e0e206340b1c699969064cb343f9ec3b66bd530b98e1bb6498367f6aba85",
+      "predicted": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reason": null,
+      "source_path": "re/automation/PairedCaptures/P03/solidworks-db1390476325/P03-solidworks-baseline-b.SLDPRT",
+      "source_sha256": "21624e4c194c8c7efd93df680fde35819e605fd9d26a710384accea24b62f5a5"
+    },
+    {
+      "field": "direction",
+      "matched": true,
+      "measured": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "measurement_path": "re/automation/PairedCaptures/P03/solidworks-db1390476325/measurements.json",
+      "measurement_sha256": "7d39e0e206340b1c699969064cb343f9ec3b66bd530b98e1bb6498367f6aba85",
+      "predicted": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "reason": null,
+      "source_path": "re/automation/PairedCaptures/P03/solidworks-db1390476325/P03-solidworks-direction-negative.SLDPRT",
+      "source_sha256": "188872f26f80a71cf784db2622255c57540f02c7db60f85c3e08d6e005491112"
+    },
+    {
+      "field": "direction",
+      "matched": true,
+      "measured": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "measurement_path": "re/automation/PairedCaptures/P03/solidworks-db1390476325/measurements.json",
+      "measurement_sha256": "7d39e0e206340b1c699969064cb343f9ec3b66bd530b98e1bb6498367f6aba85",
+      "predicted": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reason": null,
+      "source_path": "re/automation/PairedCaptures/P03/solidworks-db1390476325/P03-solidworks-edit-depth_mm-12.SLDPRT",
+      "source_sha256": "fbb7e64901270cb4e7e9e6906590d94cba12d0d94c13fbe3c25426513ae1df43"
+    },
+    {
+      "field": "direction",
+      "matched": true,
+      "measured": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "measurement_path": "re/automation/PairedCaptures/P03/solidworks-db1390476325/measurements.json",
+      "measurement_sha256": "7d39e0e206340b1c699969064cb343f9ec3b66bd530b98e1bb6498367f6aba85",
+      "predicted": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reason": null,
+      "source_path": "re/automation/PairedCaptures/P03/solidworks-db1390476325/P03-solidworks-edit-height_mm-23.SLDPRT",
+      "source_sha256": "b2b06e6d22b4cd1da5f354a63306b5990c4ffd97dc59353696d90e48ec9a6c3e"
+    },
+    {
+      "field": "direction",
+      "matched": true,
+      "measured": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "measurement_path": "re/automation/PairedCaptures/P03/solidworks-db1390476325/measurements.json",
+      "measurement_sha256": "7d39e0e206340b1c699969064cb343f9ec3b66bd530b98e1bb6498367f6aba85",
+      "predicted": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reason": null,
+      "source_path": "re/automation/PairedCaptures/P03/solidworks-db1390476325/P03-solidworks-edit-width_mm-41.SLDPRT",
+      "source_sha256": "282cb1feca699fc8d51a638b474624ed9ef935ddbb56f257f33a1069fc492abd"
+    },
+    {
+      "field": "direction",
+      "matched": true,
+      "measured": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "measurement_path": "re/automation/PairedCaptures/P03/solidworks-db1390476325/measurements.json",
+      "measurement_sha256": "7d39e0e206340b1c699969064cb343f9ec3b66bd530b98e1bb6498367f6aba85",
+      "predicted": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "reason": null,
+      "source_path": "re/automation/PairedCaptures/P03/solidworks-db1390476325/P03-solidworks-plane-yz.SLDPRT",
+      "source_sha256": "ef0140048ad24a48cb35749083548625513064840a9b38829a3f94f1415af4c5"
+    },
+    {
+      "field": "direction",
+      "matched": true,
+      "measured": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "measurement_path": "re/automation/PairedCaptures/P03/solidworks-db1390476325/measurements.json",
+      "measurement_sha256": "7d39e0e206340b1c699969064cb343f9ec3b66bd530b98e1bb6498367f6aba85",
+      "predicted": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reason": null,
+      "source_path": "re/automation/PairedCaptures/P03/solidworks-db1390476325/P03-solidworks-units-inch.SLDPRT",
+      "source_sha256": "91c38fef2d7140a42604d5800c04279c59eed18fb0e5f113a5a0832f21088c84"
+    }
+  ],
+  "rule_id": "principal-boss-direction-3",
+  "rule_sha256": "f28b550a36c23569520507a245e742271c44eb5d5db1beee9140304a407a509f",
+  "schema_version": 1
+}

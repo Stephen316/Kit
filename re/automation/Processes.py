@@ -1,4 +1,5 @@
 import os
+from contextlib import ExitStack
 import signal
 import subprocess
 import sys
@@ -8,10 +9,17 @@ from pathlib import Path
 KILL_SIGNAL = getattr(signal, "SIGKILL", 9)
 
 
-def start_process(argv, root, environment, stdout, stderr):
+def start_process(argv, root, environment, stdout, stderr, *, survives=False):
     if sys.platform == "win32":
         from WindowsProcess import WindowsProcess
-        return WindowsProcess(argv, root, environment, stdout, stderr, suspended=True), None
+        with ExitStack() as cleanup:
+            def descriptor(stream, mode):
+                if stream == subprocess.DEVNULL:
+                    return cleanup.enter_context(open(os.devnull, mode)).fileno()
+                return stream if isinstance(stream, int) else stream.fileno()
+            out = descriptor(stdout, "wb")
+            err = out if stderr == subprocess.STDOUT else descriptor(stderr, "wb")
+            return WindowsProcess(argv, root, environment, out, err, suspended=True, survives=survives), None
     reader, writer = os.pipe()
     try:
         command = [sys.executable, "-I", "-S", str(Path(__file__).with_name("LaunchGate.py")), str(reader), *argv]

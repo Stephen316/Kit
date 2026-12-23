@@ -13,17 +13,24 @@ def require(ok,reason):
 
 def decode(raw):
     a=SldprtArchive.from_bytes(raw)
+    for name in ("swXmlContents/KeyWords",STREAM):
+        require(name in a.streams,f"cut reader requires stream {name}")
     return streams(a.streams["swXmlContents/KeyWords"],a.streams[STREAM],ParseDisplay(a.get(KInformationStream)))
 
 def streams(words,data,display):
     model=DecodeNative(words,data,Display=display)
+    require(len(model.operations)==2,f"cut reader expects exactly two operations (boss and cut); found {len(model.operations)}")
     boss,cut=model.operations
     require(boss.kind=="join" and boss.termination_code==0 and cut.kind=="cut"
         and cut.operation_code==2 and cut.family_code==458 and cut.schema_code==boss.schema_code and cut.schema_code in (64,192)
         and cut.profile_id is not None and cut.dependencies==(boss.object_id,cut.profile_id)
         and cut.native_stream==boss.native_stream==STREAM,"unsupported cut chain")
-    profile,=[s for s in model.sketches if s.object_id==cut.profile_id]
-    feature,=[f for f in model.features if f.object_id==cut.object_id]
+    profiles=[s for s in model.sketches if s.object_id==cut.profile_id]
+    features=[f for f in model.features if f.object_id==cut.object_id]
+    require(len(profiles)==1,f"cut profile {cut.profile_id} must match exactly one sketch; found {len(profiles)}")
+    require(len(features)==1,f"cut owner {cut.object_id} must match exactly one feature; found {len(features)}")
+    profile,=profiles
+    feature,=features
     require(feature.properties.get("DissectableChildren")==str(profile.object_id)
         and boss.native_offset<profile.native_offset<feature.native_offset<feature.native_end<=len(data),
         "unbound cut sketch")
@@ -44,8 +51,11 @@ def streams(words,data,display):
             and unpack_from("<IIII",data,end.offset+26)==(0,0x01000001,0,0),
             "through-all has depth or inconsistent tail")
     else:
+        require(len(feature.dimensions)==1,f"blind cut requires exactly one dimension; found {len(feature.dimensions)}")
         dim,=feature.dimensions
-        scalar,=[s for s in scalars if s.name==dim.name]
+        matches=[s for s in scalars if s.name==dim.name]
+        require(len(matches)==1,f"blind cut dimension {dim.name} requires exactly one scalar; found {len(matches)}")
+        scalar,=matches
         depth=scalar.value
         offset=scalar.value_offset
         require(scalar.role=="native" and scalar.object_id is not None and scalar.name_offset<offset and
@@ -66,7 +76,9 @@ def streams(words,data,display):
             "inconsistent blind scalar")
         points=unpack_from("<6d",data,offset+32)
         require(all(isfinite(x) for x in points),"invalid depth coordinates")
-        (start,finish),=[(a,b) for a,b in zip(points[:3],points[3:]) if a!=b]
+        axes=[(a,b) for a,b in zip(points[:3],points[3:]) if a!=b]
+        require(len(axes)==1,f"cut endpoints require exactly one changing axis; found {len(axes)}")
+        (start,finish),=axes
         require(isfinite(start) and start>depth and finish==start-depth and
             unpack_from("<d",data,copies[-2].offset)[0]==start-finish,"wrong cut endpoints")
     return dict(owner=cut.object_id,profile=cut.profile_id,end_condition=end.termination_code,

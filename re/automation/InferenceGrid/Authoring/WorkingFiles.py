@@ -1107,6 +1107,33 @@ def PublishWorking(run, report, runner_revision, catalogue, summary=None):
             for pin, reason in review["unavailable"].items():
                 rows.append(f"{pin} | unavailable | {reason}")
             summary += "\n" + "\n".join(rows)
+    if any(path.lower().endswith(".sldprt") for path in (*documents, *errors)):
+        from Independent.GapRanking import Rank
+        # Class identity decodes with the same pinned reader that produced these documents.
+        library = str(Path(reader["root"]) / "src")
+        if library not in sys.path:
+            sys.path.insert(0, library)
+        sys.path.append(str(Path(__file__).resolve().parent / "Independent"))
+        CheckedReader(reader)
+        try:
+            ranking = Rank(documents, errors, index.parent, reader["revision"], Hash)
+        except (ValueError, KeyError, TypeError, OSError, AttributeError, ImportError) as exc:
+            errors["gap ranking"] = str(exc)[:280] or type(exc).__name__
+            (run / "GapRanking.json").unlink(missing_ok=True)
+            if summary is not None:
+                summary += "\n\nGap ranking held " + errors["gap ranking"]
+        else:
+            Save(run / "GapRanking.json", ranking)
+            report["gap_ranking"] = dict(artifact="GapRanking.json", sha256=Hash(run / "GapRanking.json"),
+                parts=len(ranking["parts"]), designs=ranking["designs"], unavailable=len(ranking["unavailable"]),
+                gaps=len(ranking["ranked"]), capture_authorized=False)
+            if summary is not None:
+                rows = ["", "Highest ranked gaps by distinct design (no capture authorized)"]
+                for gap in [g for g in ranking["ranked"] if g["category"] != "housekeeping"][:15]:
+                    owner = gap["owner"] or {}
+                    rows.append(f"{gap['designs']} | {gap['category']} | {gap['stage']} | "
+                                f"{owner.get('native_class') or owner.get('native_type') or '-'} | {gap['reason']}")
+                summary += "\n" + "\n".join(rows)
     if runner_revision:
         from WorkingResume import Runner
         Runner(Path(__file__).resolve().parents[4], runner_revision)

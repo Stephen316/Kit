@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "rule_id": "principal-boss-direction-4",
+  "family": "extrusion-direction",
+  "purpose": "read",
+  "entry": {"path": "re/automation/InferenceGrid/Authoring/Independent/PrincipalBossDirection.py", "function": "observe", "input": "source_bytes"},
+  "owner": {"definition": "ExtrusionFeature", "provenance": "direction_provenance"},
+  "fields": {
+    "direction": {"target": "direction", "provenance": "direction_provenance", "unit": "unitless", "vector": "Vector3"}
+  }
+}
