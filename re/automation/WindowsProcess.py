@@ -71,7 +71,8 @@ class WindowsProcess:
         try:
             if self.survives:
                 # its own handle keeps the job open when the starter dies, and closes it when this process exits
-                win32api.DuplicateHandle(win32api.GetCurrentProcess(), int(self.job), self.handle, 0, False, win32con.DUPLICATE_SAME_ACCESS)
+                # detached, because the returned number names a handle in that process and must not be closed in this one
+                win32api.DuplicateHandle(win32api.GetCurrentProcess(), int(self.job), self.handle, 0, False, win32con.DUPLICATE_SAME_ACCESS).Detach()
             if win32process.ResumeThread(self.thread) != 1:
                 raise OSError("runner thread did not resume from its initial suspension")
         except pywintypes.error as error:
