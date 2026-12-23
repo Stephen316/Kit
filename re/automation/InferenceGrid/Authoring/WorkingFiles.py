@@ -433,8 +433,8 @@ def BindHeld(run, learning, reader, expected):
 
 def CheckedReader(reader):
     sdk = Path(reader["root"]).resolve(strict=True)
-    revision = subprocess.check_output(["git","rev-parse","HEAD"], cwd=sdk, text=True).strip()
-    if revision != reader["revision"] or subprocess.check_output(["git","status","--porcelain","--","src"], cwd=sdk):
+    revision = subprocess.check_output(["git","rev-parse","HEAD"], cwd=sdk, encoding="utf-8").strip()
+    if revision != reader["revision"] or subprocess.check_output(["git","status","--porcelain","--","src"], cwd=sdk, encoding="utf-8"):
         raise ValueError("reader checkout changed")
     return sdk, revision
 
@@ -502,12 +502,13 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None,g
                 else:
                     temp = folder / "reading.tmp"
                     try:
-                        result = subprocess.run([sys.executable,"-I","-B",Path(__file__).resolve(),path,search or folder,temp,
-                                                 str(int(strict)),pin,str(int(search is not None))], cwd=sdk, capture_output=True, timeout=600)
+                        result = subprocess.run([sys.executable,"-I","-X","utf8","-B",Path(__file__).resolve(),path,search or folder,temp,
+                                                 str(int(strict)),pin,str(int(search is not None))], cwd=sdk, capture_output=True,
+                                                 encoding="utf-8", errors="replace", timeout=600)
                     except subprocess.TimeoutExpired:
                         raise ValueError("reader timeout")
                     if result.returncode:
-                        failures.append(result.stderr.decode(errors="replace").strip()[-700:] or "reader failed")
+                        failures.append(result.stderr.strip()[-700:] or "reader failed")
                         continue
                     metadata = json.loads(result.stdout)
                     temp.replace(target)

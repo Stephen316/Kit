@@ -1,22 +1,26 @@
 # SPDX-License-Identifier: MIT
 """Find where the pinned reader stops for one offline gap, without changing the reader or claiming a fix."""
 import argparse
+import ast
 import contextlib
 import io
 import json
 import os
 from pathlib import Path
 import re
+import shutil
 import sqlite3
+import stat
 import subprocess
 import sys
+import tempfile
 import time
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
 sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parents[2])]
 from Records import digest
-from GapProgress import atomic, gap_identity, job_directory
+from GapProgress import atomic, gap_identity
 from GapRanking import READERS, normalize, rows, signature
 from WorkingFiles import CheckedReader, Hash, Run
 import TypedStops
@@ -37,23 +41,30 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def publish(path, text):
-    temporary = path.with_name('.' + path.name + '.' + str(os.getpid()) + '.tmp')
-    with temporary.open('w', encoding='utf-8', newline='\n') as target:
-        target.write(text)
-        target.flush()
-        os.fsync(target.fileno())
+def replace(source, target):
+    for attempt in range(10):
+        try:
+            os.replace(source, target)
+            return
+        except OSError as error:
+            if getattr(error, 'winerror', None) not in (32, 33) or attempt == 9:
+                raise
+            time.sleep(.05 * (attempt + 1))
+
+
+@contextlib.contextmanager
+def staged(parent, job):
+    parent.mkdir(parents=True, exist_ok=True)
+    final = parent / job[:24]
+    require(not final.exists() and not (parent / job).exists(), 'job output already exists: ' + str(final))
+    scratch = Path(tempfile.mkdtemp(prefix='.pending-', dir=parent))
     try:
-        for attempt in range(10):
-            try:
-                os.replace(temporary, path)
-                return
-            except OSError as error:
-                if getattr(error, 'winerror', None) not in (32, 33) or attempt == 9:
-                    raise
-                time.sleep(.05 * (attempt + 1))
+        atomic(scratch / 'identity.json', {'job': job})
+        yield scratch, final
+        replace(scratch, final)
     finally:
-        temporary.unlink(missing_ok=True)
+        if scratch.exists():
+            shutil.rmtree(scratch)
 
 
 def relative(path):
@@ -98,21 +109,6 @@ def cursor_of(frame):
     return None
 
 
-def shown(value):
-    if value is None or isinstance(value, (bool, int, float)):
-        return value
-    if isinstance(value, str):
-        return value if len(value) <= 60 else 'text[' + str(len(value)) + ']'
-    if isinstance(value, (bytes, bytearray, memoryview, list, tuple, dict, set, frozenset)):
-        return type(value).__name__ + '[' + str(len(value)) + ']'
-    name = getattr(getattr(value, 'ClassValue', None), 'NameValue', None)
-    return 'record ' + str(name) if isinstance(name, str) else type(value).__name__
-
-
-def snapshot(frame):
-    return {k: shown(v) for k, v in sorted(frame.f_locals.items())[:24] if not k.startswith('__')} if frame is not None else {}
-
-
 def stream_of(buffer, streams):
     equal = [name for name, data in streams.items() if data == buffer]
     if len(equal) == 1:
@@ -127,43 +123,90 @@ def stream_of(buffer, streams):
     return None, None
 
 
-def describe(exc, reader, streams, how):
+def unresolved_position():
+    return {'stream': 'unresolved', 'offset': 'unresolved', 'stream_offset': 'unresolved', 'record_start': 'unresolved',
+                'record_class': None, 'record_schema': None, 'exposed_by': None}
+
+
+def raise_site(frame, reader, streams):
+    raised = frame_row(frame.f_code, frame.f_lineno, reader)
+    position = unresolved_position()
+    owner = None
+    while frame is not None:
+        row = frame_row(frame.f_code, frame.f_lineno, reader)
+        if row['origin'] != raised['origin']:
+            break
+        loc = frame.f_locals
+        node = loc.get('NodeValue') or getattr(loc.get('FrameValue'), 'NodeValue', None)
+        if owner is None and hasattr(node, 'StartOffset'):
+            owner = node
+        cursor = cursor_of(frame)
+        if cursor is not None:
+            buffer, offset, name = cursor
+            stream, base = stream_of(buffer, streams)
+            if stream is not None and 0 <= offset <= len(buffer):
+                position.update(stream=stream, offset=offset, stream_offset=base + offset,
+                                exposed_by=f"RAISE event: {name} in {row['module']}:{row['function']}")
+                if owner is not None and 0 <= owner.StartOffset <= offset:
+                    position.update(record_start=base + owner.StartOffset, record_class=owner.ClassValue.NameValue,
+                                    record_schema=owner.ClassValue.SchemaValue)
+                break
+        frame = frame.f_back
+    return position
+
+
+def describe(exc, reader, how, raised):
     causes = chain(exc)
     root = causes[-1]
-    frames = [(frame, frame_row(frame.f_code, line, reader)) for e in reversed(causes) for frame, line in tb_frames(e)]
-    objects = tb_frames(root)
-    own = [frame_row(f.f_code, line, reader) for f, line in objects]
-    inner = next((f for f, row in reversed(frames) if row['origin'] == 'reader'), None)
-    readers = [row for _, row in frames if row['origin'] == 'reader']
-    stop = {'how': how, 'exception': type(exc).__name__, 'message': str(exc)[:500],
+    frames = [frame_row(f.f_code, line, reader) for e in reversed(causes) for f, line in tb_frames(e)]
+    own = [frame_row(f.f_code, line, reader) for f, line in tb_frames(root)]
+    readers = [row for row in frames if row['origin'] == 'reader']
+    raising = own[-1] if own else (frames[-1] if frames else None)
+    captured = raised.get(id(root))
+    position, values = (captured[2:] if captured and captured[0] is root and captured[1] == raising else
+                        (unresolved_position(), {}))
+    return {'how': how, 'exception': type(exc).__name__, 'message': str(exc)[:500],
             'cause': {'exception': type(root).__name__, 'message': str(root)[:500]} if root is not exc else None,
             'reader_frame': next((r for r in reversed(own) if r['origin'] == 'reader'), readers[-1] if readers else None),
-            'raising_frame': own[-1] if own else (frames[-1][1] if frames else None),
-            'reader_stack': [r['module'] + ':' + r['function'] + ':' + str(r['line']) for r in readers[-6:]]}
+            'raising_frame': raising, 'reader_stack': [r['module'] + ':' + r['function'] + ':' + str(r['line']) for r in readers[-6:]],
+            'position': position, 'raising_values': values}
+
+
+def predicate(stop, reader):
+    frame = stop.get('raising_frame') or {}
+    root = reader if frame.get('origin') == 'reader' else ROOT
+    if frame.get('origin') not in ('reader', 'repository'):
+        return None
     try:
-        typed = TypedStops.traceback_details(exc, None)
-    except (ImportError, AttributeError, TypeError, ValueError):
-        typed = {}
-    cursor = next((c + (row,) for frame, row in reversed(frames) if row['origin'] != 'python' and (c := cursor_of(frame))), None)
-    position = {'stream': 'unresolved', 'offset': 'unresolved', 'stream_offset': 'unresolved', 'record_start': 'unresolved',
-                'record_class': typed.get('class'), 'record_schema': typed.get('schema'), 'exposed_by': None}
-    owners = typed.get('owners') or []
-    if owners and owners[-1].get('start') is not None:
-        position['record_start'] = owners[-1]['start']
-    if cursor is not None:
-        buffer, offset, name, row = cursor
-        stream, base = stream_of(buffer, streams) if streams else (None, None)
-        position.update(offset=offset, exposed_by=f"{name} in {row['module']}:{row['function']}")
-        if stream is not None:
-            position.update(stream=stream, stream_offset=base + offset)
-    elif typed.get('offset') is not None:
-        position.update(offset=typed['offset'], exposed_by='typed reader frame')
-    stop['position'] = position
-    stop['values'] = {'raising': snapshot(objects[-1][0] if objects else None),
-                      'reader': snapshot(inner) if inner is not None and (not objects or inner is not objects[-1][0]) else {}}
-    stop['fields'] = typed.get('fields') or []
-    stop['branches'] = typed.get('branches') or []
-    return stop
+        tree = ast.parse((root / frame['module']).read_text(encoding='utf-8'))
+    except (OSError, SyntaxError, ValueError):
+        return None
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.If) or node.lineno == frame['line'] or not any(isinstance(n, ast.Raise) and n.lineno == frame['line'] for n in node.body):
+            continue
+        condition = ast.unparse(node.test)
+        values = stop['raising_values']
+        if condition == 'ClassValue.SchemaValue not in Allowed' and frame['function'] == 'CheckBodyMut' and 'class' in values:
+            return {'frame': frame, 'line': node.lineno, 'condition': condition, 'class': values['class'], 'values': values}
+        return {'frame': frame, 'line': node.lineno, 'condition': condition,
+                'values': values if condition == 'len(relations) != 1' and frame['function'] == 'profile_chain' else {}}
+    return None
+
+
+def predicate_values(frame):
+    loc = frame.f_locals
+    if frame.f_code.co_name == 'CheckBodyMut' and isinstance(loc.get('Allowed'), tuple):
+        cls = loc.get('ClassValue')
+        if hasattr(cls, 'SchemaValue'):
+            return {'class': cls.NameValue, 'schema': cls.SchemaValue, 'allowed_schemas': list(loc['Allowed'])}
+    if frame.f_code.co_name == 'profile_chain' and isinstance(loc.get('relations'), (tuple, list)):
+        return {'relation_count': len(loc['relations'])}
+    return {}
+
+
+def guard_key(guard):
+    return json.dumps([guard['frame'][k] for k in ('origin', 'module', 'function')] + [guard['line'], guard.get('class')],
+                      ensure_ascii=False)
 
 
 def texts(exc):
@@ -231,40 +274,61 @@ def traced(classes, codes, reader, sites, diagnostics):
 def neutral(source, expected, reader, targets, streams):
     import WorkingFiles
     reasons = set(targets['reasons'])
-    stops, kept, sites, diagnostics, returns = [], [], {}, [], {}
-    watch = {(str((reader if origin == 'reader' else ROOT) / module), function): module + ':' + function
-             for origin, module, function in targets.get('watch', [])}
+    stops, kept, sites, diagnostics, raised, checks = [], [], {}, [], {}, {}
+    watch = {}
+    for guard in targets.get('watch', []):
+        origin, module, function = (guard['frame'][k] for k in ('origin', 'module', 'function'))
+        watch.setdefault((str((reader if origin == 'reader' else ROOT) / module), function), []).append(guard)
     monitoring = sys.monitoring
     tool = 4
+    def raising(code, offset, exc):
+        if not reasons or id(exc) in raised:
+            return
+        frame = sys._getframe(1)
+        row = frame_row(code, frame.f_lineno, reader)
+        if row['origin'] != 'python' and texts(exc) & reasons:
+            raised[id(exc)] = (exc, row, raise_site(frame, reader, streams), predicate_values(frame))
     def handled(code, offset, exc):
         if reasons and not any(exc is k for k in kept) and texts(exc) & reasons:
             kept.append(exc)
-            stops.append(describe(exc, reader, streams, 'handled'))
-    def returned(code, offset, value):
-        key = watch.get((code.co_filename, code.co_qualname))
-        if key is None:
+            stops.append(describe(exc, reader, 'handled', raised))
+    def started(code, offset):
+        if (code.co_filename, code.co_qualname) not in watch:
             return monitoring.DISABLE
-        seen = returns.setdefault(key, [])
-        if len(seen) < 3:
-            seen.append(snapshot(sys._getframe(1)))
+        monitoring.set_local_events(tool, code, monitoring.events.LINE)
+    def checked(code, line):
+        for guard in watch[(code.co_filename, code.co_qualname)]:
+            if line not in (guard['line'], guard['frame']['line']):
+                continue
+            values = predicate_values(sys._getframe(1)) if guard['values'] else {}
+            if values.get('class') != guard.get('class'):
+                continue
+            check = checks.setdefault(guard_key(guard), {'executions': 0, 'rejections': 0, 'values': []})
+            if line == guard['line']:
+                check['executions'] += 1
+                if values and values not in check['values'] and len(check['values']) < 8:
+                    check['values'].append(values)
+            if line == guard['frame']['line']:
+                check['rejections'] += 1
     held = traced(dict(targets['classes']), set(targets['codes']), reader, sites, diagnostics)
     monitoring.use_tool_id(tool, 'ReaderStopWorker')
+    monitoring.register_callback(tool, monitoring.events.RAISE, raising)
     monitoring.register_callback(tool, monitoring.events.EXCEPTION_HANDLED, handled)
-    monitoring.register_callback(tool, monitoring.events.PY_RETURN, returned)
-    monitoring.set_events(tool, monitoring.events.EXCEPTION_HANDLED | (monitoring.events.PY_RETURN if watch else 0))
+    monitoring.register_callback(tool, monitoring.events.PY_START, started)
+    monitoring.register_callback(tool, monitoring.events.LINE, checked)
+    events = (monitoring.events.RAISE | monitoring.events.EXCEPTION_HANDLED) if reasons else 0
+    monitoring.set_events(tool, events | (monitoring.events.PY_START if watch else 0))
     escaped = None
-    scratch = Path(targets['scratch'])
     try:
-        with contextlib.redirect_stdout(io.StringIO()):
-            WorkingFiles.ReadOne(source, source.parent, scratch, True, expected, True)
+        with tempfile.TemporaryDirectory(prefix='rs-') as scratch, contextlib.redirect_stdout(io.StringIO()):
+            WorkingFiles.ReadOne(source, source.parent, Path(scratch) / 'Document.json', True, expected, True)
     except Exception as error:
-        escaped = describe(error, reader, streams, 'escaped')
+        escaped = describe(error, reader, 'escaped', raised)
     finally:
         monitoring.set_events(tool, 0)
         monitoring.free_tool_id(tool)
         for cls, original in held:
             cls.__init__ = original
-        scratch.unlink(missing_ok=True)
     constructions = {}
     for wire, value in sorted(sites.items()):
         if value['status'] != 'traced':
@@ -274,27 +338,22 @@ def neutral(source, expected, reader, targets, streams):
                         key=lambda r: (-r['built'], json.dumps(r['builder'], sort_keys=True)))
         constructions[wire] = {'status': 'traced', 'field': value['field'], 'sites': listed}
     return {'stops': stops, 'escaped': escaped, 'diagnostics': diagnostics, 'constructions': constructions,
-            'returns': {k: returns[k] for k in sorted(returns)}}
+            'checks': checks}
 
 
 def probe(request):
     reader = Path(request['reader']).resolve(strict=True)
     source, expected = Path(request['source']), request['sha256']
     sys.path.insert(0, str(reader / 'src'))
-    original = TypedStops.traceback_details
-    def details(exc, data):
-        row = original(exc, data)
-        frames = [frame_row(f.f_code, line, reader) for f, line in tb_frames(chain(exc)[-1])]
-        row['reader_frame'] = next((r for r in reversed(frames) if r['origin'] == 'reader'), None)
-        return row
-    TypedStops.traceback_details = details
+    accepted, refused = Gate(request['exposure_store']).check([(expected, source)])
+    require(accepted and not refused, 'probe source refused: ' + str(refused))
+    CheckedReader({'root': str(reader), 'revision': request['revision']})
     typed = TypedStops.worker(str(source), expected, str(reader))
-    TypedStops.traceback_details = original
     result = {'typed': typed}
     if request['targets']['neutral']:
         from convert.adapters.solidworks.Container.Container import SldprtArchive
         raw = source.read_bytes()
-        require(Hash(source) == expected, 'source changed before probing')
+        require(TypedStops.digest(raw) == expected, 'source changed before probing')
         try:
             archive = SldprtArchive.from_bytes(raw)
             streams = {name: archive.require(name) for name in sorted(archive.streams)}
@@ -356,16 +415,27 @@ def located(document, path, kind):
     return target['$type'], None, summary(target)
 
 
-def tracked(paths):
-    names = [p.relative_to(ROOT).as_posix() for p in paths if p.is_relative_to(ROOT)]
-    if not names:
-        return set()
-    listed = subprocess.run(['git', '-C', str(ROOT), 'ls-files', '-z', '--', *names], capture_output=True, check=True).stdout
-    return {ROOT / name for name in listed.decode('utf-8').split('\0') if name}
+def git(*args, binary=False):
+    options = {} if binary else {'encoding': 'utf-8'}
+    return subprocess.run(['git', '--no-replace-objects', '--literal-pathspecs', '-C', str(ROOT), *args],
+                          capture_output=True, check=True, **options).stdout
+
+
+def tracked_blob(path):
+    name = path.relative_to(ROOT).as_posix()
+    entries = git('ls-files', '--stage', '-z', '--', name).split('\0')
+    for entry in filter(None, entries):
+        meta, listed = entry.split('\t', 1)
+        mode, blob, stage = meta.split()
+        if listed == name and mode in ('100644', '100755') and stage == '0':
+            return blob
+    return None
 
 
 def locate(recorded):
     parts = [p for p in re.split(r'[\\/]', str(recorded)) if p]
+    if NAMES.search(str(recorded)) or '..' in parts:
+        return None
     if Path(recorded).is_absolute() and Path(recorded).is_relative_to(ROOT):
         return Path(recorded)
     for index in range(len(parts)):
@@ -391,46 +461,69 @@ def exposure(store, pins):
 
 
 class Gate:
-    """Refuse reserved, changed or untracked sources, by name before any byte is read."""
+    """Establish identity and custody from repository metadata before opening a working part."""
     def __init__(self, store):
-        self.reserved = TypedStops.reservations()
+        assets = json.loads(TypedStops.MANIFEST.read_bytes())['assets']
+        reserved = [a for a in assets if a.get('split') in ('holdout', 'quarantine')]
+        self.reserved = {'paths': {str(ROOT / a['path']).replace('\\', '/').lower() for a in reserved},
+                         'hashes': {a['sha256'] for a in reserved}}
+        self.blobs = {a['git_blob']: a['sha256'] for a in assets if a.get('git_blob')}
         self.store = store
 
-    def check(self, candidates, usable=None, want=None):
-        accepted, refused = [], []
-        paths = [p for _, p in candidates if p is not None and not NAMES.search(str(p))]
-        known = tracked(paths)
-        held = exposure(self.store, [pin for pin, _ in candidates])
+    def admit(self, pin, path):
+        require(path is not None, 'no tracked copy of this source in the repository')
+        require(not NAMES.search(str(path)), 'path names a reserved set')
+        require(not TypedStops.excluded(path, self.reserved), 'corpus marks it holdout or quarantine')
+        require(path.suffix.lower() == '.sldprt' and path.is_relative_to(ROOT) and '..' not in path.parts,
+                'not a part path in this repository')
+        require(path.resolve(strict=True) == path, 'path redirects to a different canonical path')
+        for component in (path, *path.parents):
+            if component == ROOT:
+                break
+            require(not component.is_symlink() and not component.is_junction(), 'path redirects to a different canonical path')
+        require(stat.S_ISREG(path.lstat().st_mode), 'not a regular file')
+        blob = tracked_blob(path)
+        require(blob, 'not tracked in this repository as a regular file')
+        if pin is not None:
+            self.admit_pin(pin)
+        # The SHA-256 is of the indexed Git object, never of an unadmitted working part.
+        indexed_pin = self.blobs.get(blob)
+        if indexed_pin is None:
+            indexed_pin = self.blobs[blob] = TypedStops.digest(git('cat-file', 'blob', blob, binary=True))
+        require(pin is None or pin == indexed_pin, 'indexed source differs from the recorded hash')
+        self.admit_pin(indexed_pin)
+        return indexed_pin
+
+    def admit_pin(self, pin):
+        require(pin not in self.reserved['hashes'], 'corpus marks it holdout or quarantine')
+        held = exposure(self.store, [pin])
+        require(pin not in held, 'exposure store reserves it for ' + held.get(pin, 'validation'))
+
+    def check(self, candidates, want=None):
+        accepted, refused, seen = [], [], set()
         for pin, path in candidates:
             if want is not None and len(accepted) >= want:
                 break
-            reason = None
-            if usable is not None and pin not in usable:
-                reason = 'reserved split in the ranking; not a usable source'
-            elif path is None:
-                reason = 'no tracked copy of this source in the repository'
-            elif NAMES.search(str(path)) or NAMES.search(str(path.resolve())):
-                reason = 'path names a reserved set'
-            elif TypedStops.excluded(path, self.reserved) or TypedStops.excluded(path.resolve(), self.reserved) or pin in self.reserved['hashes']:
-                reason = 'corpus marks it holdout or quarantine'
-            elif pin in held:
-                reason = 'exposure store reserves it for ' + held[pin]
-            elif path.is_symlink() or path not in known:
-                reason = 'not tracked in this repository'
-            elif Hash(path) != pin:
-                reason = 'source bytes differ from the recorded hash'
-            (refused if reason else accepted).append((pin, path, reason))
-        return [(pin, path) for pin, path, _ in accepted], [{'sha256': pin, 'reason': reason} for pin, _, reason in refused]
+            try:
+                indexed_pin = self.admit(pin, path)
+                require(Hash(path) == indexed_pin, 'source bytes differ from the indexed hash')
+            except (OSError, RuntimeError, ValueError) as error:
+                refused.append({'sha256': pin or 'unknown', 'reason': str(error)})
+                continue
+            if indexed_pin not in seen:
+                accepted.append((indexed_pin, path))
+                seen.add(indexed_pin)
+        return accepted, refused
 
 
-def run_probe(source, pin, reader, targets, folder):
-    request = {'source': str(source), 'sha256': pin, 'reader': str(reader), 'targets': dict(targets, scratch=str(folder / (pin[:16] + '.tmp')))}
-    process = subprocess.run([sys.executable, '-B', str(Path(__file__).resolve()), '--probe'], input=json.dumps(request).encode(),
-                             cwd=reader, capture_output=True, timeout=900)
-    require(process.returncode == 0, 'probe failed for ' + pin[:16] + ': ' + process.stderr.decode('utf-8', 'replace')[-600:])
+def run_probe(source, pin, reader, revision, targets, folder, store):
+    request = {'source': str(source), 'sha256': pin, 'reader': str(reader), 'revision': revision, 'exposure_store': str(store) if store else None,
+               'targets': targets}
+    process = subprocess.run([sys.executable, '-X', 'utf8', '-B', str(Path(__file__).resolve()), '--probe'], input=json.dumps(request),
+                             cwd=reader, capture_output=True, encoding='utf-8', timeout=900)
+    require(process.returncode == 0, 'probe failed for ' + pin[:16] + ': ' + process.stderr[-600:])
     result = json.loads(process.stdout)
-    path = folder / (pin[:16] + '.json')
-    atomic(path, result)
+    atomic(folder / (pin[:16] + '.json'), result)
     return result
 
 
@@ -445,20 +538,11 @@ def occurrence(row, kind, pin, entry, document, result):
     found = row['sources'][pin]
     item = {'sha256': pin, 'features': found['features'], 'evidence': found['evidence'], 'kind': kind}
     neutral = result.get('neutral') or {}
-    typed = {s.get('message'): s for s in result['typed'].get('streams', []) if s.get('status') in ('typed_stop', 'unclassified')}
     if kind in ('held_reader_exception', 'strict_read_failure', 'reader_finding', 'unclassified'):
         stops = [s for s in neutral.get('stops', []) + [neutral.get('escaped')] if s and (
             {normalize(s['message'][:240]), normalize(s['message']), normalize(s['exception'] + ': ' + s['message'])} & {row['reason']})]
         if stops:
-            stop = dict(stops[0])
-            root = (stop['cause'] or stop)['message']
-            if root in typed and stop['position']['stream'] == 'unresolved':
-                hit = typed[root]
-                owners = hit.get('owners') or []
-                stop['position'] = dict(stop['position'], stream=hit['stream'], offset=hit['offset'], stream_offset=hit['offset'],
-                                        record_start=owners[-1]['start'] if owners and owners[-1].get('start') is not None else 'unresolved',
-                                        record_class=hit.get('class'), record_schema=hit.get('schema'), exposed_by='typed stream replay')
-            item['stop'] = stop
+            item['stop'] = stops[0]
         elif kind != 'reader_finding':
             item['stop'] = {'how': 'not_reproduced', 'reason': 'no exception with this message was observed in the strict re-read'}
     if kind == 'reader_finding':
@@ -495,7 +579,7 @@ def stop_signature(item):
                    'places': sorted(places, key=json.dumps)})
 
 
-def facts(pin, document, result, row, stops=()):
+def facts(pin, document, result, row):
     """Observable properties of one part, keyed by aspect, for comparison only."""
     typed = result['typed']
     values = {'archive generation': typed.get('generation'), 'container version': typed.get('container_version')}
@@ -514,15 +598,6 @@ def facts(pin, document, result, row, stops=()):
                     continue
                 shown = 'absent' if value is None else value if isinstance(value, (int, float, bool, str)) and len(str(value)) <= 60 else 'present'
                 values.setdefault('feature ' + key, set()).add(json.dumps(shown))
-    for stop in stops:
-        for role in ('raising', 'reader'):
-            frame = stop.get(role + '_frame')
-            for name, value in (stop.get('values') or {}).get(role, {}).items() if isinstance(frame, dict) else ():
-                values.setdefault(f"local {frame['module']}:{frame['function']} {name}", set()).add(json.dumps(value))
-    for key, seen in ((result.get('neutral') or {}).get('returns') or {}).items():
-        for snap in seen:
-            for name, value in snap.items():
-                values.setdefault(f'local {key} {name}', set()).add(json.dumps(value))
     return values
 
 
@@ -545,29 +620,35 @@ def observations(failing, passing):
     return result[:25]
 
 
-def hypothesis(groups, observed, failing, passing):
+def hypothesis(groups, failing):
     lead = groups[0] if groups else None
-    stop = (lead or {}).get('example', {}).get('stop') or {}
-    message = (stop.get('cause') or stop).get('message', '')
-    # A measurement that differs between a few parts is expected, so it is not offered as a cause.
-    separating = [o for o in observed if o['separates'] and not any(re.fullmatch(r'-?\d+\.\d+', v) for v in o['stopping_parts'] + o['passing_parts'])]
-    evidence = []
-    if lead:
-        evidence.append(f"{lead['sources']} of {failing} re-read sources stop the same way")
-    if separating:
-        o = separating[0]
-        evidence.append(f"{o['aspect']}: stopping parts {', '.join(o['stopping_parts'])}; passing parts {', '.join(o['passing_parts'])}")
-    if message.startswith('unsupported SOLIDWORKS'):
-        statement = 'The typed reader has no layout or branch that reads this record: ' + message
-    elif separating:
-        statement = f"The stop may depend on {separating[0]['aspect']}, which differs between the stopping and the passing parts compared."
-    elif lead and lead['kind'] == 'absent_without_finding':
-        statement = 'The reader leaves this value unset without recording why; the function that builds it is the place to look.'
-    else:
-        return {'status': 'none', 'statement': 'No observed difference separates the stopping parts from the passing parts compared.',
+    guard = (lead or {}).get('example', {}).get('predicate')
+    evidence = [f"{lead['sources']} of {failing} re-read sources stop the same way"] if lead else []
+    if not guard or not guard['values']:
+        return {'status': 'none', 'statement': 'No rejecting predicate with observed operands was identified.',
                 'evidence': evidence, 'proven': False}
-    return {'status': 'hypothesis', 'statement': statement, 'evidence': evidence, 'proven': False,
-            'sample': {'stopping_sources': failing, 'passing_parts': passing}}
+    values = guard['values']
+    if guard['condition'] == 'len(relations) != 1':
+        statement = f"The guard requires one relation; this record has {values['relation_count']}."
+    else:
+        statement = f"The guard found {values['class']} schema {values['schema']} outside its allowed schemas {values['allowed_schemas']}."
+    evidence.append(guard['condition'] + ': ' + json.dumps(values, sort_keys=True))
+    return {'status': 'hypothesis', 'statement': statement, 'evidence': evidence, 'proven': False}
+
+
+def comparisons(pin, name, groups, result):
+    checks = (result.get('neutral') or {}).get('checks', {})
+    measured = []
+    for group in groups:
+        guard = group['example'].get('predicate')
+        if guard is None:
+            measured.append({'group': group['signature'], 'classification': 'unmeasured', 'executions': None, 'rejections': None, 'values': []})
+            continue
+        hit = checks.get(guard_key(guard), {'executions': 0, 'rejections': 0, 'values': []})
+        classification = ('absence_control' if hit['executions'] == 0 else
+                          'check_rejected' if hit['rejections'] else 'check_reached_without_target_stop')
+        measured.append({'group': group['signature'], 'classification': classification, **hit})
+    return {'sha256': pin, 'path': name, 'checks': measured}
 
 
 def frame_text(frame):
@@ -591,13 +672,13 @@ def next_steps(groups, observed, command):
             steps.append(f"Trace {place['path']} ({place.get('type')}{'.' + place['field'] if place.get('field') else ''}) to "
                          f"{frame_text(place['built_by'])} and the source record it reads.")
     if any(o['separates'] for o in observed):
-        steps.append('Check the separating observation on more parts before treating it as a condition.')
+        steps.append('Other differences are descriptive; they are not evidence of a rejecting condition.')
     steps.append('Reproduce with: ' + command)
     steps.append('Any reader change needs its own gated replay; this report closes nothing.')
     return steps
 
 
-def investigate(output, reader, revision, criteria, sources, refused, nominated, limit_note, command):
+def investigate(output, reader, revision, criteria, sources, refused, nominated, limit_note, command, store):
     folder = output / 'Read'
     folder.mkdir()
     probes = output / 'Probes'
@@ -636,20 +717,20 @@ def investigate(output, reader, revision, criteria, sources, refused, nominated,
     results = {}
     for pin, path in sources:
         target = targets[pin]
-        results[pin] = run_probe(path, pin, Path(reader['root']), {'reasons': sorted(target['reasons']), 'codes': sorted(target['codes']),
-                                                                   'classes': sorted(target['classes'].items()), 'neutral': target['neutral']}, probes)
+        results[pin] = run_probe(path, pin, Path(reader['root']), revision, {'reasons': sorted(target['reasons']), 'codes': sorted(target['codes']),
+                                                                   'classes': sorted(target['classes'].items()), 'neutral': target['neutral']}, probes, store)
     found = {}
     for row in rows_:
         for pin, _ in sources:
             if pin in row['sources']:
                 item = occurrence(row, kind_of(row, documents.get(pin)), pin, documents.get(pin), document(pin), results[pin])
+                item['predicate'] = predicate(item.get('stop', {}), Path(reader['root']))
                 found.setdefault(row['gap'], []).append(item)
-    watch = sorted({(f['origin'], f['module'], f['function']) for items in found.values() for item in items
-                    for f in ((item.get('stop') or {}).get('raising_frame'), (item.get('stop') or {}).get('reader_frame'))
-                    if isinstance(f, dict) and f['origin'] != 'python'})
+    guards = [i['predicate'] for items in found.values() for i in items if i['predicate']]
+    watch = list({guard_key(g): g for g in guards}.values())
     for pin, path in nominated:
-        results[pin] = run_probe(path, pin, Path(reader['root']), {'reasons': [], 'codes': [], 'classes': [], 'watch': watch,
-                                                                   'neutral': bool(watch)}, probes)
+        results[pin] = run_probe(path, pin, Path(reader['root']), revision, {'reasons': [], 'codes': [], 'classes': [], 'watch': watch,
+                                                                   'neutral': bool(watch)}, probes, store)
     named = {pin: relative(path) for pin, path in sources + nominated}
     read = [{'sha256': pin, 'path': named[pin], 'strict': (documents.get(pin) or {}).get('strict', False),
              'read_errors': [e.strip().splitlines()[-1][:240] for e in (documents.get(pin) or {}).get('errors', [])]} for pin, _ in sources]
@@ -666,21 +747,21 @@ def investigate(output, reader, revision, criteria, sources, refused, nominated,
         passing = [pin for pin, _ in nominated if pin in documents and documents[pin]['strict'] and pin not in row['sources']
                    and (not row['owner'] or any(signature(s) == row['owner'] for s in rows(document(pin).get('feature_timeline'))))]
         also = [pin for pin, _ in nominated if pin in row['sources']]
-        observed = observations([facts(i['sha256'], document(i['sha256']), results[i['sha256']], row, [i['stop']] if i.get('stop') else [])
+        observed = observations([facts(i['sha256'], document(i['sha256']), results[i['sha256']], row)
                                  for i in occurrences], [facts(p, document(p), results[p], row) for p in passing])
         gaps.append({'gap': row['gap'], 'stage': row['stage'], 'reason': row['reason'], 'owner': row['owner'], 'field': row.get('field'),
                      'reproduced_on': failing, 'not_reproduced_on': [pin for pin, _ in sources if pin not in row['sources']],
-                     'groups': groups, 'comparison': {'label': 'observations, not proven causes',
-                                                      'passing_parts': [{'sha256': p, 'path': named[p]} for p in passing],
+                     'groups': groups, 'comparison': {'label': 'other differences, not proposed causes',
+                                                      'controls': [comparisons(p, named[p], groups, results[p]) for p in passing],
                                                       'nominated_parts_that_also_stop': [{'sha256': p, 'path': named[p]} for p in also],
                                                       'observations': observed},
-                     'likely_cause': hypothesis(groups, observed, len(failing), len(passing)),
+                     'likely_cause': hypothesis(groups, len(failing)),
                      'next_steps': next_steps(groups, observed, command), 'gap_status': 'open'})
     result = {'schema_version': 1, 'scope': 'research_only', 'capture_authorized': False, 'native_acceptance': 'not_established',
               'fix_claimed': False, 'reader_edited': False, 'reader_revision': revision, 'request': criteria,
               'sources': {'limit': limit_note, 'read': read, 'refused': refused}, 'gaps': gaps, 'limits': LIMIT}
     atomic(output / 'ReaderStops.json', result)
-    publish(output / 'ReaderStops.md', markdown(result))
+    (output / 'ReaderStops.md').write_text(markdown(result), encoding='utf-8', newline='\n')
     return result, results
 
 
@@ -714,7 +795,7 @@ def markdown(report):
                     lines.append('- Reader call path, innermost last: ' + ' > '.join(stop['reader_stack']))
                 where = stop['position']
                 lines.append(f"- Position: stream {where['stream']}, offset {where['stream_offset'] if where['stream'] != 'unresolved' else where['offset']}, "
-                             f"record start {where['record_start']}" + (f", record {where['record_class']} schema {where['record_schema']}" if where.get('record_class') else ''))
+                             f"record start {where['record_start']} (source: {where['exposed_by'] or 'unresolved'})" + (f", record {where['record_class']} schema {where['record_schema']}" if where.get('record_class') else ''))
             elif stop.get('how') == 'not_reproduced':
                 lines.append('- ' + stop['reason'])
             if finding:
@@ -724,13 +805,19 @@ def markdown(report):
                              + f", built by {frame_text(place['built_by'])}")
             lines.append('')
         comparison = gap['comparison']
-        lines += [f"### Observed differences ({comparison['label']})", '',
-                  f"Compared with {len(comparison['passing_parts'])} passing part(s) of the same kind: "
-                  + (', '.join(p['path'] for p in comparison['passing_parts']) or 'none available') + '.']
-        lines += [f"- {o['aspect']}: stopping {', '.join(o['stopping_parts'])}; passing {', '.join(o['passing_parts'])}"
-                  + (' (separates them)' if o['separates'] else '') for o in comparison['observations'][:10]]
-        if comparison['passing_parts'] and not comparison['observations']:
-            lines.append('- No observed difference.')
+        lines += ['### Comparison controls', '']
+        for control in comparison['controls']:
+            lines.append(f"- {control['path']}: " + '; '.join(
+                f"group {n}: {check['classification'].replace('_', ' ')}, check executions "
+                f"{check['executions'] if check['executions'] is not None else 'unmeasured'}"
+                + (f", rejections {check['rejections']}" if check['rejections'] is not None else '')
+                + (f", {json.dumps(check['values'], sort_keys=True)}" if check['values'] else '')
+                for n, check in enumerate(control['checks'], 1)))
+        if not comparison['controls']:
+            lines.append('- No comparison control available.')
+        lines += ['', '### Other differences (not proposed causes)', '']
+        lines += [f"- {o['aspect']}: stopping {', '.join(o['stopping_parts'])}; comparison {', '.join(o['passing_parts'])}"
+                  for o in comparison['observations'][:10]]
         cause = gap['likely_cause']
         lines += ['', '### Likely cause (hypothesis, not proven)' if cause['status'] == 'hypothesis' else '### Likely cause', '', cause['statement']]
         lines += ['Evidence: ' + '; '.join(cause['evidence']) + '.'] if cause['evidence'] else []
@@ -771,7 +858,7 @@ def reader_files(report, root):
 def nominations(gate, row_owner, gap_id, ranking, finished, exclude, count, documents_of):
     candidates = {}
     for pin, part in sorted((ranking or {}).get('parts', {}).items()):
-        if pin in exclude or gap_id in part.get('gaps', []):
+        if pin in exclude or part.get('split') in ('holdout', 'quarantine') or gap_id in part.get('gaps', []):
             continue
         if row_owner and row_owner.get('native_type') not in {r[1] for r in part.get('roster', [])}:
             continue
@@ -833,65 +920,88 @@ def execute(args, job, index, selection_path, ranking_path):
     for pin in sorted(decision['sources']):
         recorded = (ranking.get('parts', {}).get(pin) or {}).get('paths', [])
         located_[pin] = next((p for p in map(locate, recorded) if p is not None), finished.get(pin))
-    sources, refused = gate.check([(pin, located_[pin]) for pin in sorted(decision['usable_sources'])],
-                                  set(decision['usable_sources']), args.limit)
-    reserved = len(decision['sources']) - len(decision['usable_sources'])
-    note = (f"at most {args.limit} of {len(decision['usable_sources'])} usable sources in hash order; "
+    split_excluded = {pin for pin, part in ranking['parts'].items() if part.get('split') in ('holdout', 'quarantine')}
+    usable = set(decision['usable_sources']) - split_excluded
+    sources, refused = gate.check([(pin, located_[pin]) for pin in sorted(usable)], want=args.limit)
+    reserved = len(decision['sources']) - len(usable)
+    note = (f"at most {args.limit} of {len(usable)} usable sources in hash order; "
             f"{reserved} other source(s) are in reserved splits and were not opened")
     if not sources:
         return 'waiting_evidence', (f"No usable source of gap {gap['gap']} could be re-read: " + '; '.join(
             f"{r['sha256'][:16]} {r['reason']}" for r in refused)[:1500] + '. The gap stays open. ' + LIMIT), []
-    nominated = nominations(gate, gap['owner'], gap['gap'], ranking, finished, set(decision['sources']), args.passing, has_owner)
-    output = job_directory(args.output, job, create=True, fresh=True)
+    excluded = set(decision['sources']) | split_excluded
+    nominated = nominations(gate, gap['owner'], gap['gap'], ranking, finished, excluded, args.passing, has_owner)
     criteria = {'gap': gap['gap'], 'stage': gap['stage'], 'reason': gap['reason'], 'owner': gap['owner'], 'field': gap.get('field'),
                 'decision': 'investigate_reader'}
     command = ('ReaderStopWorker.py ' + ' '.join('--source ' + relative(p) for _, p in sources)
                + ''.join(' --compare ' + relative(p) for _, p in nominated) + ' --reason "' + gap['reason'] + '"')
-    report, results = investigate(output, reader, revision, criteria, sources, refused, nominated, note, command)
-    CheckedReader(reader)
-    require(selection_path.read_bytes() == selection_raw and ranking_path.read_bytes() == ranking_raw, 'selection or ranking changed during run')
-    evidence = pins(output, sources, nominated, results, reader_files(report, args.reader_root))
+    with staged(args.output, job) as (output, final):
+        report, results = investigate(output, reader, revision, criteria, sources, refused, nominated, note, command, gate.store)
+        CheckedReader(reader)
+        require(selection_path.read_bytes() == selection_raw and ranking_path.read_bytes() == ranking_raw, 'selection or ranking changed during run')
+        evidence = pins(output, sources, nominated, results, reader_files(report, args.reader_root))
+        for item in evidence:
+            path = Path(item['path'])
+            if path.is_relative_to(output):
+                item['path'] = str(final / path.relative_to(output))
+    evidence.sort(key=lambda item: item['path'])
     found = report['gaps'][0] if report['gaps'] else None
     groups = len(found['groups']) if found else 0
     reproduced = len(found['reproduced_on']) if found else 0
     reason = (f"Investigation report written for gap {gap['gap']} ({gap['stage']}): strictly re-read {len(sources)} of "
               f"{len(decision['usable_sources'])} usable sources, {len(refused)} refused; the stop reproduced on {reproduced} "
-              f"in {groups} group(s); {len(found['comparison']['passing_parts']) if found else 0} passing part(s) compared. "
+              f"in {groups} group(s); {len(found['comparison']['controls']) if found else 0} comparison control(s). "
               f"The gap itself stays open and no fix is claimed; any cause in the report is a hypothesis. {LIMIT}")
     return 'completed', reason, evidence
 
 
 def one_shot(args):
     require(args.source and (args.reason or args.stage), 'give --source and --reason or --stage')
-    require(len(args.source) <= args.limit, f'at most {args.limit} sources')
     reader = {'root': str(args.reader_root), 'revision': args.reader_revision}
     CheckedReader(reader)
     gate = Gate(args.exposure_store)
     given = [p if p.is_absolute() else (Path.cwd() / p) for p in args.source + args.compare]
-    named = [p for p in given if NAMES.search(str(p))]
-    require(not named, 'refused: path names a reserved set: ' + ', '.join(map(str, named)))
-    pairs = [(Hash(p), p.absolute()) for p in given]
-    accepted, refused = gate.check(pairs)
-    require(not refused, 'refused: ' + '; '.join(f"{relative(dict(pairs)[r['sha256']])} {r['reason']}" for r in refused))
-    sources, nominated = accepted[:len(args.source)], accepted[len(args.source):]
+    admitted = []
+    for path in given:
+        try:
+            admitted.append((gate.admit(None, path), path))
+        except (OSError, ValueError, RuntimeError) as error:
+            raise ValueError(f'refused: {relative(path)}: {error}') from error
+    seen, checked = set(), set()
+    def unique(pairs):
+        selected = []
+        for pin, path in pairs:
+            if path not in checked:
+                require(Hash(path) == pin, f'source bytes differ from the indexed hash: {relative(path)}')
+                checked.add(path)
+            if pin not in seen:
+                selected.append((pin, path))
+                seen.add(pin)
+        return selected
+    sources = unique(admitted[:len(args.source)])
+    require(len(sources) <= args.limit, f'at most {args.limit} distinct sources')
+    nominated = unique(admitted[len(args.source):])
     request = {'sources': [pin for pin, _ in sources], 'compare': [pin for pin, _ in nominated], 'reason': args.reason, 'stage': args.stage}
-    output = job_directory(args.output, 'direct-' + digest(dict(request, reader=args.reader_revision)), create=True, fresh=True)
+    job = 'direct-' + digest(dict(request, reader=args.reader_revision))
     command = ('ReaderStopWorker.py ' + ' '.join('--source ' + relative(p) for _, p in sources)
                + ''.join(' --compare ' + relative(p) for _, p in nominated)
                + (' --reason "' + args.reason + '"' if args.reason else '') + (' --stage ' + args.stage if args.stage else ''))
     criteria = {'reason': args.reason, 'stage': args.stage}
-    report, _ = investigate(output, reader, args.reader_revision, criteria, sources, [], nominated,
-                            f'{len(sources)} named source(s), {len(nominated)} named comparison part(s)', command)
-    CheckedReader(reader)
-    print(json.dumps({'report': str(output / 'ReaderStops.json'), 'markdown': str(output / 'ReaderStops.md'),
+    with staged(args.output, job) as (output, final):
+        report, _ = investigate(output, reader, args.reader_revision, criteria, sources, [], nominated,
+                                f'{len(sources)} distinct named source(s), {len(nominated)} distinct comparison part(s)', command, gate.store)
+        CheckedReader(reader)
+    print(json.dumps({'report': str(final / 'ReaderStops.json'), 'markdown': str(final / 'ReaderStops.md'),
                       'gaps': [{'gap': g['gap'], 'reason': g['reason'], 'reproduced_on': len(g['reproduced_on']), 'groups': len(g['groups'])}
                                for g in report['gaps']], 'native_acceptance': 'not_established'}, ensure_ascii=False))
     return 0
 
 
 def main():
+    sys.stdout.reconfigure(encoding='utf-8')
+    sys.stderr.reconfigure(encoding='utf-8')
     if sys.argv[1:] == ['--probe']:
-        print(json.dumps(probe(json.loads(sys.stdin.buffer.read())), sort_keys=True, ensure_ascii=False, default=str))
+        print(json.dumps(probe(json.loads(sys.stdin.buffer.read().decode('utf-8'))), sort_keys=True, ensure_ascii=False, default=str))
         return 0
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--reader-root', type=Path, required=True)
