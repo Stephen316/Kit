@@ -20,7 +20,8 @@ JOBS = {}
 
 
 class WindowsProcess:
-    def __init__(self, argv, root, environment, stdout, stderr, *, stdin=None, suspended=False):
+    def __init__(self, argv, root, environment, stdout, stderr, *, stdin=None, suspended=False, survives=False):
+        self.survives = survives
         self.handle = None
         self.thread = None
         self.job = None
@@ -68,6 +69,9 @@ class WindowsProcess:
         if self.thread is None:
             raise OSError("runner has no held initial thread")
         try:
+            if self.survives:
+                # its own handle keeps the job open when the starter dies, and closes it when this process exits
+                win32api.DuplicateHandle(win32api.GetCurrentProcess(), int(self.job), self.handle, 0, False, win32con.DUPLICATE_SAME_ACCESS)
             if win32process.ResumeThread(self.thread) != 1:
                 raise OSError("runner thread did not resume from its initial suspension")
         except pywintypes.error as error:

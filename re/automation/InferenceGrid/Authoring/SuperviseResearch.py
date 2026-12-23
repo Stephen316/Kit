@@ -581,7 +581,8 @@ def GapStop(children, attempts):
         children.pop("gap_progress", None)
     ledger = Path(record.get("store", ".")) / "ledger.sqlite3"
     if pid and ledger.is_file():
-        with closing(sqlite3.connect(ledger.as_uri() + "?mode=ro", uri=True, timeout=2)) as db:
+        # a killed child can leave a journal that a read-only connection cannot roll back
+        with closing(sqlite3.connect(ledger.as_uri() + "?mode=rw", uri=True, timeout=2)) as db:
             exists = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='gap_sessions'").fetchone()
             rows = db.execute("SELECT pid,process_start,job_object FROM gap_sessions "
                               "WHERE owner_pid=? AND owner_start=? AND phase<>'published'", (pid, start)).fetchall() if exists else []
@@ -699,7 +700,7 @@ def GapProgress(spec, guard, output, children, attempts, rechecks):
     args = [sys.executable, "-B", str(Path(__file__).with_name("Independent") / "GapProgress.py"),
             "--config", str(config), "wake"]
     with (output / "GapProgress.log").open("ab") as log:
-        process, gate = start_process(args, str(ROOT), dict(os.environ), log, log)
+        process, gate = start_process(args, str(ROOT), dict(os.environ), log, log, survives=True)
         try:
             start = process_start(process.pid, live=True)
             Require(start, "cannot establish gap child identity")

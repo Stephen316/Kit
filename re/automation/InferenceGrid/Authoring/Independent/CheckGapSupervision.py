@@ -220,13 +220,11 @@ def run():
         pid = child['pid']
         process.kill(); process.communicate(timeout=10)
         replacement = launch(current, config)
-        if sys.platform != 'win32':
-            wait_for(lambda: status(output).get('pid') == replacement.pid
-                     and status(output).get('workers', {}).get('gap_progress', {}).get('pid') == pid,
-                     'replacement did not track the live gap identity')
+        wait_for(lambda: status(output).get('pid') == replacement.pid
+                 and status(output).get('workers', {}).get('gap_progress', {}).get('pid') == pid,
+                 'replacement did not track the live gap identity')
         hold.unlink()
-        expected = 1 if sys.platform == 'win32' else 2
-        wait_for(lambda: read(gap.parent / 'store/GapProgress.json').get('discovery', {}).get('verified_results') == expected
+        wait_for(lambda: read(gap.parent / 'store/GapProgress.json').get('discovery', {}).get('verified_results') == 2
                  and status(output).get('workers', {}).get('gap_progress', {}).get('state') == 'waiting',
                  'replacement did not finish the remaining work')
         require(len((gap.parent / 'executions.txt').read_text().splitlines()) == 2, 'restart duplicated work')
