@@ -75,7 +75,8 @@ def execute(args, job, index, selection_path, ranking_path):
     require(all(decision.get(k) == gap.get(k) for k in ('gap', 'stage', 'reason', 'owner', 'files', 'designs', 'blocked')) and sorted(decision['sources']) == sorted(gap['sources']), 'decision differs from ranking')
     revision = ranking['reader_revision']
     require(revision == args.reader_revision, 'reader revision differs from ranking')
-    basis = gap_identity(decision, ranking, selection.get('experiments'), worker=os.environ.get('GAP_WORKER') or None)
+    basis = gap_identity(decision, ranking, selection.get('experiments'), worker=os.environ.get('GAP_WORKER') or None,
+                         rerun=os.environ.get('GAP_RERUN') or None)
     require(job == 'gap-' + digest(basis), 'job identity does not match selected decision')
     recipe = decision['recipe']
     experiment = selection['experiments'][recipe]

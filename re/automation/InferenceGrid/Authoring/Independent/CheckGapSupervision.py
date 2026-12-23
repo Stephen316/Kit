@@ -138,32 +138,27 @@ def run():
                 'drained wait repeatedly woke')
         require(len((gap.parent / 'executions.txt').read_text().splitlines()) == 2, 'unexpected worker executions')
         passed.append('two items completed; waiting report stable without repeated wakes')
-        evidence = Path(read(gap.parent / 'store/GapProgress.json')['last_verified_progress']['evidence'][0]['path'])
-        original = evidence.read_bytes()
-        stat = evidence.stat()
-        evidence.write_bytes(b'x' * len(original))
-        os.utime(evidence, ns=(stat.st_atime_ns, stat.st_mtime_ns))
-        wait_for(lambda: read(gap.parent / 'store/GapProgress.json').get('discovery', {}).get('verified_results') == 1,
-                 'same-size same-mtime changed evidence remained verified')
-        require((output / 'GapProgress.log').read_bytes() == log, 'recheck relaunched work')
-        evidence.write_bytes(original)
-        wait_for(lambda: read(gap.parent / 'store/GapProgress.json').get('discovery', {}).get('verified_results') == 2,
-                 'restored evidence was not reverified')
-        evidence.unlink()
-        wait_for(lambda: read(gap.parent / 'store/GapProgress.json').get('discovery', {}).get('verified_results') == 1,
-                 'removed evidence remained verified')
-        evidence.write_bytes(original)
-        wait_for(lambda: read(gap.parent / 'store/GapProgress.json').get('discovery', {}).get('verified_results') == 2,
-                 'restored removed evidence was not reverified')
-        require(len((gap.parent / 'executions.txt').read_text().splitlines()) == 2, 'evidence recheck repeated work')
-        passed.append('changed, removed and restored evidence reverified without worker relaunch')
+        lines = lambda: (gap.parent / 'executions.txt').read_text().splitlines()
+        verified = lambda: read(gap.parent / 'store/GapProgress.json').get('discovery', {}).get('verified_results')
+        for count, damage in ((3, 'rewrite'), (4, 'remove')):
+            evidence = Path(read(gap.parent / 'store/GapProgress.json')['last_verified_progress']['evidence'][0]['path'])
+            if damage == 'remove':
+                evidence.unlink()
+            else:
+                stat = evidence.stat()
+                evidence.write_bytes(b'x' * stat.st_size)
+                os.utime(evidence, ns=(stat.st_atime_ns, stat.st_mtime_ns))
+            wait_for(lambda: len(lines()) == count and verified() == 2, 'withdrawn result was not repeated after: ' + damage)
+        time.sleep(1.5)
+        require(len(lines()) == len(set(lines())) == 4, 'withdrawn results were repeated more than once each')
+        passed.append('a changed or removed evidence file wakes the drained queue for one new attempt')
         changed = read(gap.parent / 'Ranking.json')
         changed['reader_revision'] += '-new'
         write(gap.parent / 'Ranking.json', changed)
         selection2 = read(gap.parent / 'Selection.json')
         selection2['ranking_sha256'] = sha256((gap.parent / 'Ranking.json').read_bytes()).hexdigest()
         write(gap.parent / 'Selection.json', selection2)
-        wait_for(lambda: len((gap.parent / 'executions.txt').read_text().splitlines()) >= 4,
+        wait_for(lambda: len((gap.parent / 'executions.txt').read_text().splitlines()) >= 6,
                  'changed ranking and selection did not wake')
         passed.append('changed ranking and selection trigger another wake')
         stop(process, guard)

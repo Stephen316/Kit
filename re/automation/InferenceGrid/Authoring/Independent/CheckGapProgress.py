@@ -204,6 +204,7 @@ def main():
     require(changed_first['discovery']['verified_results'] == 1
             and changed_first['last_verified_progress']['id'] not in jobs, 'old ranking was claimed')
     passed.append('changed reader revision excludes prior success and old queued jobs')
+    passed += changing_work(root / 'changing', ranking, selection)
     forbidden = json.loads(config.read_bytes())
     forbidden['workers']['executable'] = forbidden['workers']['investigate_reader']
     bad_config = config.parent / 'forbidden.json'
@@ -220,6 +221,81 @@ def main():
     print(json.dumps({'passed': passed, 'input': {'ranking': str(args.ranking), 'selection': str(args.selection)},
                       'platform': sys.platform, 'native_acceptance': 'not_established'}, indent=2))
     return 0
+
+
+def changing_work(root, ranking, selection):
+    """What happens to finished, held and waiting work when something it depends on changes."""
+    config, jobs = fixture(root, ranking, selection, 2)
+    (root / 'helper.py').write_text('VERSION = 1\n')
+    (root / 'started.py').write_text(f'import sys\nsys.path[:0] = [{str(root)!r}, {str(HERE)!r}]\nimport helper\nfrom CheckGapProgress import worker\nsys.exit(worker(sys.argv[1]))\n')
+    cfg = json.loads(config.read_bytes())
+    cfg['workers']['investigate_reader'] = [sys.executable, '-B', str(root / 'started.py'), str(root)]
+    cfg['timeout_seconds'] = 5
+    write(config, cfg)
+    ids = lambda: [i['id'] for i in inputs(config)[2] if i['decision'] == 'investigate_reader']
+    first = command(config, 'wake')
+    require(first['discovery']['verified_results'] == 1, 'fixture attempt failed')
+    limit = 3
+    for turn in range(1, limit + 1):
+        Path(command(config, 'status')['last_verified_progress']['evidence'][0]['path']).write_text('changed')
+        again = command(config, 'wake')
+        require(len(executions(root)) == turn + 1 and again['discovery']['verified_results'] == 1, 'changed evidence did not lead to one new attempt')
+    Path(again['last_verified_progress']['evidence'][0]['path']).write_text('changed')
+    for _ in range(2):
+        after = command(config, 'wake')
+    held = [b for b in after['blocked'] if b['state'] == 'evidence_changed']
+    require(len(executions(root)) == limit + 2 and len(held) == 1 and 'inspect what changes it' in held[0]['reason'], 'repeats are not bounded or not explained')
+    before = ids()
+    mapping = json.loads((root / 'worker.json').read_bytes())
+    (root / 'helper.py').write_text('VERSION = 2\n')
+    require(not set(ids()) & set(before), 'a changed helper kept the identity of earlier work')
+    mapping['fail'] = ids()[:1]
+    mapping['sleep'] = 30
+    write(root / 'worker.json', mapping)
+    command(config, 'wake')
+    slow = command(config, 'wake')
+    reasons = ' '.join(b.get('reason', '') for b in slow['blocked'])
+    require('"exit_status": 7' in reasons and 'passed its 5 second limit' in reasons, 'held attempts do not say what ended them: ' + reasons)
+    # A ledger that has seen thousands of earlier rankings must still accept the next one.
+    with sqlite3.connect(root / 'store/ledger.sqlite3') as db:
+        row = db.execute("SELECT definition,definition_hash FROM jobs WHERE kind LIKE 'gap.%' LIMIT 1").fetchone()
+        db.executemany("INSERT INTO jobs(id,kind,definition,definition_hash,state,attempts,created) VALUES (?,'gap.old',?,?,?,?,1)",
+                       [(f'gap-old-{i}', row[0], row[1], *(('completed', 1) if i % 2 else ('queued', 0))) for i in range(9990)])
+        db.execute("UPDATE settings SET value=(SELECT COUNT(*) FROM jobs) WHERE key='job_count'")
+        db.execute("UPDATE settings SET value=(SELECT SUM(length(CAST(definition AS BLOB))) FROM jobs) WHERE key='definition_bytes'")
+    kept = set(ids())
+    (root / 'helper.py').write_text('VERSION = 3\n')
+    write(root / 'worker.json', dict(mapping, fail=[], sleep=0))
+    with sqlite3.connect(root / 'store/ledger.sqlite3') as db:
+        db.execute('CREATE TABLE group_solo (job_id TEXT PRIMARY KEY REFERENCES jobs(id))')
+        db.execute("INSERT INTO group_solo VALUES ('gap-old-1')")
+    require(command(config, 'wake')['discovery']['verified_results'] == 1, 'a full ledger stopped new work')
+    with sqlite3.connect(root / 'store/ledger.sqlite3') as db:
+        count, stated = db.execute("SELECT COUNT(*),(SELECT value FROM settings WHERE key='job_count') FROM jobs").fetchone()
+        size, total = db.execute("SELECT SUM(length(CAST(definition AS BLOB))),(SELECT value FROM settings WHERE key='definition_bytes') FROM jobs").fetchone()
+        left = db.execute("SELECT COUNT(*) FROM jobs WHERE id LIKE 'gap-old-%' AND state='queued'").fetchone()[0]
+        require(count == stated <= 8000 and size == total and left == 0, 'ledger totals are wrong after old jobs were forgotten')
+        require(kept <= {r[0] for r in db.execute('SELECT id FROM jobs')}, 'recent finished jobs were forgotten before older ones')
+        require(not db.execute('PRAGMA foreign_key_check').fetchall(), 'forgotten jobs left broken references')
+        # Now this finished job is the oldest one and the ledger is full again.
+        old = ids()[0]
+        db.execute('UPDATE jobs SET created=0 WHERE id=?', (old,))
+        db.executemany("INSERT INTO jobs(id,kind,definition,definition_hash,state,attempts,created) VALUES (?,'gap.old',?,?,'completed',1,2)",
+                       [(f'gap-more-{i}', row[0], row[1]) for i in range(4500)])
+        db.execute("UPDATE settings SET value=(SELECT COUNT(*) FROM jobs) WHERE key='job_count'")
+        db.execute("UPDATE settings SET value=(SELECT SUM(length(CAST(definition AS BLOB))) FROM jobs) WHERE key='definition_bytes'")
+    runs = executions(root)
+    (root / 'helper.py').write_text('VERSION = 4\n')
+    command(config, 'wake')
+    (root / 'helper.py').write_text('VERSION = 3\n')
+    returned = command(config, 'wake')
+    require(old in runs and old not in ids() and returned['discovery']['verified_results'] >= 1 and len(set(executions(root))) == len(runs) + 2,
+            'a forgotten attempt did not run again under a new identity when its ranking returned')
+    with sqlite3.connect(root / 'store/ledger.sqlite3') as db:
+        require(db.execute('SELECT COUNT(*) FROM jobs').fetchone()[0] <= 8000 and db.execute("SELECT 1 FROM jobs WHERE id='gap-old-1'").fetchone(),
+                'the ledger outgrew its limit or lost a job another record refers to')
+    return ['changed evidence leads to a new attempt, at most three times', 'a changed helper script is new work',
+            'timeouts and exit codes are named', 'a full ledger forgets the oldest finished jobs and goes on']
 
 
 def windows_arguments():

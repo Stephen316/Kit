@@ -74,7 +74,7 @@ def main():
                 and (batch is None or read(root / 'intake/Current.json').get('batch') != batch) and value)
 
     passed = []
-    total = 3 if args.replay_argv else 2
+    total = 2
     def ok(message):
         passed.append(message)
         print(message, flush=True)
@@ -101,7 +101,9 @@ def main():
         require(len(rules) == 1 and next(iter(rules.values()))[2] == 1, 'rule was not evaluated exactly once')
         _, rule_state, _, rule_reason = rules[rule_job]
         require('disclosed' in rule_reason.lower() and 'validated at disclosed_disjoint' in rule_reason, 'rule evidence level is not stated: ' + rule_reason)
-        require(rule_state == ('completed' if args.replay_argv else 'waiting_evidence'), 'unexpected rule state ' + rule_state + ': ' + rule_reason)
+        # The reader already gives both midplane values, so the rule agrees with it and closes nothing. That is not a completed gap.
+        expected = 'selected gap stays open' if args.replay_argv else 'no replay command is configured'
+        require(rule_state == 'waiting_evidence' and expected in rule_reason, 'unexpected rule state ' + rule_state + ': ' + rule_reason)
         ok('the midplane rule was evaluated exactly once at its true evidence level: ' + rule_state)
         require(any(row['decision'] == 'exposure_held' and row['state'] == 'waiting_owner' for row in settled['blocked']), 'capture was not left to its owner')
         ok('capture for the same gap stayed with its owner')
@@ -124,17 +126,12 @@ def main():
         evidence = Path(next(e['path'] for e in settled['last_verified_progress']['evidence'] if e['path'].endswith('RetainedExtrusion.json')))
         raw = evidence.read_bytes()
         evidence.write_bytes(raw + b' ')
-        wait_for(lambda: report()['discovery']['verified_results'] == total - 1, 'changed evidence stayed verified', 120)
-        evidence.write_bytes(raw)
-        wait_for(lambda: report()['discovery']['verified_results'] == total, 'restored evidence was not reverified', 120)
-        ok('changed evidence withdrew its result until it was restored')
-
-        if args.replay_argv:
-            with sqlite3.connect(next((root / 'rules/Gate').glob('*/GateHistory.sqlite3'))) as db:
-                db.execute('CREATE TABLE later_evaluation (id INTEGER)')
-            wait_for(lambda: report()['discovery']['verified_results'] == total - 1, 'a rule evaluated again kept its earlier result', 120)
-            total -= 1
-            ok('a later change to the rule gate withdrew the replay result')
+        known = set(jobs())
+        fresh = lambda: [k for k, v in jobs().items() if k not in known and v[1] == 'completed']
+        wait_for(fresh, 'changed evidence did not lead to a new attempt', 600)
+        wait_for(lambda: report()['discovery']['verified_results'] == total, 'the repeated attempt was not verified', 120)
+        require(len(fresh()) == 1 and evidence.read_bytes() == raw + b' ', 'the repeat changed other work or the earlier attempt')
+        ok('changed evidence withdrew its result, and one new attempt replaced it')
 
         policy = read(gap)
         policy['intake']['reader']['revision'] = '0' * 40
