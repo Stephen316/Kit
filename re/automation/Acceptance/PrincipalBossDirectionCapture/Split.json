@@ -1,0 +1,261 @@
+{
+  "capture_authorized": false,
+  "capture_program": {
+    "closest": {
+      "entry": "phase() with operation 'author', started by re/solidworks/measurements/2026/SerialTen20261203/Run.py --author-phase",
+      "fits": "authors a closed polygon from profile_m at two blind depths, each save fresh in one SOLIDWORKS process, and records bodies, volume_m3, centre_of_mass_m, save_status and profile_m per save",
+      "path": "re/tooling/sw2026/ObserveEncoderRoundTrip.py"
+    },
+    "missing": [
+      "author() always selects the literal 'Front Plane'; the request's sketch_plane (Top Plane, Right Plane) cannot be given",
+      "author() always passes Dir=False, the third FeatureExtrusion3 argument; the request's reverse_direction cannot be given",
+      "phase() authors the module CASES; Run.py fills CASES from profile_m and two depths only, with no plane or reversal",
+      "saves are measured in the live document and never reopened, so open errors and warnings are not recorded"
+    ],
+    "not_usable": [
+      {
+        "program": "P03 (SolidWorksAuthoring/SolidWorksCapture.cs, CaptureTools/Catalogue/SolidWorks/ValidateSolid.py)",
+        "reason": "has basis XY/YZ/XZ and direction 1/-1, but its profile is a width by height rectangle from the origin, symmetric about two axes"
+      },
+      {
+        "program": "catalogue typed program (Catalogue/SolidWorks/Programs/BuildProgram.cs, ProgramProfile.cs)",
+        "reason": "rectangle profiles must start at the origin, circles are symmetric, and every extrude descriptor allows basis XY and direction 1 only"
+      },
+      {
+        "program": "Catalogue/SolidWorks/Programs/FeatureInsertProgram.cs",
+        "reason": "polyline_sketch takes any datum plane and points, but FeatureExtrusion3 is not a reviewed insert member and the envelope requires basis XY and direction 1"
+      }
+    ],
+    "status": "no_existing_program"
+  },
+  "cases": [
+    {
+      "case_id": "0e4329eb6042680a",
+      "role": "validation",
+      "saves": [
+        {
+          "request": "Requests/D0e4329eb60Source.json",
+          "request_sha256": "0576af5dfee49da649e5059a84ad54c7005dbb9dd925a8f424906ae8a1d4b3c5",
+          "save": "D0e4329eb60Source"
+        },
+        {
+          "request": "Requests/D0e4329eb60EditedControl.json",
+          "request_sha256": "aa9e0d5934ce8d72c9a932da59b453830f5f09f67c1b266b73300baba511b7f4",
+          "save": "D0e4329eb60EditedControl"
+        }
+      ]
+    },
+    {
+      "case_id": "46b6f02acfa9e591",
+      "role": "validation",
+      "saves": [
+        {
+          "request": "Requests/D46b6f02acfSource.json",
+          "request_sha256": "ec40112ed15a3bcca7e2fb35525a7eea7f4d52e65e9dec282b215061f908a94f",
+          "save": "D46b6f02acfSource"
+        },
+        {
+          "request": "Requests/D46b6f02acfEditedControl.json",
+          "request_sha256": "04a633de35e82207161d2b110e2ff41fc9403c99d124ac1abc2ce66e5e63bc8b",
+          "save": "D46b6f02acfEditedControl"
+        }
+      ]
+    },
+    {
+      "case_id": "8b16399064039d09",
+      "role": "validation",
+      "saves": [
+        {
+          "request": "Requests/D8b16399064Source.json",
+          "request_sha256": "8d4bbe99c374835fd295a18574b088a3019c64600a76af62f2f8d4e0438c8e98",
+          "save": "D8b16399064Source"
+        },
+        {
+          "request": "Requests/D8b16399064EditedControl.json",
+          "request_sha256": "5ee30443993b603968b75a7b8f5c348284dbf65145243b83e1c913c79a760fe0",
+          "save": "D8b16399064EditedControl"
+        }
+      ]
+    },
+    {
+      "case_id": "acbbb4621e4c8da0",
+      "role": "validation",
+      "saves": [
+        {
+          "request": "Requests/Dacbbb4621eSource.json",
+          "request_sha256": "055d8253dc50d986aeaf3e6a9c2c1d5f17cf5e4c52cd3ebaa041fb6139118925",
+          "save": "Dacbbb4621eSource"
+        },
+        {
+          "request": "Requests/Dacbbb4621eEditedControl.json",
+          "request_sha256": "c53407f991571d839a7b2cf94f19d129c1350f12260fefaa66874cd7b6f12afa",
+          "save": "Dacbbb4621eEditedControl"
+        }
+      ]
+    },
+    {
+      "case_id": "de71b79f9aec10e7",
+      "role": "validation",
+      "saves": [
+        {
+          "request": "Requests/Dde71b79f9aSource.json",
+          "request_sha256": "993d3661b6ccd4dcb83cefe313c170ce4621f0667415c4c40c94c449e2120eaa",
+          "save": "Dde71b79f9aSource"
+        },
+        {
+          "request": "Requests/Dde71b79f9aEditedControl.json",
+          "request_sha256": "e324000fd9ad7e406bced7d70e76c0db27576f0abf4805675efb5d57fbbdf1f1",
+          "save": "Dde71b79f9aEditedControl"
+        }
+      ]
+    },
+    {
+      "case_id": "ea446ba24f337a65",
+      "role": "validation",
+      "saves": [
+        {
+          "request": "Requests/Dea446ba24fSource.json",
+          "request_sha256": "f1c2f273dc1097f290db5b821fa889b558d2c5d7eb84a695b29ac7f5f0f50da1",
+          "save": "Dea446ba24fSource"
+        },
+        {
+          "request": "Requests/Dea446ba24fEditedControl.json",
+          "request_sha256": "b60d0d751abe55abd48341f268c721f6ed8b90cfa6070194a28a0f600fa3c971",
+          "save": "Dea446ba24fEditedControl"
+        }
+      ]
+    }
+  ],
+  "generator": {
+    "path": "re/automation/InferenceGrid/Authoring/Independent/DirectionCaptureRequests.py",
+    "sha256": "0cf19b020ee62384d5cc9e1ef5957b556bdd57010fc8116bac94558d1e574371"
+  },
+  "implementation": [
+    {
+      "path": "re/automation/InferenceGrid/Authoring/DecodeCapture.py",
+      "sha256": "ebbd322c0128a78c579d31d2c9e570f7c9ba044bc84e7ae13c1f5919ba0dd4c9"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/BossDirectionState.py",
+      "sha256": "a26c27b099fd44d0fcf68b713d39dd2887a5f6b6ff09cdcdf5e07920327c5844"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/BossMergeResult.py",
+      "sha256": "dc48c3cfeab43bd02267916ed30ece9a62c2777cdda05f688f120a16bd26a469"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/PrincipalBossDirection.py",
+      "sha256": "c6d46cfe13ecb83fb87b51a1ca6ed55a5085677d9509ad8aeb034e62d7cbfa9a"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/SketchExternalRef.py",
+      "sha256": "4a06c6c6bee6be0ef79833612b4288b4647954c8968fc1a3bdbe2ef04ce460dc"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/UpToPlaneEnd.py",
+      "sha256": "aaab324d1cfb42095c7b6c3c514ddf8ed2532431b769e1f34888a11e09fb4029"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Mirror/Decode.py",
+      "sha256": "a7c3857b9d93b67a24b4289890b4257b6eaeb1d85ca7e9715138f9ba5e299c0d"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Mirror/Grammar.py",
+      "sha256": "499c91bf34a2fbaddd99d321d3bf271eca5315bf62f17ae02f3d31fd712ef7ef"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Mirror/ReadGraph.py",
+      "sha256": "f70ff7265079bbe176d2a3c168e4a2b7392256c4b15e49a8f3557b124b8b6bf6"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/OperationFields.py",
+      "sha256": "adf402277acacfd215ef74c1b5fa336d486b184f1d91bd16491c60d4dc74db17"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/ReadNative.py",
+      "sha256": "bc38b881372b94013752aa7600a2a90ecc0aaa016c2fa079610e39294dd7e399"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/ReplayRetained.py",
+      "sha256": "4436bfaa5bbc2977778d63b55f1971b6c97fe005bd12a1cfbb8650fb233cbd34"
+    },
+    {
+      "path": "re/automation/InferenceInputs.py",
+      "sha256": "78ea399c05447547e8044cf59d4ef6d9ddeac68c779ccc32fb8e67a7b9224d8a"
+    },
+    {
+      "path": "re/automation/NativeAcceptance/Records.py",
+      "sha256": "3d2f815f8c4c4f89a15ae2e83ea56ce10291fe0a5879f05793186d7573ce3e0e"
+    },
+    {
+      "path": "re/automation/NativeSourceEvidence.py",
+      "sha256": "3ed2389dbffc8a57e5db3948ab8beb909fdbe2d871d094411934a601c332c245"
+    },
+    {
+      "path": "re/automation/ReaderEvidence.py",
+      "sha256": "2c879439ead123dbdec729ac7e1a56da0009705818005c9c6ae67024b8673c26"
+    },
+    {
+      "path": "re/automation/Records.py",
+      "sha256": "aceb91509339569db6a8bf06a688def338f2590ae87e30aaabb3cb407a03c311"
+    }
+  ],
+  "kind": "principal-boss-direction-capture-split",
+  "lineage": {
+    "validation": "new SOLIDWORKS saves requested by DirectionCaptureRequests.py from the recorded seed; no part existed when this split was frozen; no depth or profile value repeats earlier evidence of this rule"
+  },
+  "native_acceptance": "not_established",
+  "plan_checks": {
+    "best_constant_answer_fits": "1 of 6",
+    "cases": 6,
+    "distinct_directions": 6,
+    "distinct_profile_areas": 6,
+    "distinct_values": 88,
+    "plane_normal_fits": "3 of 6",
+    "saves": 12,
+    "values_repeating_earlier_evidence": 0
+  },
+  "prior_evidence": {
+    "measurements": 39,
+    "splits": [
+      {
+        "path": "re/automation/Acceptance/PrincipalBossDirection/Attempt1/Split.json",
+        "sha256": "4913a148496976dc4a114bbaf0b09b35b6888361a6ddef45992326be2ce47792"
+      },
+      {
+        "path": "re/automation/Acceptance/PrincipalBossDirection/Attempt2/Split.json",
+        "sha256": "fd393a1ebc4be2fceb7ff4f38cc49a43ef915b219d64b3d233754704594d3d64"
+      },
+      {
+        "path": "re/automation/Acceptance/PrincipalBossDirection/Attempt3/Split.json",
+        "sha256": "0a6b39ac63b77a3a5d70aa43f7586fe411f4145f3f480a527973bb09bb3ecb40"
+      },
+      {
+        "path": "re/automation/Acceptance/PrincipalBossDirection/Split.json",
+        "sha256": "2bd1c97090720f8fc7b80338672ac91dc11f78c746675cad6a48d220b1aef0d4"
+      }
+    ],
+    "values": 60
+  },
+  "publication": false,
+  "reader_revision": "1a79a30326a9d241f4a913b9d3ac23ccf77114a8",
+  "roles": {
+    "validation": [
+      "0e4329eb6042680a",
+      "46b6f02acfa9e591",
+      "8b16399064039d09",
+      "acbbb4621e4c8da0",
+      "de71b79f9aec10e7",
+      "ea446ba24f337a65"
+    ]
+  },
+  "rule_binding": {
+    "path": "re/automation/InferenceGrid/Authoring/Independent/Bindings/principal-boss-direction-4.json",
+    "sha256": "dfa16801cf848bda69e58d74468c88bce183e13581274b2e9bf44b80b2b0a1d7"
+  },
+  "rule_id": "principal-boss-direction-4",
+  "rule_sha256": "f28b550a36c23569520507a245e742271c44eb5d5db1beee9140304a407a509f",
+  "schema_version": 1,
+  "seed": "pbd4-capture-1",
+  "status": "frozen_before_capture"
+}
