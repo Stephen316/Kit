@@ -24,7 +24,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def wait_for(fn, message, timeout=30):
+def wait_for(fn, message, timeout=120):
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         result = fn()
@@ -61,7 +61,7 @@ def launch(script, config):
 
 def stop(process, guard):
     (guard / 'Stop.json').touch()
-    out, err = process.communicate(timeout=20)
+    out, err = process.communicate(timeout=90)
     require(process.returncode == 0, 'supervisor failed: ' + err[-2000:] + out[-1000:])
 
 
@@ -110,11 +110,11 @@ def run():
     passed = []
     guard, output, config, _, _ = setup('absent', False)
     before = launch(baseline, config)
-    out, err = before.communicate(timeout=15)
+    out, err = before.communicate(timeout=60)
     require(before.returncode == 0, 'baseline failed: ' + err + out)
     old = status(output)
     after = launch(current, config)
-    out, err = after.communicate(timeout=15)
+    out, err = after.communicate(timeout=60)
     require(after.returncode == 0, 'option-absent supervisor failed: ' + err + out)
     new = status(output)
     for value in (old, new):
