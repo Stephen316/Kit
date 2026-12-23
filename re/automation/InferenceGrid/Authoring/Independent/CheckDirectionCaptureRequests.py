@@ -11,6 +11,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
 COMMAND = HERE / 'DirectionCaptureRequests.py'
+FROZEN = 're/automation/Acceptance/PrincipalBossDirectionCapture'
+SEED = 'pbd4-capture-1'
 sys.path[:0] = [str(HERE.parent), str(HERE), str(HERE.parents[2])]
 
 from DirectionCaptureRequests import PLANES, author_request, planning
@@ -38,6 +40,10 @@ def refused(name, expected, *args):
     if code != 2 or not err.startswith('refused: ') or expected not in err:
         raise SystemExit(f'FAIL {name}: exit {code}, wanted refusal containing {expected!r}, got {err.strip() or out.strip()!r}')
     passed.append(name + ' -> ' + err.strip().removeprefix('refused: '))
+
+
+def git(*args):
+    return subprocess.check_output(['git', '-C', str(ROOT), *args])
 
 
 def tree(folder):
@@ -86,11 +92,23 @@ def main():
     with tempfile.TemporaryDirectory(prefix='dcr') as scratch:
         scratch = Path(scratch)
         first, again, other = scratch / 'First', scratch / 'Again', scratch / 'Other'
-        frozen = ok('freeze', 'freeze', '--seed', 'check-seed-1', '--output', first)
-        ok('freeze again with the same seed', 'freeze', '--seed', 'check-seed-1', '--output', again)
-        if tree(first) != tree(again) or len(tree(first)) != 14:
-            raise SystemExit('FAIL determinism: two freezes with one seed differ')
-        passed.append('identical output twice, byte for byte (14 files)')
+        revision = git('log', '-1', '--format=%H', 'HEAD', '--', FROZEN + '/Split.json').decode().strip()
+        frozen = ok('freeze', 'freeze', '--seed', SEED, '--output', first)
+        ok('freeze again with the same seed', 'freeze', '--seed', SEED, '--output', again)
+        files = tree(first)
+        committed = git('ls-tree', '-r', '--name-only', revision, '--', FROZEN).decode().splitlines()
+        if files != tree(again) or len(files) != 14 or files != {
+                path.removeprefix(FROZEN + '/'): git('show', revision + ':' + path) for path in committed}:
+            raise SystemExit('FAIL determinism: the two freezes and the committed files differ')
+        passed.append('both fresh freezes match all 14 files at the committed frozen revision byte for byte')
+        operator = (first / 'Operator.md').read_text(encoding='utf-8')
+        if not all(text in operator for text in (
+                'record.template', 'record.file', 'Do not include a "record" or "template" wrapper',
+                'save_status.saved', 'save_status.errors', 'save_status.warnings', 'open_status.errors', 'open_status.warnings',
+                'PropertyManager', 'Front (+X, +Y), Top (+X, -Z), and Right (-Z, +Y)',
+                'Do not give this operator table or the request JSON to a rule or scorer')):
+            raise SystemExit('FAIL operator instructions disagree with the handoff')
+        passed.append('operator explains the unwrapped template, status fields, exact sketch coordinates and scorer isolation')
         ok('freeze with another seed', 'freeze', '--seed', 'check-seed-2', '--output', other)
         if (first / 'Split.json').read_bytes() == (other / 'Split.json').read_bytes():
             raise SystemExit('FAIL another seed gave the same split')
@@ -139,18 +157,37 @@ def main():
         bad('depth reused from earlier evidence', 'repeats earlier evidence', depth(23.41 if abs(base['part']['partner_depth_mm'] - 23.41) >= 3 else 43.19))
         bad('planned volume changed', 'planned volume', lambda r: r['planning'].update(expected_volume_mm3=1.0))
         bad('acceptance arithmetic changed', 'acceptance arithmetic', lambda r: r['acceptance'].update(never=[]))
+        bad('wrong expected world direction', 'build expectation', lambda r: r['build_expectation'].update(world_direction=[0, 0, 0]))
         bad('thin feature asked', 'single solid blind boss', lambda r: r['part']['feature'].update(thin_feature=True))
         bad('save name with an excluded word', 'invalid save name', lambda r: r.update(save='Dholdout1234Source'))
 
         captures = synthetic(split, scratch / 'Captures')
+        clean = scratch / 'Empty'
+        clean.mkdir()
+        clear = scratch / 'Clear.json'
+        save_json(clear, dict(status='complete', tokens=[]))
 
-        def attempt(name, expected, prepare=None, *extra, pin_value=None):
+        def bind_args(path, value, folder, *, read_root=clean, exposure=clear, frozen_revision=revision):
+            return ('bind', '--split', path, '--split-sha256', value, '--captures', folder,
+                    '--frozen-revision', frozen_revision, '--read-root', read_root, '--exposure', exposure)
+
+        def attempt(name, expected, prepare=None, *, pin_value=None, **options):
             home = scratch / ('Try' + str(len(passed)))
             shutil.copytree(first, home)
             folder = scratch / ('Cap' + str(len(passed)))
             shutil.copytree(captures, folder)
             value = (prepare(home, folder) if prepare else None) or pin_value or split_pin
-            refused('bind: ' + name, expected, 'bind', '--split', home / 'Split.json', '--split-sha256', value, '--captures', folder, *extra)
+            refused('bind: ' + name, expected, *bind_args(home / 'Split.json', value, folder, **options))
+            if (home / 'Binding.json').exists():
+                raise SystemExit('FAIL refused bind left a Binding.json')
+
+        args = bind_args(split, split_pin, captures)
+        for flag in ('--frozen-revision', '--read-root', '--exposure'):
+            i = args.index(flag)
+            code, out, err = run(*args[:i], *args[i + 2:])
+            if code != 2 or flag not in err.splitlines()[-1] or (first / 'Binding.json').exists():
+                raise SystemExit(f'FAIL bind did not require {flag}: {out or err}')
+            passed.append(f'bind requires {flag}')
 
         def remove(home, folder):
             (folder / (base['save'] + '.SLDPRT')).unlink()
@@ -166,12 +203,14 @@ def main():
             path = home / 'Split.json'
             path.write_bytes(path.read_bytes().replace(b'"publication": false', b'"publication": true'))
 
-        def rule_changed(home, folder):
-            path = home / 'Split.json'
-            value = json.loads(path.read_bytes())
-            value['rule_sha256'] = '0' * 64
-            save_json(path, value)
-            return pin(path)
+        def change_split(change):
+            def prepare(home, folder):
+                path = home / 'Split.json'
+                value = json.loads(path.read_bytes())
+                change(value)
+                save_json(path, value)
+                return pin(path)
+            return prepare
 
         def record(change, save=None):
             return lambda home, folder: edit(folder, save or base['save'], change)
@@ -182,8 +221,23 @@ def main():
         attempt('changed request', 'request changed', request_changed)
         attempt('wrong split pin', 'split changed', None, pin_value='f' * 64)
         attempt('changed split', 'split changed', split_changed)
-        attempt('changed rule', 'rule changed since the split was frozen', rule_changed)
+        attempt('changed split with a replacement pin', 'committed capture Split.json',
+                change_split(lambda s: s.update(publication=True)))
+        attempt('unknown commit', 'frozen revision is not a local commit', frozen_revision='f' * 40)
+        attempt('duplicate request id with a replacement pin', 'duplicate request id',
+                change_split(lambda s: s['cases'][0]['saves'].append(s['cases'][0]['saves'][0])))
+        attempt('duplicate request file with a replacement pin', 'duplicate request file', change_split(
+            lambda s: s['cases'][0]['saves'][1].update(request=s['cases'][0]['saves'][0]['request'].swapcase())))
+        attempt('duplicate case with a replacement pin', 'duplicate case id',
+                change_split(lambda s: s['cases'].append(s['cases'][0])))
         attempt('reserved source', 'marked reserved', record(lambda r: r.update(reserved=True)))
+        def wrap(r):
+            wrapper = {'record': {'template': dict(r)}}
+            r.clear()
+            r.update(wrapper)
+
+        attempt('wrapped template instead of record contents', 'record fields differ', record(wrap))
+        attempt('unhealthy save', 'open or save status', record(lambda r: r['save_status'].update(saved=False)))
         attempt('source hash differs', 'source hash differs', record(lambda r: r.update(source_sha256='0' * 64)))
         attempt('unhealthy open', 'open or save status', record(lambda r: r.update(open_status=dict(errors=0, warnings=1))))
         attempt('two bodies', 'not a single solid body', record(lambda r: r.update(native_body_count=2)))
@@ -209,6 +263,24 @@ def main():
         attempt('centre moves off one axis', 'exactly one axis', record(shifted(still, 0.5)))
         attempt('centre shift inconsistent', 'shift inconsistent', record(shifted(moving, 0.3)))
         attempt('centre off the profile centroid', 'profile centroid', both(still, 0.5))
+        def all_positive_z(home, folder):
+            for req in requests(split):
+                c = req['part']['depth_mm'] / 2
+                u, v = req['planning']['profile_centroid_mm']
+                edit(folder, req['save'], lambda r: r.update(centre_of_mass_mm=[u, v, c]))
+
+        def flip_cases(case_ids):
+            def prepare(home, folder):
+                for req in requests(split):
+                    if req['case_id'] in case_ids:
+                        axis = PLANES[req['part']['sketch_plane']].index(1)
+                        edit(folder, req['save'], lambda r: r['centre_of_mass_mm'].__setitem__(axis, -r['centre_of_mass_mm'][axis]))
+            return prepare
+
+        attempt('all centres shift along +Z', 'not perpendicular', all_positive_z)
+        attempt('duplicate measured direction on one plane', 'six measured directions are not distinct', flip_cases({base['case_id']}))
+        same_plane = {r['case_id'] for r in requests(split) if r['part']['sketch_plane'] == base['part']['sketch_plane']}
+        attempt('distinct directions but both signs swapped on one plane', 'built differently from the request', flip_cases(same_plane))
         attempt('synthetic and real mixed', 'mixed', record(lambda r: r.update(synthetic=False)))
 
         def duplicate(home, folder):
@@ -219,31 +291,72 @@ def main():
         part_hash = pin(captures / (base['save'] + '.SLDPRT'))
         exposure = scratch / 'Exposure.json'
         save_json(exposure, dict(status='complete', tokens=['sha256:' + part_hash]))
-        attempt('part already exposed', 'already read or exposed', None, '--exposure', exposure)
+        attempt('part already exposed', 'already read or exposed', exposure=exposure)
         held = scratch / 'Held.json'
         save_json(held, dict(status='held', reason='synthetic held history', tokens=None))
-        attempt('exposure history held', 'exposure history is held', None, '--exposure', held)
+        attempt('exposure history held', 'exposure history is held', exposure=held)
+        no_tokens = scratch / 'NoTokens.json'
+        save_json(no_tokens, dict(status='complete'))
+        attempt('exposure history missing tokens', 'no token list', exposure=no_tokens)
         reads = scratch / 'Reads'
-        (reads / part_hash).mkdir(parents=True)
-        attempt('part already read', 'already read', None, '--read-root', reads)
-        hidden = scratch / 'holdout'
-        shutil.copytree(captures, hidden)
-        refused('bind: excluded captures path', 'reserved or excluded', 'bind', '--split', split, '--split-sha256', split_pin, '--captures', hidden)
+        (reads / 'Output' / part_hash.upper()).mkdir(parents=True)
+        attempt('part already read into a nested hash folder', 'already read', read_root=reads)
+
+        receipts = scratch / 'Receipts'
+        (receipts / 'Output' / 'ByPathHash').mkdir(parents=True)
+        receipt = receipts / 'Output' / 'ByPathHash' / 'receipt.json'
+        save_json(receipt, dict(source='elsewhere.SLDPRT', sha256=part_hash.upper()))
+        attempt('standalone reader receipt without an index', 'hash appears in receipt.json', read_root=receipts)
+        indexes = scratch / 'Indexes'
+        (indexes / 'Output').mkdir(parents=True)
+        save_json(indexes / 'Output' / 'Documents.json', dict(documents={'elsewhere.SLDPRT': dict(sha256=part_hash)}))
+        attempt('nested reader index without a receipt', 'hash appears in Documents.json', read_root=indexes)
+        invalid = scratch / 'Invalid'
+        invalid.mkdir()
+        (invalid / 'receipt.json').write_text('{', encoding='utf-8')
+        attempt('malformed reader receipt fails closed', 'Expecting property name', read_root=invalid)
+
+        excluded = scratch / 'HoLdOuT'
+        shutil.copytree(captures, excluded)
+        refused('bind: excluded captures path', 'reserved or excluded', *bind_args(split, split_pin, excluded))
+
+        alias = scratch / 'Alias'
+        try:
+            alias.symlink_to(excluded, target_is_directory=True)
+        except OSError as error:
+            if sys.platform != 'win32' or getattr(error, 'winerror', None) != 1314:
+                raise
+            print('SKIP symlink checks: Windows account lacks symlink privilege')
+        else:
+            refused('bind: captures link into a reserved path', 'reserved or excluded', *bind_args(split, split_pin, alias))
+
+            def link_part(target):
+                def prepare(home, folder):
+                    path = folder / base['file']
+                    path.unlink()
+                    path.symlink_to(target)
+                return prepare
+
+            attempt('save link into a reserved path', 'reserved or excluded', link_part(excluded / base['file']))
+            attempt('save link to a non-reserved path', 'redirected path', link_part(captures / base['file']))
+            links = scratch / 'LinkedReads'
+            links.mkdir()
+            (links / 'Nested').symlink_to(receipts, target_is_directory=True)
+            attempt('redirected reader receipt subtree', 'redirected path', read_root=links)
 
         twin = scratch / 'Twin'
         shutil.copytree(again, twin)
-        clean = scratch / 'Clean'
-        (clean / 'Empty').mkdir(parents=True)
-        bound = ok('bind synthetic captures', 'bind', '--split', split, '--split-sha256', split_pin, '--captures', captures, '--read-root', clean / 'Empty')
+        bound = ok('bind synthetic captures', *bind_args(split, split_pin, captures))
         printed = json.dumps(bound)
-        if set(bound) != {'status', 'saves', 'binding_sha256'} or bound['status'] != 'bound_synthetic' or any(w in printed for w in ('Plane', 'direction', 'centre')):
-            raise SystemExit('FAIL bind summary reveals more than its status')
+        if set(bound) != {'status', 'saves', 'binding_sha256', 'frozen_revision'} or bound['status'] != 'bound_synthetic' or any(w in printed for w in ('Plane', 'direction', 'centre')):
+            raise SystemExit('FAIL bind summary reveals more than its status and frozen revision')
         binding = json.loads((first / 'Binding.json').read_bytes())
-        if binding['synthetic'] is not True or binding['rule_run'] is not False or 'centre' in json.dumps(binding) or len(binding['saves']) != 12:
+        if (binding['synthetic'] is not True or binding['rule_run'] is not False or 'centre' in json.dumps(binding) or len(binding['saves']) != 12
+                or bound['frozen_revision'] != revision or binding['split']['frozen_revision'] != revision):
             raise SystemExit('FAIL binding content')
-        passed.append('binding is marked synthetic, holds hashes only, and names no measured value')
-        refused('bind twice', 'already bound', 'bind', '--split', split, '--split-sha256', split_pin, '--captures', captures)
-        ok('bind the identical twin split', 'bind', '--split', twin / 'Split.json', '--split-sha256', split_pin, '--captures', captures)
+        passed.append('binding is synthetic, records its committed frozen revision and discloses no measured values')
+        refused('bind twice', 'already bound', *bind_args(split, split_pin, captures))
+        ok('bind the identical twin split', *bind_args(twin / 'Split.json', split_pin, captures))
         if (twin / 'Binding.json').read_bytes() != (first / 'Binding.json').read_bytes():
             raise SystemExit('FAIL binding is not deterministic')
         passed.append('identical binding from an identical split')

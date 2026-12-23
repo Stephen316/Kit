@@ -57,6 +57,14 @@
     "sketch_plane": "Top Plane",
     "source_depth_mm": 21.03
   },
+  "build_expectation": {
+    "evidence": "re/NativePlacement2026/Receipts/solidworks-010.json",
+    "world_direction": [
+      0,
+      1,
+      0
+    ]
+  },
   "capture_authorized": false,
   "capture_program": {
     "closest": {

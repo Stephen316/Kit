@@ -53,6 +53,14 @@
     "sketch_plane": "Front Plane",
     "source_depth_mm": 20.23
   },
+  "build_expectation": {
+    "evidence": "re/automation/Acceptance/PrincipalBossDirection/Run/Training.json",
+    "world_direction": [
+      0,
+      0,
+      1
+    ]
+  },
   "capture_authorized": false,
   "capture_program": {
     "closest": {
