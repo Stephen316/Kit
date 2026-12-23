@@ -1,0 +1,340 @@
+{
+  "_meta": {
+    "family": "family:loft",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted searches for loft, blend, blendcut, blendrefsurface, moBlend_c and each loft recipe ID across the requested research, capture, documentation and SOLIDWORKS adapter paths; read matching code and documents, catalogue, open PR index and changed-file lists, and selected PR head files. No network, CAD execution, restricted cases or native files.",
+    "limitations": [
+      "Targeted search is not proof of absence; empty reader lists mean no feature-specific reader was found in this audit.",
+      "The support matrix and historical corpus inventory describe earlier snapshots, not current feature acceptance.",
+      "Open PR content is unmerged research; compile and synthetic checks are not native creation or acceptance.",
+      "No vendor binaries, reserved cases or part files were inspected."
+    ]
+  },
+  "subfeatures": [
+    {
+      "id": "family:loft:boss-base-loft",
+      "name": "Boss base loft",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older matrix says opaque native definitions lie outside portable semantics; it does not establish loft acceptance.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 121,
+          "title": "feat(solidworks): build generative archives and native construction research",
+          "url": "https://github.com/TryUniCAD/Kit/pull/121",
+          "claim": "Its installed API inventory describes the loft creation interface and profile, guide and tangency access; it records no authored native file and leaves archive fields and construction rules open."
+        },
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Its changed research capture includes the two-profile boss loft baseline; native creation, selection and reopen remain unverified."
+        },
+        {
+          "number": 752,
+          "title": "Check SolidWorks capture API usage before native capture",
+          "url": "https://github.com/TryUniCAD/Kit/pull/752",
+          "claim": "Its changed research capture includes the two-profile boss loft baseline; native creation, selection and reopen remain unverified."
+        },
+        {
+          "number": 754,
+          "title": "feat(capture): inventory solidworks features and configure shared inserts",
+          "url": "https://github.com/TryUniCAD/Kit/pull/754",
+          "claim": "Its changed research capture includes the two-profile boss loft baseline; native creation, selection and reopen remain unverified."
+        },
+        {
+          "number": 757,
+          "title": "feat(research): run the offline gap supervisor unattended on Windows",
+          "url": "https://github.com/TryUniCAD/Kit/pull/757",
+          "claim": "Its changed research capture includes the two-profile boss loft baseline; native creation, selection and reopen remain unverified."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "Documentation/Reference/Research/NeutralContractAudit.md",
+          "section": "Demonstrated gaps and owning steps, G05",
+          "claim": "The inspected neutral contract records a loft label without a complete dedicated typed definition.",
+          "quote": "Labels exist for sweep, loft, draft, mirror, helix and offset without complete dedicated typed definitions in the inspected feature model"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "The generic construction path ends in native metadata fallback when its earlier typed branches do not apply; this is not a loft-specific semantic reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/RequireBossDef.py",
+          "section": "RequireBossDef",
+          "claim": "The plain boss preparation path rejects inputs without an actual create extrusion definition; this is not a general statement about every writer route.",
+          "quote": "raise ValueError(\"plain boss requires an actual create extrusion definition\")"
+        }
+      ]
+    },
+    {
+      "id": "family:loft:cut-loft",
+      "name": "Cut loft",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older matrix says opaque native definitions lie outside portable semantics; it does not establish loft acceptance.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Its changed research capture includes the two-profile cut loft baseline; native creation, selection and reopen remain unverified."
+        },
+        {
+          "number": 752,
+          "title": "Check SolidWorks capture API usage before native capture",
+          "url": "https://github.com/TryUniCAD/Kit/pull/752",
+          "claim": "Its changed research capture includes the two-profile cut loft baseline; native creation, selection and reopen remain unverified."
+        },
+        {
+          "number": 754,
+          "title": "feat(capture): inventory solidworks features and configure shared inserts",
+          "url": "https://github.com/TryUniCAD/Kit/pull/754",
+          "claim": "Its changed research capture includes the two-profile cut loft baseline; native creation, selection and reopen remain unverified."
+        },
+        {
+          "number": 757,
+          "title": "feat(research): run the offline gap supervisor unattended on Windows",
+          "url": "https://github.com/TryUniCAD/Kit/pull/757",
+          "claim": "Its changed research capture includes the two-profile cut loft baseline; native creation, selection and reopen remain unverified."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "Documentation/Reference/Research/NeutralContractAudit.md",
+          "section": "Demonstrated gaps and owning steps, G05",
+          "claim": "The inspected neutral contract records a loft label without a complete dedicated typed definition.",
+          "quote": "Labels exist for sweep, loft, draft, mirror, helix and offset without complete dedicated typed definitions in the inspected feature model"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "The generic construction path ends in native metadata fallback when its earlier typed branches do not apply; this is not a loft-specific semantic reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/RequireBossDef.py",
+          "section": "RequireBossDef",
+          "claim": "The plain boss preparation path rejects inputs without an actual create extrusion definition; this is not a general statement about every writer route.",
+          "quote": "raise ValueError(\"plain boss requires an actual create extrusion definition\")"
+        }
+      ]
+    },
+    {
+      "id": "family:loft:surface-loft",
+      "name": "Surface loft",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older matrix says opaque native definitions lie outside portable semantics; it does not establish loft acceptance.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Its changed research capture includes the surface loft baseline; native creation, selection and reopen remain unverified."
+        },
+        {
+          "number": 752,
+          "title": "Check SolidWorks capture API usage before native capture",
+          "url": "https://github.com/TryUniCAD/Kit/pull/752",
+          "claim": "Its changed research capture includes the surface loft baseline; native creation, selection and reopen remain unverified."
+        },
+        {
+          "number": 754,
+          "title": "feat(capture): inventory solidworks features and configure shared inserts",
+          "url": "https://github.com/TryUniCAD/Kit/pull/754",
+          "claim": "Its changed research capture includes the surface loft baseline; native creation, selection and reopen remain unverified."
+        },
+        {
+          "number": 757,
+          "title": "feat(research): run the offline gap supervisor unattended on Windows",
+          "url": "https://github.com/TryUniCAD/Kit/pull/757",
+          "claim": "Its changed research capture includes the surface loft baseline; native creation, selection and reopen remain unverified."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "Documentation/Reference/Research/NeutralContractAudit.md",
+          "section": "Demonstrated gaps and owning steps, G05",
+          "claim": "The inspected neutral contract records a loft label without a complete dedicated typed definition.",
+          "quote": "Labels exist for sweep, loft, draft, mirror, helix and offset without complete dedicated typed definitions in the inspected feature model"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "The generic construction path ends in native metadata fallback when its earlier typed branches do not apply; this is not a loft-specific semantic reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/RequireBossDef.py",
+          "section": "RequireBossDef",
+          "claim": "The plain boss preparation path rejects inputs without an actual create extrusion definition; this is not a general statement about every writer route.",
+          "quote": "raise ValueError(\"plain boss requires an actual create extrusion definition\")"
+        }
+      ]
+    },
+    {
+      "id": "family:loft:thin-loft",
+      "name": "Thin loft",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older matrix says opaque native definitions lie outside portable semantics; it does not establish loft acceptance.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Its changed research capture includes the thin circular loft baseline; native creation, wall direction and reopen remain unverified."
+        },
+        {
+          "number": 752,
+          "title": "Check SolidWorks capture API usage before native capture",
+          "url": "https://github.com/TryUniCAD/Kit/pull/752",
+          "claim": "Its changed research capture includes the thin circular loft baseline; native creation, wall direction and reopen remain unverified."
+        },
+        {
+          "number": 754,
+          "title": "feat(capture): inventory solidworks features and configure shared inserts",
+          "url": "https://github.com/TryUniCAD/Kit/pull/754",
+          "claim": "Its changed research capture includes the thin circular loft baseline; native creation, wall direction and reopen remain unverified."
+        },
+        {
+          "number": 757,
+          "title": "feat(research): run the offline gap supervisor unattended on Windows",
+          "url": "https://github.com/TryUniCAD/Kit/pull/757",
+          "claim": "Its changed research capture includes the thin circular loft baseline; native creation, wall direction and reopen remain unverified."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "Documentation/Reference/Research/NeutralContractAudit.md",
+          "section": "Demonstrated gaps and owning steps, G05",
+          "claim": "The inspected neutral contract records a loft label without a complete dedicated typed definition.",
+          "quote": "Labels exist for sweep, loft, draft, mirror, helix and offset without complete dedicated typed definitions in the inspected feature model"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "The generic construction path ends in native metadata fallback when its earlier typed branches do not apply; this is not a loft-specific semantic reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/RequireBossDef.py",
+          "section": "RequireBossDef",
+          "claim": "The plain boss preparation path rejects inputs without an actual create extrusion definition; this is not a general statement about every writer route.",
+          "quote": "raise ValueError(\"plain boss requires an actual create extrusion definition\")"
+        }
+      ]
+    },
+    {
+      "id": "family:loft:centerline-loft",
+      "name": "Centerline loft",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older matrix says opaque native definitions lie outside portable semantics; it does not establish loft acceptance.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Its changed research capture includes the circular centerline loft baseline; native creation, selection and reopen remain unverified."
+        },
+        {
+          "number": 752,
+          "title": "Check SolidWorks capture API usage before native capture",
+          "url": "https://github.com/TryUniCAD/Kit/pull/752",
+          "claim": "Its changed research capture includes the circular centerline loft baseline; native creation, selection and reopen remain unverified."
+        },
+        {
+          "number": 754,
+          "title": "feat(capture): inventory solidworks features and configure shared inserts",
+          "url": "https://github.com/TryUniCAD/Kit/pull/754",
+          "claim": "Its changed research capture includes the circular centerline loft baseline; native creation, selection and reopen remain unverified."
+        },
+        {
+          "number": 757,
+          "title": "feat(research): run the offline gap supervisor unattended on Windows",
+          "url": "https://github.com/TryUniCAD/Kit/pull/757",
+          "claim": "Its changed research capture includes the circular centerline loft baseline; native creation, selection and reopen remain unverified."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "Documentation/Reference/Research/NeutralContractAudit.md",
+          "section": "Demonstrated gaps and owning steps, G05",
+          "claim": "The inspected neutral contract records a loft label without a complete dedicated typed definition.",
+          "quote": "Labels exist for sweep, loft, draft, mirror, helix and offset without complete dedicated typed definitions in the inspected feature model"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "The generic construction path ends in native metadata fallback when its earlier typed branches do not apply; this is not a loft-specific semantic reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/RequireBossDef.py",
+          "section": "RequireBossDef",
+          "claim": "The plain boss preparation path rejects inputs without an actual create extrusion definition; this is not a general statement about every writer route.",
+          "quote": "raise ValueError(\"plain boss requires an actual create extrusion definition\")"
+        }
+      ]
+    },
+    {
+      "id": "family:loft:loft-to-point",
+      "name": "Loft to point",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older matrix says opaque native definitions lie outside portable semantics; it does not establish loft acceptance.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "Documentation/Reference/Research/NeutralContractAudit.md",
+          "section": "Demonstrated gaps and owning steps, G05",
+          "claim": "The inspected neutral contract records a loft label without a complete dedicated typed definition.",
+          "quote": "Labels exist for sweep, loft, draft, mirror, helix and offset without complete dedicated typed definitions in the inspected feature model"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "The generic construction path ends in native metadata fallback when its earlier typed branches do not apply; this is not a loft-specific semantic reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/RequireBossDef.py",
+          "section": "RequireBossDef",
+          "claim": "The plain boss preparation path rejects inputs without an actual create extrusion definition; this is not a general statement about every writer route.",
+          "quote": "raise ValueError(\"plain boss requires an actual create extrusion definition\")"
+        }
+      ]
+    }
+  ]
+}

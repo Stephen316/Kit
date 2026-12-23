@@ -1,0 +1,69 @@
+{
+  "_meta": {
+    "family": "family:boundary",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline inspection of the family catalogue, FeatureRecipeSpecs, CorpusCoverage, records, writer research, archive, measurements, P01–P04 capture and acceptance material, 2026 research, gotchas, changes, references, SOLIDWORKS Core and Archive source, and open PR metadata and selected PR 749 files. Targeted searches used boundary boss, boundary cut, boundary surface, boundary blend, NetBlend, moBoundary and moBlend. No native part, CAD runtime or network was used.",
+    "limitations": [
+      "Searches are targeted, not exhaustive; an empty reader list is not proof that no reader exists elsewhere.",
+      "Recipe text is a proposed construction, not a capture. The coverage census is historical and measures its own committed-corpus scope.",
+      "The open PR is not in the inspected revision; its synthetic checks and reported observation are not present-revision implementation or native acceptance.",
+      "No reserved cases, hidden cases, canaries, V8 or P05 paths or revolve parts were opened."
+    ]
+  },
+  "records": [
+    {
+      "item": "Direction one curves, direction two curves, influence, curvature, alignment and merge: legal domains, field owners and combinations remain unknown.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:boundary subfeatures options and option_domain_status",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:boundary:boundary-boss-base",
+        "family:boundary:boundary-cut",
+        "family:boundary:boundary-surface"
+      ],
+      "stage": "decode",
+      "quote": "Unverified research axes; not legal value combinations"
+    },
+    {
+      "item": "Boundary native class identity, feature-specific fields, ordered curve references and their direction bindings remain unresolved; a generic native fallback does not supply their semantics.",
+      "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+      "section": "FeatureKindA",
+      "quote": "return KFeatureKindByNative.get(Feature.kind.casefold().strip(), FeatureKind.NATIVE)",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:boundary:boundary-boss-base",
+        "family:boundary:boundary-cut",
+        "family:boundary:boundary-surface"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "An independently derived boundary-feature writer and per-feature native output remain open; the historical family census lists no boundary writer.",
+      "file": "re/solidworks/CorpusCoverage.md",
+      "section": "Feature family x SOLIDWORKS version coverage",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:boundary:boundary-boss-base",
+        "family:boundary:boundary-cut",
+        "family:boundary:boundary-surface"
+      ],
+      "stage": "write",
+      "quote": "| boundary family                 | surface       | no        | no           |       0 | -                                 |"
+    },
+    {
+      "item": "Revision-bound target-application checks, healthy controls, feature semantics and driving edit/recompute/restore evidence for boundary output remain open.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:boundary acceptance",
+      "kind": "independent evidence unavailable",
+      "blocking_subfeature_ids": [
+        "family:boundary:boundary-boss-base",
+        "family:boundary:boundary-cut",
+        "family:boundary:boundary-surface"
+      ],
+      "stage": "verify",
+      "quote": "Target application checks with healthy controls, feature tree and geometry or domain semantics."
+    }
+  ]
+}

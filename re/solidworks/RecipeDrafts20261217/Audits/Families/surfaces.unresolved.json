@@ -1,0 +1,118 @@
+{
+  "_meta": {
+    "family": "family:surfaces",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline read of the pinned catalogue and feature recipes, support matrix, corpus, gotchas, feature-kind map, adapter feature construction and native class layouts; targeted searches for surface family names, recipe IDs and radiate native identifiers in records, writer research, archive, measurements, automation acceptance and paired captures, feature ladders, documentation and adapter source; offline open-PR titles, bodies and file lists and selected PR 754 documents. No CAD process or tests of conversion.",
+    "limitations": [
+      "Searches are targeted, not exhaustive; absence of a reader or measured capture here is not proof of absence.",
+      "Recipes are proposed cases, not recorded runs; native class-name recognition and feature-kind classification do not establish semantic reconstruction.",
+      "The support matrix states an earlier inspected revision; open PR material is not part of the pinned revision or current native acceptance.",
+      "Source inspection was restricted to non-reserved paths; no hidden or reserved cases or vendor software were opened."
+    ]
+  },
+  "records": [
+    {
+      "item": "Native ownership and legal option domains for boundary loops, distance, direction, tangent normal, curvature, control curves and thickness pairing remain research axes, not established combinations.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:surfaces subfeatures option_domain_status",
+      "kind": "unproven option domains",
+      "blocking_subfeature_ids": [
+        "family:surfaces:planar-surface",
+        "family:surfaces:offset-surface",
+        "family:surfaces:radiate-surface",
+        "family:surfaces:ruled-surface",
+        "family:surfaces:filled-surface",
+        "family:surfaces:mid-surface",
+        "family:surfaces:surface-from-mesh"
+      ],
+      "stage": "decode",
+      "quote": "Unverified research axes; not legal value combinations"
+    },
+    {
+      "item": "Target application geometry and feature-tree checks remain required for each family member; this offline audit has not established them.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:surfaces subfeatures acceptance",
+      "kind": "missing acceptance",
+      "blocking_subfeature_ids": [
+        "family:surfaces:planar-surface",
+        "family:surfaces:offset-surface",
+        "family:surfaces:radiate-surface",
+        "family:surfaces:ruled-surface",
+        "family:surfaces:filled-surface",
+        "family:surfaces:mid-surface",
+        "family:surfaces:surface-from-mesh"
+      ],
+      "stage": "verify",
+      "quote": "Target application checks with healthy controls, feature tree and geometry or domain semantics."
+    },
+    {
+      "item": "Feature-specific surface definitions and references remain unresolved when the common constructor selects native fallback.",
+      "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+      "section": "BuildFeature",
+      "kind": "semantic decoding gap",
+      "blocking_subfeature_ids": [
+        "family:surfaces:planar-surface",
+        "family:surfaces:offset-surface",
+        "family:surfaces:radiate-surface",
+        "family:surfaces:ruled-surface",
+        "family:surfaces:filled-surface",
+        "family:surfaces:mid-surface",
+        "family:surfaces:surface-from-mesh"
+      ],
+      "stage": "decode",
+      "quote": "return NativeFallback(Feature, Operation)"
+    },
+    {
+      "item": "A generative surface-feature writing path is not established by the documented neutral output profile.",
+      "file": "Documentation/Reference/Adapters/Solidworks.md",
+      "section": "Native part writer",
+      "kind": "writer profile gap",
+      "blocking_subfeature_ids": [
+        "family:surfaces:planar-surface",
+        "family:surfaces:offset-surface",
+        "family:surfaces:radiate-surface",
+        "family:surfaces:ruled-surface",
+        "family:surfaces:filled-surface",
+        "family:surfaces:mid-surface",
+        "family:surfaces:surface-from-mesh"
+      ],
+      "stage": "write",
+      "quote": "document with one active configuration, one closed Front-plane line loop,\none forward blind boss, one driving depth parameter `D1` and one solid."
+    },
+    {
+      "item": "Resolve the ruled recipe direction: a top face on XY has a Z normal, while the proposed -Y direction is in that plane.",
+      "file": "re/automation/FeatureRecipeSpecs.json",
+      "section": "recipes[id=surface-ruled].build",
+      "kind": "inconsistent geometric requirements",
+      "blocking_subfeature_ids": [
+        "family:surfaces:ruled-surface"
+      ],
+      "stage": "verify",
+      "quote": "Create a ruled surface normal to the top face along the edge (0, 0, 10)-(40, 0, 10), distance 5, pointing -Y."
+    },
+    {
+      "item": "The identity alternative named for radiate does not establish the owning feature definition, field meanings or links to recipe geometry.",
+      "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/SavedRefFields.py",
+      "section": "moEntityId_c expression class alternatives",
+      "kind": "identity ownership",
+      "blocking_subfeature_ids": [
+        "family:surfaces:radiate-surface"
+      ],
+      "stage": "decode",
+      "quote": "(\"literal\", \"moRadiateSurfIdRep_c\")"
+    },
+    {
+      "item": "The selected mesh facets and resulting surface association need recorded source and result evidence; the recipe only requests the operation.",
+      "file": "re/automation/FeatureRecipeSpecs.json",
+      "section": "recipes[id=surface-from-mesh].build",
+      "kind": "mesh-to-surface association",
+      "blocking_subfeature_ids": [
+        "family:surfaces:surface-from-mesh"
+      ],
+      "stage": "decode",
+      "quote": "Create a planar surface from the mesh facets of the top face (z = 10)."
+    }
+  ]
+}

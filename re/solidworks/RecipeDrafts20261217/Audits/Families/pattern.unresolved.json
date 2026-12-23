@@ -1,0 +1,162 @@
+{
+  "_meta": {
+    "family": "family:pattern",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline static search at the pinned revision for the eight recipe IDs, linear/circular/curve/sketch/table/fill/variable pattern and mirror terms, native pattern classes, feature-kind dispatch, dimension binding, archive records, corpus, gotchas, changes, reference documents, acceptance and capture inventories; inspected open PR metadata and relevant PR head record separately.",
+    "limitations": [
+      "Restricted paths and revolve parts were not opened; only permitted sources were searched.",
+      "Recipe specifications are hypotheses, not observations.",
+      "Historical generated-writer observations describe a removed recorded-program path, not the pinned production writer.",
+      "Open pull requests are separate proposals and are not evidence of implementation at the inspected revision.",
+      "No native application, new capture, conversion or independent acceptance was run."
+    ]
+  },
+  "records": [
+    {
+      "item": "Option domains remain unproven research axes: seed owner, directions, spacing, count, skips, geometry pattern, instance overrides, body scope, alignment.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:pattern option_domain_status",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:pattern:linear-pattern",
+        "family:pattern:circular-pattern",
+        "family:pattern:curve-driven-pattern",
+        "family:pattern:sketch-driven-pattern",
+        "family:pattern:table-driven-pattern",
+        "family:pattern:fill-pattern",
+        "family:pattern:variable-pattern",
+        "family:pattern:mirror-feature"
+      ],
+      "stage": "decode",
+      "quote": "Unverified research axes; not legal value combinations"
+    },
+    {
+      "item": "Revision-bound complete acceptance including target checks, driving edits and restoration remains to be established for each scope.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:pattern acceptance",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:pattern:linear-pattern",
+        "family:pattern:circular-pattern",
+        "family:pattern:curve-driven-pattern",
+        "family:pattern:sketch-driven-pattern",
+        "family:pattern:table-driven-pattern",
+        "family:pattern:fill-pattern",
+        "family:pattern:variable-pattern",
+        "family:pattern:mirror-feature"
+      ],
+      "stage": "verify",
+      "quote": "Driving edit, recompute and restore, including suppression and diagnostics."
+    },
+    {
+      "item": "Instance-count byte-copy offsets are absent in the pinned native reader; the count binding path returns empty for an empty offset list.",
+      "file": "src/convert/adapters/solidworks/Core/Native.py",
+      "section": "KFeatureCountCopies",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:pattern:linear-pattern",
+        "family:pattern:circular-pattern"
+      ],
+      "stage": "decode",
+      "quote": "KFeatureCountCopies: tuple[int, ...] = ()"
+    },
+    {
+      "item": "Earlier controlled pattern generation was removed; the pinned coverage statement restricts the writer to the bounded boss profile.",
+      "file": "re/solidworks/CorpusCoverage.md",
+      "section": "Feature family x SOLIDWORKS version coverage",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:pattern:linear-pattern",
+        "family:pattern:circular-pattern",
+        "family:pattern:curve-driven-pattern",
+        "family:pattern:sketch-driven-pattern",
+        "family:pattern:table-driven-pattern",
+        "family:pattern:fill-pattern",
+        "family:pattern:variable-pattern",
+        "family:pattern:mirror-feature"
+      ],
+      "stage": "write",
+      "quote": "Every other family is `no`, and the matched `extrude` output is a bounded subset, not the whole family."
+    },
+    {
+      "item": "The focused operation readers cannot construct a pattern operation when the preceding operation or count is absent, or the count is non-integral.",
+      "file": "src/convert/adapters/solidworks/Core/Native.py",
+      "section": "DecodeLinear and DecodeCircular guards",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:pattern:linear-pattern",
+        "family:pattern:circular-pattern"
+      ],
+      "stage": "decode",
+      "quote": "or StateData.LatestOperation is None\n        or CountValue is None\n        or (CountValue != int(CountValue))"
+    },
+    {
+      "item": "Curve path ownership and placement semantics remain to be mapped beyond the proposed example.",
+      "file": "re/automation/FeatureRecipeSpecs.json",
+      "section": "pattern-curve build",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:pattern:curve-driven-pattern"
+      ],
+      "stage": "decode",
+      "quote": "Pattern it 3 times along the top edge from (0, 0, 10) to (40, 0, 10), spacing 15."
+    },
+    {
+      "item": "Sketch-point owner and hole-instance bindings remain to be mapped beyond the proposed example.",
+      "file": "re/automation/FeatureRecipeSpecs.json",
+      "section": "pattern-sketch build",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:pattern:sketch-driven-pattern"
+      ],
+      "stage": "decode",
+      "quote": "On the top face, sketch points at (20, 10) and (30, 10) and pattern the hole to them."
+    },
+    {
+      "item": "Coordinate-table ownership and offset encoding remain to be mapped beyond the proposed example.",
+      "file": "re/automation/FeatureRecipeSpecs.json",
+      "section": "pattern-table build",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:pattern:table-driven-pattern"
+      ],
+      "stage": "decode",
+      "quote": "Pattern it with a coordinate table of offsets (10, 0) and (20, 5)."
+    },
+    {
+      "item": "Fill region, layout, margins and hole-instance definition remain to be mapped beyond the proposed example.",
+      "file": "re/automation/FeatureRecipeSpecs.json",
+      "section": "pattern-fill build",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:pattern:fill-pattern"
+      ],
+      "stage": "decode",
+      "quote": "Fill the top face with diameter 2 holes, depth 2, on a square layout with spacing 6 and margin 3."
+    },
+    {
+      "item": "Variable-instance table and per-instance dimension ownership remain to be mapped beyond the proposed example.",
+      "file": "re/automation/FeatureRecipeSpecs.json",
+      "section": "pattern-variable build",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:pattern:variable-pattern"
+      ],
+      "stage": "decode",
+      "quote": "Variable-pattern it to x = 20 with diameter 3 and to x = 32 with diameter 4."
+    },
+    {
+      "item": "Mirror plane and mirrored boss ownership remain to be mapped beyond the proposed example.",
+      "file": "re/automation/FeatureRecipeSpecs.json",
+      "section": "pattern-mirror build",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:pattern:mirror-feature"
+      ],
+      "stage": "decode",
+      "quote": "Mirror the boss feature about a plane at x = 20."
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "_meta": {
+    "family": "family:sketchsplines",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline read of the pinned catalogue, recipe IDs, coverage, spline/surface/equation/handle/curvature synonyms, native class names including sgSplineHandle, cptsSplineList_c and moSplineTangencyControl_c, research and acceptance records, documentation, source and open PR metadata and changed-file lists; read relevant source and one upstream change. No CAD or native captures were run.",
+    "limitations": [
+      "Targeted search is not proof of absence; empty reader and evidence lists mean no direct match found.",
+      "Recipes and the catalogue semantic cluster describe proposals, not measured captures.",
+      "The support matrix describes an earlier revision; the corpus coverage row uses family-level classification and zero keyword counts do not mean zero spline-bearing sketches.",
+      "The spline marker route is heuristic and does not establish native spline parameters or acceptance; the resolved layout and specialized profile readers have narrower refusal boundaries.",
+      "Open PR snapshot is not part of the inspected revision and does not establish native acceptance."
+    ]
+  },
+  "records": [
+    {
+      "item": "Unproven shared research axes: degree, knots, weights, periodicity, fit points, tangency and curvature. Their valid domains and applicability to each entry remain unknown.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "sketchsplines options / option_domain_status",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:sketchsplines:spline",
+        "family:sketchsplines:style-spline",
+        "family:sketchsplines:spline-on-surface",
+        "family:sketchsplines:equation-driven-sketch-curve",
+        "family:sketchsplines:spline-handles",
+        "family:sketchsplines:spline-curvature-control"
+      ],
+      "stage": "decode",
+      "quote": "Unverified research axes; not legal value combinations"
+    },
+    {
+      "item": "The native application checks, healthy controls, feature-tree and geometry/domain comparison remain required for each entry.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "sketchsplines acceptance",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sketchsplines:spline",
+        "family:sketchsplines:style-spline",
+        "family:sketchsplines:spline-on-surface",
+        "family:sketchsplines:equation-driven-sketch-curve",
+        "family:sketchsplines:spline-handles",
+        "family:sketchsplines:spline-curvature-control"
+      ],
+      "stage": "verify",
+      "quote": "Target application checks with healthy controls, feature tree and geometry or domain semantics."
+    },
+    {
+      "item": "Spline native degree, knots, weights, periodicity, fitting and editable references are not established by the point-count degree approximation.",
+      "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+      "section": "MarkerSpline",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sketchsplines:spline"
+      ],
+      "stage": "decode",
+      "quote": "Degree = min(3, len(Points) - 1)"
+    },
+    {
+      "item": "The resolved spline array refuses alternate bodies, leaving the refused grammar open.",
+      "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+      "section": "sgSketch splines",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sketchsplines:spline"
+      ],
+      "stage": "decode",
+      "quote": "BodyValue=(NativeField(\"Fail\", \"alternate sgSketch splines\"),)"
+    },
+    {
+      "item": "The styled array refuses alternate bodies and its relationship to the style-spline catalogue entry remains undetermined.",
+      "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+      "section": "sgSketch styled",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sketchsplines:style-spline"
+      ],
+      "stage": "decode",
+      "quote": "BodyValue=(NativeField(\"Fail\", \"alternate sgSketch styled\"),)"
+    },
+    {
+      "item": "The parametric array refuses alternate bodies and its relationship to the equation-curve entry remains undetermined.",
+      "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+      "section": "sgSketch parametric",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sketchsplines:equation-driven-sketch-curve"
+      ],
+      "stage": "decode",
+      "quote": "BodyValue=(NativeField(\"Fail\", \"alternate sgSketch parametric\"),)"
+    },
+    {
+      "item": "Surface-spline face ownership and surface parameterization are not determined by the proposed point check.",
+      "file": "re/automation/FeatureRecipeSpecs.json",
+      "section": "spline-on-surface expectation",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sketchsplines:spline-on-surface"
+      ],
+      "stage": "decode",
+      "quote": "Every sampled point lies at radius 10 from the Z axis."
+    },
+    {
+      "item": "Handle direction and weight native field ownership and encoding remain unknown.",
+      "file": "re/automation/FeatureRecipeSpecs.json",
+      "section": "spline-handles expectation",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sketchsplines:spline-handles"
+      ],
+      "stage": "decode",
+      "quote": "Record the handle direction and weight at the start point."
+    },
+    {
+      "item": "Curvature control native field ownership and radius encoding remain unknown.",
+      "file": "re/automation/FeatureRecipeSpecs.json",
+      "section": "spline-curvature expectation",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sketchsplines:spline-curvature-control"
+      ],
+      "stage": "decode",
+      "quote": "Record the curvature control. Expected radius of curvature 50 at (15, 5)."
+    },
+    {
+      "item": "Generative native writing for these spline-family entries is not established by the straight-segment and blind-boss output boundary described in the older matrix.",
+      "file": "Documentation/Reference/Operations/SupportMatrix.md",
+      "section": "File types, versions and feature boundaries",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sketchsplines:spline",
+        "family:sketchsplines:style-spline",
+        "family:sketchsplines:spline-on-surface",
+        "family:sketchsplines:equation-driven-sketch-curve",
+        "family:sketchsplines:spline-handles",
+        "family:sketchsplines:spline-curvature-control"
+      ],
+      "stage": "write",
+      "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+    }
+  ]
+}

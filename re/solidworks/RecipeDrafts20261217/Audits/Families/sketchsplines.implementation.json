@@ -1,0 +1,233 @@
+{
+  "_meta": {
+    "family": "family:sketchsplines",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline read of the pinned catalogue, recipe IDs, coverage, spline/surface/equation/handle/curvature synonyms, native class names including sgSplineHandle, cptsSplineList_c and moSplineTangencyControl_c, research and acceptance records, documentation, source and open PR metadata and changed-file lists; read relevant source and one upstream change. No CAD or native captures were run.",
+    "limitations": [
+      "Targeted search is not proof of absence; empty reader and evidence lists mean no direct match found.",
+      "Recipes and the catalogue semantic cluster describe proposals, not measured captures.",
+      "The support matrix describes an earlier revision; the corpus coverage row uses family-level classification and zero keyword counts do not mean zero spline-bearing sketches.",
+      "The spline marker route is heuristic and does not establish native spline parameters or acceptance; the resolved layout and specialized profile readers have narrower refusal boundaries.",
+      "Open PR snapshot is not part of the inspected revision and does not establish native acceptance."
+    ]
+  },
+  "subfeatures": [
+    {
+      "id": "family:sketchsplines:spline",
+      "name": "Spline",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "function/class": "MarkerCurve",
+          "verified_by_reading": true,
+          "scope": "Classifies markers longer than 128 as spline after earlier branches; length is a heuristic, not proof of spline identity.",
+          "quote": "if Marker.length > 128:\n        return \"spline\""
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "function/class": "MarkerSpline",
+          "verified_by_reading": true,
+          "scope": "Projects resolved referenced coordinates as 2-D spline points with a capped inferred degree; returns None for fewer than two.",
+          "quote": "if len(Points) < 2:\n        return None\n    Degree = min(3, len(Points) - 1)"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "function/class": "MarkerCurved",
+          "verified_by_reading": true,
+          "scope": "Dispatches spline markers to MarkerSpline and retains a native marker when projection returns None.",
+          "quote": "if GeomValue is None:\n        return (GeomKind.NATIVE, NativeMarkerA(Marker, ResolvedSemantic))"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The historical matrix limits its described part-output profile to a straight-segment loop and blind boss; this is not a spline-output claim.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Its snapshot contains an offline interpolation-spline capture/checking proposal; the change says no vendor application was run and native construction and reopening remain pending. This is not part of the inspected revision."
+        },
+        {
+          "number": 752,
+          "title": "Check SolidWorks capture API usage before native capture",
+          "url": "https://github.com/TryUniCAD/Kit/pull/752",
+          "claim": "Its changed-file snapshot contains the same offline interpolation-spline capture/checking proposal; its change entry says no vendor application was run."
+        },
+        {
+          "number": 754,
+          "title": "feat(capture): inventory solidworks features and configure shared inserts",
+          "url": "https://github.com/TryUniCAD/Kit/pull/754",
+          "claim": "Its changed-file snapshot contains the same offline interpolation-spline capture/checking proposal; its change entry says no vendor application was run."
+        },
+        {
+          "number": 757,
+          "title": "feat(research): run the offline gap supervisor unattended on Windows",
+          "url": "https://github.com/TryUniCAD/Kit/pull/757",
+          "claim": "Its changed-file snapshot contains the same offline interpolation-spline capture/checking proposal; its change entry says no vendor application was run."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "section": "sgSketch splines array",
+          "claim": "The resolved layout explicitly fails alternate spline array bodies; it does not describe all spline fields.",
+          "quote": "BodyValue=(NativeField(\"Fail\", \"alternate sgSketch splines\"),)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "MarkerSpline",
+          "claim": "The projection derives degree from resolved point count rather than reading native degree; knots, weights and periodicity are not established here.",
+          "quote": "Degree = min(3, len(Points) - 1)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/TypedResolved/Lines/CheckLineScope.py",
+          "section": "CheckLineScope",
+          "claim": "The specialized line-ring reader refuses mixed geometry; it is not a spline reader.",
+          "quote": "raise ValueError(\"typed line ring contains other geometry\")"
+        },
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage",
+          "claim": "The family-level census reports read yes and write no, but its zero sample number reflects keyword classification, not proof of zero spline-bearing sketches.",
+          "quote": "| sketch splines and curves       | surface       | yes       | no           |       0 | -"
+        }
+      ]
+    },
+    {
+      "id": "family:sketchsplines:style-spline",
+      "name": "Style spline",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The historical matrix limits its described part-output profile to a straight-segment loop and blind boss; this is not a spline-output claim.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "section": "sgSketch styled array",
+          "claim": "The layout fails alternate styled array bodies; association with the catalogue style-spline entry is not established.",
+          "quote": "BodyValue=(NativeField(\"Fail\", \"alternate sgSketch styled\"),)"
+        },
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage",
+          "claim": "The family-level census reports read yes and write no, but its zero sample number reflects keyword classification, not proof of zero spline-bearing sketches.",
+          "quote": "| sketch splines and curves       | surface       | yes       | no           |       0 | -"
+        }
+      ]
+    },
+    {
+      "id": "family:sketchsplines:spline-on-surface",
+      "name": "Spline on surface",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The historical matrix limits its described part-output profile to a straight-segment loop and blind boss; this is not a spline-output claim.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/automation/FeatureRecipeSpecs.json",
+          "section": "spline-on-surface expectation",
+          "claim": "The proposal requests radius-10 sampled points; it does not specify the native face-owner binding.",
+          "quote": "Every sampled point lies at radius 10 from the Z axis."
+        },
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage",
+          "claim": "The family-level census reports read yes and write no, but its zero sample number reflects keyword classification, not proof of zero spline-bearing sketches.",
+          "quote": "| sketch splines and curves       | surface       | yes       | no           |       0 | -"
+        }
+      ]
+    },
+    {
+      "id": "family:sketchsplines:equation-driven-sketch-curve",
+      "name": "Equation driven sketch curve",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The historical matrix limits its described part-output profile to a straight-segment loop and blind boss; this is not a spline-output claim.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "section": "sgSketch parametric array",
+          "claim": "The layout fails alternate parametric array bodies; association with the equation-curve entry is not established.",
+          "quote": "BodyValue=(NativeField(\"Fail\", \"alternate sgSketch parametric\"),)"
+        },
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage",
+          "claim": "The family-level census reports read yes and write no, but its zero sample number reflects keyword classification, not proof of zero spline-bearing sketches.",
+          "quote": "| sketch splines and curves       | surface       | yes       | no           |       0 | -"
+        }
+      ]
+    },
+    {
+      "id": "family:sketchsplines:spline-handles",
+      "name": "Spline handles",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The historical matrix limits its described part-output profile to a straight-segment loop and blind boss; this is not a spline-output claim.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/automation/FeatureRecipeSpecs.json",
+          "section": "spline-handles expectation",
+          "claim": "The recipe asks to record handle direction and weight but does not identify their native fields.",
+          "quote": "Record the handle direction and weight at the start point."
+        },
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage",
+          "claim": "The family-level census reports read yes and write no, but its zero sample number reflects keyword classification, not proof of zero spline-bearing sketches.",
+          "quote": "| sketch splines and curves       | surface       | yes       | no           |       0 | -"
+        }
+      ]
+    },
+    {
+      "id": "family:sketchsplines:spline-curvature-control",
+      "name": "Spline curvature control",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The historical matrix limits its described part-output profile to a straight-segment loop and blind boss; this is not a spline-output claim.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/automation/FeatureRecipeSpecs.json",
+          "section": "spline-curvature expectation",
+          "claim": "The recipe asks for a radius-of-curvature observation but does not identify the native control encoding.",
+          "quote": "Record the curvature control. Expected radius of curvature 50 at (15, 5)."
+        },
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage",
+          "claim": "The family-level census reports read yes and write no, but its zero sample number reflects keyword classification, not proof of zero spline-bearing sketches.",
+          "quote": "| sketch splines and curves       | surface       | yes       | no           |       0 | -"
+        }
+      ]
+    }
+  ]
+}

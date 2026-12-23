@@ -1,0 +1,118 @@
+{
+  "_meta": {
+    "family": "family:reference",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted searches for the seven catalogue IDs, reference plane, axis, point, coordinate system, center of mass, bounding box, mate reference, API names, recipes, and native mo classes across recipe specifications, corpus coverage, records, writer research, archive, measurements, selected capture/acceptance records, gotchas, changes, reference documentation and production adapters; read matching code and selected open PR metadata and files. No native execution.",
+    "limitations": [
+      "Targeted searches do not prove absence; empty reader or evidence lists do not establish that no other implementation or evidence exists.",
+      "The support matrix describes an older source revision and is not current acceptance evidence.",
+      "Recipes and capture builders describe intended experiments, not measured native runs; retained observations do not by themselves establish portable semantics or native conversion acceptance.",
+      "Only permitted offline files were examined; excluded reserved cases and native execution were outside scope."
+    ]
+  },
+  "records": [
+    {
+      "item": "The reference plane construction flags fa0, fa4 and fb4 lack established sign or reversal meanings",
+      "file": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksOffsetPlaneSourceGraph.md",
+      "section": "SOLIDWORKS offset-plane source graph",
+      "kind": "uninterpreted fields",
+      "blocking_subfeature_ids": [
+        "family:reference:reference-plane"
+      ],
+      "stage": "decode",
+      "quote": "The raw `fa0`, `fa4` and `fb4` fields remain distinct from any future sign or reversal interpretation."
+    },
+    {
+      "item": "Non-positive offset sign domain",
+      "file": "src/convert/adapters/solidworks/Core/Planes/ReadOffsetFrame.py",
+      "section": "ReadOffsetFrame",
+      "kind": "unqualified branch",
+      "blocking_subfeature_ids": [
+        "family:reference:reference-plane"
+      ],
+      "stage": "decode",
+      "quote": "raise ValueError(\"offset plane sign domain is unqualified\")"
+    },
+    {
+      "item": "Offset parents outside the measured principal frame",
+      "file": "src/convert/adapters/solidworks/Core/Planes/ReadOffsetFrame.py",
+      "section": "ReadOffsetFrame",
+      "kind": "unqualified parent frame",
+      "blocking_subfeature_ids": [
+        "family:reference:reference-plane"
+      ],
+      "stage": "decode",
+      "quote": "\"offset plane parent frame is outside the measured principal domain\""
+    },
+    {
+      "item": "Neutral live plane definitions are not added by the offset source graph change",
+      "file": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksOffsetPlaneSourceGraph.md",
+      "section": "SOLIDWORKS offset-plane source graph",
+      "kind": "missing neutral representation",
+      "blocking_subfeature_ids": [
+        "family:reference:reference-plane"
+      ],
+      "stage": "write",
+      "quote": "The change does not add a neutral live plane definition or change the legacy public support-plane binding."
+    },
+    {
+      "item": "Center-of-mass reference point returned runtime interface",
+      "file": "Documentation/Gotchas/Research/Workers/SolidWorks/Reference/CenterOfMassReferencePointInterface.md",
+      "section": "Observed behavior",
+      "kind": "unknown runtime interface",
+      "blocking_subfeature_ids": [
+        "family:reference:center-of-mass-reference"
+      ],
+      "stage": "verify",
+      "quote": "The actual returned runtime interface was not\nrecorded and remains unknown."
+    },
+    {
+      "item": "Reference option domains: defining references, placement, normal, handedness and live dependency",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:reference option_domain_status",
+      "kind": "unproven option domain",
+      "blocking_subfeature_ids": [
+        "family:reference:reference-plane",
+        "family:reference:reference-axis",
+        "family:reference:reference-point",
+        "family:reference:coordinate-system",
+        "family:reference:center-of-mass-reference",
+        "family:reference:bounding-box",
+        "family:reference:mate-reference"
+      ],
+      "stage": "decode",
+      "quote": "Unverified research axes; not legal value combinations"
+    },
+    {
+      "item": "Revision-bound native target application and driving-edit acceptance evidence for the family",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:reference acceptance",
+      "kind": "acceptance requirement",
+      "blocking_subfeature_ids": [
+        "family:reference:reference-plane",
+        "family:reference:reference-axis",
+        "family:reference:reference-point",
+        "family:reference:coordinate-system",
+        "family:reference:center-of-mass-reference",
+        "family:reference:bounding-box",
+        "family:reference:mate-reference"
+      ],
+      "stage": "verify",
+      "quote": "Target application checks with healthy controls, feature tree and geometry or domain semantics."
+    },
+    {
+      "item": "Reference capture builders still need native confirmation for coordinate direction and center of mass readback",
+      "file": "Documentation/Changes/Research/Capture/SolidworksReferenceGeometryBuilders.md",
+      "section": "Limits and evidence",
+      "kind": "pending native confirmation",
+      "blocking_subfeature_ids": [
+        "family:reference:coordinate-system",
+        "family:reference:center-of-mass-reference"
+      ],
+      "stage": "verify",
+      "quote": "Projection, view orientation, coordinate direction, and center of mass readback require particular native confirmation."
+    }
+  ]
+}

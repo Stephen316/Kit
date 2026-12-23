@@ -1,0 +1,137 @@
+{
+  "_meta": {
+    "family": "family:sketchslots",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline read of the family catalogue, recipe specs, coverage, slot and sgSlot native-class searches across research, acceptance, documentation, and production source; read matching reader bodies, open PR metadata, changed-file lists and selected PR texts. No CAD, source samples, tests, or network.",
+    "limitations": [
+      "Searches were targeted and do not prove absence; no native slot measurements were inspected at the pinned revision.",
+      "The support matrix explicitly describes an earlier revision. A generic line or arc decoder is not a slot-entity decoder.",
+      "Open PR descriptions and proposed research are not part of the inspected revision and do not establish acceptance.",
+      "The coverage census does not separately tag sketch sub-families; zero slot samples in that table is not proof of zero slots in sketches."
+    ]
+  },
+  "subfeatures": {
+    "family:sketchslots:straight-slot": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "family:sketchslots:straight-slot build",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes this specific sketch, not a measured capture.",
+        "quote": "On XY, draw a straight slot from (0, 0) to (30, 0) with width_mm = 10."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+        "section": "KSketchFields / sgSketch",
+        "kind": "decoder field",
+        "claim": "The sketch layout embeds a slot manager.",
+        "quote": "NativeField(\"Embed\", \"f588\", \"sk.sgSlotManager_c.FUN_4c59a5f0\")"
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+        "section": "KSketchFields / sgSlotManager",
+        "kind": "decoder field",
+        "claim": "The typed layout fails on a positive slot-array body.",
+        "quote": "\"slots\", \"i32\", BodyValue=( NativeField( \"Fail\", \"alternate sk.sgSlotManager_c.FUN_4c59a5f0 slots\" ), ), CountValue=\"n\", ModeValue=\"Positive\""
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+        "section": "SketchMarkers",
+        "kind": "decoder field",
+        "claim": "A marker containing sgSlot_c is skipped if it has no endpoint indices.",
+        "quote": "if Marker.endpoint_indices is None and b\"sgSlot_c\" in Marker.data: continue"
+      }
+    ],
+    "family:sketchslots:centerpoint-straight-slot": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "family:sketchslots:centerpoint-straight-slot build",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes this specific sketch, not a measured capture.",
+        "quote": "On XY, draw a centre-point straight slot centred on the origin, centre-to-centre length 30 along X, width 10."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+        "section": "KSketchFields / sgSketch",
+        "kind": "decoder field",
+        "claim": "The sketch layout embeds a slot manager.",
+        "quote": "NativeField(\"Embed\", \"f588\", \"sk.sgSlotManager_c.FUN_4c59a5f0\")"
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+        "section": "KSketchFields / sgSlotManager",
+        "kind": "decoder field",
+        "claim": "The typed layout fails on a positive slot-array body.",
+        "quote": "\"slots\", \"i32\", BodyValue=( NativeField( \"Fail\", \"alternate sk.sgSlotManager_c.FUN_4c59a5f0 slots\" ), ), CountValue=\"n\", ModeValue=\"Positive\""
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+        "section": "SketchMarkers",
+        "kind": "decoder field",
+        "claim": "A marker containing sgSlot_c is skipped if it has no endpoint indices.",
+        "quote": "if Marker.endpoint_indices is None and b\"sgSlot_c\" in Marker.data: continue"
+      }
+    ],
+    "family:sketchslots:three-point-arc-slot": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "family:sketchslots:three-point-arc-slot build",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes this specific sketch, not a measured capture.",
+        "quote": "On XY, draw a 3-point arc slot along the arc from (-20, 0) through (0, 20) to (20, 0), width 6."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+        "section": "KSketchFields / sgSketch",
+        "kind": "decoder field",
+        "claim": "The sketch layout embeds a slot manager.",
+        "quote": "NativeField(\"Embed\", \"f588\", \"sk.sgSlotManager_c.FUN_4c59a5f0\")"
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+        "section": "KSketchFields / sgSlotManager",
+        "kind": "decoder field",
+        "claim": "The typed layout fails on a positive slot-array body.",
+        "quote": "\"slots\", \"i32\", BodyValue=( NativeField( \"Fail\", \"alternate sk.sgSlotManager_c.FUN_4c59a5f0 slots\" ), ), CountValue=\"n\", ModeValue=\"Positive\""
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+        "section": "SketchMarkers",
+        "kind": "decoder field",
+        "claim": "A marker containing sgSlot_c is skipped if it has no endpoint indices.",
+        "quote": "if Marker.endpoint_indices is None and b\"sgSlot_c\" in Marker.data: continue"
+      }
+    ],
+    "family:sketchslots:centerpoint-arc-slot": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "family:sketchslots:centerpoint-arc-slot build",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes this specific sketch, not a measured capture.",
+        "quote": "On XY, draw a centre-point arc slot centred on the origin, radius 20 from 0 to 90 degrees, width 6."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+        "section": "KSketchFields / sgSketch",
+        "kind": "decoder field",
+        "claim": "The sketch layout embeds a slot manager.",
+        "quote": "NativeField(\"Embed\", \"f588\", \"sk.sgSlotManager_c.FUN_4c59a5f0\")"
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+        "section": "KSketchFields / sgSlotManager",
+        "kind": "decoder field",
+        "claim": "The typed layout fails on a positive slot-array body.",
+        "quote": "\"slots\", \"i32\", BodyValue=( NativeField( \"Fail\", \"alternate sk.sgSlotManager_c.FUN_4c59a5f0 slots\" ), ), CountValue=\"n\", ModeValue=\"Positive\""
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+        "section": "SketchMarkers",
+        "kind": "decoder field",
+        "claim": "A marker containing sgSlot_c is skipped if it has no endpoint indices.",
+        "quote": "if Marker.endpoint_indices is None and b\"sgSlot_c\" in Marker.data: continue"
+      }
+    ]
+  }
+}

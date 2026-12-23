@@ -1,0 +1,110 @@
+{
+  "_meta": {
+    "family": "family:curves",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline catalogue, recipe and source reading; searches for helix, spiral, projection, composite, XYZ/reference points, split line, intersection and native mo* curve classes across the specified records, writer research, archive, measurements, gotchas, changes, references, adapter and allowed capture directories; inspected open PR metadata, changed-path lists and matching PR-head documents.",
+    "limitations": [
+      "Searches were targeted, not exhaustive; no excluded or reserved examples were opened, no network, CAD, binary analysis, capture, conversion or native application run was used.",
+      "Recipe specifications are proposals, not measured feature results. Historical aggregate replay labels do not distinguish helix from spiral.",
+      "Open PR heads overlap and are separate from the inspected revision; offline compiler and synthetic receipt checks are not native creation or acceptance.",
+      "An empty feature-specific reader list means none was identified in the inspected paths; generic classification and fallback are recorded as gaps rather than readers."
+    ]
+  },
+  "subfeatures": {
+    "family:curves:helix": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=curve-helix].build",
+        "kind": "hypothesis",
+        "claim": "The proposed constant-pitch helix uses pitch 2, height 10, zero start angle and clockwise direction.",
+        "quote": "Create a constant-pitch helix: pitch 2, height 10, start angle 0, clockwise."
+      },
+      {
+        "file": "Documentation/Reference/Research/OfflinePartSemanticBacklog.md",
+        "section": "SOLIDWORKS priorities / native-only user-operation label inventory",
+        "kind": "hypothesis",
+        "claim": "The documented offline replay counts four native-only occurrences under the combined Helix/Spiral label; it is a reader inventory, not a capture, and does not separate the two subfeatures.",
+        "quote": "Helix/Spiral |           4 | Body-Delete/Keep |           3"
+      },
+      {
+        "file": "re/solidworks/archive/Grammar.md",
+        "section": "Open problems / every non-extrude operation",
+        "kind": "hypothesis",
+        "claim": "The historical study lists moHelix_c among classes for which that study derived no field layout; it is not a later feature decoder finding.",
+        "quote": "`moMirrorPattern_c`, `moShell_c`, `moChamfer`, `moHelix_c` are present in the V8 corpus and have known tree flag words, but no field layout was derived for any of them here."
+      }
+    ],
+    "family:curves:spiral": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=curve-spiral].build",
+        "kind": "hypothesis",
+        "claim": "The proposed spiral uses pitch 5 and three revolutions.",
+        "quote": "Create a spiral of pitch 5 with 3 revolutions."
+      },
+      {
+        "file": "Documentation/Reference/Research/OfflinePartSemanticBacklog.md",
+        "section": "SOLIDWORKS priorities / native-only user-operation label inventory",
+        "kind": "hypothesis",
+        "claim": "The documented offline replay counts four native-only occurrences under the combined Helix/Spiral label; it is a reader inventory, not a capture, and does not separate the two subfeatures.",
+        "quote": "Helix/Spiral |           4 | Body-Delete/Keep |           3"
+      }
+    ],
+    "family:curves:projected-curve": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=curve-projected].build",
+        "kind": "hypothesis",
+        "claim": "The proposed projected curve projects the line onto the cylinder side in +Y.",
+        "quote": "Project it onto the cylinder side face in +Y."
+      }
+    ],
+    "family:curves:composite-curve": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=curve-composite].build",
+        "kind": "hypothesis",
+        "claim": "The proposed composite joins three specified top edges.",
+        "quote": "Make a composite curve from top edges (0, 0)-(40, 0), (40, 0)-(40, 20) and (40, 20)-(0, 20) at z = 10."
+      }
+    ],
+    "family:curves:curve-through-xyz-points": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=curve-xyz].build",
+        "kind": "hypothesis",
+        "claim": "The proposed XYZ curve passes through three stated points.",
+        "quote": "Create a curve through (0, 0, 0), (10, 5, 5) and (20, 0, 10)."
+      }
+    ],
+    "family:curves:curve-through-reference-points": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=curve-ref-points].build",
+        "kind": "hypothesis",
+        "claim": "The proposed reference-point curve uses two specified vertices.",
+        "quote": "Create a curve through the vertices (0, 0, 10) and (40, 20, 10)."
+      }
+    ],
+    "family:curves:split-line": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=split-line].build",
+        "kind": "hypothesis",
+        "claim": "The proposed split uses a top-face sketch line at x = 20.",
+        "quote": "On the top face sketch a line x = 20 and split the top face with it."
+      }
+    ],
+    "family:curves:intersection-curve": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=sk-intersection].build",
+        "kind": "hypothesis",
+        "claim": "The proposed intersection is a sketch intersection with SeedBody.",
+        "quote": "Start a sketch on it and add the intersection curve with SeedBody."
+      }
+    ]
+  }
+}

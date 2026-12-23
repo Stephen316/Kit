@@ -1,0 +1,102 @@
+{
+  "_meta": {
+    "family": "family:chamfer",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline static search at the pinned revision for chamfer, moChamfer, Chamfer_c, native feature dispatch, recipe IDs, captures, records, writer studies, gotchas, support matrix and reader paths; reviewed offline open-PR metadata and the chamfer-specific proposals in PRs 240 and 121. No native execution or conversion.",
+    "limitations": [
+      "Recipe entries are proposals, not measurements; the selected one-edge research capture does not establish general mode coverage.",
+      "Historical field-program experiments are research records, not evidence that the pinned production writer emits their output.",
+      "Open upstream PRs are separate proposals; their code and reported results are not part of the inspected revision.",
+      "No reserved cases or native parts were opened; search results do not prove that unexamined evidence does not exist."
+    ]
+  },
+  "records": [
+    {
+      "item": "Unproven option domains and field ownership for distance one, distance two, angle, flip, references and tangent propagation across the five named modes.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:chamfer subfeature options",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:chamfer:angle-distance-chamfer",
+        "family:chamfer:distance-distance-chamfer",
+        "family:chamfer:vertex-chamfer",
+        "family:chamfer:offset-face-chamfer",
+        "family:chamfer:face-face-chamfer"
+      ],
+      "stage": "decode",
+      "quote": "Unverified research axes; not legal value combinations"
+    },
+    {
+      "item": "Angle-distance native field-to-parameter mapping and portable decode remain unresolved for the recorded four-case desktop cohort.",
+      "file": "re/automation/Acceptance/CatalogueChamfer/NativeEvidence.md",
+      "section": "Source and unresolved outcomes",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:chamfer:angle-distance-chamfer"
+      ],
+      "stage": "decode",
+      "quote": "Canonical output reports four native-verified cases, all four decode_unresolved, portable_complete false and no supervisor failures."
+    },
+    {
+      "item": "The generic finish decoder only assigns an equal-distance mode from its first field; independent unequal-distance ownership and the vertex, offset-face and face-face mode decoding remain unestablished by this survey.",
+      "file": "src/convert/adapters/solidworks/Core/Native.py",
+      "section": "DecodeFinish",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:chamfer:distance-distance-chamfer",
+        "family:chamfer:vertex-chamfer",
+        "family:chamfer:offset-face-chamfer",
+        "family:chamfer:face-face-chamfer"
+      ],
+      "stage": "decode",
+      "quote": "mode=\"equal_distance\" if FeatureType == \"chamfer\" and Fields[0] == 1 else None,"
+    },
+    {
+      "item": "The pinned neutral detail projection requires equal_distance and a length; mode-specific neutral projection for the remaining recipes is not established.",
+      "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+      "section": "BuildDetail",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:chamfer:angle-distance-chamfer",
+        "family:chamfer:distance-distance-chamfer",
+        "family:chamfer:vertex-chamfer",
+        "family:chamfer:offset-face-chamfer",
+        "family:chamfer:face-face-chamfer"
+      ],
+      "stage": "decode",
+      "quote": "Operation.kind == \"chamfer\" and Operation.length_mm is not None and Operation.mode == \"equal_distance\""
+    },
+    {
+      "item": "The matrix describes a bounded blind-boss output, not a chamfer-specific output path; generative writing for these five modes is not established by the pinned matrix.",
+      "file": "Documentation/Reference/Operations/SupportMatrix.md",
+      "section": "File types, versions and feature boundaries / SOLIDWORKS",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:chamfer:angle-distance-chamfer",
+        "family:chamfer:distance-distance-chamfer",
+        "family:chamfer:vertex-chamfer",
+        "family:chamfer:offset-face-chamfer",
+        "family:chamfer:face-face-chamfer"
+      ],
+      "stage": "write",
+      "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+    },
+    {
+      "item": "Native application acceptance for the five-mode family remains open; the 45-degree desktop evidence explicitly separates production application acceptance and broader modes from its research scope.",
+      "file": "re/automation/Acceptance/CatalogueChamfer/NativeEvidence.md",
+      "section": "Source and unresolved outcomes",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:chamfer:angle-distance-chamfer",
+        "family:chamfer:distance-distance-chamfer",
+        "family:chamfer:vertex-chamfer",
+        "family:chamfer:offset-face-chamfer",
+        "family:chamfer:face-face-chamfer"
+      ],
+      "stage": "verify",
+      "quote": "Broader angles/modes, portable semantics, ordinary graceful-exit qualification and full product CAD acceptance remain open."
+    }
+  ]
+}

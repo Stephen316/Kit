@@ -1,0 +1,162 @@
+{
+  "_meta": {
+    "family": "family:surfaceedit",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted searches of recipe specs and corpus coverage, research records, archive, writer research and allowed measurements and acceptance records, gotchas and changes, references, adapter Core and Archive, using surface operation names, native type names and mo* trim, extend and parting classes; read cited source and open PR metadata, file lists and pertinent upstream text.",
+    "limitations": [
+      "Searches are targeted rather than exhaustive; no family-specific reader was found and empty reader arrays do not prove one cannot exist.",
+      "The support matrix records an older revision and is not current acceptance; the corpus coverage page describes a removed writer and is not a current capability statement.",
+      "Recipe proposals, class-name matches, generic feature classification and open PR work are not recorded native capture or native acceptance.",
+      "Restricted cases and revolve parts were not opened; no CAD application or network was used."
+    ]
+  },
+  "records": [
+    {
+      "item": "Encoding and ownership of knit inputs and the create-solid choice remain unresolved in the inspected material",
+      "file": "re/automation/FeatureRecipeSpecs.json",
+      "section": "surface-knit",
+      "kind": "unresolved operation fields",
+      "blocking_subfeature_ids": [
+        "family:surfaceedit:knit-surface"
+      ],
+      "stage": "decode",
+      "quote": "Knit them with the option to create a solid."
+    },
+    {
+      "item": "Encoding and ownership of extension edge, mode and distance remain unresolved in the inspected material",
+      "file": "re/automation/FeatureRecipeSpecs.json",
+      "section": "surface-extend",
+      "kind": "unresolved operation fields",
+      "blocking_subfeature_ids": [
+        "family:surfaceedit:extend-surface"
+      ],
+      "stage": "decode",
+      "quote": "Extend the edge x = 40 of SeedSurface by distance_mm = 10, same surface."
+    },
+    {
+      "item": "Encoding and ownership of trim tool and retained region remain unresolved in the inspected material",
+      "file": "re/automation/FeatureRecipeSpecs.json",
+      "section": "surface-trim",
+      "kind": "unresolved operation fields",
+      "blocking_subfeature_ids": [
+        "family:surfaceedit:trim-surface"
+      ],
+      "stage": "decode",
+      "quote": "Sketch a line x = 30 across SeedSurface and trim, keeping the x < 30 side."
+    },
+    {
+      "item": "Encoding and ownership of both mutual-trim surfaces and retained regions remain unresolved in the inspected material",
+      "file": "re/automation/FeatureRecipeSpecs.json",
+      "section": "surface-mutual-trim",
+      "kind": "unresolved operation fields",
+      "blocking_subfeature_ids": [
+        "family:surfaceedit:mutual-trim"
+      ],
+      "stage": "decode",
+      "quote": "Mutual-trim both surfaces, keeping the y < 10 and z > 0 regions."
+    },
+    {
+      "item": "Encoding and ownership of the edge to untrim remain unresolved in the inspected material",
+      "file": "re/automation/FeatureRecipeSpecs.json",
+      "section": "surface-untrim",
+      "kind": "unresolved operation fields",
+      "blocking_subfeature_ids": [
+        "family:surfaceedit:untrim-surface"
+      ],
+      "stage": "decode",
+      "quote": "Untrim the internal hole edge."
+    },
+    {
+      "item": "Encoding and ownership of the flatten target remain unresolved in the inspected material",
+      "file": "re/automation/FeatureRecipeSpecs.json",
+      "section": "surface-flatten",
+      "kind": "unresolved operation fields",
+      "blocking_subfeature_ids": [
+        "family:surfaceedit:surface-flatten"
+      ],
+      "stage": "decode",
+      "quote": "Flatten it onto XY."
+    },
+    {
+      "item": "Encoding and ownership of parting width and pull-relative orientation remain unresolved in the inspected material",
+      "file": "re/automation/FeatureRecipeSpecs.json",
+      "section": "surface-parting",
+      "kind": "unresolved operation fields",
+      "blocking_subfeature_ids": [
+        "family:surfaceedit:parting-surface"
+      ],
+      "stage": "decode",
+      "quote": "Create a parting surface 5 mm wide, perpendicular to the pull."
+    },
+    {
+      "item": "Domains and combinations of gaps, tolerance, make solid, extend mode, trim regions, edge bounds and deformation remain research axes, not established legal values",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:surfaceedit option_domain_status",
+      "kind": "unproven option domains",
+      "blocking_subfeature_ids": [
+        "family:surfaceedit:knit-surface",
+        "family:surfaceedit:extend-surface",
+        "family:surfaceedit:trim-surface",
+        "family:surfaceedit:mutual-trim",
+        "family:surfaceedit:untrim-surface",
+        "family:surfaceedit:surface-flatten",
+        "family:surfaceedit:parting-surface"
+      ],
+      "stage": "decode",
+      "quote": "Unverified research axes; not legal value combinations"
+    },
+    {
+      "item": "Family-specific capture builder was absent from the recorded semantic-cluster inventory; this is a historical snapshot, not a current absence claim",
+      "file": "re/automation/Acceptance/CatalogueSemanticClusters/RecipePrerequisites.json",
+      "section": "family:surfaceedit bucket",
+      "kind": "historical capture gap",
+      "blocking_subfeature_ids": [
+        "family:surfaceedit:knit-surface",
+        "family:surfaceedit:extend-surface",
+        "family:surfaceedit:trim-surface",
+        "family:surfaceedit:mutual-trim",
+        "family:surfaceedit:untrim-surface",
+        "family:surfaceedit:surface-flatten",
+        "family:surfaceedit:parting-surface"
+      ],
+      "stage": "verify",
+      "quote": "\"bucket\": \"written_recipe_without_native_builder\",\n    \"family\": \"family:surfaceedit\""
+    },
+    {
+      "item": "Independent writer model for these operations remains open; the older matrix describes only the bounded straight-loop blind-boss profile",
+      "file": "Documentation/Reference/Operations/SupportMatrix.md",
+      "section": "File types, versions and feature boundaries / SOLIDWORKS",
+      "kind": "writer scope gap",
+      "blocking_subfeature_ids": [
+        "family:surfaceedit:knit-surface",
+        "family:surfaceedit:extend-surface",
+        "family:surfaceedit:trim-surface",
+        "family:surfaceedit:mutual-trim",
+        "family:surfaceedit:untrim-surface",
+        "family:surfaceedit:surface-flatten",
+        "family:surfaceedit:parting-surface"
+      ],
+      "stage": "write",
+      "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+    },
+    {
+      "item": "Target checks with healthy controls, feature tree and geometry or domain semantics remain needed for each operation",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:surfaceedit acceptance",
+      "kind": "missing native acceptance evidence",
+      "blocking_subfeature_ids": [
+        "family:surfaceedit:knit-surface",
+        "family:surfaceedit:extend-surface",
+        "family:surfaceedit:trim-surface",
+        "family:surfaceedit:mutual-trim",
+        "family:surfaceedit:untrim-surface",
+        "family:surfaceedit:surface-flatten",
+        "family:surfaceedit:parting-surface"
+      ],
+      "stage": "verify",
+      "quote": "Target application checks with healthy controls, feature tree and geometry or domain semantics."
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "_meta": {
+    "family": "family:sweep",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted searches for moSweep_c, sweep, swept, native feature names and all six recipe IDs in automation acceptance and paired captures, records, writer research, archive, measurements, 2026 corpus, feature ladders, gotchas, changes, references and production readers; read matched source, historical grammar, recipe specs, and offline PR metadata and selected PR documents; no CAD or network.",
+    "limitations": [
+      "Searches do not prove absence; forbidden and reserved case paths and all revolve parts were excluded.",
+      "Recipe specifications describe proposed cases, not recorded results.",
+      "The support matrix is an older snapshot; historical grammar and corpus inventories are not current native acceptance.",
+      "Open PR descriptions and documents describe proposals outside the pinned revision and are not evidence of merged implementation.",
+      "No sweep-specific semantic reader was identified in the targeted pinned source search; generic feature-tree classification is listed only as a gap."
+    ]
+  },
+  "subfeatures": [
+    {
+      "id": "family:sweep:boss-base-sweep",
+      "name": "Boss base sweep",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The historical matrix limits its described output boundary to a straight-segment Front-plane loop and one blind boss, not a sweep.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 238,
+          "title": "Write and round-trip measured SOLIDWORKS 2026 Standard sweeps",
+          "url": "https://github.com/TryUniCAD/Kit/pull/238",
+          "claim": "Proposes a narrowly scoped Standard swept-boss writer and cold readback using a circular section and quarter-arc path, with a per-output receipt gate."
+        },
+        {
+          "number": 245,
+          "title": "feat(solidworks): recover measured native-saved sweep history",
+          "url": "https://github.com/TryUniCAD/Kit/pull/245",
+          "claim": "Proposes strict recovery of native-saved ordinary sweep section and path owners, linked body cache and signed trims; it stacks on PR 238."
+        },
+        {
+          "number": 121,
+          "title": "feat(solidworks): build generative archives and native construction research",
+          "url": "https://github.com/TryUniCAD/Kit/pull/121",
+          "claim": "Aggregate proposal includes scoped Standard sweep readback and writer research; it does not make this pinned revision implement them."
+        },
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Proposes offline recipe qualification infrastructure for this sweep case; its case document says native creation and reopening remain unverified."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature / final fallback",
+          "claim": "The feature builder can fall back to a native definition rather than deriving sweep operands and settings.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/RequireBossDef.py",
+          "section": "RequireBossDef",
+          "claim": "The plain part preparation guard rejects a definition that is not an actual create extrusion; it is not a sweep writer.",
+          "quote": "raise ValueError(\"plain boss requires an actual create extrusion definition\")"
+        }
+      ]
+    },
+    {
+      "id": "family:sweep:cut-sweep",
+      "name": "Cut sweep",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The historical matrix limits its described output boundary to a straight-segment Front-plane loop and one blind boss, not a sweep.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Proposes offline recipe qualification infrastructure for this sweep case; its case document says native creation and reopening remain unverified."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature / final fallback",
+          "claim": "The feature builder can fall back to a native definition rather than deriving sweep operands and settings.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/RequireBossDef.py",
+          "section": "RequireBossDef",
+          "claim": "The plain part preparation guard rejects a definition that is not an actual create extrusion; it is not a sweep writer.",
+          "quote": "raise ValueError(\"plain boss requires an actual create extrusion definition\")"
+        }
+      ]
+    },
+    {
+      "id": "family:sweep:surface-sweep",
+      "name": "Surface sweep",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The historical matrix limits its described output boundary to a straight-segment Front-plane loop and one blind boss, not a sweep.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Proposes offline recipe qualification infrastructure for this sweep case; its case document says native creation and reopening remain unverified."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature / final fallback",
+          "claim": "The feature builder can fall back to a native definition rather than deriving sweep operands and settings.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/RequireBossDef.py",
+          "section": "RequireBossDef",
+          "claim": "The plain part preparation guard rejects a definition that is not an actual create extrusion; it is not a sweep writer.",
+          "quote": "raise ValueError(\"plain boss requires an actual create extrusion definition\")"
+        }
+      ]
+    },
+    {
+      "id": "family:sweep:solid-profile-sweep",
+      "name": "Solid profile sweep",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The historical matrix limits its described output boundary to a straight-segment Front-plane loop and one blind boss, not a sweep.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature / final fallback",
+          "claim": "The feature builder can fall back to a native definition rather than deriving sweep operands and settings.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/RequireBossDef.py",
+          "section": "RequireBossDef",
+          "claim": "The plain part preparation guard rejects a definition that is not an actual create extrusion; it is not a sweep writer.",
+          "quote": "raise ValueError(\"plain boss requires an actual create extrusion definition\")"
+        }
+      ]
+    },
+    {
+      "id": "family:sweep:circular-profile-sweep",
+      "name": "Circular profile sweep",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The historical matrix limits its described output boundary to a straight-segment Front-plane loop and one blind boss, not a sweep.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature / final fallback",
+          "claim": "The feature builder can fall back to a native definition rather than deriving sweep operands and settings.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/RequireBossDef.py",
+          "section": "RequireBossDef",
+          "claim": "The plain part preparation guard rejects a definition that is not an actual create extrusion; it is not a sweep writer.",
+          "quote": "raise ValueError(\"plain boss requires an actual create extrusion definition\")"
+        }
+      ]
+    },
+    {
+      "id": "family:sweep:thin-sweep",
+      "name": "Thin sweep",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The historical matrix limits its described output boundary to a straight-segment Front-plane loop and one blind boss, not a sweep.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Proposes offline recipe qualification infrastructure for this sweep case; its case document says native creation and reopening remain unverified."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature / final fallback",
+          "claim": "The feature builder can fall back to a native definition rather than deriving sweep operands and settings.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/RequireBossDef.py",
+          "section": "RequireBossDef",
+          "claim": "The plain part preparation guard rejects a definition that is not an actual create extrusion; it is not a sweep writer.",
+          "quote": "raise ValueError(\"plain boss requires an actual create extrusion definition\")"
+        }
+      ]
+    }
+  ]
+}

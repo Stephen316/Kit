@@ -1,0 +1,279 @@
+{
+  "_meta": {
+    "family": "family:extrude",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline pinned-revision search of FeatureRecipeSpecs, CorpusCoverage, records, WriterResearch, archive, measurements, Gotchas, Changes/Solidworks, Reference and SOLIDWORKS adapter code for moExtrusion_c, moICE_c, moExtruThin_c, extrude, cut, end, offset, midplane, thin wall and direction. Inspected open PR metadata and selected changed-file content offline. Excluded reserved paths and revolve parts. No CAD runs or network.",
+    "limitations": [
+      "Static audit of the pinned source and offline open-PR snapshot only; no execution, native measurement, new decoding, writing or acceptance.",
+      "Historical records and proposed PRs are not evidence of current general behavior; distinctions between original sources, old writers and pinned code are retained.",
+      "Recipe and catalogue options are research proposals, not measured results or legal value domains."
+    ]
+  },
+  "subfeatures": [
+    {
+      "id": "family:extrude:boss-base-extrude",
+      "name": "Boss base extrude",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/TypedResolved/ReadExtrude.py",
+          "function/class": "ReadExtrude",
+          "verified_by_reading": true,
+          "scope": "Reads a single-profile ordinary blind branch and direction; rejects other end and start modes.",
+          "quote": "raise ValueError(\"extrusion end mode is outside ordinary blind semantics\")"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/TypedResolved/ReadDepthOwner.py",
+          "function/class": "ReadDepthOwner",
+          "verified_by_reading": true,
+          "scope": "Binds the forward display to a local live length parameter; refuses nonpositive depth.",
+          "quote": "raise ValueError(\"ordinary blind depth must be positive\")"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix describes a receipt-bound straight-segment Front-plane loop and one blind boss; it does not extend that statement to the whole extrusion family.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 239,
+          "title": "Write measured SOLIDWORKS 2026 circular blind bosses",
+          "url": "https://github.com/TryUniCAD/Kit/pull/239",
+          "claim": "Open proposal for a measured Front-plane diameter-circle forward blind boss and strict cold readback; not part of the inspected revision."
+        },
+        {
+          "number": 237,
+          "title": "feat(solidworks): publish measured native full ellipse bosses",
+          "url": "https://github.com/TryUniCAD/Kit/pull/237",
+          "claim": "Open proposal for a full-ellipse Front-plane forward blind boss with receipt-bound publication and strict readback; not part of the inspected revision."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/TypedResolved/ReadExtrude.py",
+          "section": "ReadExtrude",
+          "claim": "The typed ordinary blind supplement rejects offset starts.",
+          "quote": "raise ValueError(\"offset extrusion starts are outside typed blind semantics\")"
+        }
+      ]
+    },
+    {
+      "id": "family:extrude:cut-extrude",
+      "name": "Cut extrude",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Resolved/Cut/CutOpRead.py",
+          "function/class": "ReadCutEnd",
+          "verified_by_reading": true,
+          "scope": "Reads the guarded blind or through-all branch; merge mode permits the blind branch only and starts at the sketch plane.",
+          "quote": "AllowedConditions = ((0, 0),) if MergeMode else ((0, 0), (1, 0))"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Resolved/Cut/CutOpRead.py",
+          "function/class": "ReadCutOp",
+          "verified_by_reading": true,
+          "scope": "Reads cut transfer, body, chooser and end records within a complete resolved list.",
+          "quote": "RequireArch(Cursor.Offset, len(Cursor.BlobValue), \"complete resolved list extent\")"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix describes a receipt-bound straight-segment Front-plane loop and one blind boss; it does not extend that statement to the whole extrusion family.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 249,
+          "title": "feat(solidworks): publish the measured selected stock cut",
+          "url": "https://github.com/TryUniCAD/Kit/pull/249",
+          "claim": "Open proposal for an explicitly selected two-stock through-all round cut with receipt-bound publication; not part of the inspected revision."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Resolved/Cut/CutOpRead.py",
+          "section": "ReadCutEnd",
+          "claim": "Only these conditions enter this cut reader; merge mode narrows the set.",
+          "quote": "AllowedConditions = ((0, 0),) if MergeMode else ((0, 0), (1, 0))"
+        }
+      ]
+    },
+    {
+      "id": "family:extrude:thin-extrude",
+      "name": "Thin extrude",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/Thin/ReadThinSource.py",
+          "function/class": "ReadThinSource",
+          "verified_by_reading": true,
+          "scope": "Reads one terminal thin and one profile with blind axial extent, modes 0–2, source owners and fixed ancillary state; refuses other shapes.",
+          "quote": "raise ValueError(\"thin wall or ancillary state is outside the measured domain\")"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Thin/ReadWallOwner.py",
+          "function/class": "ReadWallOwner",
+          "verified_by_reading": true,
+          "scope": "Reads local wall dimension and live parameter plus cache; refuses ambiguous or nonlocal controls.",
+          "quote": "raise ValueError(\"thin wall display has an ambiguous control\")"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix describes a receipt-bound straight-segment Front-plane loop and one blind boss; it does not extend that statement to the whole extrusion family.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksBoundThinIntent.md",
+          "section": "Limitations",
+          "claim": "The change entry leaves independent D6 edits open.",
+          "quote": "D6's activity and independent edit qualification remain open."
+        }
+      ]
+    },
+    {
+      "id": "family:extrude:surface-extrude",
+      "name": "Surface extrude",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix describes a receipt-bound straight-segment Front-plane loop and one blind boss; it does not extend that statement to the whole extrusion family.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "This maps a native token to a surface category, not a surface-extrusion definition reader.",
+          "quote": "\"extrurefsurface\": FeatureKind.SURFACE,"
+        }
+      ]
+    },
+    {
+      "id": "family:extrude:two-direction-extrude",
+      "name": "Two direction extrude",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Resolved/BossEntry.py",
+          "function/class": "ReadRectBoss",
+          "verified_by_reading": true,
+          "scope": "Reads a bounded rectangular boss with one or two ends, checks cap order and requires sketch-plane start for two directions.",
+          "quote": "\"witnessed two direction boss starts on its sketch plane\""
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Resolved/BossEnd.py",
+          "function/class": "ReadBossClose",
+          "verified_by_reading": true,
+          "scope": "Reads a second depth when requested and checks distinct positive owners.",
+          "quote": "\"independent positive secondary depth owner\""
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix describes a receipt-bound straight-segment Front-plane loop and one blind boss; it does not extend that statement to the whole extrusion family.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Resolved/BossEntry.py",
+          "section": "ReadRectBoss",
+          "claim": "The guarded two-direction route requires the start to be on the sketch plane.",
+          "quote": "\"witnessed two direction boss starts on its sketch plane\""
+        }
+      ]
+    },
+    {
+      "id": "family:extrude:midplane-extrude",
+      "name": "Midplane extrude",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Resolved/BossEntry.py",
+          "function/class": "ReadRectBoss",
+          "verified_by_reading": true,
+          "scope": "The rectangular-boss call admits termination codes 0 and 6; the common end parser constrains the second condition and multi-end combination.",
+          "quote": "Cursor, NodeValue, (0, 1), (0, 6), (0, 1), AllowTwoEnds=True"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix describes a receipt-bound straight-segment Front-plane loop and one blind boss; it does not extend that statement to the whole extrusion family.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/TypedResolved/ReadExtrude.py",
+          "section": "ReadExtrude",
+          "claim": "The typed ordinary blind supplement refuses other end modes; it is separate from the bounded rectangle cursor.",
+          "quote": "raise ValueError(\"extrusion end mode is outside ordinary blind semantics\")"
+        }
+      ]
+    },
+    {
+      "id": "family:extrude:offset-start-extrude",
+      "name": "Offset start extrude",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Resolved/ReadBossStart.py",
+          "function/class": "ReadBossStart",
+          "verified_by_reading": true,
+          "scope": "Reads sketch-plane or offset starts, including offset display and independent reverse flag; rejects other modes.",
+          "quote": "RequireArch(ModeValue in (0, 5), True, \"witnessed sketch plane or offset start\")"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Resolved/Scope/BossExtent.py",
+          "function/class": "ReadScopeStart",
+          "verified_by_reading": true,
+          "scope": "For its guarded scoped route, reads a dimensioned offset on the later boss and checks its datum placement.",
+          "quote": "RequireArch(ModeValue, 0 if First else 5, \"witnessed scoped boss start condition\")"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix describes a receipt-bound straight-segment Front-plane loop and one blind boss; it does not extend that statement to the whole extrusion family.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Resolved/ReadBossStart.py",
+          "section": "ReadBossStart",
+          "claim": "Only mode 0 or 5 is admitted by this cursor, not arbitrary reference types.",
+          "quote": "RequireArch(ModeValue in (0, 5), True, \"witnessed sketch plane or offset start\")"
+        }
+      ]
+    },
+    {
+      "id": "family:extrude:up-to-geometry-extrude",
+      "name": "Up to geometry extrude",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The matrix describes a receipt-bound straight-segment Front-plane loop and one blind boss; it does not extend that statement to the whole extrusion family.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Resolved/BossEnd.py",
+          "section": "ReadBlindEnd",
+          "claim": "The bounded boss cursor limits termination codes and does not establish geometry-reference end reading.",
+          "quote": "SpecValue[\"conditions\"][0] in Terminations"
+        }
+      ]
+    }
+  ]
+}

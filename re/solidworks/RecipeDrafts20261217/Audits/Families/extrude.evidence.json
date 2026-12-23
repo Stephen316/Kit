@@ -1,0 +1,137 @@
+{
+  "_meta": {
+    "family": "family:extrude",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline pinned-revision search of FeatureRecipeSpecs, CorpusCoverage, records, WriterResearch, archive, measurements, Gotchas, Changes/Solidworks, Reference and SOLIDWORKS adapter code for moExtrusion_c, moICE_c, moExtruThin_c, extrude, cut, end, offset, midplane, thin wall and direction. Inspected open PR metadata and selected changed-file content offline. Excluded reserved paths and revolve parts. No CAD runs or network.",
+    "limitations": [
+      "Static audit of the pinned source and offline open-PR snapshot only; no execution, native measurement, new decoding, writing or acceptance.",
+      "Historical records and proposed PRs are not evidence of current general behavior; distinctions between original sources, old writers and pinned code are retained.",
+      "Recipe and catalogue options are research proposals, not measured results or legal value domains."
+    ]
+  },
+  "subfeatures": {
+    "family:extrude:boss-base-extrude": [
+      {
+        "file": "re/solidworks/records/BossCutCircle.md",
+        "section": "SOLIDWORKS gate",
+        "kind": "measured capture",
+        "claim": "A historical three-operation experiment reports one solid and the listed volume.",
+        "quote": "the part had one solid body with:\n\n```text\nvolume = 33062.12398023691 mm3"
+      }
+    ],
+    "family:extrude:cut-extrude": [
+      {
+        "file": "re/solidworks/records/BossCutCircle.md",
+        "section": "Typed ResolvedFeatures program",
+        "kind": "measured capture",
+        "claim": "In the historical three-operation experiment, the initially tested common direction tuple left both cuts away from the body.",
+        "quote": "`(true, true, true)` tuple exposed all three features and dimensions but left both cuts pointing away from the body."
+      },
+      {
+        "file": "Documentation/Gotchas/Conversion/Solidworks/Readers/CutReverseFlagUsesInwardSketchDirection.md",
+        "section": "Actual behavior",
+        "kind": "gotcha",
+        "claim": "Measured XY and YZ cases distinguish native cut direction flags from the neutral inward vector.",
+        "quote": "This difference holds in both measured XY and YZ frames."
+      }
+    ],
+    "family:extrude:thin-extrude": [
+      {
+        "file": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksBoundThinIntent.md",
+        "section": "Source intent",
+        "kind": "change entry",
+        "claim": "The change entry describes a bounded thin-intent projection with live depth, two wall parameters, wall mode and independent axial reversal.",
+        "quote": "The definition references actual live depth and both wall parameters, the selected open line, the saved wall mode and the independent axial reversal flag."
+      },
+      {
+        "file": "Documentation/Gotchas/Conversion/Solidworks/Readers/ThinThicknessDisplayCacheIsNotLiveParameter.md",
+        "section": "Thin thickness display cache",
+        "kind": "gotcha",
+        "claim": "The recorded campaign found eight of 40 archives with a nonzero live D6 and a zero display cache.",
+        "quote": "Eight of the campaign's 40 native thin extrusion archives have D6 live value 0.001 m and display cache zero."
+      }
+    ],
+    "family:extrude:surface-extrude": [
+      {
+        "file": "re/solidworks/WriterResearch/Display/EndOwner.md",
+        "section": "Remaining properties",
+        "kind": "decoder field",
+        "claim": "The recorded surface route includes cap word checks; this is not a general surface extrusion grammar.",
+        "quote": "Its other typed surface route beginning at `0x4bad02c0` checks `DelInitFace` and `KnitRes`"
+      },
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "extrude-surface",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes an open-line surface extrusion; it is not a capture.",
+        "quote": "On XY, draw a line (0, 0)-(40, 0) and surface-extrude it 10 in +Z."
+      }
+    ],
+    "family:extrude:two-direction-extrude": [
+      {
+        "file": "Documentation/Gotchas/Conversion/Solidworks/Readers/TwoDirectionCapsReverseChooserOrder.md",
+        "section": "Actual behavior",
+        "kind": "gotcha",
+        "claim": "The documented 30 admitted two-direction archives have cap order (1, 0), single-end word zero, and two blind codes.",
+        "quote": "All 30 admitted two-direction archives have cap order `(1, 0)`, single-end word zero and two blind end codes."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Resolved/BossEnd.py",
+        "section": "ReadBossClose",
+        "kind": "decoder field",
+        "claim": "The read path requires a positive secondary depth with distinct dimension and parameter owners.",
+        "quote": "\"independent positive secondary depth owner\""
+      }
+    ],
+    "family:extrude:midplane-extrude": [
+      {
+        "file": "re/solidworks/records/Resolvedfeatures.md",
+        "section": "census and primitive-reader closure",
+        "kind": "measured capture",
+        "claim": "The historical source contrasts record baseline, reversed and midplane direction/end codes; this is not a general qualification.",
+        "quote": "`BASELINE_40x20x10`, `(1, 0)` in `REVERSED_d10` and `(0, 6)` in `MIDPLANE_d10`, pinning\n  `swEndConditions_e` blind 0 and mid-plane 6 and the reverse flag."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Resolved/Core.py",
+        "section": "end condition constants",
+        "kind": "decoder field",
+        "claim": "The older resolved parser names code 6 as midplane.",
+        "quote": "KMidPlaneEndCondition = 6"
+      }
+    ],
+    "family:extrude:offset-start-extrude": [
+      {
+        "file": "Documentation/Gotchas/Conversion/Solidworks/Readers/DimensionEnumerationDoesNotOwnForwardDepth.md",
+        "section": "Actual behavior",
+        "kind": "gotcha",
+        "claim": "Recorded offset-start saves have separate forward-depth and start-offset dimensions.",
+        "quote": "the feature has separate `D1` forward-depth and `D19` start-offset dimensions."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Resolved/ReadBossStart.py",
+        "section": "ReadBossStart",
+        "kind": "decoder field",
+        "claim": "The cursor recognizes sketch-plane and offset modes and reads an independent offset direction flag.",
+        "quote": "RequireArch(ModeValue in (0, 5), True, \"witnessed sketch plane or offset start\")"
+      }
+    ],
+    "family:extrude:up-to-geometry-extrude": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "extrude-up-to",
+        "kind": "hypothesis",
+        "claim": "The planned example is a circle extruded to a plane; the recipe is not a measured result.",
+        "quote": "On the top face, draw a circle of diameter 10 at (20, 10) and extrude it up to the plane, merged."
+      },
+      {
+        "file": "re/solidworks/WriterResearch/Display/EndOwner.md",
+        "section": "Owner and route",
+        "kind": "decoder field",
+        "claim": "The documented ordinary blind controls do not traverse the up-to-vertex or up-to-body branches.",
+        "quote": "Neither blind end condition takes its UpToVertex or UpToBody branch."
+      }
+    ]
+  }
+}

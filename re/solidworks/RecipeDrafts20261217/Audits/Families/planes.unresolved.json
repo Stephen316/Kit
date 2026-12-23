@@ -1,0 +1,123 @@
+{
+  "_meta": {
+    "family": "family:planes",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline static search of feature recipes, corpus coverage, records, writer research, archive, permitted measurement and capture records, gotchas, change entries, reference documentation, SOLIDWORKS source readers and open-PR metadata and file lists; read cited source and selected PR research. Excluded reserved paths and all part files. No runtime or network.",
+    "limitations": [
+      "Evidence is bounded by the inspected revision and searched documents; empty lists do not prove absence.",
+      "Recipes are proposals, not measurements; historical donor experiments are not production writing evidence.",
+      "Open PR research is separate from the pinned implementation. No conversion, native application or acceptance was run in this audit."
+    ]
+  },
+  "records": [
+    {
+      "item": "The reference, flip normal, angle, distance and count axes have unproven legal domains and combinations.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "plane subfeature option_domain_status",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:planes:coincident-plane",
+        "family:planes:offset-plane",
+        "family:planes:mid-plane",
+        "family:planes:angled-plane",
+        "family:planes:parallel-plane",
+        "family:planes:perpendicular-plane",
+        "family:planes:tangent-plane",
+        "family:planes:projected-plane",
+        "family:planes:view-parallel-plane"
+      ],
+      "stage": "decode",
+      "quote": "Unverified research axes; not legal value combinations"
+    },
+    {
+      "item": "For the non-offset constructions, feature-specific native owners, construction constraints and selection bindings remain unresolved; generic native state is not a typed construction.",
+      "file": "Documentation/Reference/Operations/SupportMatrix.md",
+      "section": "File types, versions and feature boundaries",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:planes:coincident-plane",
+        "family:planes:mid-plane",
+        "family:planes:angled-plane",
+        "family:planes:parallel-plane",
+        "family:planes:perpendicular-plane",
+        "family:planes:tangent-plane",
+        "family:planes:projected-plane",
+        "family:planes:view-parallel-plane"
+      ],
+      "stage": "decode",
+      "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+    },
+    {
+      "item": "Offset sign, reversal flags, alternate principal axes, other parents, expressions and configuration overrides remain outside the initial source domain.",
+      "file": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksBoundOffsetPlane.md",
+      "section": "initial source domain",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:planes:offset-plane"
+      ],
+      "stage": "decode",
+      "quote": "Other axes, constructed parents, nonpositive distances, alternate flags, external references, expressions and configuration overrides refuse the semantic refinement."
+    },
+    {
+      "item": "The node declaration alone does not enforce the offset parent component class; source-specific checking is required.",
+      "file": "Documentation/Gotchas/Conversion/Solidworks/Archive/NativeNodeTypeDoesNotEnforceClass.md",
+      "section": "Actual behavior",
+      "kind": "gotcha",
+      "blocking_subfeature_ids": [
+        "family:planes:offset-plane"
+      ],
+      "stage": "decode",
+      "quote": "The offset-plane parent wrapper needs its own test for `moCompRefPlane_c`."
+    },
+    {
+      "item": "Native output for the bound offset definition is not implemented.",
+      "file": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksBoundOffsetPlane.md",
+      "section": "writer boundary",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:planes:offset-plane"
+      ],
+      "stage": "write",
+      "quote": "The new definition has no writer implementation."
+    },
+    {
+      "item": "No constructed-plane writer is established by the matrix’s limited Front-plane blind-boss boundary.",
+      "file": "Documentation/Reference/Operations/SupportMatrix.md",
+      "section": "File types, versions and feature boundaries",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:planes:coincident-plane",
+        "family:planes:mid-plane",
+        "family:planes:angled-plane",
+        "family:planes:parallel-plane",
+        "family:planes:perpendicular-plane",
+        "family:planes:tangent-plane",
+        "family:planes:projected-plane",
+        "family:planes:view-parallel-plane"
+      ],
+      "stage": "write",
+      "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+    },
+    {
+      "item": "The catalogue requires feature-tree and semantic checks with healthy controls, and a driving edit, recompute and restore; this audit found no family-wide acceptance evidence.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "plane acceptance",
+      "kind": "independent evidence unavailable",
+      "blocking_subfeature_ids": [
+        "family:planes:coincident-plane",
+        "family:planes:offset-plane",
+        "family:planes:mid-plane",
+        "family:planes:angled-plane",
+        "family:planes:parallel-plane",
+        "family:planes:perpendicular-plane",
+        "family:planes:tangent-plane",
+        "family:planes:projected-plane",
+        "family:planes:view-parallel-plane"
+      ],
+      "stage": "verify",
+      "quote": "Driving edit, recompute and restore, including suppression and diagnostics."
+    }
+  ]
+}

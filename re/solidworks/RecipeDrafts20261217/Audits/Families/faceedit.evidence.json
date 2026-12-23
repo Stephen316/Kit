@@ -1,0 +1,140 @@
+{
+  "_meta": {
+    "family": "family:faceedit",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline search for family IDs, move/offset/rotate/delete/replace face, delete hole, heal edges, delface, replaceface and related native face classes in recipe specs, corpus coverage, records, writer research, archives, measurements, allowed acceptance/capture results, gotchas, changes, references and adapter sources; read matched source and selected upstream PR head documents. No network, CAD process, binary inspection, capture or output.",
+    "limitations": [
+      "Targeted searches do not establish absence; no reserved inputs were opened. Recipes are proposed cases, not observations.",
+      "The support matrix identifies an older source revision; its historical bounded boss statement is not face-edit acceptance.",
+      "Generic face-reference and plane-offset records concern support geometry, not direct face-edit operation ownership; they are not mapped to this family.",
+      "Upstream PR heads contain inherited proposals outside the inspected revision; offline synthetic checks do not establish native creation or reopening."
+    ]
+  },
+  "subfeatures": {
+    "family:faceedit:move-face": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=move-face].build",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes translation of the block face at x = 40 by 5 mm in +X; this is not a capture result.",
+        "quote": "Move the face x = 40 by dx_mm = 5 in +X."
+      },
+      {
+        "file": "re/solidworks/PlannerCatalog/Sources/ApiSnapshot.json",
+        "section": "swMoveFaceType_e / swMoveFaceTypeTranslate",
+        "kind": "hypothesis",
+        "claim": "The API snapshot lists swMoveFaceTypeTranslate as 1; this is an API enum lead, not evidence of an on-disk field or a capture.",
+        "quote": "\"name\": \"swMoveFaceTypeTranslate\",\n              \"storage_offset\": null,\n              \"type\": { \"vartype\": 22 },\n              \"type_flags\": 0,\n              \"value\": 1"
+      }
+    ],
+    "family:faceedit:offset-face": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=offset-face].build",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes an outward 2 mm top-face offset; this is not a capture result.",
+        "quote": "Offset the top face by distance_mm = 2 outward."
+      },
+      {
+        "file": "re/solidworks/PlannerCatalog/Sources/ApiSnapshot.json",
+        "section": "swMoveFaceType_e / swMoveFaceTypeOffset",
+        "kind": "hypothesis",
+        "claim": "The API snapshot lists swMoveFaceTypeOffset as 0; this is an API enum lead, not evidence of an on-disk field or a capture.",
+        "quote": "\"name\": \"swMoveFaceTypeOffset\",\n              \"storage_offset\": null,\n              \"type\": { \"vartype\": 22 },\n              \"type_flags\": 0,\n              \"value\": 0"
+      }
+    ],
+    "family:faceedit:rotate-face": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=rotate-face].build",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes a five-degree rotation of the x = 40 face about its bottom edge; this is not a capture result.",
+        "quote": "Rotate the face x = 40 by 5 degrees about its bottom edge, leaning out at the top."
+      },
+      {
+        "file": "re/solidworks/PlannerCatalog/Sources/ApiSnapshot.json",
+        "section": "swMoveFaceType_e / swMoveFaceTypeRotate",
+        "kind": "hypothesis",
+        "claim": "The API snapshot lists swMoveFaceTypeRotate as 2; this is an API enum lead, not evidence of an on-disk field or a capture.",
+        "quote": "\"name\": \"swMoveFaceTypeRotate\",\n              \"storage_offset\": null,\n              \"type\": { \"vartype\": 22 },\n              \"type_flags\": 0,\n              \"value\": 2"
+      }
+    ],
+    "family:faceedit:delete-face": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=delete-face].build",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes deletion of the top face without patching to leave an open surface; this is not a capture result.",
+        "quote": "Delete the top face without patching, leaving an open surface body."
+      },
+      {
+        "file": "re/solidworks/PlannerCatalog/Sources/ApiSnapshot.json",
+        "section": "swFaceDeleteOption_e / swFaceDelete_Default",
+        "kind": "hypothesis",
+        "claim": "The API snapshot lists swFaceDelete_Default as 0; this is an API enum lead, not evidence of an on-disk field or a capture.",
+        "quote": "\"name\": \"swFaceDelete_Default\",\n              \"storage_offset\": null,\n              \"type\": { \"vartype\": 22 },\n              \"type_flags\": 0,\n              \"value\": 0"
+      }
+    ],
+    "family:faceedit:delete-and-patch-face": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=delete-patch-face].build",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes deletion of a chamfer face with patch; this is not a capture result.",
+        "quote": "Delete the chamfer face with patch (heal)."
+      },
+      {
+        "file": "re/solidworks/PlannerCatalog/Sources/ApiSnapshot.json",
+        "section": "swFaceDeleteOption_e / swFaceDelete_Patch",
+        "kind": "hypothesis",
+        "claim": "The API snapshot lists swFaceDelete_Patch as 1; this is an API enum lead, not evidence of an on-disk field or a capture.",
+        "quote": "\"name\": \"swFaceDelete_Patch\",\n              \"storage_offset\": null,\n              \"type\": { \"vartype\": 22 },\n              \"type_flags\": 0,\n              \"value\": 1"
+      }
+    ],
+    "family:faceedit:delete-and-fill-face": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=delete-fill-face].build",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes deletion of the top face with fill; this is not a capture result.",
+        "quote": "Delete the top face with fill."
+      },
+      {
+        "file": "re/solidworks/PlannerCatalog/Sources/ApiSnapshot.json",
+        "section": "swFaceDeleteOption_e / swFaceDelete_Fill",
+        "kind": "hypothesis",
+        "claim": "The API snapshot lists swFaceDelete_Fill as 2; this is an API enum lead, not evidence of an on-disk field or a capture.",
+        "quote": "\"name\": \"swFaceDelete_Fill\",\n              \"storage_offset\": null,\n              \"type\": { \"vartype\": 22 },\n              \"type_flags\": 0,\n              \"value\": 2"
+      }
+    ],
+    "family:faceedit:replace-face": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=replace-face].build",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes replacement of the top face by a larger planar surface at z = 12; this is not a capture result.",
+        "quote": "\"Make a planar surface at z = 12 larger than the block.\",\n        \"Replace the top face with it.\""
+      }
+    ],
+    "family:faceedit:heal-edges": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=heal-edges].build",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes healing of a split top face with 1-degree angle tolerance; this is not a capture result.",
+        "quote": "Split the top face with a split line at x = 20, then heal edges on the result with angle tolerance 1 degree."
+      }
+    ],
+    "family:faceedit:delete-hole": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=delete-hole].build",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes adding a 6 mm diameter through hole and then deleting it from the face; this is not a capture result.",
+        "quote": "\"Add a diameter 6 through hole at (20, 10).\",\n        \"Delete the hole from the face.\""
+      }
+    ]
+  }
+}

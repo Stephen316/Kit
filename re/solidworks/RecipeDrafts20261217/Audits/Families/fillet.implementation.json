@@ -1,0 +1,265 @@
+{
+  "_meta": {
+    "family": "family:fillet",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted searches for fillet, edge blend, API names and native fillet classes in the catalogue, recipe specs, corpus, records, archive, research, measurements, acceptance, paired captures, gotchas, changes, references and source reader; read relevant source and offline upstream PR metadata and patches. No CAD or network.",
+    "limitations": [
+      "Searches are targeted, not proof of absence. Recipe entries are proposals, not measurements.",
+      "Historical research runs and upstream PR descriptions are not current conversion acceptance.",
+      "The support matrix predates the inspected revision. The native fillet desktop protocol used forced stops and its decoder outcomes remained unresolved.",
+      "Excludes reserved cases and revolve parts as instructed; no vendor binaries or captured bytes were examined."
+    ]
+  },
+  "subfeatures": [
+    {
+      "id": "family:fillet:constant-radius-fillet",
+      "name": "Constant radius fillet",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/Native.py",
+          "function/class": "DecodeFinish",
+          "verified_by_reading": true,
+          "scope": "For a feature routed with kind fillet, obtains radius from dimensions, records selected edge references and operation fields; does not establish option-complete decoding.",
+          "quote": "DimensionValue(Feature.dimensions, DimensionKind) if FeatureType == \"fillet\" else None"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "function/class": "BuildDetail",
+          "verified_by_reading": true,
+          "scope": "Builds a radius-valued fillet detail only when a fillet operation and radius exist; does not model every fillet option.",
+          "quote": "if Operation.kind == \"fillet\" and Operation.radius_mm is not None: return FilletFeature("
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The older matrix describes retained opaque native state and a bounded straight-loop blind-boss output profile, not fillet output.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 121,
+          "title": "feat(solidworks): build generative archives and native construction research",
+          "url": "https://github.com/TryUniCAD/Kit/pull/121",
+          "claim": "Open aggregate proposal describes an internal bounded ordinary single-edge constant-radius archive reader and a saved-edge reader; it is not the inspected implementation."
+        },
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Open research proposal describes provisional scoped constant-radius ownership and tangent propagation observations; registry admission and other modes remain open."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage / fillet family",
+          "claim": "The historical table reports 33 fillet-family samples, with no writer in its family row; it does not identify per-mode coverage.",
+          "quote": "| fillet family                   | alpha         | yes       | no           |      33 | 14000 x32, 18000 x1"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "If earlier typed constructors return no feature, the generic native fallback preserves a definition rather than establishing a mode-specific reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "re/automation/Acceptance/CatalogueFillet/README.md",
+          "section": "Bounded constant-radius fillet authoring",
+          "claim": "The bounded authoring research refuses curvature-continuous profile.",
+          "quote": "Curvature-continuous profile is refused."
+        }
+      ]
+    },
+    {
+      "id": "family:fillet:variable-radius-fillet",
+      "name": "Variable radius fillet",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The older matrix describes retained opaque native state and a bounded straight-loop blind-boss output profile, not fillet output.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage / fillet family",
+          "claim": "The historical table reports 33 fillet-family samples, with no writer in its family row; it does not identify per-mode coverage.",
+          "quote": "| fillet family                   | alpha         | yes       | no           |      33 | 14000 x32, 18000 x1"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "If earlier typed constructors return no feature, the generic native fallback preserves a definition rather than establishing a mode-specific reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Native.py",
+          "section": "DecodeOperation",
+          "claim": "The finish dispatch tests fillet, chamfer and shell; varfillet is not in that set.",
+          "quote": "if FeatureType in {\"fillet\", \"chamfer\", \"shell\"}: return DecodeFinish(StateData, Feature)"
+        }
+      ]
+    },
+    {
+      "id": "family:fillet:face-fillet",
+      "name": "Face fillet",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The older matrix describes retained opaque native state and a bounded straight-loop blind-boss output profile, not fillet output.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage / fillet family",
+          "claim": "The historical table reports 33 fillet-family samples, with no writer in its family row; it does not identify per-mode coverage.",
+          "quote": "| fillet family                   | alpha         | yes       | no           |      33 | 14000 x32, 18000 x1"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "If earlier typed constructors return no feature, the generic native fallback preserves a definition rather than establishing a mode-specific reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        }
+      ]
+    },
+    {
+      "id": "family:fillet:full-round-fillet",
+      "name": "Full round fillet",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The older matrix describes retained opaque native state and a bounded straight-loop blind-boss output profile, not fillet output.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage / fillet family",
+          "claim": "The historical table reports 33 fillet-family samples, with no writer in its family row; it does not identify per-mode coverage.",
+          "quote": "| fillet family                   | alpha         | yes       | no           |      33 | 14000 x32, 18000 x1"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "If earlier typed constructors return no feature, the generic native fallback preserves a definition rather than establishing a mode-specific reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        }
+      ]
+    },
+    {
+      "id": "family:fillet:asymmetric-fillet",
+      "name": "Asymmetric fillet",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The older matrix describes retained opaque native state and a bounded straight-loop blind-boss output profile, not fillet output.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage / fillet family",
+          "claim": "The historical table reports 33 fillet-family samples, with no writer in its family row; it does not identify per-mode coverage.",
+          "quote": "| fillet family                   | alpha         | yes       | no           |      33 | 14000 x32, 18000 x1"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "If earlier typed constructors return no feature, the generic native fallback preserves a definition rather than establishing a mode-specific reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        }
+      ]
+    },
+    {
+      "id": "family:fillet:partial-edge-fillet",
+      "name": "Partial edge fillet",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The older matrix describes retained opaque native state and a bounded straight-loop blind-boss output profile, not fillet output.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage / fillet family",
+          "claim": "The historical table reports 33 fillet-family samples, with no writer in its family row; it does not identify per-mode coverage.",
+          "quote": "| fillet family                   | alpha         | yes       | no           |      33 | 14000 x32, 18000 x1"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "If earlier typed constructors return no feature, the generic native fallback preserves a definition rather than establishing a mode-specific reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        }
+      ]
+    },
+    {
+      "id": "family:fillet:setback-corner",
+      "name": "Setback corner",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The older matrix describes retained opaque native state and a bounded straight-loop blind-boss output profile, not fillet output.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage / fillet family",
+          "claim": "The historical table reports 33 fillet-family samples, with no writer in its family row; it does not identify per-mode coverage.",
+          "quote": "| fillet family                   | alpha         | yes       | no           |      33 | 14000 x32, 18000 x1"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "If earlier typed constructors return no feature, the generic native fallback preserves a definition rather than establishing a mode-specific reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        }
+      ]
+    },
+    {
+      "id": "family:fillet:filletxpert",
+      "name": "FilletXpert",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The older matrix describes retained opaque native state and a bounded straight-loop blind-boss output profile, not fillet output.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage / fillet family",
+          "claim": "The historical table reports 33 fillet-family samples, with no writer in its family row; it does not identify per-mode coverage.",
+          "quote": "| fillet family                   | alpha         | yes       | no           |      33 | 14000 x32, 18000 x1"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "If earlier typed constructors return no feature, the generic native fallback preserves a definition rather than establishing a mode-specific reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        }
+      ]
+    }
+  ]
+}

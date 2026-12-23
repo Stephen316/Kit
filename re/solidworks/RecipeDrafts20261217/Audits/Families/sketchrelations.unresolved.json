@@ -1,0 +1,155 @@
+{
+  "_meta": {
+    "family": "family:sketchrelations",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline, targeted searches for family IDs, relation synonyms, native constraint classes and reader paths in recipe specs, corpus coverage, records, writer research, archive, measurements, allowed captures, gotchas, changes, references and adapter source; read matching sources and relevant offline open-PR metadata, file lists and proposal content. No CAD or network.",
+    "limitations": [
+      "Targeted searches cannot prove absence; empty reader lists mean no feature-specific reader was found in this audit.",
+      "Recipe entries are proposed fixtures, not measured outcomes. P04 results apply only to the recorded captures and bounded paths.",
+      "The support matrix is a historical boundary, not independent acceptance for any listed relation. Open proposals are not pinned implementation.",
+      "Reserved paths and inputs were excluded; no native capture, conversion or target-application test was performed."
+    ]
+  },
+  "records": [
+    {
+      "item": "Option domains: entity references, branch, direction, solver status, redundancy and external reference are research axes, not established legal combinations.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sketchrelations subfeatures / option_domain_status",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:sketchrelations:coincident-relation",
+        "family:sketchrelations:horizontal-relation",
+        "family:sketchrelations:vertical-relation",
+        "family:sketchrelations:parallel-relation",
+        "family:sketchrelations:perpendicular-relation",
+        "family:sketchrelations:tangent-relation",
+        "family:sketchrelations:concentric-relation",
+        "family:sketchrelations:equal-relation",
+        "family:sketchrelations:collinear-relation",
+        "family:sketchrelations:midpoint-relation",
+        "family:sketchrelations:symmetric-relation",
+        "family:sketchrelations:fixed-relation",
+        "family:sketchrelations:pierce-relation",
+        "family:sketchrelations:normal-relation",
+        "family:sketchrelations:equal-curvature-relation",
+        "family:sketchrelations:along-axis-relation"
+      ],
+      "stage": "decode",
+      "quote": "Unverified research axes; not legal value combinations"
+    },
+    {
+      "item": "Non-axis relation definitions and operand bindings need dedicated native decoding; this guarded one-member path only maps two axis types.",
+      "file": "src/convert/adapters/solidworks/Sketch/Geometry.py",
+      "section": "KAxisRelations and BindRelations",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sketchrelations:parallel-relation",
+        "family:sketchrelations:perpendicular-relation",
+        "family:sketchrelations:tangent-relation",
+        "family:sketchrelations:concentric-relation",
+        "family:sketchrelations:equal-relation",
+        "family:sketchrelations:collinear-relation",
+        "family:sketchrelations:midpoint-relation",
+        "family:sketchrelations:symmetric-relation",
+        "family:sketchrelations:fixed-relation",
+        "family:sketchrelations:pierce-relation",
+        "family:sketchrelations:normal-relation",
+        "family:sketchrelations:equal-curvature-relation",
+        "family:sketchrelations:along-axis-relation"
+      ],
+      "stage": "decode",
+      "quote": "KAxisRelations = {4: \"horizontal\", 5: \"vertical\"}"
+    },
+    {
+      "item": "Coincidence beyond two distinct local point operands and its other possible states needs independent decoding.",
+      "file": "src/convert/adapters/solidworks/Sketch/Relations.py",
+      "section": "ReadCoincidence and ReadPointPair",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sketchrelations:coincident-relation"
+      ],
+      "stage": "decode",
+      "quote": "(DimensionId, TypeValue, Operands, Reserved),\n        (-1, 9, 2, 0),\n        \"two-point coincidence\""
+    },
+    {
+      "item": "General relation ownership and entity bindings remain unresolved where known relation kinds have empty references.",
+      "file": "Documentation/Gotchas/Conversion/NativeSketchFieldRefusal.md",
+      "section": "Actual behavior",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sketchrelations:coincident-relation",
+        "family:sketchrelations:horizontal-relation",
+        "family:sketchrelations:vertical-relation",
+        "family:sketchrelations:parallel-relation",
+        "family:sketchrelations:perpendicular-relation",
+        "family:sketchrelations:tangent-relation",
+        "family:sketchrelations:concentric-relation",
+        "family:sketchrelations:equal-relation",
+        "family:sketchrelations:collinear-relation",
+        "family:sketchrelations:midpoint-relation",
+        "family:sketchrelations:symmetric-relation",
+        "family:sketchrelations:fixed-relation",
+        "family:sketchrelations:pierce-relation",
+        "family:sketchrelations:normal-relation",
+        "family:sketchrelations:equal-curvature-relation",
+        "family:sketchrelations:along-axis-relation"
+      ],
+      "stage": "decode",
+      "quote": "Sketch relations can\nretain a known constraint kind with empty entity bindings."
+    },
+    {
+      "item": "General generative output beyond the described receipt-bound loop/boss profile requires a separate implementation and evidence.",
+      "file": "Documentation/Reference/Operations/SupportMatrix.md",
+      "section": "File types, versions and feature boundaries",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sketchrelations:coincident-relation",
+        "family:sketchrelations:horizontal-relation",
+        "family:sketchrelations:vertical-relation",
+        "family:sketchrelations:parallel-relation",
+        "family:sketchrelations:perpendicular-relation",
+        "family:sketchrelations:tangent-relation",
+        "family:sketchrelations:concentric-relation",
+        "family:sketchrelations:equal-relation",
+        "family:sketchrelations:collinear-relation",
+        "family:sketchrelations:midpoint-relation",
+        "family:sketchrelations:symmetric-relation",
+        "family:sketchrelations:fixed-relation",
+        "family:sketchrelations:pierce-relation",
+        "family:sketchrelations:normal-relation",
+        "family:sketchrelations:equal-curvature-relation",
+        "family:sketchrelations:along-axis-relation"
+      ],
+      "stage": "write",
+      "quote": "sketch constraints/dimensions outside that profile refuse"
+    },
+    {
+      "item": "Revision-bound native checks with healthy controls, relation semantics and driving edit/recompute/restore are still needed for the family; the catalogue lists the required checks rather than receipts.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sketchrelations acceptance",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sketchrelations:coincident-relation",
+        "family:sketchrelations:horizontal-relation",
+        "family:sketchrelations:vertical-relation",
+        "family:sketchrelations:parallel-relation",
+        "family:sketchrelations:perpendicular-relation",
+        "family:sketchrelations:tangent-relation",
+        "family:sketchrelations:concentric-relation",
+        "family:sketchrelations:equal-relation",
+        "family:sketchrelations:collinear-relation",
+        "family:sketchrelations:midpoint-relation",
+        "family:sketchrelations:symmetric-relation",
+        "family:sketchrelations:fixed-relation",
+        "family:sketchrelations:pierce-relation",
+        "family:sketchrelations:normal-relation",
+        "family:sketchrelations:equal-curvature-relation",
+        "family:sketchrelations:along-axis-relation"
+      ],
+      "stage": "verify",
+      "quote": "Target application checks with healthy controls, feature tree and geometry or domain semantics."
+    }
+  ]
+}

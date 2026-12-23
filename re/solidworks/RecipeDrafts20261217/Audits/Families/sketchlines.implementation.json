@@ -1,0 +1,364 @@
+{
+  "_meta": {
+    "family": "family:sketchlines",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline, read-only inspection of the family catalogue, recipe specifications, P01/P04 paired measurements and recorded sketch research, coverage, changes and gotchas, plus targeted native-class, API and synonym searches across research, measurements, documentation and SOLIDWORKS Core/Archive/Sketch source. Read relevant open PR descriptions and selected proposal files; no network or CAD run.",
+    "limitations": [
+      "Targeted searches cannot establish absence, and empty arrays mean no direct reader or evidence found.",
+      "Recipe specifications describe proposed authoring cases, not measurements. Captures and historical research apply only to their stated cases and revisions.",
+      "Open PRs are proposals, not implementation at the inspected revision; a completed typed walk is not native acceptance.",
+      "No reserved cases, prohibited paths, vendor runtime, or native output were inspected or exercised."
+    ]
+  },
+  "subfeatures": [
+    {
+      "id": "family:sketchlines:line",
+      "name": "Line",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Sketch/Members.py",
+          "function/class": "ReadLineItem",
+          "verified_by_reading": true,
+          "scope": "Reads bounded inline mode-zero non-proxy line members with two local point slots; not an arbitrary standalone line reader.",
+          "quote": "FirstPoint = ReadPointSlot(Cursor)\n    SecondPoint = ReadPointSlot(Cursor)"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Sketch/Geometry.py",
+          "function/class": "BindGeometry",
+          "verified_by_reading": true,
+          "scope": "Returns local point coordinates and line member identities, flags and point-index pairs in the guarded inline sketch path.",
+          "quote": "\"member_index\": Index,\n                \"native_id\": Identity,\n                \"flags\": Flags,\n                \"point_indices\": [First, Second],"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The matrix describes a bounded straight-segment loop and one blind boss with an exact offline receipt, and states that constraints and dimensions outside that profile refuse. This is not family-level acceptance.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt; sketch constraints/dimensions outside that profile refuse."
+      },
+      "open_upstream_prs": [
+        {
+          "number": 753,
+          "title": "fix(reader): preserve open sketches and split trim planes",
+          "url": "https://github.com/TryUniCAD/Kit/pull/753",
+          "claim": "Open proposal preserves two open lines where endpoints happen to form rectangle corners; reported offline comparisons do not establish general line semantics."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Sketch/Members.py",
+          "section": "ReadLineItem",
+          "claim": "The inline path refuses an external line proxy and other line modes.",
+          "quote": "RequireArch(Cursor.ReadInts(\"<H\"), (0,), \"supported inline line mode\")"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/ReadLineLoop.py",
+          "section": "ReadLineLoop",
+          "claim": "The plain-boss loop path refuses construction and fixed lines; it is not a writer for all sketch-line authoring forms.",
+          "quote": "\"plain boss requires ordinary nonconstruction nonfixed lines\""
+        }
+      ]
+    },
+    {
+      "id": "family:sketchlines:centerline",
+      "name": "Centerline",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The matrix describes a bounded straight-segment loop and one blind boss with an exact offline receipt, and states that constraints and dimensions outside that profile refuse. This is not family-level acceptance.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt; sketch constraints/dimensions outside that profile refuse."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Sketch/Members.py",
+          "section": "ReadLineItem",
+          "claim": "The inline path refuses an external line proxy and other line modes.",
+          "quote": "RequireArch(Cursor.ReadInts(\"<H\"), (0,), \"supported inline line mode\")"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/ReadLineLoop.py",
+          "section": "ReadLineLoop",
+          "claim": "The plain-boss loop path refuses construction and fixed lines; it is not a writer for all sketch-line authoring forms.",
+          "quote": "\"plain boss requires ordinary nonconstruction nonfixed lines\""
+        }
+      ]
+    },
+    {
+      "id": "family:sketchlines:midpoint-line",
+      "name": "Midpoint line",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The matrix describes a bounded straight-segment loop and one blind boss with an exact offline receipt, and states that constraints and dimensions outside that profile refuse. This is not family-level acceptance.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt; sketch constraints/dimensions outside that profile refuse."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Sketch/Members.py",
+          "section": "ReadLineItem",
+          "claim": "The inline path refuses an external line proxy and other line modes.",
+          "quote": "RequireArch(Cursor.ReadInts(\"<H\"), (0,), \"supported inline line mode\")"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/ReadLineLoop.py",
+          "section": "ReadLineLoop",
+          "claim": "The plain-boss loop path refuses construction and fixed lines; it is not a writer for all sketch-line authoring forms.",
+          "quote": "\"plain boss requires ordinary nonconstruction nonfixed lines\""
+        }
+      ]
+    },
+    {
+      "id": "family:sketchlines:point",
+      "name": "Point",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Sketch/Members.py",
+          "function/class": "ReadPointMut",
+          "verified_by_reading": true,
+          "scope": "Reads subtype 0/1 inline 2D point coordinates in the guarded sketch path; standalone-point semantics are not established.",
+          "quote": "RequireArch(bool(Flags & 0x10), True, \"2D sketch point\")\n    Coords = Cursor.ReadPoint(2)"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Sketch/Geometry.py",
+          "function/class": "BindGeometry",
+          "verified_by_reading": true,
+          "scope": "Returns local point coordinates and line member identities, flags and point-index pairs in the guarded inline sketch path.",
+          "quote": "\"member_index\": Index,\n                \"native_id\": Identity,\n                \"flags\": Flags,\n                \"point_indices\": [First, Second],"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The matrix describes a bounded straight-segment loop and one blind boss with an exact offline receipt, and states that constraints and dimensions outside that profile refuse. This is not family-level acceptance.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt; sketch constraints/dimensions outside that profile refuse."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Sketch/Members.py",
+          "section": "ReadPointMut",
+          "claim": "The inline point path requires subtype 0 or 1 and a 2D point flag, not every point representation.",
+          "quote": "RequireArch(bool(Flags & 0x10), True, \"2D sketch point\")"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/ReadLineLoop.py",
+          "section": "ReadLineLoop",
+          "claim": "The plain-boss loop path refuses construction and fixed lines; it is not a writer for all sketch-line authoring forms.",
+          "quote": "\"plain boss requires ordinary nonconstruction nonfixed lines\""
+        }
+      ]
+    },
+    {
+      "id": "family:sketchlines:corner-rectangle",
+      "name": "Corner rectangle",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Sketch/Members.py",
+          "function/class": "ReadLineItem",
+          "verified_by_reading": true,
+          "scope": "Reads bounded inline mode-zero non-proxy line members with two local point slots; not an arbitrary standalone line reader.",
+          "quote": "FirstPoint = ReadPointSlot(Cursor)\n    SecondPoint = ReadPointSlot(Cursor)"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Sketch/Members.py",
+          "function/class": "ReadPointMut",
+          "verified_by_reading": true,
+          "scope": "Reads subtype 0/1 inline 2D point coordinates in the guarded sketch path; standalone-point semantics are not established.",
+          "quote": "RequireArch(bool(Flags & 0x10), True, \"2D sketch point\")\n    Coords = Cursor.ReadPoint(2)"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Sketch/Geometry.py",
+          "function/class": "BindGeometry",
+          "verified_by_reading": true,
+          "scope": "Returns local point coordinates and line member identities, flags and point-index pairs in the guarded inline sketch path.",
+          "quote": "\"member_index\": Index,\n                \"native_id\": Identity,\n                \"flags\": Flags,\n                \"point_indices\": [First, Second],"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/RectBindings.py",
+          "function/class": "BindRectangle",
+          "verified_by_reading": true,
+          "scope": "Matches an existing four-edge neutral rectangle loop to typed local point slots and member spans.",
+          "quote": "RequireArch(len(LoopValue), 4, \"four existing rectangle IDs\")"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Sketch/Regions.py",
+          "function/class": "ReadRegion",
+          "verified_by_reading": true,
+          "scope": "Requires four edges in the guarded rectangular region path.",
+          "quote": "(Count, len(Edges)), (4, 4), \"one handle for each rectangular region edge\""
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The matrix describes a bounded straight-segment loop and one blind boss with an exact offline receipt, and states that constraints and dimensions outside that profile refuse. This is not family-level acceptance.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt; sketch constraints/dimensions outside that profile refuse."
+      },
+      "open_upstream_prs": [
+        {
+          "number": 753,
+          "title": "fix(reader): preserve open sketches and split trim planes",
+          "url": "https://github.com/TryUniCAD/Kit/pull/753",
+          "claim": "Open proposal preserves two open lines where endpoints happen to form rectangle corners; reported offline comparisons do not establish general line semantics."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Sketch/Regions.py",
+          "section": "ReadRegion",
+          "claim": "This region reader requires four edges; it does not distinguish every rectangle creation mode.",
+          "quote": "(Count, len(Edges)), (4, 4), \"one handle for each rectangular region edge\""
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/ReadLineLoop.py",
+          "section": "ReadLineLoop",
+          "claim": "The plain-boss loop path refuses construction and fixed lines; it is not a writer for all sketch-line authoring forms.",
+          "quote": "\"plain boss requires ordinary nonconstruction nonfixed lines\""
+        }
+      ]
+    },
+    {
+      "id": "family:sketchlines:center-rectangle",
+      "name": "Center rectangle",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The matrix describes a bounded straight-segment loop and one blind boss with an exact offline receipt, and states that constraints and dimensions outside that profile refuse. This is not family-level acceptance.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt; sketch constraints/dimensions outside that profile refuse."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Sketch/Regions.py",
+          "section": "ReadRegion",
+          "claim": "This region reader requires four edges; it does not distinguish every rectangle creation mode.",
+          "quote": "(Count, len(Edges)), (4, 4), \"one handle for each rectangular region edge\""
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/ReadLineLoop.py",
+          "section": "ReadLineLoop",
+          "claim": "The plain-boss loop path refuses construction and fixed lines; it is not a writer for all sketch-line authoring forms.",
+          "quote": "\"plain boss requires ordinary nonconstruction nonfixed lines\""
+        }
+      ]
+    },
+    {
+      "id": "family:sketchlines:three-point-corner-rectangle",
+      "name": "Three point corner rectangle",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The matrix describes a bounded straight-segment loop and one blind boss with an exact offline receipt, and states that constraints and dimensions outside that profile refuse. This is not family-level acceptance.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt; sketch constraints/dimensions outside that profile refuse."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Sketch/Regions.py",
+          "section": "ReadRegion",
+          "claim": "This region reader requires four edges; it does not distinguish every rectangle creation mode.",
+          "quote": "(Count, len(Edges)), (4, 4), \"one handle for each rectangular region edge\""
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/ReadLineLoop.py",
+          "section": "ReadLineLoop",
+          "claim": "The plain-boss loop path refuses construction and fixed lines; it is not a writer for all sketch-line authoring forms.",
+          "quote": "\"plain boss requires ordinary nonconstruction nonfixed lines\""
+        }
+      ]
+    },
+    {
+      "id": "family:sketchlines:three-point-center-rectangle",
+      "name": "Three point center rectangle",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The matrix describes a bounded straight-segment loop and one blind boss with an exact offline receipt, and states that constraints and dimensions outside that profile refuse. This is not family-level acceptance.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt; sketch constraints/dimensions outside that profile refuse."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Sketch/Regions.py",
+          "section": "ReadRegion",
+          "claim": "This region reader requires four edges; it does not distinguish every rectangle creation mode.",
+          "quote": "(Count, len(Edges)), (4, 4), \"one handle for each rectangular region edge\""
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/ReadLineLoop.py",
+          "section": "ReadLineLoop",
+          "claim": "The plain-boss loop path refuses construction and fixed lines; it is not a writer for all sketch-line authoring forms.",
+          "quote": "\"plain boss requires ordinary nonconstruction nonfixed lines\""
+        }
+      ]
+    },
+    {
+      "id": "family:sketchlines:parallelogram",
+      "name": "Parallelogram",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The matrix describes a bounded straight-segment loop and one blind boss with an exact offline receipt, and states that constraints and dimensions outside that profile refuse. This is not family-level acceptance.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt; sketch constraints/dimensions outside that profile refuse."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Sketch/Regions.py",
+          "section": "ReadRegion",
+          "claim": "This region reader requires four edges; it does not distinguish every rectangle creation mode.",
+          "quote": "(Count, len(Edges)), (4, 4), \"one handle for each rectangular region edge\""
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/ReadLineLoop.py",
+          "section": "ReadLineLoop",
+          "claim": "The plain-boss loop path refuses construction and fixed lines; it is not a writer for all sketch-line authoring forms.",
+          "quote": "\"plain boss requires ordinary nonconstruction nonfixed lines\""
+        }
+      ]
+    },
+    {
+      "id": "family:sketchlines:polygon",
+      "name": "Polygon",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The matrix describes a bounded straight-segment loop and one blind boss with an exact offline receipt, and states that constraints and dimensions outside that profile refuse. This is not family-level acceptance.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt; sketch constraints/dimensions outside that profile refuse."
+      },
+      "open_upstream_prs": [
+        {
+          "number": 756,
+          "title": "feat(solidworks): read saved sketch slots, circular patterns and arc lengths",
+          "url": "https://github.com/TryUniCAD/Kit/pull/756",
+          "claim": "Open proposal associates polygons with circular-pattern records on the saved source path; its report says public documents remain unchanged and writer and native acceptance are outside scope."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "section": "KSketchFields / circular_patterns",
+          "claim": "The pinned sketch layout refuses the alternate circular-pattern array item body. The open polygon proposal is separate.",
+          "quote": "\"Fail\", \"alternate sk.sgSketch.FUN_4c5a0f00 circular_patterns\""
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/ReadLineLoop.py",
+          "section": "ReadLineLoop",
+          "claim": "The plain-boss loop path refuses construction and fixed lines; it is not a writer for all sketch-line authoring forms.",
+          "quote": "\"plain boss requires ordinary nonconstruction nonfixed lines\""
+        }
+      ]
+    }
+  ]
+}

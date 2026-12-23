@@ -1,0 +1,112 @@
+{
+  "_meta": {
+    "family": "family:curves",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline catalogue, recipe and source reading; searches for helix, spiral, projection, composite, XYZ/reference points, split line, intersection and native mo* curve classes across the specified records, writer research, archive, measurements, gotchas, changes, references, adapter and allowed capture directories; inspected open PR metadata, changed-path lists and matching PR-head documents.",
+    "limitations": [
+      "Searches were targeted, not exhaustive; no excluded or reserved examples were opened, no network, CAD, binary analysis, capture, conversion or native application run was used.",
+      "Recipe specifications are proposals, not measured feature results. Historical aggregate replay labels do not distinguish helix from spiral.",
+      "Open PR heads overlap and are separate from the inspected revision; offline compiler and synthetic receipt checks are not native creation or acceptance.",
+      "An empty feature-specific reader list means none was identified in the inspected paths; generic classification and fallback are recorded as gaps rather than readers."
+    ]
+  },
+  "records": [
+    {
+      "item": "Pitch, height, revolutions, taper, handedness, projection support, point order and continuity: per-feature field ownership and valid option domains remain research questions; shared axes do not establish legal combinations.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:curves / subfeatures / options",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:curves:helix",
+        "family:curves:spiral",
+        "family:curves:projected-curve",
+        "family:curves:composite-curve",
+        "family:curves:curve-through-xyz-points",
+        "family:curves:curve-through-reference-points",
+        "family:curves:split-line",
+        "family:curves:intersection-curve"
+      ],
+      "stage": "decode",
+      "quote": "\"pitch\",\n        \"height\",\n        \"revolutions\",\n        \"taper\",\n        \"handedness\",\n        \"projection support\",\n        \"point order\",\n        \"continuity\""
+    },
+    {
+      "item": "Feature-specific field and reference binding, including curve ownership and dependent selections, is not established by the generic native fallback; identify and correlate each native feature definition.",
+      "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+      "section": "BuildFeature / final fallback",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:curves:helix",
+        "family:curves:spiral",
+        "family:curves:projected-curve",
+        "family:curves:composite-curve",
+        "family:curves:curve-through-xyz-points",
+        "family:curves:curve-through-reference-points",
+        "family:curves:split-line",
+        "family:curves:intersection-curve"
+      ],
+      "stage": "decode",
+      "quote": "return NativeFallback(Feature, Operation)"
+    },
+    {
+      "item": "Independent generation of each reference-curve feature remains open; the stated output boundary covers a straight-segment loop and one blind boss rather than these curves.",
+      "file": "Documentation/Reference/Operations/SupportMatrix.md",
+      "section": "File types and feature boundaries / SOLIDWORKS",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:curves:helix",
+        "family:curves:spiral",
+        "family:curves:projected-curve",
+        "family:curves:composite-curve",
+        "family:curves:curve-through-xyz-points",
+        "family:curves:curve-through-reference-points",
+        "family:curves:split-line",
+        "family:curves:intersection-curve"
+      ],
+      "stage": "write",
+      "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+    },
+    {
+      "item": "Per-feature native controls, geometry, driving edits and rebuild/restore evidence remain to be established; the catalogue lists verification as unverified.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:curves / subfeatures / status",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:curves:helix",
+        "family:curves:spiral",
+        "family:curves:projected-curve",
+        "family:curves:composite-curve",
+        "family:curves:curve-through-xyz-points",
+        "family:curves:curve-through-reference-points",
+        "family:curves:split-line",
+        "family:curves:intersection-curve"
+      ],
+      "stage": "verify",
+      "quote": "\"decoding\": \"unverified\",\n        \"writing\": \"unverified\",\n        \"verification\": \"unverified\""
+    },
+    {
+      "item": "Helix/spiral replay labels aggregate both subfeatures; the four native-only occurrences do not identify their individual feature variants or expose their fields.",
+      "file": "Documentation/Reference/Research/OfflinePartSemanticBacklog.md",
+      "section": "SOLIDWORKS priorities / native-only user-operation label inventory",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:curves:helix",
+        "family:curves:spiral"
+      ],
+      "stage": "decode",
+      "quote": "Helix/Spiral |           4 | Body-Delete/Keep |           3"
+    },
+    {
+      "item": "The historical moHelix_c layout was not derived in the cited study; field semantics require separate evidence.",
+      "file": "re/solidworks/archive/Grammar.md",
+      "section": "Open problems / every non-extrude operation",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:curves:helix"
+      ],
+      "stage": "decode",
+      "quote": "`moMirrorPattern_c`, `moShell_c`, `moChamfer`, `moHelix_c` are present in the V8 corpus and have known tree flag words, but no field layout was derived for any of them here."
+    }
+  ]
+}

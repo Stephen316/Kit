@@ -1,0 +1,65 @@
+{
+  "_meta": {
+    "family": "family:thicken",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted searches for thicken, thickened cut, cut with surface, surfcut, thickencut and moThick in the recipe specs, automation acceptance and paired captures, corpus coverage, SOLIDWORKS records, writer research, archive, measurements, 2026 research, gotchas, change entries, reference pages, and adapter Core and Archive. Read matching recipe, classifier, adapter fallback, matrix and corpus code and text. Searched open PR metadata and changed-file lists; inspected related thicken research at the PR heads.",
+    "limitations": [
+      "Keyword searches are not exhaustive; no direct feature-specific native record, field decoder or measured family capture was located in the permitted source snapshot.",
+      "Recipe values are proposals, not capture results. The corpus table is a historical census from 1619f00b and its read label includes broad kind classification.",
+      "Open PR research is not part of the inspected revision; its synthetic checks do not establish native creation, edit, reopening or output acceptance.",
+      "No CAD runtime, network access, conversion or native acceptance check was used."
+    ]
+  },
+  "subfeatures": {
+    "family:thicken:thicken": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=thicken].build",
+        "kind": "hypothesis",
+        "claim": "The proposed recipe thickens a seed surface by 2 mm toward +Z.",
+        "quote": "Thicken SeedSurface by thickness_mm = 2 to the +Z side."
+      },
+      {
+        "file": "re/solidworks/CorpusCoverage.md",
+        "section": "Feature family x SOLIDWORKS version coverage, historical family table",
+        "kind": "hypothesis",
+        "claim": "The historical family-level table lists zero samples, read yes and write no.",
+        "quote": "| surface to solid operations     | surface       | yes       | no           |       0 | -                                 |"
+      }
+    ],
+    "family:thicken:thickened-cut": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=thicken-cut].build",
+        "kind": "hypothesis",
+        "claim": "The proposed thickened-cut recipe uses a thickness of 2 toward -Z.",
+        "quote": "Thickened-cut with thickness 2 to the -Z side."
+      },
+      {
+        "file": "re/solidworks/CorpusCoverage.md",
+        "section": "Feature family x SOLIDWORKS version coverage, historical family table",
+        "kind": "hypothesis",
+        "claim": "The historical family-level table lists zero samples, read yes and write no.",
+        "quote": "| surface to solid operations     | surface       | yes       | no           |       0 | -                                 |"
+      }
+    ],
+    "family:thicken:cut-with-surface": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=cut-with-surface].build",
+        "kind": "hypothesis",
+        "claim": "The proposed surface-cut recipe keeps the region of the seed body below the surface.",
+        "quote": "Cut SeedBody with the surface, keeping the region below."
+      },
+      {
+        "file": "re/solidworks/CorpusCoverage.md",
+        "section": "Feature family x SOLIDWORKS version coverage, historical family table",
+        "kind": "hypothesis",
+        "claim": "The historical family-level table lists zero samples, read yes and write no.",
+        "quote": "| surface to solid operations     | surface       | yes       | no           |       0 | -                                 |"
+      }
+    ]
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "_meta": {
+    "family": "family:loft",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted searches for loft, blend, blendcut, blendrefsurface, moBlend_c and each loft recipe ID across the requested research, capture, documentation and SOLIDWORKS adapter paths; read matching code and documents, catalogue, open PR index and changed-file lists, and selected PR head files. No network, CAD execution, restricted cases or native files.",
+    "limitations": [
+      "Targeted search is not proof of absence; empty reader lists mean no feature-specific reader was found in this audit.",
+      "The support matrix and historical corpus inventory describe earlier snapshots, not current feature acceptance.",
+      "Open PR content is unmerged research; compile and synthetic checks are not native creation or acceptance.",
+      "No vendor binaries, reserved cases or part files were inspected."
+    ]
+  },
+  "subfeatures": {
+    "family:loft:boss-base-loft": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "loft-boss",
+        "kind": "hypothesis",
+        "claim": "The proposed boss recipe lofts matching corners between two square profiles.",
+        "quote": "On XY, draw a 20 × 20 square from (0, 0) to (20, 20).\",\n        \"On a plane at z = 10, draw a 10 × 10 square from (5, 5) to (15, 15).\",\n        \"Loft between them with matching corners."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+        "section": "KFeatureKindByNative",
+        "kind": "decoder field",
+        "claim": "The native-name classification table maps blend to the loft label, not a parameter definition.",
+        "quote": "\"blend\": FeatureKind.LOFT,"
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Resolved/Core.py",
+        "section": "KLoftFlags / KFeatureKindByFlags",
+        "kind": "decoder field",
+        "claim": "The resolved-tree classifier associates the loft flag constant with the loft kind label; this does not decode profiles or operation parameters.",
+        "quote": "KLoftFlags: KLoftKind,"
+      },
+      {
+        "file": "re/solidworks/archive/Grammar.md",
+        "section": "8. Historical blocker inventory for an arbitrary feature tree",
+        "kind": "hypothesis",
+        "claim": "The historical grammar lists moBlend_c among non-extrude operations, but this alone does not map the class to each loft variant.",
+        "quote": "**Every non-extrude operation.** `moRevolution_c`, `moBlend_c`, `moSweep_c`, `moHoleWzd_c`"
+      }
+    ],
+    "family:loft:cut-loft": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "loft-cut",
+        "kind": "hypothesis",
+        "claim": "The proposed cut recipe cuts between two square profiles.",
+        "quote": "On the top face, draw a 10 × 10 square centred at (20, 10).\",\n        \"On a plane at z = 4, draw a 4 × 4 square centred at (20, 10).\",\n        \"Cut-loft between them."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+        "section": "KFeatureKindByNative",
+        "kind": "decoder field",
+        "claim": "The native-name classification table maps blendcut to the loft label, not a parameter definition.",
+        "quote": "\"blendcut\": FeatureKind.LOFT,"
+      }
+    ],
+    "family:loft:surface-loft": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "loft-surface",
+        "kind": "hypothesis",
+        "claim": "The proposed surface recipe lofts between two lines.",
+        "quote": "Draw a line (0, 0, 0)-(20, 0, 0) and a line (0, 10, 10)-(20, 10, 10).\",\n        \"Surface-loft between them."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+        "section": "KFeatureKindByNative",
+        "kind": "decoder field",
+        "claim": "The native-name classification table maps blendrefsurface to the surface label, not a loft parameter definition.",
+        "quote": "\"blendrefsurface\": FeatureKind.SURFACE,"
+      }
+    ],
+    "family:loft:thin-loft": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "loft-thin",
+        "kind": "hypothesis",
+        "claim": "The proposed thin recipe requests a one-unit outward wall.",
+        "quote": "Thin-loft between them with wall 1 outward."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+        "section": "KFeatureKindByNative",
+        "kind": "decoder field",
+        "claim": "The native-name classification table maps loft-thin to the loft label, not a parameter definition.",
+        "quote": "\"loft-thin\": FeatureKind.LOFT,"
+      }
+    ],
+    "family:loft:centerline-loft": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "loft-centerline",
+        "kind": "hypothesis",
+        "claim": "The proposed centerline recipe lofts with a centerline.",
+        "quote": "Draw a circle of diameter 20 at z = 0 and of diameter 10 at z = 10, both on the Z axis, and a centerline along Z.\",\n        \"Loft with the centerline."
+      }
+    ],
+    "family:loft:loft-to-point": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "loft-to-point",
+        "kind": "hypothesis",
+        "claim": "The proposed point recipe lofts a square to a point.",
+        "quote": "On XY, draw a 20 × 20 square from (0, 0) to (20, 20) and add a sketch point at (10, 10, 10).\",\n        \"Loft from the square to the point."
+      }
+    ]
+  }
+}

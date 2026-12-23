@@ -1,0 +1,134 @@
+{
+  "_meta": {
+    "family": "family:boundary",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline inspection of the family catalogue, FeatureRecipeSpecs, CorpusCoverage, records, writer research, archive, measurements, P01–P04 capture and acceptance material, 2026 research, gotchas, changes, references, SOLIDWORKS Core and Archive source, and open PR metadata and selected PR 749 files. Targeted searches used boundary boss, boundary cut, boundary surface, boundary blend, NetBlend, moBoundary and moBlend. No native part, CAD runtime or network was used.",
+    "limitations": [
+      "Searches are targeted, not exhaustive; an empty reader list is not proof that no reader exists elsewhere.",
+      "Recipe text is a proposed construction, not a capture. The coverage census is historical and measures its own committed-corpus scope.",
+      "The open PR is not in the inspected revision; its synthetic checks and reported observation are not present-revision implementation or native acceptance.",
+      "No reserved cases, hidden cases, canaries, V8 or P05 paths or revolve parts were opened."
+    ]
+  },
+  "subfeatures": [
+    {
+      "id": "family:boundary:boundary-boss-base",
+      "name": "Boundary boss base",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries — SOLIDWORKS",
+        "claim": "The matrix describes only a bounded line-loop and blind-boss part output; it does not establish boundary-feature output.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Open proposal includes a boundary boss research builder and checker. Its documentation reports compilation and synthetic receipt checks without native creation or reopening evidence."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "FeatureKindA",
+          "claim": "The generic classifier falls back to NATIVE for an unmapped kind; that fallback is not a boundary-definition reader.",
+          "quote": "return KFeatureKindByNative.get(Feature.kind.casefold().strip(), FeatureKind.NATIVE)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Writing/SavedPart/Native/ReadSavedDepth.py",
+          "section": "ReadSavedPrism",
+          "claim": "This saved-part path rejects a source whose version, context, map base or root-class roster exceeds its ordinary Front straight-line boss scope.",
+          "quote": "raise ValueError(\"saved source exceeds one ordinary Front straight-line Boss\")"
+        },
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage",
+          "claim": "The historical family census reports no read, no write and zero samples; it cannot establish the native record, field meanings or current acceptance for this subfeature.",
+          "quote": "| boundary family                 | surface       | no        | no           |       0 | -                                 |"
+        }
+      ]
+    },
+    {
+      "id": "family:boundary:boundary-cut",
+      "name": "Boundary cut",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries — SOLIDWORKS",
+        "claim": "The matrix describes only a bounded line-loop and blind-boss part output; it does not establish boundary-feature output.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Open proposal includes a boundary cut research builder and checker; a reported earlier helper returned null while a new NetBlendCut appeared. Native definition, profiles and geometry still require independent checking."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "FeatureKindA",
+          "claim": "The generic classifier falls back to NATIVE for an unmapped kind; that fallback is not a boundary-definition reader.",
+          "quote": "return KFeatureKindByNative.get(Feature.kind.casefold().strip(), FeatureKind.NATIVE)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Writing/SavedPart/Native/ReadSavedDepth.py",
+          "section": "ReadSavedPrism",
+          "claim": "This saved-part path rejects a source whose version, context, map base or root-class roster exceeds its ordinary Front straight-line boss scope.",
+          "quote": "raise ValueError(\"saved source exceeds one ordinary Front straight-line Boss\")"
+        },
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage",
+          "claim": "The historical family census reports no read, no write and zero samples; it cannot establish the native record, field meanings or current acceptance for this subfeature.",
+          "quote": "| boundary family                 | surface       | no        | no           |       0 | -                                 |"
+        }
+      ]
+    },
+    {
+      "id": "family:boundary:boundary-surface",
+      "name": "Boundary surface",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries — SOLIDWORKS",
+        "claim": "The matrix describes only a bounded line-loop and blind-boss part output; it does not establish boundary-feature output.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Open proposal includes a two-direction square-patch research builder and checker; it reports compilation and synthetic receipt checks, not native creation or reopening. Selection marks depend on the API version and native behavior remains open."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "FeatureKindA",
+          "claim": "The generic classifier falls back to NATIVE for an unmapped kind; that fallback is not a boundary-definition reader.",
+          "quote": "return KFeatureKindByNative.get(Feature.kind.casefold().strip(), FeatureKind.NATIVE)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Writing/SavedPart/Native/ReadSavedDepth.py",
+          "section": "ReadSavedPrism",
+          "claim": "This saved-part path rejects a source whose version, context, map base or root-class roster exceeds its ordinary Front straight-line boss scope.",
+          "quote": "raise ValueError(\"saved source exceeds one ordinary Front straight-line Boss\")"
+        },
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage",
+          "claim": "The historical family census reports no read, no write and zero samples; it cannot establish the native record, field meanings or current acceptance for this subfeature.",
+          "quote": "| boundary family                 | surface       | no        | no           |       0 | -                                 |"
+        }
+      ]
+    }
+  ]
+}
