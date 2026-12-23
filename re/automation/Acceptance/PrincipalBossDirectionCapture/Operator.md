@@ -2,20 +2,24 @@
 
 You make 12 SOLIDWORKS parts on Windows and measure each one. Nothing here runs the rule or any reader. Do not open the parts with anything except SOLIDWORKS.
 
-Frozen split SHA-256: 31844ad502c43cb08eea1eb3d5a2ceb06ef9bc099d74436d2d53c8a0953bc640
+Frozen split SHA-256: 086dfb54534d557d85c2f5f0cc498b70a8ad3bf72c216c97721aff420fd953a7
 
 ## For each row
 
 1. Start a new part from the default Part template (millimetres). Add nothing else: no notes, annotations, configurations or equations.
-2. Select the sketch plane in the row and start a sketch. Draw one closed polygon through the profile points in order, in the sketch's own X and Y (mm), and close it back to the first point. Exit the sketch (Sketch1).
+2. Select the sketch plane in the row and start a 2D sketch. Draw one closed polygon through the profile points in order with the Line tool, then close it back to the first point. In Edit Sketch, select each vertex and use the point PropertyManager X and Y fields to set its signed sketch-local coordinates in mm to both decimal places; do not place by eye. Remove unintended automatic relations if they prevent exact placement. Recheck all vertices, then exit the sketch (Sketch1).
 3. Extruded Boss/Base on Sketch1: Blind, the depth in the row, Reverse Direction ticked only when the row says Yes. No Direction 2, no thin feature, no draft (Boss-Extrude1).
-4. Save As the file name in the row, then close the part. Make every row as a new part; never edit a saved part to make the other depth.
-5. Reopen the saved file. Note rebuild/open errors and warnings (both must be 0). Check the plane, depth, reversal and points.
+4. Save As the file name in the row. Record save_status.saved (true on success), save_status.errors and save_status.warnings (both 0 for a healthy save); then close the part. Make every row as a new part; never edit a saved part to make the other depth.
+5. Reopen the saved file. Record open_status.errors and open_status.warnings (both must be 0). Check the plane, depth and reversal. In Edit Sketch, select each vertex again and read its signed X and Y from the point PropertyManager in profile order; exit without saving changes. Do not copy the planned points as readback.
 6. Mass Properties (mm, at least 4 decimals): number of solid bodies, number of surface bodies, volume (mm3) and centre of mass X, Y, Z (mm).
 7. In PowerShell: Get-FileHash -Algorithm SHA256 FILE. Write the lower-case hash.
-8. Copy the record template from Requests/<save>.json (key "record") into <save>.json next to the part and fill every null. Keep "synthetic": false. Put the values you read back from the reopened part under "parameters"; solidworks_revision is the version shown in Help > About SOLIDWORKS.
+8. Save only the object at record.template from Requests/<save>.json as record.file (<save>.json) next to the part. Do not include a "record" or "template" wrapper. Fill every null. Keep "synthetic": false. Put the values you read back from the reopened part under "parameters"; solidworks_revision is the version shown in Help > About SOLIDWORKS.
 
 Return one folder holding exactly the 12 .SLDPRT files and their 12 .json records, nothing else. Do not rename files. The folder path must not contain the words holdout, hidden, canary, V8, P05 or revolve.
+
+The sketch-local +X and +Y axes in world coordinates are Front (+X, +Y), Top (+X, -Z), and Right (-Z, +Y). See re/solidworks/records/Resolvedfeatures.md, sections 2 and 7. Use the sketch fields, not the screen or world axes, for point entry.
+
+Do not give this operator table or the request JSON to a rule or scorer.
 
 ## The 12 saves
 

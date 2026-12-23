@@ -6,6 +6,7 @@ import json
 import math
 from pathlib import Path
 import re
+import subprocess
 import sys
 
 HERE = Path(__file__).resolve().parent
@@ -21,6 +22,7 @@ KNOWLEDGE = ROOT / 're/automation/Acceptance/PrincipalBossDirection/Run/Knowledg
 BINDING = HERE / 'Bindings' / (RULE_ID + '.json')
 EVIDENCE = ROOT / 're/automation/Acceptance'
 PRIOR = EVIDENCE / 'PrincipalBossDirection'
+FROZEN_SPLIT = EVIDENCE / 'PrincipalBossDirectionCapture' / 'Split.json'
 PLANES = {'Front Plane': (0, 0, 1), 'Top Plane': (0, 1, 0), 'Right Plane': (1, 0, 0)}
 TAGS = ('Source', 'EditedControl')
 FORBIDDEN = re.compile(r'holdout|hidden|canary|v8|p05|revolve', re.I)
@@ -95,6 +97,18 @@ def load(path):
 def clean(path):
     require(not FORBIDDEN.search(str(path)), 'path names a reserved or excluded source: ' + path.name)
     return path
+
+
+def checked_path(path, *, strict=True, reserved=True):
+    original = Path(path).absolute()
+    if reserved:
+        clean(original)
+    resolved = original.resolve(strict=strict)
+    if reserved:
+        clean(resolved)
+    require(resolved == original and not any(p.is_symlink() or p.is_junction() for p in (original, *original.parents)),
+            'redirected path: ' + original.name)
+    return resolved
 
 
 def draw(seed, label):
@@ -183,6 +197,15 @@ def author_request(part, depths):
                 sketch_plane=part['sketch_plane'], reverse_direction=part['reverse_direction'], fields_it_cannot_read=['sketch_plane', 'reverse_direction'])
 
 
+def build_expectation(part):
+    plane, reverse = part['sketch_plane'], part['reverse_direction']
+    # Prior native builds constrain the request, not the measured answer.
+    case = {'Top Plane': ('010', '014'), 'Right Plane': ('018', '022')}.get(plane)
+    evidence = ('re/NativePlacement2026/Receipts/solidworks-' + case[reverse] + '.json' if case else
+                're/automation/Acceptance/PrincipalBossDirection/Run/Training.json')
+    return dict(world_direction=[(-1 if reverse else 1) * v for v in PLANES[plane]], evidence=evidence)
+
+
 def check_request(request):
     """Structure, scope and geometry of one request; the frozen split pins the rest."""
     require(isinstance(request, dict) and request.get('kind') == 'principal-boss-direction-capture-request'
@@ -204,6 +227,8 @@ def check_request(request):
     require(request.get('planning') == planning(part['profile_mm'], depth, other), 'planned volume or centroid does not follow from the profile')
     depths = (depth, other) if save.endswith('Source') else (other, depth)
     require(request.get('author_request') == author_request(part, depths), 'author request differs from the part')
+    if 'build_expectation' in request:
+        require(request['build_expectation'] == build_expectation(part), 'build expectation differs from earlier evidence')
     require(request.get('acceptance') == ACCEPTANCE and request.get('capture_program') == PROGRAM, 'acceptance arithmetic or capture program changed')
     require(request.get('record') == dict(file=save + '.json', template=dict(RECORD, save=save, case_id=request['case_id'], source_file=request['file'])),
             'record template changed')
@@ -268,7 +293,7 @@ def plan_checks(requests, prior):
 
 
 def check_one(path):
-    request = check_request(load(Path(path)))
+    request = check_request(load(checked_path(path)))
     _, prior = prior_values()
     part = request['part']
     values = [part['depth_mm'], part['partner_depth_mm'], *(abs(v) for p in part['profile_mm'] for v in p)]
@@ -329,6 +354,7 @@ def build(seed, prior):
             requests.append(dict(kind='principal-boss-direction-capture-request', schema_version=1, rule_id=RULE_ID, seed=seed, role='validation',
                                  case_id=case_id, save=save, file=save + '.SLDPRT', partner=dict(save=partner, file=partner + '.SLDPRT'),
                                  part=body, planning=planning(part['profile_mm'], depth, other),
+                                 build_expectation=build_expectation(part),
                                  record=dict(file=save + '.json', template=dict(RECORD, save=save, case_id=case_id, source_file=save + '.SLDPRT')),
                                  author_request=author_request(part, depths), acceptance=ACCEPTANCE, capture_program=PROGRAM, capture_authorized=False, native_acceptance='not_established'))
     return [check_request(r) for r in requests]
@@ -351,26 +377,35 @@ def operator(requests, split_sha):
         f'Frozen split SHA-256: {split_sha}', '',
         '## For each row', '',
         '1. Start a new part from the default Part template (millimetres). Add nothing else: no notes, annotations, configurations or equations.',
-        '2. Select the sketch plane in the row and start a sketch. Draw one closed polygon through the profile points in order, '
-        'in the sketch\'s own X and Y (mm), and close it back to the first point. Exit the sketch (Sketch1).',
+        '2. Select the sketch plane in the row and start a 2D sketch. Draw one closed polygon through the profile points in order '
+        'with the Line tool, then close it back to the first point. In Edit Sketch, select each vertex and use the point '
+        'PropertyManager X and Y fields to set its signed sketch-local coordinates in mm to both decimal places; do not place by eye. '
+        'Remove unintended automatic relations if they prevent exact placement. Recheck all vertices, then exit the sketch (Sketch1).',
         '3. Extruded Boss/Base on Sketch1: Blind, the depth in the row, Reverse Direction ticked only when the row says Yes. '
         'No Direction 2, no thin feature, no draft (Boss-Extrude1).',
-        '4. Save As the file name in the row, then close the part. Make every row as a new part; never edit a saved part to make the other depth.',
-        '5. Reopen the saved file. Note rebuild/open errors and warnings (both must be 0). Check the plane, depth, reversal and points.',
+        '4. Save As the file name in the row. Record save_status.saved (true on success), save_status.errors and save_status.warnings '
+        '(both 0 for a healthy save); then close the part. Make every row as a new part; never edit a saved part to make the other depth.',
+        '5. Reopen the saved file. Record open_status.errors and open_status.warnings (both must be 0). Check the plane, depth and reversal. '
+        'In Edit Sketch, select each vertex again and read its signed X and Y from the point PropertyManager in profile order; '
+        'exit without saving changes. Do not copy the planned points as readback.',
         '6. Mass Properties (mm, at least 4 decimals): number of solid bodies, number of surface bodies, volume (mm3) and centre of mass X, Y, Z (mm).',
         '7. In PowerShell: Get-FileHash -Algorithm SHA256 FILE. Write the lower-case hash.',
-        '8. Copy the record template from Requests/<save>.json (key "record") into <save>.json next to the part and fill every null. '
+        '8. Save only the object at record.template from Requests/<save>.json as record.file (<save>.json) next to the part. '
+        'Do not include a "record" or "template" wrapper. Fill every null. '
         'Keep "synthetic": false. Put the values you read back from the reopened part under "parameters"; '
         'solidworks_revision is the version shown in Help > About SOLIDWORKS.', '',
         'Return one folder holding exactly the 12 .SLDPRT files and their 12 .json records, nothing else. Do not rename files. '
         'The folder path must not contain the words holdout, hidden, canary, V8, P05 or revolve.', '',
+        'The sketch-local +X and +Y axes in world coordinates are Front (+X, +Y), Top (+X, -Z), and Right (-Z, +Y). '
+        'See re/solidworks/records/Resolvedfeatures.md, sections 2 and 7. Use the sketch fields, not the screen or world axes, for point entry.', '',
+        'Do not give this operator table or the request JSON to a rule or scorer.', '',
         '## The 12 saves', '', *rows, '', '## Profiles (sketch X, Y in mm)', '', *profiles, '',
         'Each profile is used by the two saves of one case only; the two saves differ only in depth.', ''])
 
 
 def freeze(seed, output):
     require(isinstance(seed, str) and SEED.fullmatch(seed), 'seed must be 1 to 64 letters, digits, dot, dash or underscore')
-    output = clean(Path(output).absolute())
+    output = checked_path(output, strict=False)
     require(not output.exists(), 'output already exists: requests are frozen only once, into a new folder')
     rule = rule_state()
     evidence, prior = prior_values()
@@ -398,22 +433,45 @@ def freeze(seed, output):
 
 # Binding returned captures: hashes and consistency only. No part is parsed and no rule runs.
 
-def exposed(hashes, read_roots, exposure, own):
-    # The split folder and the returned captures name these hashes themselves.
-    sources = [p for p in sorted(EVIDENCE.rglob('*.json')) if not any(p.resolve().is_relative_to(o) for o in own)]
+def reader_sources(root, hashes):
+    def fail(error):
+        raise error
+
+    for folder, dirs, files in root.walk(on_error=fail):
+        require(not hashes.intersection(n.lower() for n in dirs), 'a part was already read: it has a reader output folder')
+        for name in sorted(dirs + files):
+            path = folder / name
+            require(not path.is_symlink() and not path.is_junction(), 'redirected path: ' + name)
+            if name.lower() in ('documents.json', 'receipt.json'):
+                yield checked_path(path)
+
+
+def exposed(hashes, read_roots, exposure, captures):
+    def scan(path, content):
+        content = content.lower()
+        require(not any(h in content for h in hashes), 'a part was already read or exposed: its hash appears in ' + path.name)
+
+    value = load(exposure)
+    require(isinstance(value, dict) and value.get('status') == 'complete', 'exposure history is held or incomplete')
+    require(isinstance(value.get('tokens'), list) and all(isinstance(t, str) for t in value['tokens']), 'exposure history has no token list')
+    scan(exposure, json.dumps(value))
+    count = 1
     for root in read_roots:
-        root = Path(root).resolve(strict=True)
         require(root.is_dir(), 'read root is not a folder')
-        require(not hashes & {p.name for p in root.iterdir()}, 'a part was already read: it has a reader output folder')
-        sources += sorted(root.rglob('Documents.json'))
-    if exposure is not None:
-        value = load(Path(exposure))
-        require(not isinstance(value, dict) or value.get('status', 'complete') == 'complete', 'exposure history is held: ' + str(value.get('reason') if isinstance(value, dict) else ''))
-        sources.append(Path(exposure))
-    for path in sources:
-        text = path.read_text(encoding='utf-8', errors='replace')
-        require(not any(h in text for h in hashes), 'a part was already read or exposed: its hash appears in ' + path.name)
-    return len(sources)
+        require(root.name.lower() not in hashes, 'a part was already read: it has a reader output folder')
+        for path in reader_sources(root, hashes):
+            require(path.is_file(), 'reader index or receipt is not a file: ' + path.name)
+            value = load(path)
+            require(isinstance(value, dict), 'reader index or receipt is not an object: ' + path.name)
+            scan(path, json.dumps(value))
+            count += 1
+    # Acceptance JSON is metadata. Capture records name their own hashes.
+    for path in sorted(EVIDENCE.rglob('*.json')):
+        if not path.is_relative_to(captures):
+            path = checked_path(path, reserved=False)
+            scan(path, path.read_text(encoding='utf-8'))
+            count += 1
+    return count
 
 
 def same(a, b):
@@ -425,7 +483,6 @@ def same(a, b):
 
 
 def check_record(record, request, part_sha):
-    require(isinstance(record, dict) and not record.get('reserved'), 'source is marked reserved: ' + request['save'])
     require(set(record) == set(RECORD), 'record fields differ from the request template: ' + request['save'])
     require(record['schema_version'] == 1 and record['save'] == request['save'] and record['case_id'] == request['case_id']
             and record['source_file'] == request['file'], 'record names another save: ' + request['save'])
@@ -446,9 +503,9 @@ def check_record(record, request, part_sha):
 
 
 def check_pair(first, second, a, b):
-    """The centre must move along one axis by half the depth change; the axis and its sign are neither kept nor shown."""
+    """Return the direction from measured volumes and centres, subject to the pair consistency checks."""
     name = first['case_id']
-    near = lambda x, y: math.isclose(x, y, abs_tol=CENTRE_MM)
+    near = lambda x, y: math.isclose(x, y, rel_tol=0, abs_tol=CENTRE_MM)
     require(all(same(a['parameters'][k], b['parameters'][k]) for k in a['parameters'] if k != 'depth_mm')
             and not same(a['parameters']['depth_mm'], b['parameters']['depth_mm']) and a['solidworks_revision'] == b['solidworks_revision'], 'the two saves differ in more than depth: case ' + name)
     d1, d2 = first['part']['depth_mm'], second['part']['depth_mm']
@@ -456,6 +513,8 @@ def check_pair(first, second, a, b):
     moved = [i for i in range(3) if not near(c1[i], c2[i])]
     require(len(moved) == 1, 'centres of mass do not move along exactly one axis: case ' + name)
     axis, = moved
+    require(PLANES[first['part']['sketch_plane']][axis] != 0,
+            'centre of mass shift is not perpendicular to the requested sketch plane: case ' + name)
     rest = [i for i in range(3) if i != axis]
     require(near(abs(c2[axis] - c1[axis]), abs(d2 - d1) / 2) and near(abs(c1[axis]), d1 / 2) and near(abs(c2[axis]), d2 / 2),
             'centre of mass shift inconsistent with the depths: case ' + name)
@@ -463,57 +522,102 @@ def check_pair(first, second, a, b):
     centroid = sorted(abs(v) for v in first['planning']['profile_centroid_mm'])
     require(all(near(x, y) for x, y in zip(sorted(abs(c1[i]) for i in rest), centroid)), 'centre of mass inconsistent with the profile centroid: case ' + name)
 
+    sign = math.copysign(1, (b['volume_mm3'] - a['volume_mm3']) * (c2[axis] - c1[axis]))
+    return tuple(int(sign) if i == axis else 0 for i in range(3))
 
-def bind(split_path, split_pin, captures, read_roots=(), exposure=None):
-    split_path = clean(Path(split_path).absolute())
+
+def check_roster(cases):
+    ids = [case['case_id'] for case in cases]
+    require(len(ids) == len(set(ids)), 'duplicate case id in split')
+    entries = [entry for case in cases for entry in case['saves']]
+    require(len({e['save'] for e in entries}) == len(entries), 'duplicate request id in split')
+    require(len({e['request'].casefold() for e in entries}) == len(entries), 'duplicate request file in split')
+    require(len(cases) == 6 and all(len(case['saves']) == 2 for case in cases), 'expected six cases of two saves each')
+
+
+def check_frozen_pin(revision, split_bytes):
+    require(re.fullmatch(r'[0-9a-f]{40}', revision), 'frozen revision must be the full commit id recorded before capture')
+    git = ['git', '-C', str(ROOT)]
+    kind = subprocess.run([*git, 'cat-file', '-t', revision], capture_output=True)
+    require(kind.returncode == 0 and kind.stdout.strip() == b'commit', 'frozen revision is not a local commit')
+    blob = subprocess.run([*git, 'cat-file', 'blob', revision + ':' + FROZEN_SPLIT.relative_to(ROOT).as_posix()], capture_output=True)
+    require(blob.returncode == 0, 'frozen revision has no committed capture Split.json')
+    require(blob.stdout == split_bytes, 'split differs from the committed capture Split.json at the frozen revision')
+
+
+def bind(split_path, split_pin, revision, captures, read_roots, exposure):
+    from RuleContract import load as strict
+
+    split_path = checked_path(split_path)
+    captures = checked_path(captures)
+    exposure = checked_path(exposure)
+    read_roots = tuple(checked_path(root) for root in read_roots)
+    require(captures.is_dir(), 'captures is not a folder')
     require(isinstance(split_pin, str) and HEX.fullmatch(split_pin), 'split pin must be a SHA-256')
-    require(split_path.is_file() and Hash(split_path) == split_pin, 'split changed or missing')
+    require(split_path.is_file(), 'split changed or missing')
+    raw = split_path.read_bytes()
+    require(sha256(raw).hexdigest() == split_pin, 'split changed or missing')
     home = split_path.parent
-    split = load(split_path)
+    split = strict(raw)
     require(split.get('kind') == 'principal-boss-direction-capture-split' and split.get('status') == 'frozen_before_capture', 'not a frozen capture split')
-    target = home / 'Binding.json'
+    check_roster(split['cases'])
+    check_frozen_pin(revision, raw)
+    target = checked_path(home / 'Binding.json', strict=False)
     require(not target.exists(), 'captures are already bound to this split')
     rule = rule_state()
     require(all(split[k] == v for k, v in rule.items()), 'rule changed since the split was frozen')
     requests = {}
     for case in split['cases']:
         for entry in case['saves']:
-            path = home / entry['request']
+            require(SAVE.fullmatch(entry['save']) and entry['request'] == 'Requests/' + entry['save'] + '.json', 'invalid request path')
+            path = checked_path(home / entry['request'])
             require(path.is_file() and Hash(path) == entry['request_sha256'], 'request changed or missing: ' + entry['save'])
             request = check_request(load(path))
             require(request['save'] == entry['save'] and request['case_id'] == case['case_id'] and request['seed'] == split['seed'], 'request moved: ' + entry['save'])
             requests[request['save']] = request
     _, prior = prior_values()
     require(plan_checks(list(requests.values()), prior) == split['plan_checks'], 'plan checks differ from the frozen split')
-    captures = clean(Path(captures).resolve(strict=True))
     present = {p.name for p in captures.iterdir()}
     wanted = {r['file'] for r in requests.values()} | {r['record']['file'] for r in requests.values()}
     require(not wanted - present, 'missing save or record: ' + ', '.join(sorted(wanted - present)))
     require(not present - wanted, 'unexpected file in captures: ' + ', '.join(sorted(present - wanted)))
+    paths = {name: checked_path(captures / name) for name in sorted(wanted)}
     hashes, records = {}, {}
     for save, request in sorted(requests.items()):
-        part, raw = captures / request['file'], captures / request['record']['file']
+        part, raw = paths[request['file']], paths[request['record']['file']]
         require(part.is_file() and raw.is_file(), 'save or record is not a file: ' + save)
-        hashes[save] = Hash(part)
         records[save] = load(raw)
+        require(isinstance(records[save], dict) and not records[save].get('reserved'), 'source is marked reserved: ' + save)
+        hashes[save] = Hash(part)
         check_record(records[save], request, hashes[save])
     require(len(set(hashes.values())) == 12, 'two saves are the same file')
     synthetic = {r['synthetic'] for r in records.values()}
     require(len(synthetic) == 1, 'synthetic and real records are mixed')
-    scanned = exposed(set(hashes.values()), read_roots, exposure, (home.resolve(), captures))
+    measured, mismatches = set(), []
     for case in split['cases']:
         first, second = (requests['D' + case['case_id'][:10] + t] for t in TAGS)
-        check_pair(first, second, records[first['save']], records[second['save']])
+        direction = check_pair(first, second, records[first['save']], records[second['save']])
+        measured.add(direction)
+        expected = first.get('build_expectation')
+        if expected and direction != tuple(expected['world_direction']):
+            mismatches.append(first['case_id'])
+    problems = []
+    if len(measured) != 6:
+        problems.append('the six measured directions are not distinct')
+    if mismatches:
+        problems.append('built differently from the request: case ' + ', '.join(mismatches))
+    require(not problems, '; '.join(problems))
+    scanned = exposed(set(hashes.values()), read_roots, exposure, captures)
     synthetic, = synthetic
     binding = dict(kind='principal-boss-direction-capture-binding', schema_version=1, rule_id=RULE_ID, rule_sha256=rule['rule_sha256'],
-                   reader_revision=rule['reader_revision'], split=dict(path='Split.json', sha256=split_pin), synthetic=synthetic,
+                   reader_revision=rule['reader_revision'], split=dict(path='Split.json', sha256=split_pin, frozen_revision=revision), synthetic=synthetic,
                    saves=[dict(save=s, case_id=r['case_id'], request_sha256=next(e['request_sha256'] for c in split['cases'] for e in c['saves'] if e['save'] == s),
-                               source_file=r['file'], source_sha256=hashes[s], record_file=r['record']['file'], record_sha256=Hash(captures / r['record']['file']))
+                               source_file=r['file'], source_sha256=hashes[s], record_file=r['record']['file'], record_sha256=Hash(paths[r['record']['file']]))
                           for s, r in sorted(requests.items())],
                    exposure_sources_scanned=scanned, rule_run=False, part_parsed=False,
                    status='bound_synthetic' if synthetic else 'bound', capture_authorized=False, native_acceptance='not_established')
     create(target, dump(binding))
-    return dict(status=binding['status'], saves=12, binding_sha256=Hash(target))
+    return dict(status=binding['status'], saves=12, binding_sha256=Hash(target), frozen_revision=revision)
 
 
 def main():
@@ -525,9 +629,10 @@ def main():
     second = commands.add_parser('bind', help='bind returned captures to the frozen split exactly once')
     second.add_argument('--split', type=Path, required=True)
     second.add_argument('--split-sha256', required=True)
+    second.add_argument('--frozen-revision', required=True, help='full commit id containing the capture Split.json, recorded before capture')
     second.add_argument('--captures', type=Path, required=True)
-    second.add_argument('--read-root', type=Path, action='append', default=[])
-    second.add_argument('--exposure', type=Path)
+    second.add_argument('--read-root', type=Path, action='append', required=True, help='reader output root; repeat for each root in scope')
+    second.add_argument('--exposure', type=Path, required=True, help='complete exposure JSON with a token list')
     third = commands.add_parser('check-request', help='check one request file')
     third.add_argument('request', type=Path)
     args = parser.parse_args()
@@ -535,7 +640,7 @@ def main():
         if args.command == 'freeze':
             result = freeze(args.seed, args.output)
         elif args.command == 'bind':
-            result = bind(args.split, args.split_sha256, args.captures, args.read_root, args.exposure)
+            result = bind(args.split, args.split_sha256, args.frozen_revision, args.captures, args.read_root, args.exposure)
         else:
             result = check_one(args.request)
     except (ValueError, KeyError, TypeError, OSError) as error:
