@@ -25,7 +25,9 @@ named conditions from every training and validation original and holds the rule 
 one does not show them. `schema` matches either the typed class schema or the
 operation schema code of the same record. This shows that the part holds such a
 record, not that the rule's value came from it. `RunRuleReplay.py` and
-`GapKnowledge.py use` check the owning record on each part. Optional keys are
+`GapKnowledge.py use` check the owning record on each part. Any other condition is
+only a statement by the producer. Different file hashes also do not prove that two
+captures are independent; the stated lineage has to be reviewed. Optional keys are
 `dependencies`, `entry_point` and `claimed_repairs`.
 
 The gate emits an `exchange` verdict with exactly `schema_version`, `rule_id`,
@@ -52,7 +54,9 @@ Paths are repository-relative or absolute. An archived member is identified by
 match is held with a reason; unavailable measurement paths and hashes may be
 null only for held rows. Negative true means the wrong hypothesis was rejected.
 Rosters must be complete, and training and validation must be source and
-lineage disjoint. Multiple evaluations of the same role are allowed. The shared
+lineage disjoint. Validation must also be able to fail a constant answer: the rule is
+held when one value that training already showed fits every validation part of a
+field that varies elsewhere in its evidence, or when that is so for every field. Multiple evaluations of the same role are allowed. The shared
 validator checks record, evaluation and verdict structure; the gate makes the
 scientific custody and comparison decisions. The store rechecks validated
 rows' source and measurement bytes as well as the evaluation bytes. A blind

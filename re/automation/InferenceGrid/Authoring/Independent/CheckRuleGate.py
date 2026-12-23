@@ -177,6 +177,23 @@ def mutation(folder, case):
         record['conditions']['generation'] = 19001
     elif case == 'class not shown':
         record['conditions']['native_class'] = 'moCut_c'
+    elif case == 'number out of range':
+        next(r for r in val['rows'] if type(r['measured']) is float)['predicted'] = 10 ** 400
+    elif case == 'nested too deep':
+        deep = 1
+        for _ in range(650):
+            deep = [deep]
+        val['rows'][-1]['predicted'] = val['rows'][-1]['measured'] = deep
+    elif case in ('constant validation', 'constant evidence'):
+        # Every value is right, but one answer copied from training would be right as well.
+        fixed = {}
+        for row in train['rows']:
+            fixed.setdefault(row['field'], row['measured'])
+        for ev in (val, train) if case == 'constant evidence' else (val,):
+            for row in ev['rows']:
+                row['predicted'] = row['measured'] = fixed[row['field']]
+    elif case == 'evaluation is null':
+        val = None
     elif case == 'unresolved list':
         record['conditions']['schema'] = ['unresolved']
     elif case == 'empty values':
@@ -232,7 +249,8 @@ def main():
              'changed evidence', 'source overlap', 'lineage overlap', 'missing negative', 'negative survived', 'held row',
              'unrelated repair', 'reader revision', 'ranking roster', 'ranking dropped control', 'write rule', 'ranking revision',
              'missing source evidence', 'contradiction', 'false match', 'metre tolerance', 'nested metre tolerance', 'unresolved list', 'empty values', 'negative agrees', 'regression reuse', 'negative reuse',
-             'curve metre tolerance', 'generation not shown', 'class not shown']
+             'curve metre tolerance', 'generation not shown', 'class not shown',
+             'number out of range', 'evaluation is null', 'nested too deep', 'constant validation', 'constant evidence']
     valid = out / 'valid'
     build(valid, templates[0])
     actual = run(valid)
@@ -257,7 +275,8 @@ def main():
                         'validation: reported outcome disagrees', 'unresolved knowledge condition',
                         'validation: outcome claimed without a value', 'negative: reported outcome disagrees',
                         'regression and validation source overlap', 'negative and validation source overlap',
-                        'validation: reported outcome disagrees', 'conditions are not shown by', 'no record has class']
+                        'validation: reported outcome disagrees', 'conditions are not shown by', 'no record has class', 'validation: invalid row', 'evaluation must be an object', 'recursion',
+                        'the field varies elsewhere', 'training already shows every measured value']
     for index, case in enumerate(cases):
         folder = out / ('case-%02d' % index)
         build(folder, templates[0])

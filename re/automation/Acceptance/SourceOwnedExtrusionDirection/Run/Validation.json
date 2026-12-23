@@ -1,0 +1,640 @@
+{
+  "family": "extrusion-direction",
+  "harness_and_dependencies": [
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/GapRanking.py",
+      "sha256": "feb1c63973506f0075dfde36c7bb959d326ceb9d797fed187fe7751c2f4ce9dd"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/IndependentExtrusion.py",
+      "sha256": "5076ddb500c9678584226fb3694117326fca09d9f286d6c4831ad1ad059f0ea9"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/RetainedExtrusion.py",
+      "sha256": "4cc069e5eee118ca113f0cde7507e24e690513e257a84f7547f33ab245d063fd"
+    },
+    {
+      "path": "re/automation/NativeAcceptance/CompareDocument.py",
+      "sha256": "47434b45b10012dfc2438409a6ff84b251fe2556954d8b2d537fad79cd262b2e"
+    },
+    {
+      "path": "re/automation/NativeAcceptance/NeutralBrep.py",
+      "sha256": "404b1eaf729793167075ff0847ab046f5ab4e8015d81d291c8928204bb5e573c"
+    },
+    {
+      "path": "re/automation/NativeAcceptance/NeutralSemantics.py",
+      "sha256": "2290dc1963da38f1b5b0022e77951485baebd171533a67d119643af2a855c4db"
+    },
+    {
+      "path": "re/automation/NativeAcceptance/SolidWorksProjection.py",
+      "sha256": "4099016899aef599cbe24db0c390aefab3286e6578838172e1174dec6dc0bfee"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/RunSourceOwnedExtrusionDirection.py",
+      "sha256": "ca41977b07388b656df6789827d1430891116f8e5606923bbd52dd1ac8ca88f9"
+    },
+    {
+      "path": "re/automation/Acceptance/SourceOwnedExtrusionDirection/DirectionSplit.json",
+      "sha256": "842a8973d22056727a4c63f42e6df473dbabee34889675b29702ad8617b2cc3c"
+    },
+    {
+      "path": "re/automation/Acceptance/RetainedExtrusionV2/feature-ladder-recovery-regression.json",
+      "sha256": "f5ee4d20748fe500e72b4140f2899676916d862ee258afa4b7651f0804a3ca58"
+    },
+    {
+      "path": "re/automation/Acceptance/RetainedExtrusionV2/feature-ladders-2026-regression.json",
+      "sha256": "8c0af9a818a143a7763b12cd8d706051a9ea57ad84d486822573f4a96a602f2e"
+    },
+    {
+      "path": "re/automation/Acceptance/RetainedExtrusionV2/native-placement-2026-regression.json",
+      "sha256": "ba4a8ff7a5c411574dad318043ef06a0ca7ed2bd1865c3966520ba631208dc65"
+    }
+  ],
+  "implementation": [
+    {
+      "path": "re/automation/InferenceGrid/Authoring/DecodeCapture.py",
+      "sha256": "ebbd322c0128a78c579d31d2c9e570f7c9ba044bc84e7ae13c1f5919ba0dd4c9"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/BossDirectionState.py",
+      "sha256": "a26c27b099fd44d0fcf68b713d39dd2887a5f6b6ff09cdcdf5e07920327c5844"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/BossMergeResult.py",
+      "sha256": "dc48c3cfeab43bd02267916ed30ece9a62c2777cdda05f688f120a16bd26a469"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/ExtrusionDirectionOwner.py",
+      "sha256": "5ee8d6e8a7c207caffd550b925e1e7de5c1c2118cc64efddc4c0f792a7751b4a"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/SketchExternalRef.py",
+      "sha256": "4a06c6c6bee6be0ef79833612b4288b4647954c8968fc1a3bdbe2ef04ce460dc"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/SourceOwnedExtrusionDirection.py",
+      "sha256": "611fd5ef5764b8e0ab552660f3b22ec8bd57bea2656ff2374621f87082826b2c"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/UpToPlaneEnd.py",
+      "sha256": "aaab324d1cfb42095c7b6c3c514ddf8ed2532431b769e1f34888a11e09fb4029"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Mirror/Decode.py",
+      "sha256": "a7c3857b9d93b67a24b4289890b4257b6eaeb1d85ca7e9715138f9ba5e299c0d"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Mirror/Grammar.py",
+      "sha256": "499c91bf34a2fbaddd99d321d3bf271eca5315bf62f17ae02f3d31fd712ef7ef"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Mirror/ReadGraph.py",
+      "sha256": "f70ff7265079bbe176d2a3c168e4a2b7392256c4b15e49a8f3557b124b8b6bf6"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/OperationFields.py",
+      "sha256": "adf402277acacfd215ef74c1b5fa336d486b184f1d91bd16491c60d4dc74db17"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/ReadNative.py",
+      "sha256": "bc38b881372b94013752aa7600a2a90ecc0aaa016c2fa079610e39294dd7e399"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/ReplayRetained.py",
+      "sha256": "4436bfaa5bbc2977778d63b55f1971b6c97fe005bd12a1cfbb8650fb233cbd34"
+    },
+    {
+      "path": "re/automation/InferenceInputs.py",
+      "sha256": "78ea399c05447547e8044cf59d4ef6d9ddeac68c779ccc32fb8e67a7b9224d8a"
+    },
+    {
+      "path": "re/automation/NativeAcceptance/Records.py",
+      "sha256": "3d2f815f8c4c4f89a15ae2e83ea56ce10291fe0a5879f05793186d7573ce3e0e"
+    },
+    {
+      "path": "re/automation/NativeSourceEvidence.py",
+      "sha256": "3ed2389dbffc8a57e5db3948ab8beb909fdbe2d871d094411934a601c332c245"
+    },
+    {
+      "path": "re/automation/ReaderEvidence.py",
+      "sha256": "2c879439ead123dbdec729ac7e1a56da0009705818005c9c6ae67024b8673c26"
+    },
+    {
+      "path": "re/automation/Records.py",
+      "sha256": "aceb91509339569db6a8bf06a688def338f2590ae87e30aaabb3cb407a03c311"
+    }
+  ],
+  "lineage": "feature-ladders-2026",
+  "manifest": {
+    "path": "re/FeatureLadders2026/Manifest.json",
+    "sha256": "4c3e830c1d42813607a8b68c77cbc71f35d86fadd524b5345db926cf2b81bb7f"
+  },
+  "native_acceptance": "not_established",
+  "publication": false,
+  "reader_revision": "1a79a30326a9d241f4a913b9d3ac23ccf77114a8",
+  "role": "validation",
+  "roster": [
+    "dc714eee21c4b7a75cfbbafde6d3aba9b9df1337ca9e755d5339c0f964d2ab1f",
+    "94d422487d1d1bafdd80b38dae27ae871d077029dc9950dfe33da6541121853c",
+    "147cbe5cb8e5d26098832e426de6fc758998d2a368de498cdd2cac566e85f62b",
+    "98b09ea72bca92b8679cd255790a26a5749be964a74e874befc18e6d1cad7dc3",
+    "f31da4b16079f2d9622df484f9568f503ffe3bd931f958b013fb9d77f27842e4",
+    "f66e74e13d8161780aa14f513451ad9eb9c6025eea572c6bad5b327ab757c8c2",
+    "3f5088d80cc23cecbe56f8980bb01d3d1d3eac37c4abc32aad62941e22e684c6",
+    "a87540720e28f7f1587a3ca4585c5b010bddc1f4f04b7ad1880becdf5295bf20",
+    "f284d6d93e385f4742b9c889f0a4d6cf86a04fdade730a55b0909b1f3543c938",
+    "343131f540991ad2152156b73b0d02237ce15042049703409d8a83ee03a7e8ae",
+    "d77d0dc93285c00296c027e2401da51f241080fb3fc99399e43a85c9b790cd73",
+    "b6aa0d0abc275f2fa736cdeb447367f1b291fdc3148806860528b37def7d3664",
+    "99242f0a60bdb1603295c3b637d3ba62dc59082d9b942a7058742b790b455e1c",
+    "f01db2bd472f77c8bfab5345cdd167346a90b5ffd789ed65f684b6af4af864c1",
+    "0682143df585cf905d71af6c9e6aa22a9220aa18f59137f56be524852362e378",
+    "713be23577820371858abaa7047f7d90f0175e9275a6bac9fc3e4cf60c876528",
+    "d7caa5d976efef93b1cd83bd34edaff1655ba8534739d225a546ecb200fe5a5d",
+    "11fa94d4cd91dbacc7dcf8bfc7bcf4791dc35040bb80eebf1556c87766d3204f",
+    "5dd51a387dfd782cd17aeb7d57ac44eba4a1dc912c29e23b111b956aabdc2ee3",
+    "cedbddf937a843339c018e466f19b5a81e559d7416068b9604e8f148dc9fc4ed",
+    "897b7bf4e722d406c2dacea48dc91bb208b8564c703d6dc6ab45897c94fc804e",
+    "5f31745f07b2ec87ea49480b36259454377523a7dc3279b4e039d8725645bee1",
+    "4db83ba820253fd093d5c54793fd3284d6691a12a40f2115f8a890b8446bda1c",
+    "e162b40d6e9e1ce2dd52283f421297278eb6c4732ed92c27d25eed417bf03618",
+    "059978a07c7bc1ddcffd5834f983e85b53083996008ee8a9f090f5701f1520c2",
+    "ce242afeded7cf17e56677255d3818a3f999314c92137b84e3b521f1c53a6c4a",
+    "8df679c407811e3e25af9b02b3db343cc743f391e4efb8359562e5d05e7af7fc",
+    "5316e35e7547d2f75ec2f5153da9727479a4e3c47d0aea6c28ef2e3d642656a7",
+    "ddb93def6febaeca40eac2d820df9a0fbdfd7b91314dd2af89ec226b8c2f29e2",
+    "8eb6a0a36ee918458e1ee727b10177c234ce3741d7cb3f4b626ed76d76170274",
+    "042d1907cbbd82d066b419dd60272c75a212ee9307fcce6b57c77585f52f0ba7"
+  ],
+  "rows": [
+    {
+      "field": "direction",
+      "matched": null,
+      "measured": null,
+      "measurement_path": "re/FeatureLadders2026/Cases/solidworks-048/GroundTruth.json",
+      "measurement_sha256": "887c52dcfc51cce6a7fd10ee352f26a083675ce86473d6478da82ff23e46eaff",
+      "predicted": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reason": "native sketch plane origin and normal were not measured; centroid sign is undecidable independently",
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-048/control-before.SLDPRT",
+      "source_sha256": "dc714eee21c4b7a75cfbbafde6d3aba9b9df1337ca9e755d5339c0f964d2ab1f"
+    },
+    {
+      "field": "direction",
+      "matched": null,
+      "measured": null,
+      "measurement_path": "re/FeatureLadders2026/Cases/solidworks-049/GroundTruth.json",
+      "measurement_sha256": "3bffca565992f704af6057a05a70ba528e76d9db42fb0ef2cb7f16d91f62ae6d",
+      "predicted": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reason": "native sketch plane origin and normal were not measured; centroid sign is undecidable independently",
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-049/control-after.SLDPRT",
+      "source_sha256": "94d422487d1d1bafdd80b38dae27ae871d077029dc9950dfe33da6541121853c"
+    },
+    {
+      "field": "direction",
+      "matched": null,
+      "measured": null,
+      "measurement_path": "re/FeatureLadders2026/Cases/solidworks-049/GroundTruth.json",
+      "measurement_sha256": "3bffca565992f704af6057a05a70ba528e76d9db42fb0ef2cb7f16d91f62ae6d",
+      "predicted": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reason": "native sketch plane origin and normal were not measured; centroid sign is undecidable independently",
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-049/control-before.SLDPRT",
+      "source_sha256": "147cbe5cb8e5d26098832e426de6fc758998d2a368de498cdd2cac566e85f62b"
+    },
+    {
+      "field": "direction",
+      "matched": null,
+      "measured": null,
+      "measurement_path": "re/FeatureLadders2026/Cases/solidworks-049/GroundTruth.json",
+      "measurement_sha256": "3bffca565992f704af6057a05a70ba528e76d9db42fb0ef2cb7f16d91f62ae6d",
+      "predicted": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reason": "native sketch plane origin and normal were not measured; centroid sign is undecidable independently",
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-049/variation.SLDPRT",
+      "source_sha256": "98b09ea72bca92b8679cd255790a26a5749be964a74e874befc18e6d1cad7dc3"
+    },
+    {
+      "field": "direction",
+      "matched": null,
+      "measured": null,
+      "measurement_path": "re/FeatureLadders2026/Cases/solidworks-050/GroundTruth.json",
+      "measurement_sha256": "77824fda50ccce464638f1f30fcca944df05773c2498e8485bcd4ab1f9f34f0f",
+      "predicted": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reason": "native sketch plane origin and normal were not measured; centroid sign is undecidable independently",
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-050/control-after.SLDPRT",
+      "source_sha256": "f31da4b16079f2d9622df484f9568f503ffe3bd931f958b013fb9d77f27842e4"
+    },
+    {
+      "field": "direction",
+      "matched": null,
+      "measured": null,
+      "measurement_path": "re/FeatureLadders2026/Cases/solidworks-050/GroundTruth.json",
+      "measurement_sha256": "77824fda50ccce464638f1f30fcca944df05773c2498e8485bcd4ab1f9f34f0f",
+      "predicted": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reason": "native sketch plane origin and normal were not measured; centroid sign is undecidable independently",
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-050/control-before.SLDPRT",
+      "source_sha256": "f66e74e13d8161780aa14f513451ad9eb9c6025eea572c6bad5b327ab757c8c2"
+    },
+    {
+      "field": "direction",
+      "matched": null,
+      "measured": null,
+      "measurement_path": "re/FeatureLadders2026/Cases/solidworks-050/GroundTruth.json",
+      "measurement_sha256": "77824fda50ccce464638f1f30fcca944df05773c2498e8485bcd4ab1f9f34f0f",
+      "predicted": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reason": "native sketch plane origin and normal were not measured; centroid sign is undecidable independently",
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-050/variation.SLDPRT",
+      "source_sha256": "3f5088d80cc23cecbe56f8980bb01d3d1d3eac37c4abc32aad62941e22e684c6"
+    },
+    {
+      "field": "direction",
+      "matched": null,
+      "measured": null,
+      "measurement_path": "re/FeatureLadders2026/Cases/solidworks-051/GroundTruth.json",
+      "measurement_sha256": "49f482a7622a3e8e2c4bb659397dc21ded46e39fd6e70feb19fea0df5d553089",
+      "predicted": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reason": "native sketch plane origin and normal were not measured; centroid sign is undecidable independently",
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-051/control-after.SLDPRT",
+      "source_sha256": "a87540720e28f7f1587a3ca4585c5b010bddc1f4f04b7ad1880becdf5295bf20"
+    },
+    {
+      "field": "direction",
+      "matched": null,
+      "measured": null,
+      "measurement_path": "re/FeatureLadders2026/Cases/solidworks-051/GroundTruth.json",
+      "measurement_sha256": "49f482a7622a3e8e2c4bb659397dc21ded46e39fd6e70feb19fea0df5d553089",
+      "predicted": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reason": "native sketch plane origin and normal were not measured; centroid sign is undecidable independently",
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-051/control-before.SLDPRT",
+      "source_sha256": "f284d6d93e385f4742b9c889f0a4d6cf86a04fdade730a55b0909b1f3543c938"
+    },
+    {
+      "field": "direction",
+      "matched": null,
+      "measured": null,
+      "measurement_path": "re/FeatureLadders2026/Cases/solidworks-051/GroundTruth.json",
+      "measurement_sha256": "49f482a7622a3e8e2c4bb659397dc21ded46e39fd6e70feb19fea0df5d553089",
+      "predicted": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reason": "native sketch plane origin and normal were not measured; centroid sign is undecidable independently",
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-051/variation.SLDPRT",
+      "source_sha256": "343131f540991ad2152156b73b0d02237ce15042049703409d8a83ee03a7e8ae"
+    },
+    {
+      "field": "direction",
+      "matched": null,
+      "measured": null,
+      "measurement_path": "re/FeatureLadders2026/Cases/solidworks-052/GroundTruth.json",
+      "measurement_sha256": "d3d7754670be964725acfdc68f5e5924141eb37a1c4b05fefc176a1ec2759545",
+      "predicted": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reason": "native sketch plane origin and normal were not measured; centroid sign is undecidable independently",
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-052/control-after.SLDPRT",
+      "source_sha256": "d77d0dc93285c00296c027e2401da51f241080fb3fc99399e43a85c9b790cd73"
+    },
+    {
+      "field": "direction",
+      "matched": null,
+      "measured": null,
+      "measurement_path": "re/FeatureLadders2026/Cases/solidworks-052/GroundTruth.json",
+      "measurement_sha256": "d3d7754670be964725acfdc68f5e5924141eb37a1c4b05fefc176a1ec2759545",
+      "predicted": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reason": "native sketch plane origin and normal were not measured; centroid sign is undecidable independently",
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-052/control-before.SLDPRT",
+      "source_sha256": "b6aa0d0abc275f2fa736cdeb447367f1b291fdc3148806860528b37def7d3664"
+    },
+    {
+      "field": "direction",
+      "matched": null,
+      "measured": null,
+      "measurement_path": "re/FeatureLadders2026/Cases/solidworks-052/GroundTruth.json",
+      "measurement_sha256": "d3d7754670be964725acfdc68f5e5924141eb37a1c4b05fefc176a1ec2759545",
+      "predicted": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reason": "native sketch plane origin and normal were not measured; centroid sign is undecidable independently",
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-052/variation.SLDPRT",
+      "source_sha256": "99242f0a60bdb1603295c3b637d3ba62dc59082d9b942a7058742b790b455e1c"
+    },
+    {
+      "field": "direction",
+      "matched": null,
+      "measured": null,
+      "measurement_path": "re/FeatureLadders2026/Cases/solidworks-053/GroundTruth.json",
+      "measurement_sha256": "ad378fef85b429241ce5c6b848f4c5387d5b0e3e1c1e7df71c65d5c1a97dfd43",
+      "predicted": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reason": "native sketch plane origin and normal were not measured; centroid sign is undecidable independently",
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-053/control-after.SLDPRT",
+      "source_sha256": "f01db2bd472f77c8bfab5345cdd167346a90b5ffd789ed65f684b6af4af864c1"
+    },
+    {
+      "field": "direction",
+      "matched": null,
+      "measured": null,
+      "measurement_path": "re/FeatureLadders2026/Cases/solidworks-053/GroundTruth.json",
+      "measurement_sha256": "ad378fef85b429241ce5c6b848f4c5387d5b0e3e1c1e7df71c65d5c1a97dfd43",
+      "predicted": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reason": "native sketch plane origin and normal were not measured; centroid sign is undecidable independently",
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-053/control-before.SLDPRT",
+      "source_sha256": "0682143df585cf905d71af6c9e6aa22a9220aa18f59137f56be524852362e378"
+    },
+    {
+      "field": "direction",
+      "matched": null,
+      "measured": null,
+      "measurement_path": "re/FeatureLadders2026/Cases/solidworks-053/GroundTruth.json",
+      "measurement_sha256": "ad378fef85b429241ce5c6b848f4c5387d5b0e3e1c1e7df71c65d5c1a97dfd43",
+      "predicted": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reason": "native sketch plane origin and normal were not measured; centroid sign is undecidable independently",
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-053/variation.SLDPRT",
+      "source_sha256": "713be23577820371858abaa7047f7d90f0175e9275a6bac9fc3e4cf60c876528"
+    },
+    {
+      "field": "direction",
+      "matched": null,
+      "measured": null,
+      "measurement_path": "re/FeatureLadders2026/Cases/solidworks-054/GroundTruth.json",
+      "measurement_sha256": "d717fa4a81c22eb307d7af0ac24a5526b20a35a7e5887293cb52a30f0e998eed",
+      "predicted": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reason": "native sketch plane origin and normal were not measured; centroid sign is undecidable independently",
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-054/control-after.SLDPRT",
+      "source_sha256": "d7caa5d976efef93b1cd83bd34edaff1655ba8534739d225a546ecb200fe5a5d"
+    },
+    {
+      "field": "direction",
+      "matched": null,
+      "measured": null,
+      "measurement_path": "re/FeatureLadders2026/Cases/solidworks-054/GroundTruth.json",
+      "measurement_sha256": "d717fa4a81c22eb307d7af0ac24a5526b20a35a7e5887293cb52a30f0e998eed",
+      "predicted": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reason": "native sketch plane origin and normal were not measured; centroid sign is undecidable independently",
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-054/control-before.SLDPRT",
+      "source_sha256": "11fa94d4cd91dbacc7dcf8bfc7bcf4791dc35040bb80eebf1556c87766d3204f"
+    },
+    {
+      "field": "direction",
+      "matched": null,
+      "measured": null,
+      "measurement_path": "re/FeatureLadders2026/Cases/solidworks-054/GroundTruth.json",
+      "measurement_sha256": "d717fa4a81c22eb307d7af0ac24a5526b20a35a7e5887293cb52a30f0e998eed",
+      "predicted": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reason": "native sketch plane origin and normal were not measured; centroid sign is undecidable independently",
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-054/variation.SLDPRT",
+      "source_sha256": "5dd51a387dfd782cd17aeb7d57ac44eba4a1dc912c29e23b111b956aabdc2ee3"
+    },
+    {
+      "field": "direction",
+      "matched": null,
+      "measured": null,
+      "measurement_path": "re/FeatureLadders2026/Cases/solidworks-055/GroundTruth.json",
+      "measurement_sha256": "7fe6e6ba5f67d424ea5e1efd153315a284db36207d0b1f71962c72b5c3262f0f",
+      "predicted": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reason": "native sketch plane origin and normal were not measured; centroid sign is undecidable independently",
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-055/control-after.SLDPRT",
+      "source_sha256": "cedbddf937a843339c018e466f19b5a81e559d7416068b9604e8f148dc9fc4ed"
+    },
+    {
+      "field": "direction",
+      "matched": null,
+      "measured": null,
+      "measurement_path": "re/FeatureLadders2026/Cases/solidworks-055/GroundTruth.json",
+      "measurement_sha256": "7fe6e6ba5f67d424ea5e1efd153315a284db36207d0b1f71962c72b5c3262f0f",
+      "predicted": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reason": "native sketch plane origin and normal were not measured; centroid sign is undecidable independently",
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-055/control-before.SLDPRT",
+      "source_sha256": "897b7bf4e722d406c2dacea48dc91bb208b8564c703d6dc6ab45897c94fc804e"
+    },
+    {
+      "field": "direction",
+      "matched": null,
+      "measured": null,
+      "measurement_path": "re/FeatureLadders2026/Cases/solidworks-055/GroundTruth.json",
+      "measurement_sha256": "7fe6e6ba5f67d424ea5e1efd153315a284db36207d0b1f71962c72b5c3262f0f",
+      "predicted": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reason": "native sketch plane origin and normal were not measured; centroid sign is undecidable independently",
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-055/variation.SLDPRT",
+      "source_sha256": "5f31745f07b2ec87ea49480b36259454377523a7dc3279b4e039d8725645bee1"
+    },
+    {
+      "field": "direction",
+      "matched": null,
+      "measured": null,
+      "measurement_path": "re/FeatureLadders2026/Cases/solidworks-056/GroundTruth.json",
+      "measurement_sha256": "d281f27e543dc8386608b9350a4ac570912214fbe74afffc7fc91683f6119751",
+      "predicted": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "reason": "native sketch plane origin and normal were not measured; centroid sign is undecidable independently",
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-056/control-after.SLDPRT",
+      "source_sha256": "4db83ba820253fd093d5c54793fd3284d6691a12a40f2115f8a890b8446bda1c"
+    },
+    {
+      "field": "direction",
+      "matched": null,
+      "measured": null,
+      "measurement_path": "re/FeatureLadders2026/Cases/solidworks-056/GroundTruth.json",
+      "measurement_sha256": "d281f27e543dc8386608b9350a4ac570912214fbe74afffc7fc91683f6119751",
+      "predicted": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "reason": "native sketch plane origin and normal were not measured; centroid sign is undecidable independently",
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-056/control-before.SLDPRT",
+      "source_sha256": "e162b40d6e9e1ce2dd52283f421297278eb6c4732ed92c27d25eed417bf03618"
+    },
+    {
+      "field": "direction",
+      "matched": null,
+      "measured": null,
+      "measurement_path": "re/FeatureLadders2026/Cases/solidworks-056/GroundTruth.json",
+      "measurement_sha256": "d281f27e543dc8386608b9350a4ac570912214fbe74afffc7fc91683f6119751",
+      "predicted": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "reason": "native sketch plane origin and normal were not measured; centroid sign is undecidable independently",
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-056/variation.SLDPRT",
+      "source_sha256": "059978a07c7bc1ddcffd5834f983e85b53083996008ee8a9f090f5701f1520c2"
+    },
+    {
+      "field": "direction",
+      "matched": null,
+      "measured": null,
+      "measurement_path": "re/FeatureLadders2026/Cases/solidworks-057/GroundTruth.json",
+      "measurement_sha256": "6ab6e5f7b9a57a22c00e6787305a9aaf6010b1479c97e83503201d3aff01a202",
+      "predicted": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "reason": "native sketch plane origin and normal were not measured; centroid sign is undecidable independently",
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-057/control-after.SLDPRT",
+      "source_sha256": "ce242afeded7cf17e56677255d3818a3f999314c92137b84e3b521f1c53a6c4a"
+    },
+    {
+      "field": "direction",
+      "matched": null,
+      "measured": null,
+      "measurement_path": "re/FeatureLadders2026/Cases/solidworks-057/GroundTruth.json",
+      "measurement_sha256": "6ab6e5f7b9a57a22c00e6787305a9aaf6010b1479c97e83503201d3aff01a202",
+      "predicted": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "reason": "native sketch plane origin and normal were not measured; centroid sign is undecidable independently",
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-057/control-before.SLDPRT",
+      "source_sha256": "8df679c407811e3e25af9b02b3db343cc743f391e4efb8359562e5d05e7af7fc"
+    },
+    {
+      "field": "direction",
+      "matched": null,
+      "measured": null,
+      "measurement_path": "re/FeatureLadders2026/Cases/solidworks-057/GroundTruth.json",
+      "measurement_sha256": "6ab6e5f7b9a57a22c00e6787305a9aaf6010b1479c97e83503201d3aff01a202",
+      "predicted": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "reason": "native sketch plane origin and normal were not measured; centroid sign is undecidable independently",
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-057/variation.SLDPRT",
+      "source_sha256": "5316e35e7547d2f75ec2f5153da9727479a4e3c47d0aea6c28ef2e3d642656a7"
+    },
+    {
+      "field": "direction",
+      "matched": null,
+      "measured": null,
+      "measurement_path": "re/FeatureLadders2026/Cases/solidworks-058/GroundTruth.json",
+      "measurement_sha256": "7600e8d51fc21ad5bcf3e5499be36434da9cca6c6e51cb48e36dee8f131167cd",
+      "predicted": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "reason": "native sketch plane origin and normal were not measured; centroid sign is undecidable independently",
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-058/control-after.SLDPRT",
+      "source_sha256": "ddb93def6febaeca40eac2d820df9a0fbdfd7b91314dd2af89ec226b8c2f29e2"
+    },
+    {
+      "field": "direction",
+      "matched": null,
+      "measured": null,
+      "measurement_path": "re/FeatureLadders2026/Cases/solidworks-058/GroundTruth.json",
+      "measurement_sha256": "7600e8d51fc21ad5bcf3e5499be36434da9cca6c6e51cb48e36dee8f131167cd",
+      "predicted": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "reason": "native sketch plane origin and normal were not measured; centroid sign is undecidable independently",
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-058/control-before.SLDPRT",
+      "source_sha256": "8eb6a0a36ee918458e1ee727b10177c234ce3741d7cb3f4b626ed76d76170274"
+    },
+    {
+      "field": "direction",
+      "matched": null,
+      "measured": null,
+      "measurement_path": "re/FeatureLadders2026/Cases/solidworks-058/GroundTruth.json",
+      "measurement_sha256": "7600e8d51fc21ad5bcf3e5499be36434da9cca6c6e51cb48e36dee8f131167cd",
+      "predicted": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "reason": "native sketch plane origin and normal were not measured; centroid sign is undecidable independently",
+      "source_path": "re/FeatureLadders2026/Cases/solidworks-058/variation.SLDPRT",
+      "source_sha256": "042d1907cbbd82d066b419dd60272c75a212ee9307fcce6b57c77585f52f0ba7"
+    }
+  ],
+  "rule_id": "source-owned-extrusion-direction",
+  "rule_sha256": "63b011c665235b86b5bb2d2e59b9b4fa0de770b69c95f2322b90b194c938e11f",
+  "schema_version": 1,
+  "validation_evidence": "disclosed_disjoint"
+}

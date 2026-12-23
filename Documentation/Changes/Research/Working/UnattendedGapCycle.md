@@ -30,7 +30,8 @@ All paths are absolute.
 
 - `rank_arguments` passes exposure history to `RankGaps.py`. Without it every
   capture is held. `--exposure-unchecked` is refused here.
-- `rule_workers` maps a recipe to a command. A gap whose capture still waits for
+- `rule_workers` maps a recipe or `stage:missing_extrusion_direction` to a command.
+  A stage-keyed job requires usable, non-reserved sources. A gap whose capture still waits for
   its owner gets a second job, `offline_rule`, with its own identity. The capture
   decision is left as it was and is never admitted by this path.
 - `RuleWorker.py --replay-argv FILE` names a JSON argument list for the replay
@@ -50,8 +51,21 @@ The intake holds results to the exact bytes they came from:
 - Each recheck compares content, so an edit that keeps its size and time is found.
 - Files and folders named in `rank_arguments` are part of the batch identity. Inside
   a folder, files over 4 MiB are compared by size and times only.
-- The files named in a worker command are part of the job identity. Folders in
-  that command, and modules a worker imports, are not.
+- The files named in a worker command are part of the job identity, with the rule
+  scripts and frozen records in this research folder that they reach. A repaired rule
+  or a new version of it is therefore new work. Folders in that command, shared
+  tools outside the research folder and data files outside this checkout that a replay
+  command names are not part of it. The rule store accepts one
+  record for each rule id, so changed rule code also needs a new id or a new store;
+  until then the rule is held with that reason.
+- A finished result whose evidence changed is repeated, at most three times, and then
+  held with that reason. A rule attempt counts as completed only when its replay closed
+  the gap it was selected for; up to five usable originals are tried.
+- Jobs of earlier rankings that never ran are forgotten. Finished ones are forgotten
+  oldest first above 8000, because the ledger refuses more than 10000. Their attempt
+  folders stay on disk.
+- `status` adds `intake_changed_since_batch` when the folder no longer matches the
+  batch it reports.
 - A part that cannot be read or is still being written is held by name in
   `Current.json` while other parts continue.
 - `timeout_seconds` in `intake` limits each step, 3600 by default. A step that
@@ -69,16 +83,22 @@ python -B re/automation/InferenceGrid/Authoring/Independent/CheckUnattended.py \
   --reader-root READER --reader-revision COMMIT --replay-argv REPLAY_JSON --output NEW_DIRECTORY
 ```
 
-On Linux it passed: first experiment completed; the frozen rule settled although
-its supervisor was killed; the next task's killed worker was held; capture stayed
+On Linux it passed: first experiment completed; the frozen midplane rule ran, closed
+nothing and was held although its supervisor was killed; the next task's killed worker was held; capture stayed
 with its owner; a part added later was processed and unaffected work was kept; a
-drained queue read as no eligible work; changed evidence and another reader
-revision withdrew results; the stop marker ended the run.
+drained queue read as no eligible work; changed evidence led to one new attempt;
+another reader revision withdrew results; the stop marker ended the run.
 
 ## Limits
 
 - No capture runs here. Midplane validation is disclosed, not blind.
-- Only P03, P04 and midplane have offline workers. Other gaps wait and say why.
+- P03, P04, midplane and the held [direction rule](PrincipalPlaneBossDirection.md) have
+  offline workers. The midplane rule agrees with the reader and closes no gap, so no
+  approved rule closes one yet. Other gaps wait and say why.
+- A worker stopped by a crash or restart is held once for inspection, not repeated.
+- Finished reads and attempt folders are never deleted. A long run needs disk space.
+- On Linux a process is recognised by its number and start tick, which a reboot can
+  repeat. Windows uses the absolute creation time.
 - Windows is untested, including the scheduled task and the operator's staged
   supervisor. Compare that copy before installing this one.
 - While one intake step is held, no other gap work runs.

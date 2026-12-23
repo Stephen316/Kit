@@ -26,15 +26,37 @@ OFFLINE = frozenset({'retained_controls', 'investigate_reader', 'repair_tool', '
 # A frozen rule can be evaluated on retained evidence while the capture for the same gap still waits for its owner.
 RULE = 'offline_rule'
 CAPTURE = frozenset({'executable', 'exposure_held'})
+RERUNS = 3
+# The shared ledger refuses more than 10000 jobs.
+KEPT_JOBS = 8000
 
 
-def gap_identity(decision, ranking, experiments, phase=None, worker=None):
+def gap_identity(decision, ranking, experiments, phase=None, worker=None, rule_key=None, rerun=None):
     """Identify work by what it depends on, so an unrelated new part does not repeat finished attempts."""
     recipe = decision.get('recipe')
-    return {'gap': decision['gap'], 'decision': decision['decision'], 'recipe': recipe, 'phase': phase,
+    result = {'gap': decision['gap'], 'decision': decision['decision'], 'recipe': recipe, 'phase': phase,
             'reader_revision': ranking['reader_revision'], 'rule_sha256': ranking.get('rule_sha256'),
             'sources': sorted(decision['sources']), 'experiment': digest((experiments or {}).get(recipe) or {}),
             'worker': worker, 'evidence': digest({k: decision.get(k) for k in ('stage', 'reason', 'owner', 'field', 'usable_sources')})}
+    if phase == RULE and rule_key and rule_key.startswith('stage:'):
+        result['rule_key'] = rule_key
+    if rerun:
+        result['rerun'] = int(rerun)
+    return result
+
+
+def reruns(store):
+    """The current generation of each attempt that was repeated or forgotten before."""
+    database = Path(store) / 'ledger.sqlite3'
+    if not database.is_file():
+        return {}
+    db = sqlite3.connect(database.resolve().as_uri() + '?mode=ro', uri=True, timeout=30)
+    try:
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE name='gap_reruns'").fetchone():
+            return {}
+        return dict(db.execute('SELECT base,count FROM gap_reruns'))
+    finally:
+        db.close()
 
 
 class EmptyIntake(ValueError):
@@ -111,7 +133,16 @@ def job_directory(parent, job, *, create=False, fresh=False):
 def worker_pins(cfg):
     """A changed command, script or argument file is different work, even for the same gap."""
     named = [(k, v) for k, v in cfg['workers'].items()] + [((RULE, k), v) for k, v in cfg.get('rule_workers', {}).items()]
-    return {k: GapIntake.fingerprint(v, folders=False) for k, v in named}
+    return {k: digest([GapIntake.fingerprint(v, folders=False), GapIntake.dependencies(v)]) for k, v in named}
+
+
+def rule_worker(decision, rules):
+    if decision['decision'] in CAPTURE and decision.get('recipe') in rules:
+        return decision['recipe']
+    key = 'stage:' + str(decision.get('stage'))
+    if decision['decision'] in OFFLINE | CAPTURE and decision.get('usable_sources') and key in rules:
+        return key
+    return None
 
 
 def reported(config_path):
@@ -146,7 +177,7 @@ def inputs(config_path):
         raise ValueError('workers must name offline decisions only')
     rules = cfg.get('rule_workers', {})
     if not isinstance(rules, dict) or any(not isinstance(k, str) or not k for k in rules):
-        raise ValueError('rule_workers must map a recipe to an offline command')
+        raise ValueError('rule_workers must map a recipe or stage to an offline command')
     for argv in (*workers.values(), *rules.values()):
         if not isinstance(argv, list) or not argv or any(not isinstance(v, str) or not v for v in argv):
             raise ValueError('each configured worker must be a nonempty argv')
@@ -176,30 +207,104 @@ def inputs(config_path):
         raise ValueError('selection and ranking lengths differ')
     items = []
     seen = set()
+    repeated = reruns(paths['store'])
     for index, (decision, gap) in enumerate(zip(decisions, ranked, strict=True)):
         sources = decision['sources']
         if (decision.get('capture_authorized') is not False or decision['gap'] != gap['gap']
                 or not isinstance(sources, list) or len(set(sources)) != len(sources)
                 or set(sources) != set(gap['sources'])
+                or not isinstance(gap.get('usable_sources'), list)
+                or decision.get('usable_sources') != gap['usable_sources']
+                or not set(gap['usable_sources']) <= set(sources)
                 or any(decision.get(k) != gap.get(k) for k in ('stage', 'reason', 'owner', 'files', 'designs', 'blocked'))
                 or any(not isinstance(s, str) or len(s) != 64 or set(s) - set('0123456789abcdef') for s in sources)):
             raise ValueError('decision does not match its ranked gap and source hashes')
         phases = [(None, decision['decision'], decision['next'], pins.get(decision['decision']))]
-        if decision['decision'] in CAPTURE and decision.get('recipe') in rules:
+        rule_key = rule_worker(decision, rules)
+        if rule_key:
             phases.append((RULE, RULE, 'evaluate the frozen rule on retained evidence; capture stays with its owner',
-                           pins[RULE, decision['recipe']]))
+                           pins[RULE, rule_key]))
         for phase, kind, following, worker in phases:
-            basis = gap_identity(decision, ranking, selection.get('experiments'), phase, worker)
+            basis = gap_identity(decision, ranking, selection.get('experiments'), phase, worker, rule_key)
+            base = digest(basis)
+            if repeated.get(base):
+                basis = gap_identity(decision, ranking, selection.get('experiments'), phase, worker, rule_key, repeated[base])
             identity = digest(basis)
             if identity in seen:
                 raise ValueError('duplicate gap identity')
             seen.add(identity)
-            items.append({'id': 'gap-' + identity, 'rank': index, 'gap': decision['gap'], 'recipe': decision.get('recipe'),
+            items.append({'id': 'gap-' + identity, 'base': base, 'rank': index, 'gap': decision['gap'], 'recipe': decision.get('recipe'),
                           'decision': kind, 'next': following, 'snapshot': snapshot, 'identity': basis,
                           'pins': {'ranking_sha256': ranking_hash, 'selection_sha256': selection_hash, 'reader_revision': revision}})
     pin = {'selection': selection_hash, 'ranking': ranking_hash,
            'config': hash_file(config_path), 'reader_revision': revision}
     return cfg, paths, items, pin, config_path
+
+
+def retire(ledger, current, incoming):
+    """Forget jobs of earlier rankings: never started ones at once, finished ones only when the ledger fills up.
+
+    Attempt folders and stored objects stay, so a forgotten attempt whose ranking returns gets a new identity and folder.
+    """
+    ledger.db.execute('CREATE TABLE IF NOT EXISTS gap_reruns (base TEXT PRIMARY KEY, count INTEGER NOT NULL, repeats INTEGER NOT NULL DEFAULT 0)')
+    busy = {r[0] for r in ledger.db.execute("SELECT job FROM gap_sessions WHERE phase<>'published'")}
+    old = [r for r in ledger.db.execute("SELECT id,state,attempts,length(CAST(definition AS BLOB)) AS size FROM jobs WHERE kind LIKE 'gap.%' ORDER BY created,id")
+           if r['id'] not in current and r['id'] not in busy and r['state'] != 'running']
+    total = ledger.db.execute('SELECT COUNT(*) FROM jobs').fetchone()[0]
+    unused = [r for r in old if not r['attempts'] and r['state'] == 'queued']
+    finished = [r for r in old if r['attempts']]
+    excess = total - len(unused) + incoming - KEPT_JOBS
+    for row in unused + finished:
+        if row['attempts'] and excess <= 0:
+            break
+        known = ledger.db.execute('SELECT identity FROM gap_items WHERE id=?', (row['id'],)).fetchone()
+        ledger.db.execute('SAVEPOINT retire')
+        try:
+            for table, column in (('dependencies', 'job_id'), ('job_inputs', 'job_id'), ('job_resources', 'job_id'), ('dirty', 'job_id'),
+                                  ('attempts', 'job_id'), ('gap_sessions', 'job'), ('gap_items', 'id'), ('jobs', 'id')):
+                ledger.db.execute(f'DELETE FROM {table} WHERE {column}=?', (row['id'],))
+        except sqlite3.IntegrityError:
+            # Another part of the controller still refers to this job.
+            ledger.db.execute('ROLLBACK TO retire')
+            ledger.db.execute('RELEASE retire')
+            continue
+        ledger.db.execute('RELEASE retire')
+        excess -= bool(row['attempts'])
+        if row['attempts'] and known:
+            identity = json.loads(known['identity'])
+            count = (identity.pop('rerun', None) or 0) + 1
+            ledger.db.execute('INSERT INTO gap_reruns(base,count) VALUES (?,?) ON CONFLICT(base) DO UPDATE SET count=max(count,excluded.count)', (digest(identity), count))
+        ledger.db.execute("UPDATE settings SET value=value-1 WHERE key='job_count'")
+        ledger.db.execute("UPDATE settings SET value=value-? WHERE key='definition_bytes'", (row['size'],))
+
+
+def repeats(ledger, item):
+    row = ledger.db.execute('SELECT repeats FROM gap_reruns WHERE base=?', (item['base'],)).fetchone()
+    return row[0] if row else 0
+
+
+def repeat_changed(ledger, items):
+    """Give a finished attempt a new, bounded one when the evidence it relied on has changed since."""
+    changed = False
+    for item in items:
+        row = ledger.db.execute("SELECT * FROM jobs WHERE id=? AND state='completed'", (item['id'],)).fetchone()
+        if row is None or repeats(ledger, item) >= RERUNS or intact(ledger, row):
+            continue
+        ledger.db.execute('INSERT INTO gap_reruns VALUES (?,1,1) ON CONFLICT(base) DO UPDATE SET count=count+1,repeats=repeats+1', (item['base'],))
+        changed = True
+    return changed
+
+
+def intact(ledger, row):
+    try:
+        ledger.verify_job(row)
+        attempt = json.loads(ledger.db.execute('SELECT pin FROM gap_sessions WHERE job=?', (row['id'],)).fetchone()['pin'])
+        ledger.verify_object(attempt['selection'])
+        ledger.verify_object(attempt['ranking'])
+        verify_result(read(ledger.objects.path(row['result'])), row['id'])
+        return True
+    except (OSError, ValueError, TypeError, KeyError):
+        return False
 
 
 def initialize(ledger, items):
@@ -216,6 +321,7 @@ def initialize(ledger, items):
               'options': {}, 'max_attempts': 1,
               'lease_seconds': 3600, 'timeout_seconds': 3600}
              for item in items if item['decision'] in OFFLINE | {RULE}]
+    retire(ledger, {item['id'] for item in items}, len(specs))
     if specs:
         ledger.submit_many(specs)
 
@@ -306,7 +412,7 @@ def status(store, items, workers, stop_marker, busy=None):
         jobs = {r['id']: dict(r) for r in ledger.db.execute("SELECT * FROM jobs WHERE kind LIKE 'gap.%'")}
         sessions = {r['job']: dict(r) for r in ledger.db.execute('SELECT * FROM gap_sessions')}
         ended = {r['job_id']: r['ended'] for r in ledger.db.execute('SELECT job_id,MAX(ended) AS ended FROM attempts GROUP BY job_id')}
-        counts, states, blocked, running, completed, next_item = Counter(), Counter(), [], [], [], None
+        counts, states, blocked, running, completed, next_item, repeat = Counter(), Counter(), [], [], [], None, None
         for item in items:
             row = jobs.get(item['id'])
             state = row['state'] if row else 'waiting_owner'
@@ -314,7 +420,7 @@ def status(store, items, workers, stop_marker, busy=None):
             if row and row['state'] == 'queued' and why:
                 state = 'waiting_configuration'
             counts[item['decision']] += 1
-            entry = dict({k: v for k, v in item.items() if k not in ('identity', 'pins')},
+            entry = dict({k: v for k, v in item.items() if k not in ('identity', 'pins', 'base')},
                          state=state, attempts=row['attempts'] if row else 0)
             attempt_dir = job_directory(Path(store) / 'gap-attempts', item['id'])
             entry['evidence_paths'] = [str(p) for p in (attempt_dir / 'worker.log', attempt_dir / 'result.json') if p.is_file()]
@@ -326,17 +432,15 @@ def status(store, items, workers, stop_marker, busy=None):
             if row and row['state'] == 'running':
                 running.append(entry)
             elif row and row['state'] == 'completed':
-                try:
-                    ledger.verify_job(row)
-                    attempt = json.loads(session['pin'])
-                    ledger.verify_object(attempt['selection'])
-                    ledger.verify_object(attempt['ranking'])
-                    data = read(ledger.objects.path(row['result']))
-                    verify_result(data, item['id'])
+                if intact(ledger, row):
                     completed.append((ended.get(item['id']) or 0, entry))
-                except (OSError, ValueError, TypeError, KeyError):
+                else:
                     state = entry['state'] = 'evidence_changed'
-                    entry['reason'] = 'completed evidence missing or changed; re-evaluation required'
+                    if repeats(ledger, item) < RERUNS:
+                        entry['reason'] = 'completed evidence missing or changed; the next wake repeats it'
+                        repeat = repeat or entry
+                    else:
+                        entry['reason'] = f'completed evidence changed again after {RERUNS} repeats; inspect what changes it'
                     blocked.append(entry)
             elif why:
                 entry['reason'] = why
@@ -344,6 +448,8 @@ def status(store, items, workers, stop_marker, busy=None):
             elif state == 'queued' and next_item is None:
                 next_item = entry
             states[state] += 1
+        # A repeat is a reason to wake, or a drained supervisor would wait for a new part with a withdrawn result.
+        next_item = next_item or repeat
         stopped = Path(stop_marker).exists()
         if not busy and next_item and not running:
             count = ledger.db.execute("SELECT COUNT(*) FROM jobs WHERE state='running'").fetchone()[0]
@@ -426,6 +532,12 @@ def advance(config_path, checkpoint_dir=None):
     busy = prepare(store, paths, items, pin)
     if busy or paths['stop_marker'].exists():
         return publish(store, items, cfg['workers'], paths['stop_marker'], busy)
+    with Ledger(store) as ledger:
+        changed = repeat_changed(ledger, items)
+    if changed:
+        items = inputs(config_path)[2]
+        with Ledger(store) as ledger:
+            initialize(ledger, items)
     publish(store, items, cfg['workers'], paths['stop_marker'])
     if inputs(config_path)[3] != pin:
         raise ValueError('selection, ranking or settings changed before admission; wake again')
@@ -462,18 +574,20 @@ def advance(config_path, checkpoint_dir=None):
     checkpoint(checkpoint_dir, 'claim')
     job = claim['job']['id']
     item = next(i for i in items if i['id'] == job)
-    argv = cfg['rule_workers'][item['recipe']] if item['decision'] == RULE else cfg['workers'][item['decision']]
+    rule_key = item['identity'].get('rule_key') or item.get('recipe')
+    argv = cfg['rule_workers'][rule_key] if item['decision'] == RULE else cfg['workers'][item['decision']]
     folder = job_directory(store / 'gap-attempts', job, create=True)
     result_path = folder / 'result.json'
     result_path.unlink(missing_ok=True)
     from Artifacts import Artifacts
     objects = Artifacts(store)
-    env = dict(os.environ, PYTHONUTF8='1', GAP_JOB=job, GAP_INDEX=str(item['rank']), GAP_PHASE=item['identity']['phase'] or '', GAP_WORKER=item['identity']['worker'] or '',
+    env = dict(os.environ, PYTHONUTF8='1', GAP_JOB=job, GAP_INDEX=str(item['rank']), GAP_PHASE=item['identity']['phase'] or '', GAP_WORKER=item['identity']['worker'] or '', GAP_RULE_KEY=rule_key or '', GAP_RERUN=str(item['identity'].get('rerun') or ''),
                GAP_SELECTION=str(objects.path(pin['selection'])), GAP_RANKING=str(objects.path(pin['ranking'])),
                GAP_RESULT=str(result_path))
     process = None
     gate = None
     started = None
+    ended_by = None
     try:
         if paths['stop_marker'].exists():
             raise ValueError('stop marker appeared before worker launch')
@@ -494,19 +608,26 @@ def advance(config_path, checkpoint_dir=None):
                 os.close(gate)
                 gate = None
             checkpoint(checkpoint_dir, 'started')
-            deadline = min(claim['deadline'] - .5, time.time() + cfg.get('timeout_seconds', 300))
+            # Fixed once, then measured by a clock that no time correction can move.
+            allowed, begun = min(claim['deadline'] - .5 - time.time(), cfg.get('timeout_seconds', 300)), time.monotonic()
             finished = None
             while finished is None:
                 finished = finish_process(process)
                 if finished is None:
-                    if paths['stop_marker'].exists() or time.time() >= deadline:
+                    if paths['stop_marker'].exists():
+                        ended_by = 'the stop marker appeared during the attempt'
+                    elif time.monotonic() - begun >= allowed:
+                        ended_by = f'offline worker passed its {allowed:.0f} second limit'
+                    if ended_by:
                         if not stop_orphan(process.pid, started, 2, getattr(process, 'job_name', None)):
                             raise OSError('worker could not be stopped')
                         finished = finish_process(process)
                         break
                     time.sleep(.1)
+        if ended_by:
+            raise ValueError(ended_by)
         if not finished or finished['exit_status'] != 0 or finished['signal'] is not None:
-            raise ValueError('offline worker did not exit successfully')
+            raise ValueError('offline worker did not exit successfully: ' + json.dumps({k: (finished or {}).get(k) for k in ('exit_status', 'signal')}))
         result = verify_result(read(result_path), job)
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
         result = {'job': job, 'outcome': 'waiting_evidence', 'reason': str(error)[:2048] or type(error).__name__, 'evidence': []}
@@ -554,6 +675,9 @@ def main():
                 initialize(ledger, items)
             report = status(paths['store'], items, cfg['workers'], paths['stop_marker'],
                             {'condition': why, 'resume': 'fix the cause if one is named, then wake the controller'} if why else None)
+            if 'intake' in cfg:
+                # The report describes the last ranked batch, which the folder may already have left behind.
+                report['intake_changed_since_batch'] = GapIntake.pending(cfg['intake'])
         print(json.dumps(report, ensure_ascii=False))
         return 0
     except (OSError, ValueError, KeyError, TypeError, sqlite3.Error) as error:

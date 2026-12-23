@@ -1,0 +1,129 @@
+{
+  "conditions": {
+    "container_version": 4,
+    "generation": 19000,
+    "native_class": "moExtrusion_c",
+    "restrictions": "exactly one boss, single blind end, sketch on a principal plane, complete typed owner graph",
+    "schema": [
+      64,
+      192
+    ]
+  },
+  "counterexamples": [],
+  "evaluations": [
+    {
+      "path": "re/automation/Acceptance/PrincipalBossDirection/Run/Training.json",
+      "role": "training",
+      "sha256": "6fcf7c4ac14e40d3c71ba16504b45d434390b31d3f5f5404b05c4e15e2aee625"
+    },
+    {
+      "path": "re/automation/Acceptance/PrincipalBossDirection/Run/Negative.json",
+      "role": "negative",
+      "sha256": "2d4509b799c68f5bef320990a36038d994571e2da2ca51b79e15d12b002cb0a6"
+    },
+    {
+      "path": "re/automation/Acceptance/PrincipalBossDirection/Run/Regression.json",
+      "role": "regression",
+      "sha256": "afc9e50e535daa773ee9d99e9cec8c6994e4343c58c8c5b94045264256520108"
+    },
+    {
+      "path": "re/automation/Acceptance/PrincipalBossDirection/Run/Validation.json",
+      "role": "validation",
+      "sha256": "e5ad93e89ab97c8bff89adf79d14f37630611aec8fc6fd9dc78593ce784f38de"
+    }
+  ],
+  "family": "extrusion-direction",
+  "fields": [
+    {
+      "encoding": "typed datum normal signed by an i32le word",
+      "name": "direction",
+      "type": "vector3",
+      "unit": "unitless"
+    }
+  ],
+  "implementation": [
+    {
+      "path": "re/automation/InferenceGrid/Authoring/DecodeCapture.py",
+      "sha256": "ebbd322c0128a78c579d31d2c9e570f7c9ba044bc84e7ae13c1f5919ba0dd4c9"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/BossDirectionState.py",
+      "sha256": "a26c27b099fd44d0fcf68b713d39dd2887a5f6b6ff09cdcdf5e07920327c5844"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/BossMergeResult.py",
+      "sha256": "dc48c3cfeab43bd02267916ed30ece9a62c2777cdda05f688f120a16bd26a469"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/PrincipalBossDirection.py",
+      "sha256": "c6d46cfe13ecb83fb87b51a1ca6ed55a5085677d9509ad8aeb034e62d7cbfa9a"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/SketchExternalRef.py",
+      "sha256": "4a06c6c6bee6be0ef79833612b4288b4647954c8968fc1a3bdbe2ef04ce460dc"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/UpToPlaneEnd.py",
+      "sha256": "aaab324d1cfb42095c7b6c3c514ddf8ed2532431b769e1f34888a11e09fb4029"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Mirror/Decode.py",
+      "sha256": "a7c3857b9d93b67a24b4289890b4257b6eaeb1d85ca7e9715138f9ba5e299c0d"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Mirror/Grammar.py",
+      "sha256": "499c91bf34a2fbaddd99d321d3bf271eca5315bf62f17ae02f3d31fd712ef7ef"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Mirror/ReadGraph.py",
+      "sha256": "f70ff7265079bbe176d2a3c168e4a2b7392256c4b15e49a8f3557b124b8b6bf6"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/OperationFields.py",
+      "sha256": "adf402277acacfd215ef74c1b5fa336d486b184f1d91bd16491c60d4dc74db17"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/ReadNative.py",
+      "sha256": "bc38b881372b94013752aa7600a2a90ecc0aaa016c2fa079610e39294dd7e399"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/ReplayRetained.py",
+      "sha256": "4436bfaa5bbc2977778d63b55f1971b6c97fe005bd12a1cfbb8650fb233cbd34"
+    },
+    {
+      "path": "re/automation/InferenceInputs.py",
+      "sha256": "78ea399c05447547e8044cf59d4ef6d9ddeac68c779ccc32fb8e67a7b9224d8a"
+    },
+    {
+      "path": "re/automation/NativeAcceptance/Records.py",
+      "sha256": "3d2f815f8c4c4f89a15ae2e83ea56ce10291fe0a5879f05793186d7573ce3e0e"
+    },
+    {
+      "path": "re/automation/NativeSourceEvidence.py",
+      "sha256": "3ed2389dbffc8a57e5db3948ab8beb909fdbe2d871d094411934a601c332c245"
+    },
+    {
+      "path": "re/automation/ReaderEvidence.py",
+      "sha256": "2c879439ead123dbdec729ac7e1a56da0009705818005c9c6ae67024b8673c26"
+    },
+    {
+      "path": "re/automation/Records.py",
+      "sha256": "aceb91509339569db6a8bf06a688def338f2590ae87e30aaabb3cb407a03c311"
+    }
+  ],
+  "native_acceptance": "not_established",
+  "publication": false,
+  "reader_revision": "1a79a30326a9d241f4a913b9d3ac23ccf77114a8",
+  "rule_id": "principal-boss-direction-2",
+  "rule_sha256": "f28b550a36c23569520507a245e742271c44eb5d5db1beee9140304a407a509f",
+  "schema_version": 1,
+  "statement": "The only blind boss of a part extends along the normal of the principal plane its sketch references, reversed when moEndSpec_c f8c is set.",
+  "status": "candidate",
+  "uncertainty": [
+    "all evidence was disclosed before this rule; it is not blind",
+    "validation covers only forward bosses on the front plane, with one seven-line profile",
+    "the axis comes from the sketch record, which belongs to another feature",
+    "no native acceptance or write rule"
+  ],
+  "write_rule": false
+}

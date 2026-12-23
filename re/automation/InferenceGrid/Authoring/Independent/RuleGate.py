@@ -115,6 +115,29 @@ def agrees(field, predicted, measured, unit=None):
     return SameValues(millimetres(predicted, factor), millimetres(measured, factor))
 
 
+def measured_values(evaluations, field):
+    return [row['measured'] for ev in evaluations for row in ev['rows'] if row['field'] == field]
+
+
+def undiscriminating(evaluations, units):
+    """Fields whose whole validation could be answered by repeating one value that training already showed."""
+    training, validation = evaluations.get('training', []), evaluations.get('validation', [])
+    constant = {}
+    for name, unit in units.items():
+        answers = measured_values(validation, name)
+        # Every pair is compared, because agreement within a tolerance does not carry over from one value to the next.
+        fits = lambda value, others: all(agrees(name, value, other, unit) for other in others)
+        repeated = next((value for value in measured_values(training, name) if fits(value, answers)), None) if answers else None
+        if repeated is not None:
+            shown = measured_values(training + evaluations.get('regression', []), name)
+            constant[name] = not all(fits(value, shown) for value in shown)
+    reasons = ['validation cannot tell the rule from a constant answer: one value of ' + name + ' that training already showed fits every validation part, although the field varies elsewhere'
+               for name, varies in constant.items() if varies]
+    if units and not reasons and len(constant) == len(units):
+        reasons.append('validation cannot tell the rule from constant answers: training already shows every measured value')
+    return reasons
+
+
 def convert(report_path, output, reader_root):
     if report_path.resolve() not in {(ROOT / 're/automation/Acceptance/RetainedExtrusion' / (r + '.json')).resolve() for r in ('P03', 'P04')}:
         raise ValueError('converter accepts only committed P03/P04 report paths')
@@ -252,6 +275,8 @@ def assess(record_path, baseline_path, candidate_path, previous, on_sources, rec
             path = resolve(ref['path'], ROOT)
             raw = pin(path, ref['sha256'], tracked)
             ev = parse_json(raw)
+            if not isinstance(ev, dict):
+                raise ValueError(role + ': evaluation must be an object')
             try:
                 validate_evaluation(ev)
             except (ValueError, TypeError, KeyError) as error:
@@ -330,14 +355,19 @@ def assess(record_path, baseline_path, candidate_path, previous, on_sources, rec
                         problem(role + ': outcome claimed without a value at ' + source + '/' + field)
                     elif type(matched) is bool and matched is not (agrees(field, row['predicted'], row['measured'], units.get(field)) is (role != 'negative')):
                         problem(role + ': reported outcome disagrees with its values at ' + source + '/' + field)
-                except (KeyError, TypeError, ValueError) as error:
+                except (KeyError, TypeError, ValueError, AttributeError, OverflowError) as error:
                     problem(role + ': invalid row: ' + str(error))
             if set(roster) != seen_sources:
                 problem(role + ': roster source without a row or dropped control')
             if role in ('training', 'validation') and any((source, field) not in seen for source in roster for field in names):
                 problem(role + ': dropped field control')
-        except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError) as e:
+        except (OSError, KeyError, TypeError, ValueError, AttributeError, OverflowError, RecursionError) as e:
             problem('evaluation: ' + str(e))
+    try:
+        for reason in undiscriminating(evaluations, units):
+            problem(reason)
+    except (KeyError, TypeError, ValueError, AttributeError, OverflowError, RecursionError) as error:
+        problem('validation: invalid rows: ' + str(error))
     claimed = record.get('conditions')
     if readable and isinstance(claimed, dict) and all(k in claimed for k in ('container_version', 'generation', 'native_class', 'schema')) and not unresolved(claimed):
         # Conditions are claims until every training and validation original is shown to have them.
@@ -457,7 +487,7 @@ def run(record, baseline, candidate, store, operation_key=None, related=None):
     if (store / 'RuleGate.json').exists():
         raise ValueError('legacy JSON gate history requires offline migration; refusing to discard retired lineages')
     # A separate SQLite database holds the cross-process lock while state commits.
-    lock = sqlite3.connect(store / 'GateLock.sqlite3', timeout=30, isolation_level=None)
+    lock = sqlite3.connect(store / 'GateLock.sqlite3', timeout=3600, isolation_level=None)
     db = sqlite3.connect(store / 'GateHistory.sqlite3', timeout=30, isolation_level=None)
     try:
         lock.execute('PRAGMA journal_mode=DELETE')
@@ -504,7 +534,7 @@ def run(record, baseline, candidate, store, operation_key=None, related=None):
             others = [v for path in sorted(related.glob('*/GateHistory.sqlite3')) if path.parent.resolve() != store.resolve()
                       for v in versions(path)] if related else []
             result = assess(record, baseline, candidate, prior, sources, related=others)
-        except (OSError, KeyError, TypeError, ValueError, sqlite3.Error) as e:
+        except (OSError, KeyError, TypeError, ValueError, RecursionError, sqlite3.Error) as e:
             result = dict(status='held', reasons=['invalid or missing input: ' + str(e)], write_rule=False,
                           native_acceptance='not_established', acceptance=dict(field='held', feature='not_established', recipe='not_established', document='not_established', product='not_established'))
         current.update(result)

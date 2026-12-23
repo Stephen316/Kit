@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
 """Turn a watched folder of parts into one current ranked batch. Never schedules capture."""
+import ast
 from contextlib import contextmanager
 from hashlib import sha256
 import json
@@ -79,6 +80,53 @@ def fingerprint(arguments, folders=True):
             tree = sorted(p for p in path.rglob('*') if p.is_file())
             rows.append([text, digest([[p.relative_to(path).as_posix(), *seen(p)] for p in tree])])
     return digest(rows)
+
+
+# The queue runs a worker but does not decide its answer.
+QUEUE = {'GapProgress.py', 'GapIntake.py'}
+
+
+def mentioned(tree):
+    """Modules and files that one script names."""
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            yield from (alias.name.replace('.', '/') + '.py' for alias in node.names)
+        elif isinstance(node, ast.ImportFrom) and node.module and not node.level:
+            base = node.module.replace('.', '/')
+            yield from (base + '.py', base + '/__init__.py', *(f'{base}/{alias.name}.py' for alias in node.names))
+        elif isinstance(node, ast.Constant) and isinstance(node.value, str) and node.value.endswith(('.py', '.json')) and len(node.value) < 300:
+            yield node.value
+
+
+def named_files(path, raw):
+    if path.suffix == '.py':
+        return list(mentioned(ast.parse(raw)))
+    value = json.loads(raw) if len(raw) <= CONTENT_LIMIT else None
+    # A list of texts is a command that another script starts. A data file outside the repository may be written by that very command.
+    return [v for v in value if Path(v).is_absolute() and (v.endswith('.py') or Path(v).resolve().is_relative_to(ROOT))] if isinstance(value, list) and all(isinstance(v, str) for v in value) else []
+
+
+def dependencies(arguments):
+    """Pin the rule scripts and frozen records behind a command, so a repaired rule or a new version of it is new work.
+
+    Shared tools outside this folder are left out: a change to a capture recipe must not repeat every finished gap.
+    """
+    found, waiting = {}, [Path(a) for a in arguments if Path(a).is_absolute() and Path(a).suffix in ('.py', '.json')]
+    while waiting:
+        path = waiting.pop().resolve()
+        if path in found or not path.is_file():
+            continue
+        raw = path.read_bytes()
+        found[path] = sha256(raw).hexdigest()
+        try:
+            names = named_files(path, raw)
+            if path.name == 'RunRuleReplay.py':
+                names += [str(p) for p in path.parent.glob('Bindings/*.json')]
+        except (ValueError, SyntaxError, RecursionError):
+            continue
+        near = (next((f / name for f in (path.parent, HERE, ROOT) if (f / name).is_file()), None) for name in names)
+        waiting += [p for p in near if p is not None and p.name not in QUEUE and (p.suffix == '.json' or p.parent in (path.parent, HERE))]
+    return digest(sorted([p.relative_to(ROOT).as_posix() if p.is_relative_to(ROOT) else str(p), pin] for p, pin in found.items()))
 
 
 def seen(path):
@@ -249,11 +297,11 @@ def refresh(value, atomic):
             raise IntakeHeld(str(error)) from error
     (state / 'Failure.json').unlink(missing_ok=True)
     atomic(state / 'Current.json', dict(batch=now['key'], key=now['key'], files=files, held=now['held']))
-    prune(state, batch, pins)
+    prune(state, batch, pins, home)
     return batch
 
 
-def prune(state, batch, pins):
+def prune(state, batch, pins, home):
     """Copies and rankings can always be made again from the folder, so only recent rankings stay."""
     for path in (state / 'Parts').iterdir():
         if path.stem not in pins:
@@ -262,3 +310,7 @@ def prune(state, batch, pins):
     older = sorted((p for p in batch.parent.iterdir() if p.is_dir()), key=lambda p: p.stat().st_mtime_ns, reverse=True)[KEPT_BATCHES:]
     for path in older:
         shutil.rmtree(path, ignore_errors=True)
+    # Finished reads of another reader stay; its source copies are made again if that reader returns.
+    for parts_copy in state.glob('Reads-*/Parts'):
+        if parts_copy.parent != home:
+            shutil.rmtree(parts_copy, ignore_errors=True)

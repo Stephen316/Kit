@@ -79,7 +79,7 @@ def main():
                      'implementation': rule['implementation'], 'reader_revision': READER_REV, 'role': role, 'lineage': 'synthetic-' + role,
                      'rows': [{'source_sha256': sha(source), 'measurement_sha256': sha(measurement),
                                'source_path': str(source), 'measurement_path': str(measurement), 'field': 'direction-and-operation',
-                               'predicted': 2 if role == 'negative' else 1, 'measured': 1, 'matched': True, 'reason': None}],
+                               'predicted': 3 if role != 'training' else 1, 'measured': 3 if role == 'validation' else 1, 'matched': True, 'reason': None}],
                      'roster': [sha(source)], 'publication': False, 'native_acceptance': 'not_established'}
             if role == 'validation':
                 value['validation_evidence'] = level
@@ -271,6 +271,59 @@ def main():
     resumed = subprocess.run([*chain, '--before', str(ranking), '--after', str(ranking)], capture_output=True, text=True)
     assert resumed.returncode == 3, resumed.stdout + resumed.stderr
     command(chain_store / 'Knowledge', 'lookup', chained['family'], synthetic_conditions, expected=1, contains='held rule')
+    orphaned = qualified(dict(synthetic, rule_id='synthetic-orphan', family='synthetic-orphan'))
+    argv = [sys.executable, '-B', str(HERE / 'RunRuleChain.py'), '--record', str(save(out / 'Orphan.json', orphaned)),
+            '--evaluations', str(out / 'Evidence-synthetic-orphan'), '--store', str(chain_store)]
+    marker = out / 'orphan-gate'
+    process = subprocess.Popen(argv, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=dict(os.environ, RULE_GATE_TEST_BEFORE_PUBLISH=str(marker)))
+    deadline = time.monotonic() + 120
+    while not marker.exists() and time.monotonic() < deadline:
+        time.sleep(.02)
+    process.kill(); process.wait()
+    assert marker.exists(), 'gate did not reach publication'
+    resumed = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    time.sleep(3)
+    assert resumed.poll() is None, 'rerun did not wait for the running gate'
+    marker.unlink()
+    output, error = resumed.communicate(timeout=300)
+    assert resumed.returncode == 0 and json.loads(output)['lookup']['status'] == 'validated', output + error
+    with sqlite3.connect(chain_store / 'Gate/synthetic-orphan/GateHistory.sqlite3') as db:
+        assert len(json.loads(db.execute('SELECT state FROM history').fetchone()[0])['versions']) == 1, 'the cohort was evaluated twice'
+    print('a gate that outlived its killed chain: its approval was used once', flush=True)
+    rival = qualified(dict(synthetic, rule_id='synthetic-rival', family='synthetic-orphan'))
+    rival_argv = [*argv[:4], str(save(out / 'Rival.json', rival)), '--evaluations', str(out / 'Evidence-synthetic-rival'), '--store', str(chain_store)]
+    damaged = json.loads((out / 'Evidence-synthetic-rival/validation.json').read_bytes())
+    damaged['rows'][0].update(matched=None, reason='unresolved')
+    pinned = pin(save(out / 'Evidence-synthetic-rival/validation.json', damaged), 'validation')
+    rival['evaluations'] = [pinned if e['role'] == 'validation' else e for e in rival['evaluations']]
+    save(out / 'Rival.json', rival)
+    assert subprocess.run(rival_argv, capture_output=True).returncode == 3, 'the rival should be held'
+    command(chain_store / 'Knowledge', 'lookup', orphaned['family'], save(out / 'OrphanConditions.json', orphaned['conditions']))
+    second = qualified(dict(synthetic, rule_id='synthetic-second', family='synthetic-orphan'))
+    second_argv = [*argv[:4], str(save(out / 'Second.json', second)), '--evaluations', str(out / 'Evidence-synthetic-second'), '--store', str(chain_store)]
+    assert json.loads(subprocess.run(second_argv, capture_output=True, text=True).stdout)['verdict']['verdict'] == 'validated', 'the second rule should pass its gate'
+    command(chain_store / 'Knowledge', 'lookup', orphaned['family'], out / 'OrphanConditions.json', expected=1, contains='ambiguous matching rules')
+    with sqlite3.connect(chain_store / 'Knowledge/Knowledge.sqlite3') as db:
+        db.execute("DELETE FROM verdicts WHERE knowledge_hash IN (SELECT hash FROM candidates WHERE rule_id='synthetic-second')")
+        db.execute("DELETE FROM candidates WHERE rule_id='synthetic-second'")
+    print('a held rival does not block its successor; two approved rivals do', flush=True)
+    from GapKnowledge import Store
+    watched, writer = Store(chain_store / 'Knowledge'), []
+    verify = watched.verify
+    def interleaved(*values, **options):
+        with sqlite3.connect(chain_store / 'Knowledge/Knowledge.sqlite3', timeout=.2) as other:
+            try:
+                other.execute("INSERT INTO pending VALUES ('synthetic-orphan', 'during-lookup')")
+                other.commit()
+            except sqlite3.OperationalError as problem:
+                writer.append(str(problem))
+                other.rollback()
+        return verify(*values, **options)
+    watched.verify = interleaved
+    watched.lookup(orphaned['family'], orphaned['conditions'])
+    watched.db.close()
+    assert writer == ['database is locked'], 'a withdrawal slipped into a lookup: ' + str(writer)
+    print('a withdrawal cannot slip into a lookup', flush=True)
     print('SIGKILL between gate and apply: earlier success withdrawn; resume stored the held verdict', flush=True)
     parallel = out / 'ParallelStore'
     command(parallel, 'check')
