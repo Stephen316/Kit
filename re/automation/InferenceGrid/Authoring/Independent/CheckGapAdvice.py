@@ -74,8 +74,8 @@ def win32_stub(root, packet):
     events = []
     failure = [False]
     class FakeWindowsProcess:
-        def __init__(self, argv, cwd, environment, stdout, stderr, *, suspended):
-            require(suspended is True, 'Windows process must start suspended')
+        def __init__(self, argv, cwd, environment, stdout, stderr, *, suspended, survives=False):
+            require(suspended is True and survives is False, 'Windows process must start suspended and end with its starter')
             self.pid = 424242
             self.job_name = 'Local\\KitResearch-fixture'
             self.stdout = stdout

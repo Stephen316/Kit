@@ -464,8 +464,8 @@ def assess(record_path, baseline_path, candidate_path, previous, on_sources, rec
 
 
 def versions(history):
-    """Read published gate versions without changing the gate's store."""
-    db = sqlite3.connect(history.resolve().as_uri() + '?mode=ro', uri=True, timeout=30)
+    """Read published gate versions. The connection is writable only to roll back what a killed writer left behind."""
+    db = sqlite3.connect(history.resolve().as_uri() + '?mode=rw', uri=True, timeout=30)
     try:
         row = db.execute('SELECT state FROM history WHERE id=1').fetchone()
     except sqlite3.OperationalError as error:

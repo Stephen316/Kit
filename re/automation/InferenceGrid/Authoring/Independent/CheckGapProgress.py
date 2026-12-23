@@ -223,6 +223,17 @@ def main():
     return 0
 
 
+KILLED_WRITER = '''import sqlite3, sys, time
+db = sqlite3.connect(sys.argv[1], isolation_level=None)
+db.execute('PRAGMA cache_size=1')
+db.execute('BEGIN IMMEDIATE')
+db.execute('CREATE TABLE filler (x)')
+db.executemany('INSERT INTO filler VALUES (?)', [('y' * 3000,) for _ in range(400)])
+print('ready', flush=True)
+time.sleep(600)
+'''
+
+
 def changing_work(root, ranking, selection):
     """What happens to finished, held and waiting work when something it depends on changes."""
     config, jobs = fixture(root, ranking, selection, 2)
@@ -230,7 +241,6 @@ def changing_work(root, ranking, selection):
     (root / 'started.py').write_text(f'import sys\nsys.path[:0] = [{str(root)!r}, {str(HERE)!r}]\nimport helper\nfrom CheckGapProgress import worker\nsys.exit(worker(sys.argv[1]))\n')
     cfg = json.loads(config.read_bytes())
     cfg['workers']['investigate_reader'] = [sys.executable, '-B', str(root / 'started.py'), str(root)]
-    cfg['timeout_seconds'] = 5
     write(config, cfg)
     ids = lambda: [i['id'] for i in inputs(config)[2] if i['decision'] == 'investigate_reader']
     first = command(config, 'wake')
@@ -253,9 +263,19 @@ def changing_work(root, ranking, selection):
     mapping['sleep'] = 30
     write(root / 'worker.json', mapping)
     command(config, 'wake')
+    cfg['timeout_seconds'] = 5
+    write(config, cfg)
     slow = command(config, 'wake')
     reasons = ' '.join(b.get('reason', '') for b in slow['blocked'])
     require('"exit_status": 7' in reasons and 'passed its 5 second limit' in reasons, 'held attempts do not say what ended them: ' + reasons)
+    # A writer killed in the middle of a change leaves a journal, which the next wake has to roll back.
+    ledger = root / 'store/ledger.sqlite3'
+    killed = subprocess.Popen([sys.executable, '-c', KILLED_WRITER, str(ledger)], stdout=subprocess.PIPE)
+    killed.stdout.readline(); killed.kill(); killed.wait()
+    require(Path(str(ledger) + '-journal').is_file(), 'fixture left no journal')
+    command(config, 'wake')
+    with sqlite3.connect(ledger) as db:
+        require(not db.execute("SELECT 1 FROM sqlite_master WHERE name='filler'").fetchone(), 'half of a killed change stayed')
     # A ledger that has seen thousands of earlier rankings must still accept the next one.
     with sqlite3.connect(root / 'store/ledger.sqlite3') as db:
         row = db.execute("SELECT definition,definition_hash FROM jobs WHERE kind LIKE 'gap.%' LIMIT 1").fetchone()
@@ -266,6 +286,8 @@ def changing_work(root, ranking, selection):
     kept = set(ids())
     (root / 'helper.py').write_text('VERSION = 3\n')
     write(root / 'worker.json', dict(mapping, fail=[], sleep=0))
+    cfg['timeout_seconds'] = 60
+    write(config, cfg)
     with sqlite3.connect(root / 'store/ledger.sqlite3') as db:
         db.execute('CREATE TABLE group_solo (job_id TEXT PRIMARY KEY REFERENCES jobs(id))')
         db.execute("INSERT INTO group_solo VALUES ('gap-old-1')")
@@ -295,7 +317,7 @@ def changing_work(root, ranking, selection):
         require(db.execute('SELECT COUNT(*) FROM jobs').fetchone()[0] <= 8000 and db.execute("SELECT 1 FROM jobs WHERE id='gap-old-1'").fetchone(),
                 'the ledger outgrew its limit or lost a job another record refers to')
     return ['changed evidence leads to a new attempt, at most three times', 'a changed helper script is new work',
-            'timeouts and exit codes are named', 'a full ledger forgets the oldest finished jobs and goes on']
+            'timeouts and exit codes are named', 'a wake goes on after a writer was killed in the middle of a change', 'a full ledger forgets the oldest finished jobs and goes on']
 
 
 def windows_arguments():

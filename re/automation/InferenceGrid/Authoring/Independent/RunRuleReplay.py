@@ -186,7 +186,7 @@ def still(store, rule_id):
     """Hold a read lock on the gate's own history too, so no new verdict is published before this replay's result."""
     row = store.db.execute('SELECT history FROM gates WHERE rule_id=?', (rule_id,)).fetchone()
     require(row is not None, 'rule has no recorded gate history')
-    db = sqlite3.connect(Path(row[0]).resolve().as_uri() + '?mode=ro', uri=True, timeout=30, isolation_level=None)
+    db = sqlite3.connect(Path(row[0]).resolve().as_uri() + '?mode=rw', uri=True, timeout=30, isolation_level=None)
     db.execute('BEGIN')
     db.execute('SELECT 1 FROM history').fetchone()
     return db

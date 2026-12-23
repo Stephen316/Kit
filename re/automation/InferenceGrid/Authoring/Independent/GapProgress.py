@@ -50,7 +50,8 @@ def reruns(store):
     database = Path(store) / 'ledger.sqlite3'
     if not database.is_file():
         return {}
-    db = sqlite3.connect(database.resolve().as_uri() + '?mode=ro', uri=True, timeout=30)
+    # Only a writable connection can roll back what a killed writer left behind.
+    db = sqlite3.connect(database.resolve().as_uri() + '?mode=rw', uri=True, timeout=30)
     try:
         if not db.execute("SELECT 1 FROM sqlite_master WHERE name='gap_reruns'").fetchone():
             return {}
