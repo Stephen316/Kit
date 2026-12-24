@@ -90,7 +90,7 @@ def edit(folder, save, change):
 
 def main():
     with tempfile.TemporaryDirectory(prefix='dcr') as scratch:
-        scratch = Path(scratch)
+        scratch = Path(scratch).resolve()
         first, again, other = scratch / 'First', scratch / 'Again', scratch / 'Other'
         revision = git('log', '-1', '--format=%H', 'HEAD', '--', FROZEN + '/Split.json').decode().strip()
         frozen = ok('freeze', 'freeze', '--seed', SEED, '--output', first)
