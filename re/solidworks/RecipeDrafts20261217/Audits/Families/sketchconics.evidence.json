@@ -1,0 +1,230 @@
+{
+  "_meta": {
+    "family": "family:sketchconics",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted searches for family IDs, circle, arc, ellipse, parabola, conic, API synonyms, native sketch classes and mo record classes across the recipe specs, records, archive and writer research, allowed measurement and capture reports, gotchas, changes, reference and production readers; read matching code, P02 capture and open PR metadata and selected PR patches.",
+    "limitations": [
+      "Offline snapshot only; searches are targeted and cannot prove universal absence. Reserved cases and revolve parts were not opened.",
+      "The support matrix is a historical bounded claim, not family-wide native acceptance. Recipe entries are proposals and upstream PRs are proposals outside the inspected revision.",
+      "Marker projection depends on reaching the marker path and does not establish how every authored construction method is represented. Archive and marker readers have different boundaries. No native run was performed."
+    ]
+  },
+  "subfeatures": {
+    "family:sketchconics:circle": [
+      {
+        "file": "re/solidworks/records/Sketch.md",
+        "section": "sgArc, partial",
+        "kind": "decoder field",
+        "claim": "The research record says the full circle and arc share a record and that radius comes from sketch point coordinates.",
+        "quote": "**A full circle and an arc use the same\nrecord**; nothing in it is an angle or a radius."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+        "section": "MarkerCircular",
+        "kind": "decoder field",
+        "claim": "The marker projection derives a radius from the resolved centre and start coordinates.",
+        "quote": "Radius = MathValue.dist(Center, Start)"
+      },
+      {
+        "file": "re/automation/PairedCaptures/P02/solidworks-4a9e35f34a39/measurements.json",
+        "section": "observations.baseline.sketches.entities",
+        "kind": "measured capture",
+        "claim": "The recorded P02 baseline circle has radius 5 mm and circumference approximately 31.416 mm.",
+        "quote": "\"length_mm\": 31.415926535897935,\n              \"radius_mm\": 5"
+      },
+      {
+        "file": "re/automation/PairedCaptures/P02/solidworks-4a9e35f34a39/measurements.json",
+        "section": "observations edit diameter 16 sketch entities",
+        "kind": "measured capture",
+        "claim": "The P02 edited sketch observation records a radius of 8 mm and circumference approximately 50.265 mm.",
+        "quote": "\"length_mm\": 50.26548245743669,\n                  \"radius_mm\": 8"
+      },
+      {
+        "file": "Documentation/Gotchas/Conversion/Solidworks/Readers/RadialValueOrderDiffersFromArcOrder.md",
+        "section": "Radial value order differs from arc order",
+        "kind": "gotcha",
+        "claim": "An annular saved example shows G1 radial-value order need not match arc-array order.",
+        "quote": "the outer radius still occupies G1 row 0 while its arc moves to slot 1."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Resolved/Circular/ReadCircleOnly.py",
+        "section": "ReadCircleOnly",
+        "kind": "decoder field",
+        "claim": "The standalone circle reader reads a circle and diameter after reading point records.",
+        "quote": "Points = ReadPoints(Cursor)\n    Circle = ReadCircle(Cursor, Points)\n    Diameter = ReadDiameter(Cursor, Circle)"
+      }
+    ],
+    "family:sketchconics:perimeter-circle": [
+      {
+        "file": "re/solidworks/records/Sketch.md",
+        "section": "sgArc, partial",
+        "kind": "decoder field",
+        "claim": "The research record says the full circle and arc share a record and that radius comes from sketch point coordinates.",
+        "quote": "**A full circle and an arc use the same\nrecord**; nothing in it is an angle or a radius."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+        "section": "MarkerCircular",
+        "kind": "decoder field",
+        "claim": "The marker projection derives a radius from the resolved centre and start coordinates.",
+        "quote": "Radius = MathValue.dist(Center, Start)"
+      },
+      {
+        "file": "Documentation/Gotchas/Conversion/Solidworks/Readers/RadialValueOrderDiffersFromArcOrder.md",
+        "section": "Radial value order differs from arc order",
+        "kind": "gotcha",
+        "claim": "An annular saved example shows G1 radial-value order need not match arc-array order.",
+        "quote": "the outer radius still occupies G1 row 0 while its arc moves to slot 1."
+      },
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes.perimeter-circle.build",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes: On XY, draw a perimeter circle through (10, 0), (0, 10) and (-10, 0).",
+        "quote": "On XY, draw a perimeter circle through (10, 0), (0, 10) and (-10, 0)."
+      }
+    ],
+    "family:sketchconics:centerpoint-arc": [
+      {
+        "file": "re/solidworks/records/Sketch.md",
+        "section": "sgArc, partial",
+        "kind": "decoder field",
+        "claim": "The research record says the full circle and arc share a record and that radius comes from sketch point coordinates.",
+        "quote": "**A full circle and an arc use the same\nrecord**; nothing in it is an angle or a radius."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+        "section": "MarkerCircular",
+        "kind": "decoder field",
+        "claim": "The marker projection derives a radius from the resolved centre and start coordinates.",
+        "quote": "Radius = MathValue.dist(Center, Start)"
+      },
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes.centerpoint-arc.build",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes: On XY, draw a centre-point arc on the origin with radius_mm = 10 from 0 to 90 degrees.",
+        "quote": "On XY, draw a centre-point arc on the origin with radius_mm = 10 from 0 to 90 degrees."
+      }
+    ],
+    "family:sketchconics:tangent-arc": [
+      {
+        "file": "re/solidworks/records/Sketch.md",
+        "section": "sgArc, partial",
+        "kind": "decoder field",
+        "claim": "The research record says the full circle and arc share a record and that radius comes from sketch point coordinates.",
+        "quote": "**A full circle and an arc use the same\nrecord**; nothing in it is an angle or a radius."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+        "section": "MarkerCircular",
+        "kind": "decoder field",
+        "claim": "The marker projection derives a radius from the resolved centre and start coordinates.",
+        "quote": "Radius = MathValue.dist(Center, Start)"
+      },
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes.tangent-arc.build",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes: On XY, draw a line (0, 0)-(20, 0), then a tangent arc from (20, 0) ending at (30, 10).",
+        "quote": "On XY, draw a line (0, 0)-(20, 0), then a tangent arc from (20, 0) ending at (30, 10)."
+      }
+    ],
+    "family:sketchconics:three-point-arc": [
+      {
+        "file": "re/solidworks/records/Sketch.md",
+        "section": "sgArc, partial",
+        "kind": "decoder field",
+        "claim": "The research record says the full circle and arc share a record and that radius comes from sketch point coordinates.",
+        "quote": "**A full circle and an arc use the same\nrecord**; nothing in it is an angle or a radius."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+        "section": "MarkerCircular",
+        "kind": "decoder field",
+        "claim": "The marker projection derives a radius from the resolved centre and start coordinates.",
+        "quote": "Radius = MathValue.dist(Center, Start)"
+      },
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes.three-point-arc.build",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes: On XY, draw a 3-point arc from (-10, 0) to (10, 0) through (0, 10).",
+        "quote": "On XY, draw a 3-point arc from (-10, 0) to (10, 0) through (0, 10)."
+      }
+    ],
+    "family:sketchconics:ellipse": [
+      {
+        "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+        "section": "MarkerEllipse",
+        "kind": "decoder field",
+        "claim": "The marker projection looks up the centre, major and minor point indices from the marker.",
+        "quote": "CenterIndex, MajorIndex, MinorIndex = Struct.unpack_from(\"<3H\", Marker.data, 84)"
+      },
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes.ellipse.build",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes: On XY, draw an ellipse centred on the origin with major radius major_mm = 20 along X and minor radius minor_mm = 10.",
+        "quote": "On XY, draw an ellipse centred on the origin with major radius major_mm = 20 along X and minor radius minor_mm = 10."
+      }
+    ],
+    "family:sketchconics:partial-ellipse": [
+      {
+        "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+        "section": "MarkerEllipse",
+        "kind": "decoder field",
+        "claim": "The marker projection looks up the centre, major and minor point indices from the marker.",
+        "quote": "CenterIndex, MajorIndex, MinorIndex = Struct.unpack_from(\"<3H\", Marker.data, 84)"
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+        "section": "MarkerArcGeom",
+        "kind": "decoder field",
+        "claim": "The partial-ellipse marker projection calculates endpoint parameters from distances along the ellipse axes.",
+        "quote": "(Delta.x * FirstParam.x + Delta.y * FirstParam.y) / Ellipse.major_radius,"
+      },
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes.partial-ellipse.build",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes: On XY, draw a partial ellipse of the same ellipse (20 × 10) from 0 to 90 degrees.",
+        "quote": "On XY, draw a partial ellipse of the same ellipse (20 × 10) from 0 to 90 degrees."
+      }
+    ],
+    "family:sketchconics:parabola": [
+      {
+        "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+        "section": "MarkerParabola",
+        "kind": "decoder field",
+        "claim": "The marker projection looks up focus and apex indices and resolves them against coordinates.",
+        "quote": "FocusIndex, ApexIndex = Struct.unpack_from(\"<2I\", Marker.data, 80)"
+      },
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes.parabola.build",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes: On XY, draw a parabola with vertex (0, 0), focus (0, 5), trimmed from x = -10 to x = 10.",
+        "quote": "On XY, draw a parabola with vertex (0, 0), focus (0, 5), trimmed from x = -10 to x = 10."
+      }
+    ],
+    "family:sketchconics:conic": [
+      {
+        "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+        "section": "MarkerCurve",
+        "kind": "decoder field",
+        "claim": "The marker classifier names a 128-length marker conic.",
+        "quote": "if Marker.length == 128:\n        return \"conic\""
+      },
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes.conic.build",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes: On XY, draw a conic from (0, 0) to (20, 0) with end tangents meeting at (10, 10) and rho = 0.5.",
+        "quote": "On XY, draw a conic from (0, 0) to (20, 0) with end tangents meeting at (10, 10) and rho = 0.5."
+      }
+    ]
+  }
+}

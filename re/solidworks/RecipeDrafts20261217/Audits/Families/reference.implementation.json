@@ -1,0 +1,253 @@
+{
+  "_meta": {
+    "family": "family:reference",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted searches for the seven catalogue IDs, reference plane, axis, point, coordinate system, center of mass, bounding box, mate reference, API names, recipes, and native mo classes across recipe specifications, corpus coverage, records, writer research, archive, measurements, selected capture/acceptance records, gotchas, changes, reference documentation and production adapters; read matching code and selected open PR metadata and files. No native execution.",
+    "limitations": [
+      "Targeted searches do not prove absence; empty reader or evidence lists do not establish that no other implementation or evidence exists.",
+      "The support matrix describes an older source revision and is not current acceptance evidence.",
+      "Recipes and capture builders describe intended experiments, not measured native runs; retained observations do not by themselves establish portable semantics or native conversion acceptance.",
+      "Only permitted offline files were examined; excluded reserved cases and native execution were outside scope."
+    ]
+  },
+  "subfeatures": [
+    {
+      "id": "family:reference:reference-plane",
+      "name": "Reference plane",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Resolved/PrincipalDatum.py",
+          "function/class": "ReadPrincipal",
+          "verified_by_reading": true,
+          "scope": "Reads a named principal plane and its default datum; not arbitrary reference-plane constructions.",
+          "quote": "Geometry = ReadDatumData(Cursor, KindValue)"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Resolved/PlaneGeom.py",
+          "function/class": "ReadDatumData",
+          "verified_by_reading": true,
+          "scope": "Reads a guarded default datum point, normal and local pose.",
+          "quote": "PointMetres = Cursor.ReadPoint(3)\n    NormalWorld = Cursor.ReadPoint(3)\n    BasisValue, ShiftScale = ReadLocalPose(Cursor)"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Planes/ReadOffsetSource.py",
+          "function/class": "ReadOffsetGraph",
+          "verified_by_reading": true,
+          "scope": "Refuses offset-plane source graphs whose config or resolved reports are incomplete or contain missing or provisional schemas.",
+          "quote": "raise ValueError(\"offset planes require complete source graph closure\")"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Planes/ReadOffsetControl.py",
+          "function/class": "ReadOffsetParam",
+          "verified_by_reading": true,
+          "scope": "Follows the offset dimension to its length parameter.",
+          "quote": "Parameter = RequireNative(Dimension.FieldsValue.get(\"f28\"), \"moLengthParameter_c\")"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Planes/ReadOffsetFrame.py",
+          "function/class": "ReadOffsetFrame",
+          "verified_by_reading": true,
+          "scope": "Refuses non-positive offset values in the bounded frame path.",
+          "quote": "raise ValueError(\"offset plane sign domain is unqualified\")"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older matrix describes retained native part/assembly state and opaque definitions outside portable semantics, not qualification of this reference subfeature.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 752,
+          "title": "Check SolidWorks capture API usage before native capture",
+          "url": "https://github.com/TryUniCAD/Kit/pull/752",
+          "claim": "The open research PR includes qualification-only routes for reference geometry; its entry records offline work and no live capture for that child."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksOffsetPlaneSourceGraph.md",
+          "section": "SOLIDWORKS offset-plane source graph",
+          "claim": "The source-graph change does not add a neutral live plane definition.",
+          "quote": "The change does not add a neutral live plane definition or change the legacy public support-plane binding."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Planes/ReadOffsetFrame.py",
+          "section": "ReadOffsetFrame",
+          "claim": "Non-positive offset values are refused by this bounded reader.",
+          "quote": "raise ValueError(\"offset plane sign domain is unqualified\")"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Planes/ReadOffsetOwner.py",
+          "section": "ReadOffsetOwner",
+          "claim": "An offset parent without the required local principal root is refused.",
+          "quote": "raise ValueError(\"offset parent lacks its actual local principal root\")"
+        }
+      ]
+    },
+    {
+      "id": "family:reference:reference-axis",
+      "name": "Reference axis",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older matrix describes retained native part/assembly state and opaque definitions outside portable semantics, not qualification of this reference subfeature.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 752,
+          "title": "Check SolidWorks capture API usage before native capture",
+          "url": "https://github.com/TryUniCAD/Kit/pull/752",
+          "claim": "The open research PR includes qualification-only routes for reference geometry; its entry records offline work and no live capture for that child."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "This mapping categorizes the native feature type only; it is not a feature-specific geometry reader.",
+          "quote": "\"refaxis\": FeatureKind.REFERENCE"
+        }
+      ]
+    },
+    {
+      "id": "family:reference:reference-point",
+      "name": "Reference point",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older matrix describes retained native part/assembly state and opaque definitions outside portable semantics, not qualification of this reference subfeature.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 752,
+          "title": "Check SolidWorks capture API usage before native capture",
+          "url": "https://github.com/TryUniCAD/Kit/pull/752",
+          "claim": "The open research PR includes qualification-only routes for reference geometry; its entry records offline work and no live capture for that child."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "This mapping categorizes the native feature type only; it is not a feature-specific geometry reader.",
+          "quote": "\"refpoint\": FeatureKind.REFERENCE"
+        }
+      ]
+    },
+    {
+      "id": "family:reference:coordinate-system",
+      "name": "Coordinate system",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older matrix describes retained native part/assembly state and opaque definitions outside portable semantics, not qualification of this reference subfeature.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 752,
+          "title": "Check SolidWorks capture API usage before native capture",
+          "url": "https://github.com/TryUniCAD/Kit/pull/752",
+          "claim": "The open research PR includes qualification-only routes for reference geometry; its entry records offline work and no live capture for that child."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "This mapping categorizes the native feature type only; it is not a feature-specific geometry reader.",
+          "quote": "\"coordsys\": FeatureKind.REFERENCE"
+        }
+      ]
+    },
+    {
+      "id": "family:reference:center-of-mass-reference",
+      "name": "Center of mass reference",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older matrix describes retained native part/assembly state and opaque definitions outside portable semantics, not qualification of this reference subfeature.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 752,
+          "title": "Check SolidWorks capture API usage before native capture",
+          "url": "https://github.com/TryUniCAD/Kit/pull/752",
+          "claim": "The open research PR contains a proposed center-of-mass qualification route with no native creation or typed point access yet established; a separate catalogue entry still reports the earlier capture unavailable."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "This mapping categorizes the native feature type only; it is not a feature-specific geometry reader.",
+          "quote": "\"centerofmass\": FeatureKind.REFERENCE"
+        },
+        {
+          "file": "Documentation/Gotchas/Research/Workers/SolidWorks/Reference/CenterOfMassReferencePointInterface.md",
+          "section": "Observed behavior",
+          "claim": "The returned interface for the saved center-of-mass reference point was not recorded.",
+          "quote": "The actual returned runtime interface was not\nrecorded and remains unknown."
+        }
+      ]
+    },
+    {
+      "id": "family:reference:bounding-box",
+      "name": "Bounding box",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older matrix describes retained native part/assembly state and opaque definitions outside portable semantics, not qualification of this reference subfeature.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 752,
+          "title": "Check SolidWorks capture API usage before native capture",
+          "url": "https://github.com/TryUniCAD/Kit/pull/752",
+          "claim": "The open research PR includes qualification-only routes for reference geometry; its entry records offline work and no live capture for that child."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "This mapping categorizes the native feature type only; it is not a feature-specific geometry reader.",
+          "quote": "\"boundingbox\": FeatureKind.REFERENCE"
+        }
+      ]
+    },
+    {
+      "id": "family:reference:mate-reference",
+      "name": "Mate reference",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older matrix describes retained native part/assembly state and opaque definitions outside portable semantics, not qualification of this reference subfeature.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 752,
+          "title": "Check SolidWorks capture API usage before native capture",
+          "url": "https://github.com/TryUniCAD/Kit/pull/752",
+          "claim": "The open research PR includes qualification-only routes for reference geometry; its entry records offline work and no live capture for that child."
+        }
+      ],
+      "gaps": []
+    }
+  ]
+}

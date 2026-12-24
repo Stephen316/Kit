@@ -1,0 +1,432 @@
+{
+  "_meta": {
+    "family": "family:sketchconics",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted searches for family IDs, circle, arc, ellipse, parabola, conic, API synonyms, native sketch classes and mo record classes across the recipe specs, records, archive and writer research, allowed measurement and capture reports, gotchas, changes, reference and production readers; read matching code, P02 capture and open PR metadata and selected PR patches.",
+    "limitations": [
+      "Offline snapshot only; searches are targeted and cannot prove universal absence. Reserved cases and revolve parts were not opened.",
+      "The support matrix is a historical bounded claim, not family-wide native acceptance. Recipe entries are proposals and upstream PRs are proposals outside the inspected revision.",
+      "Marker projection depends on reaching the marker path and does not establish how every authored construction method is represented. Archive and marker readers have different boundaries. No native run was performed."
+    ]
+  },
+  "subfeatures": [
+    {
+      "id": "family:sketchconics:circle",
+      "name": "Circle",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "function/class": "MarkerCurve",
+          "verified_by_reading": true,
+          "scope": "Uses marker lengths and equal endpoint indices to choose a circle or arc semantic; this is not a construction-method discriminator.",
+          "quote": "return \"circle\" if Endpoints[0] == Endpoints[1] else \"arc\""
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "function/class": "MarkerCircular",
+          "verified_by_reading": true,
+          "scope": "For markers classified as circle or arc, resolves center and start, derives radius, and returns no geometry for missing coordinates or an invalid radius; does not identify the original creation method.",
+          "quote": "Radius = MathValue.dist(Center, Start)"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "function/class": "KSketchFields",
+          "verified_by_reading": true,
+          "scope": "On the saved-body route, embeds an arc body subject to its flags and refuses alternate arc bodies; the same archive rule does not distinguish authoring methods.",
+          "quote": "NativeField(\"Embed\", \"arc\", \"sk.sgArc.FUN_4c585150\"),"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Resolved/Circular/ReadCircleOnly.py",
+          "function/class": "ReadCircleOnly",
+          "verified_by_reading": true,
+          "scope": "For the guarded standalone circular history, reads the points, circle, diameter, origin join and surrounding support records; it requires no body atoms or regions.",
+          "quote": "Points = ReadPoints(Cursor)\n    Circle = ReadCircle(Cursor, Points)\n    Diameter = ReadDiameter(Cursor, Circle)"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/CircleOnly/Projection.py",
+          "function/class": "ProjectSoloDoc",
+          "verified_by_reading": true,
+          "scope": "Calls the standalone reader only for the circle-only candidate and expected container generation, preserves the document otherwise, and attaches an informational diagnostic if reading fails.",
+          "quote": "code=\"sldprt.circular_sketch_unresolved\","
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The historical SOLIDWORKS matrix describes a bounded straight-segment loop and blind boss, not conic-wide output acceptance.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 239,
+          "title": "Write measured SOLIDWORKS 2026 circular blind bosses",
+          "url": "https://github.com/TryUniCAD/Kit/pull/239",
+          "claim": "Open proposal for a receipt-gated Front-plane diameter circle and blind boss; not part of the inspected revision and not coverage of all circle construction methods."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "section": "KSketchFields sgSketch arcs",
+          "claim": "The saved-body branch refuses alternate arc bodies.",
+          "quote": "NativeField(\"Fail\", \"alternate sketch arc body\"),"
+        },
+        {
+          "file": "Documentation/Reference/Operations/SupportMatrix.md",
+          "section": "File types, versions and feature boundaries",
+          "claim": "The matrix gives a bounded straight-segment and blind-boss output profile, not a family-wide conic output claim.",
+          "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/CircleOnly/Candidate.py",
+          "section": "IsCircleOnly",
+          "claim": "The standalone projection candidate requires a single nonconstruction circular profile.",
+          "quote": "and len(Profiles) == 1\n        and isinstance(Profiles[0].geometry, CircleGeometry)"
+        }
+      ]
+    },
+    {
+      "id": "family:sketchconics:perimeter-circle",
+      "name": "Perimeter circle",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "function/class": "MarkerCurve",
+          "verified_by_reading": true,
+          "scope": "Uses marker lengths and equal endpoint indices to choose a circle or arc semantic; this is not a construction-method discriminator.",
+          "quote": "return \"circle\" if Endpoints[0] == Endpoints[1] else \"arc\""
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "function/class": "MarkerCircular",
+          "verified_by_reading": true,
+          "scope": "For markers classified as circle or arc, resolves center and start, derives radius, and returns no geometry for missing coordinates or an invalid radius; does not identify the original creation method.",
+          "quote": "Radius = MathValue.dist(Center, Start)"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "function/class": "KSketchFields",
+          "verified_by_reading": true,
+          "scope": "On the saved-body route, embeds an arc body subject to its flags and refuses alternate arc bodies; the same archive rule does not distinguish authoring methods.",
+          "quote": "NativeField(\"Embed\", \"arc\", \"sk.sgArc.FUN_4c585150\"),"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The historical SOLIDWORKS matrix describes a bounded straight-segment loop and blind boss, not conic-wide output acceptance.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "section": "KSketchFields sgSketch arcs",
+          "claim": "The saved-body branch refuses alternate arc bodies.",
+          "quote": "NativeField(\"Fail\", \"alternate sketch arc body\"),"
+        },
+        {
+          "file": "Documentation/Reference/Operations/SupportMatrix.md",
+          "section": "File types, versions and feature boundaries",
+          "claim": "The matrix gives a bounded straight-segment and blind-boss output profile, not a family-wide conic output claim.",
+          "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+        }
+      ]
+    },
+    {
+      "id": "family:sketchconics:centerpoint-arc",
+      "name": "Centerpoint arc",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "function/class": "MarkerCurve",
+          "verified_by_reading": true,
+          "scope": "Uses marker lengths and equal endpoint indices to choose a circle or arc semantic; this is not a construction-method discriminator.",
+          "quote": "return \"circle\" if Endpoints[0] == Endpoints[1] else \"arc\""
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "function/class": "MarkerCircular",
+          "verified_by_reading": true,
+          "scope": "For markers classified as circle or arc, resolves center and start, derives radius, and returns no geometry for missing coordinates or an invalid radius; does not identify the original creation method.",
+          "quote": "Radius = MathValue.dist(Center, Start)"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "function/class": "KSketchFields",
+          "verified_by_reading": true,
+          "scope": "On the saved-body route, embeds an arc body subject to its flags and refuses alternate arc bodies; the same archive rule does not distinguish authoring methods.",
+          "quote": "NativeField(\"Embed\", \"arc\", \"sk.sgArc.FUN_4c585150\"),"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The historical SOLIDWORKS matrix describes a bounded straight-segment loop and blind boss, not conic-wide output acceptance.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 751,
+          "title": "fix(reader): bind exact sketch radii and arc lengths behind rounded labels",
+          "url": "https://github.com/TryUniCAD/Kit/pull/751",
+          "claim": "Open proposal to bind a rounded radius label to a uniquely named driving scalar; centerpoint-arc is discussed in its evidence, not a pinned change."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "section": "KSketchFields sgSketch arcs",
+          "claim": "The saved-body branch refuses alternate arc bodies.",
+          "quote": "NativeField(\"Fail\", \"alternate sketch arc body\"),"
+        },
+        {
+          "file": "Documentation/Reference/Operations/SupportMatrix.md",
+          "section": "File types, versions and feature boundaries",
+          "claim": "The matrix gives a bounded straight-segment and blind-boss output profile, not a family-wide conic output claim.",
+          "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+        }
+      ]
+    },
+    {
+      "id": "family:sketchconics:tangent-arc",
+      "name": "Tangent arc",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "function/class": "MarkerCurve",
+          "verified_by_reading": true,
+          "scope": "Uses marker lengths and equal endpoint indices to choose a circle or arc semantic; this is not a construction-method discriminator.",
+          "quote": "return \"circle\" if Endpoints[0] == Endpoints[1] else \"arc\""
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "function/class": "MarkerCircular",
+          "verified_by_reading": true,
+          "scope": "For markers classified as circle or arc, resolves center and start, derives radius, and returns no geometry for missing coordinates or an invalid radius; does not identify the original creation method.",
+          "quote": "Radius = MathValue.dist(Center, Start)"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "function/class": "KSketchFields",
+          "verified_by_reading": true,
+          "scope": "On the saved-body route, embeds an arc body subject to its flags and refuses alternate arc bodies; the same archive rule does not distinguish authoring methods.",
+          "quote": "NativeField(\"Embed\", \"arc\", \"sk.sgArc.FUN_4c585150\"),"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The historical SOLIDWORKS matrix describes a bounded straight-segment loop and blind boss, not conic-wide output acceptance.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "section": "KSketchFields sgSketch arcs",
+          "claim": "The saved-body branch refuses alternate arc bodies.",
+          "quote": "NativeField(\"Fail\", \"alternate sketch arc body\"),"
+        },
+        {
+          "file": "Documentation/Reference/Operations/SupportMatrix.md",
+          "section": "File types, versions and feature boundaries",
+          "claim": "The matrix gives a bounded straight-segment and blind-boss output profile, not a family-wide conic output claim.",
+          "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+        }
+      ]
+    },
+    {
+      "id": "family:sketchconics:three-point-arc",
+      "name": "Three point arc",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "function/class": "MarkerCurve",
+          "verified_by_reading": true,
+          "scope": "Uses marker lengths and equal endpoint indices to choose a circle or arc semantic; this is not a construction-method discriminator.",
+          "quote": "return \"circle\" if Endpoints[0] == Endpoints[1] else \"arc\""
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "function/class": "MarkerCircular",
+          "verified_by_reading": true,
+          "scope": "For markers classified as circle or arc, resolves center and start, derives radius, and returns no geometry for missing coordinates or an invalid radius; does not identify the original creation method.",
+          "quote": "Radius = MathValue.dist(Center, Start)"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "function/class": "KSketchFields",
+          "verified_by_reading": true,
+          "scope": "On the saved-body route, embeds an arc body subject to its flags and refuses alternate arc bodies; the same archive rule does not distinguish authoring methods.",
+          "quote": "NativeField(\"Embed\", \"arc\", \"sk.sgArc.FUN_4c585150\"),"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The historical SOLIDWORKS matrix describes a bounded straight-segment loop and blind boss, not conic-wide output acceptance.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "section": "KSketchFields sgSketch arcs",
+          "claim": "The saved-body branch refuses alternate arc bodies.",
+          "quote": "NativeField(\"Fail\", \"alternate sketch arc body\"),"
+        },
+        {
+          "file": "Documentation/Reference/Operations/SupportMatrix.md",
+          "section": "File types, versions and feature boundaries",
+          "claim": "The matrix gives a bounded straight-segment and blind-boss output profile, not a family-wide conic output claim.",
+          "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+        }
+      ]
+    },
+    {
+      "id": "family:sketchconics:ellipse",
+      "name": "Ellipse",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "function/class": "MarkerEllipse",
+          "verified_by_reading": true,
+          "scope": "Resolves centre, major and minor point references and derives radii; returns no ellipse for missing indices or negligible radii.",
+          "quote": "CenterIndex, MajorIndex, MinorIndex = Struct.unpack_from(\"<3H\", Marker.data, 84)"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The historical SOLIDWORKS matrix describes a bounded straight-segment loop and blind boss, not conic-wide output acceptance.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 237,
+          "title": "feat(solidworks): publish measured native full ellipse bosses",
+          "url": "https://github.com/TryUniCAD/Kit/pull/237",
+          "claim": "Open proposal for a positive-rotation full ellipse on the Front Plane and a blind boss; not part of the inspected revision and not partial-ellipse coverage."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "section": "KSketchFields sgSketch ellipses",
+          "claim": "The typed resolved archive ellipse array refuses alternate ellipse items.",
+          "quote": "BodyValue=(NativeField(\"Fail\", \"alternate sgSketch ellipses\"),),"
+        },
+        {
+          "file": "Documentation/Reference/Operations/SupportMatrix.md",
+          "section": "File types, versions and feature boundaries",
+          "claim": "The matrix gives a bounded straight-segment and blind-boss output profile, not a family-wide conic output claim.",
+          "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+        }
+      ]
+    },
+    {
+      "id": "family:sketchconics:partial-ellipse",
+      "name": "Partial ellipse",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "function/class": "MarkerEllipse",
+          "verified_by_reading": true,
+          "scope": "Resolves centre, major and minor point references and derives radii; returns no ellipse for missing indices or negligible radii.",
+          "quote": "CenterIndex, MajorIndex, MinorIndex = Struct.unpack_from(\"<3H\", Marker.data, 84)"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "function/class": "MarkerArcGeom",
+          "verified_by_reading": true,
+          "scope": "Uses ellipse and endpoint coordinates to calculate start and end ellipse parameters; returns no geometry when either is missing.",
+          "quote": "(Delta.x * FirstParam.x + Delta.y * FirstParam.y) / Ellipse.major_radius,"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The historical SOLIDWORKS matrix describes a bounded straight-segment loop and blind boss, not conic-wide output acceptance.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "section": "KSketchFields sgSketch ellipses",
+          "claim": "The typed resolved archive ellipse array refuses alternate ellipse items.",
+          "quote": "BodyValue=(NativeField(\"Fail\", \"alternate sgSketch ellipses\"),),"
+        },
+        {
+          "file": "Documentation/Reference/Operations/SupportMatrix.md",
+          "section": "File types, versions and feature boundaries",
+          "claim": "The matrix gives a bounded straight-segment and blind-boss output profile, not a family-wide conic output claim.",
+          "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+        }
+      ]
+    },
+    {
+      "id": "family:sketchconics:parabola",
+      "name": "Parabola",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "function/class": "MarkerParabola",
+          "verified_by_reading": true,
+          "scope": "Resolves focus and apex indices and endpoint coordinates, rejects missing or nonpositive focal lengths and projects an arc parabola.",
+          "quote": "FocusIndex, ApexIndex = Struct.unpack_from(\"<2I\", Marker.data, 80)"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The historical SOLIDWORKS matrix describes a bounded straight-segment loop and blind boss, not conic-wide output acceptance.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "section": "KSketchFields sgSketch parabolas",
+          "claim": "The typed resolved archive parabola array refuses alternate parabola items.",
+          "quote": "BodyValue=(NativeField(\"Fail\", \"alternate sgSketch parabolas\"),),"
+        },
+        {
+          "file": "Documentation/Reference/Operations/SupportMatrix.md",
+          "section": "File types, versions and feature boundaries",
+          "claim": "The matrix gives a bounded straight-segment and blind-boss output profile, not a family-wide conic output claim.",
+          "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+        }
+      ]
+    },
+    {
+      "id": "family:sketchconics:conic",
+      "name": "Conic",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The historical SOLIDWORKS matrix describes a bounded straight-segment loop and blind boss, not conic-wide output acceptance.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "MarkerCurved",
+          "claim": "Recognized conic markers have no dedicated geometry branch in this dispatch and fall back to native geometry.",
+          "quote": "if GeomValue is None:\n        return (GeomKind.NATIVE, NativeMarkerA(Marker, ResolvedSemantic))"
+        },
+        {
+          "file": "Documentation/Reference/Operations/SupportMatrix.md",
+          "section": "File types, versions and feature boundaries",
+          "claim": "The matrix gives a bounded straight-segment and blind-boss output profile, not a family-wide conic output claim.",
+          "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "acceptance": {
+    "inputs": [
+      "volume_mm3",
+      "centre_of_mass_mm"
+    ],
+    "method": "two_depth_centre_shift",
+    "never": [
+      "sketch plane name",
+      "reverse direction flag",
+      "any reader or rule value",
+      "file name"
+    ],
+    "statement": "A blind boss grows from its sketch plane only along its extrusion direction, so between the two saves of one case the centre of mass moves along that direction by half the depth difference. Direction = unit(sign(V2 - V1) * (C2 - C1)), where save 1 is Source and save 2 is EditedControl, V is the measured volume and C the measured centre of mass. The result must be a unit principal axis: |C2 - C1| equals |d2 - d1| / 2 and the other two components are zero.",
+    "tolerance": {
+      "centre_mm": 0.002,
+      "volume_relative": 1e-05
+    }
+  },
+  "author_request": {
+    "edited_depth_mm": 18.05,
+    "fields_it_cannot_read": [
+      "sketch_plane",
+      "reverse_direction"
+    ],
+    "profile_m": [
+      [
+        -0.02583,
+        -0.03703
+      ],
+      [
+        -0.01893,
+        -0.02852
+      ],
+      [
+        -0.01925,
+        -0.02262
+      ],
+      [
+        -0.027260000000000003,
+        -0.02018
+      ],
+      [
+        -0.03411,
+        -0.02673
+      ]
+    ],
+    "reverse_direction": true,
+    "sketch_plane": "Front Plane",
+    "source_depth_mm": 30.64
+  },
+  "build_expectation": {
+    "evidence": "re/automation/Acceptance/PrincipalBossDirection/Run/Training.json",
+    "world_direction": [
+      0,
+      0,
+      -1
+    ]
+  },
+  "capture_authorized": false,
+  "capture_program": {
+    "closest": {
+      "entry": "phase() with operation 'author', started by re/solidworks/measurements/2026/SerialTen20261203/Run.py --author-phase",
+      "fits": "authors a closed polygon from profile_m at two blind depths, each save fresh in one SOLIDWORKS process, and records bodies, volume_m3, centre_of_mass_m, save_status and profile_m per save",
+      "path": "re/tooling/sw2026/ObserveEncoderRoundTrip.py"
+    },
+    "missing": [
+      "author() always selects the literal 'Front Plane'; the request's sketch_plane (Top Plane, Right Plane) cannot be given",
+      "author() always passes Dir=False, the third FeatureExtrusion3 argument; the request's reverse_direction cannot be given",
+      "phase() authors the module CASES; Run.py fills CASES from profile_m and two depths only, with no plane or reversal",
+      "saves are measured in the live document and never reopened, so open errors and warnings are not recorded"
+    ],
+    "not_usable": [
+      {
+        "program": "P03 (SolidWorksAuthoring/SolidWorksCapture.cs, CaptureTools/Catalogue/SolidWorks/ValidateSolid.py)",
+        "reason": "has basis XY/YZ/XZ and direction 1/-1, but its profile is a width by height rectangle from the origin, symmetric about two axes"
+      },
+      {
+        "program": "catalogue typed program (Catalogue/SolidWorks/Programs/BuildProgram.cs, ProgramProfile.cs)",
+        "reason": "rectangle profiles must start at the origin, circles are symmetric, and every extrude descriptor allows basis XY and direction 1 only"
+      },
+      {
+        "program": "Catalogue/SolidWorks/Programs/FeatureInsertProgram.cs",
+        "reason": "polyline_sketch takes any datum plane and points, but FeatureExtrusion3 is not a reviewed insert member and the envelope requires basis XY and direction 1"
+      }
+    ],
+    "status": "no_existing_program"
+  },
+  "case_id": "0e4329eb6042680a",
+  "file": "D0e4329eb60EditedControl.SLDPRT",
+  "kind": "principal-boss-direction-capture-request",
+  "native_acceptance": "not_established",
+  "part": {
+    "application": "SOLIDWORKS",
+    "configurations": [
+      "Default"
+    ],
+    "depth_mm": 18.05,
+    "feature": {
+      "direction_2": false,
+      "direction_reference": "none",
+      "draft": false,
+      "end_condition": "Blind",
+      "merge_result": "not applicable (first and only body)",
+      "selected_contours": false,
+      "start": "Sketch Plane",
+      "thin_feature": false,
+      "type": "Extruded Boss/Base"
+    },
+    "features": [
+      "Sketch1",
+      "Boss-Extrude1"
+    ],
+    "forbidden": [
+      "a second depth made by editing and re-saving a saved part (author every save fresh)",
+      "notes, annotations or notes folders",
+      "any feature other than Sketch1 and Boss-Extrude1",
+      "reference geometry, equations, design tables or extra configurations",
+      "opening the part in any reader, converter or tool other than SOLIDWORKS before it is bound"
+    ],
+    "partner_depth_mm": 30.64,
+    "profile_mm": [
+      [
+        -25.83,
+        -37.03
+      ],
+      [
+        -18.93,
+        -28.52
+      ],
+      [
+        -19.25,
+        -22.62
+      ],
+      [
+        -27.26,
+        -20.18
+      ],
+      [
+        -34.11,
+        -26.73
+      ]
+    ],
+    "reverse_direction": true,
+    "sketch_plane": "Front Plane",
+    "template": "the default Part template, millimetre units, no added annotations"
+  },
+  "partner": {
+    "file": "D0e4329eb60Source.SLDPRT",
+    "save": "D0e4329eb60Source"
+  },
+  "planning": {
+    "area_mm2": 149.85075,
+    "centre_distance_from_sketch_plane_mm": 9.025,
+    "centre_shift_to_partner_mm": 6.295,
+    "expected_volume_mm3": 2704.806037,
+    "profile_centroid_mm": [
+      -25.773392,
+      -27.583319
+    ]
+  },
+  "record": {
+    "file": "D0e4329eb60EditedControl.json",
+    "template": {
+      "case_id": "0e4329eb6042680a",
+      "centre_of_mass_mm": [
+        null,
+        null,
+        null
+      ],
+      "native_body_count": null,
+      "open_status": {
+        "errors": null,
+        "warnings": null
+      },
+      "parameters": {
+        "depth_mm": null,
+        "profile_mm": null,
+        "reverse_direction": null,
+        "sketch_plane": null
+      },
+      "save": "D0e4329eb60EditedControl",
+      "save_status": {
+        "errors": null,
+        "saved": null,
+        "warnings": null
+      },
+      "schema_version": 1,
+      "solidworks_revision": null,
+      "source_file": "D0e4329eb60EditedControl.SLDPRT",
+      "source_sha256": null,
+      "surface_body_count": null,
+      "synthetic": false,
+      "volume_mm3": null
+    }
+  },
+  "role": "validation",
+  "rule_id": "principal-boss-direction-4",
+  "save": "D0e4329eb60EditedControl",
+  "schema_version": 1,
+  "seed": "pbd4-capture-1"
+}

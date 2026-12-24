@@ -1,0 +1,312 @@
+{
+  "_meta": {
+    "family": "family:sketch",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline source reading and targeted searches for sketch, sgSketch, moProfileFeature_c, moSketchChain_c, moSketchRegion_c, support, transform, construction, 3D and open/closed/multiple contours in recipe specifications, corpus coverage, records, archive, writer research, measurements, capture and acceptance sources, gotchas, changes, reference and production adapters. Examined open PR metadata, changed-file lists and selected PR-head change entries. No network, native application or conversion was run.",
+    "limitations": [
+      "Targeted searches do not prove absence; empty reader arrays mean no directly applicable reader was identified.",
+      "Research recipes are proposals, not captures; historical captures and reader observations are scoped to their documented cases and revision.",
+      "The older support matrix is a historical bounded claim and is not evidence of family-wide acceptance at the inspected revision.",
+      "Open PR descriptions and head files are proposals outside the inspected revision; their results do not establish current acceptance."
+    ]
+  },
+  "subfeatures": [
+    {
+      "id": "family:sketch:planar-sketch",
+      "name": "Planar sketch",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Resolved/ProfileSketch.py",
+          "function/class": "ReadProfileBody",
+          "verified_by_reading": true,
+          "scope": "Reads a profile feature and its inline sgSketch allocation; not a general sketch reader.",
+          "quote": "_, _, SketchIndex = Cursor.TakePointer( (\"sgSketch\",), KClassRefKind, CompactOnly=True )"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Sketch/InlineSketch.py",
+          "function/class": "ParseInlineMut",
+          "verified_by_reading": true,
+          "scope": "Requires the configured generation and parses geometry and sketch tail with a copied object map; an unbound operand raises an archive error.",
+          "quote": "RequireArch(Generation, KConfigGen, \"supported inline sketch generation\")"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The historical matrix describes part/assembly interpretation with opaque native definitions outside portable semantics; its bounded output row does not establish this whole subfeature.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 600,
+          "title": "consolidate research automation and evidence deliveries",
+          "url": "https://github.com/TryUniCAD/Kit/pull/600",
+          "claim": "Its head contains capture tooling for open, closed, multiple-contour and construction sketches; the change entry describes offline checks without native capture."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Sketch/Regions.py",
+          "section": "ReadRegion",
+          "claim": "This region reader requires exactly four edges rather than arbitrary closed profiles.",
+          "quote": "(Count, len(Edges)), (4, 4), \"one handle for each rectangular region edge\""
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/TypedResolved/Lines/CheckLineScope.py",
+          "section": "CheckLineScope",
+          "claim": "The typed line-ring path rejects unqualified relation state; it does not establish general constraint and dimension decoding.",
+          "quote": "raise ValueError(\"typed line ring contains unqualified relation state\")"
+        }
+      ]
+    },
+    {
+      "id": "family:sketch:three-dimensional-sketch",
+      "name": "Three dimensional sketch",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The historical matrix describes part/assembly interpretation with opaque native definitions outside portable semantics; its bounded output row does not establish this whole subfeature.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 754,
+          "title": "feat(capture): inventory solidworks features and configure shared inserts",
+          "url": "https://github.com/TryUniCAD/Kit/pull/754",
+          "claim": "Its stacked head contains a 3D-polyline qualification recipe and offline compile checks; controlled native capture remains pending."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "Documentation/Reference/Operations/SupportMatrix.md",
+          "section": "File types, versions and feature boundaries",
+          "claim": "No 3D-specific reader was identified by the targeted search; the historical matrix leaves opaque native definitions outside portable semantics.",
+          "quote": "opaque native definitions remain outside portable semantics"
+        }
+      ]
+    },
+    {
+      "id": "family:sketch:three-dimensional-sketch-on-plane",
+      "name": "Three dimensional sketch on plane",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The historical matrix describes part/assembly interpretation with opaque native definitions outside portable semantics; its bounded output row does not establish this whole subfeature.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "Documentation/Reference/Operations/SupportMatrix.md",
+          "section": "File types, versions and feature boundaries",
+          "claim": "No 3D-specific reader was identified by the targeted search; the historical matrix leaves opaque native definitions outside portable semantics.",
+          "quote": "opaque native definitions remain outside portable semantics"
+        }
+      ]
+    },
+    {
+      "id": "family:sketch:sketch-support",
+      "name": "Sketch support",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Resolved/ProfilePlane.py",
+          "function/class": "CheckProfileRef",
+          "verified_by_reading": true,
+          "scope": "Checks a principal support axis, orthonormal right-handed axes, and origin/scale against a datum; not arbitrary face or spatial support.",
+          "quote": "RequireArch(AxisCode in (1, 2, 3), True, \"witnessed principal support axes\")"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The historical matrix describes part/assembly interpretation with opaque native definitions outside portable semantics; its bounded output row does not establish this whole subfeature.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Resolved/ProfilePlane.py",
+          "section": "CheckProfileRef",
+          "claim": "This path is restricted to witnessed principal support axes; face-supported and arbitrary spatial frames need separate evidence.",
+          "quote": "RequireArch(AxisCode in (1, 2, 3), True, \"witnessed principal support axes\")"
+        }
+      ]
+    },
+    {
+      "id": "family:sketch:sketch-transform",
+      "name": "Sketch transform",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Resolved/ProfilePlane.py",
+          "function/class": "CheckProfileRef",
+          "verified_by_reading": true,
+          "scope": "Checks a principal support axis, orthonormal right-handed axes, and origin/scale against a datum; not arbitrary face or spatial support.",
+          "quote": "RequireArch(AxisCode in (1, 2, 3), True, \"witnessed principal support axes\")"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/CircularSketch.py",
+          "function/class": "BindRoundPlane",
+          "verified_by_reading": true,
+          "scope": "Maps a reached principal datum point and saved support axes to a neutral transform for the bounded circular path.",
+          "quote": "transform=Transform(Point, *Basis),"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The historical matrix describes part/assembly interpretation with opaque native definitions outside portable semantics; its bounded output row does not establish this whole subfeature.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Resolved/ProfilePlane.py",
+          "section": "CheckProfileRef",
+          "claim": "This path is restricted to witnessed principal support axes; face-supported and arbitrary spatial frames need separate evidence.",
+          "quote": "RequireArch(AxisCode in (1, 2, 3), True, \"witnessed principal support axes\")"
+        }
+      ]
+    },
+    {
+      "id": "family:sketch:closed-contour",
+      "name": "Closed contour",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/TypedResolved/Lines/ReadLineLoop.py",
+          "function/class": "ReadLineLoop",
+          "verified_by_reading": true,
+          "scope": "Reads typed line and point arrays, checks their counts and orders a single line ring.",
+          "quote": "raise ValueError(\"typed line ring counts disagree with owned rows\")"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Sketch/Regions.py",
+          "function/class": "ReadRegion",
+          "verified_by_reading": true,
+          "scope": "Requires one rectangular region with four edges and a continuous saved boundary; other region shapes are not covered by this routine.",
+          "quote": "(Count, len(Edges)), (4, 4), \"one handle for each rectangular region edge\""
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The historical matrix describes part/assembly interpretation with opaque native definitions outside portable semantics; its bounded output row does not establish this whole subfeature.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 600,
+          "title": "consolidate research automation and evidence deliveries",
+          "url": "https://github.com/TryUniCAD/Kit/pull/600",
+          "claim": "Its head contains capture tooling for open, closed, multiple-contour and construction sketches; the change entry describes offline checks without native capture."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Sketch/Regions.py",
+          "section": "ReadRegion",
+          "claim": "This region reader requires exactly four edges rather than arbitrary closed profiles.",
+          "quote": "(Count, len(Edges)), (4, 4), \"one handle for each rectangular region edge\""
+        }
+      ]
+    },
+    {
+      "id": "family:sketch:open-contour",
+      "name": "Open contour",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The historical matrix describes part/assembly interpretation with opaque native definitions outside portable semantics; its bounded output row does not establish this whole subfeature.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 600,
+          "title": "consolidate research automation and evidence deliveries",
+          "url": "https://github.com/TryUniCAD/Kit/pull/600",
+          "claim": "Its head contains capture tooling for open, closed, multiple-contour and construction sketches; the change entry describes offline checks without native capture."
+        },
+        {
+          "number": 753,
+          "title": "fix(reader): preserve open sketches and split trim planes",
+          "url": "https://github.com/TryUniCAD/Kit/pull/753",
+          "claim": "Proposes preserving two open lines whose endpoints coincide with rectangle corners; this is not part of the inspected revision."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/TypedResolved/Lines/LineIncidence.py",
+          "section": "LineIncidence",
+          "claim": "The typed ring path does not establish arbitrary open-contour decoding: it rejects a different point/line count.",
+          "quote": "if SizeValue < 3 or len(LinesValue) != SizeValue: raise ValueError(\"typed line ring has unowned or missing vertices\")"
+        }
+      ]
+    },
+    {
+      "id": "family:sketch:multiple-contours",
+      "name": "Multiple contours",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The historical matrix describes part/assembly interpretation with opaque native definitions outside portable semantics; its bounded output row does not establish this whole subfeature.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 600,
+          "title": "consolidate research automation and evidence deliveries",
+          "url": "https://github.com/TryUniCAD/Kit/pull/600",
+          "claim": "Its head contains capture tooling for open, closed, multiple-contour and construction sketches; the change entry describes offline checks without native capture."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/TypedResolved/Lines/LineOrder.py",
+          "section": "LineOrder",
+          "claim": "This typed line-ring traversal rejects disconnected loops.",
+          "quote": "raise ValueError(\"typed line ring contains disconnected loops\")"
+        }
+      ]
+    },
+    {
+      "id": "family:sketch:construction-geometry",
+      "name": "Construction geometry",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/CircularSketch.py",
+          "function/class": "BindOriginProxy",
+          "verified_by_reading": true,
+          "scope": "Creates one fixed construction point representing the origin proxy in a bounded circular sketch; does not establish general construction-entity decoding.",
+          "quote": "PointGeometry(PlaneVector(*(Value * 1000 for Value in Point[\"xy_m\"]))), construction=True, fixed=True,"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The historical matrix describes part/assembly interpretation with opaque native definitions outside portable semantics; its bounded output row does not establish this whole subfeature.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 600,
+          "title": "consolidate research automation and evidence deliveries",
+          "url": "https://github.com/TryUniCAD/Kit/pull/600",
+          "claim": "Its head contains capture tooling for open, closed, multiple-contour and construction sketches; the change entry describes offline checks without native capture."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/TypedResolved/Lines/CheckLineEntity.py",
+          "section": "CheckLineEntity",
+          "claim": "The plain line-ring path rejects entity states outside its strict ownership and geometry guard; general construction line state is not established by this path.",
+          "quote": "raise ValueError(\"typed line ring has unqualified entity ownership or geometry\")"
+        }
+      ]
+    }
+  ]
+}

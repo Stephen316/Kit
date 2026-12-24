@@ -1,0 +1,97 @@
+{
+  "_meta": {
+    "family": "family:loft",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted searches for loft, blend, blendcut, blendrefsurface, moBlend_c and each loft recipe ID across the requested research, capture, documentation and SOLIDWORKS adapter paths; read matching code and documents, catalogue, open PR index and changed-file lists, and selected PR head files. No network, CAD execution, restricted cases or native files.",
+    "limitations": [
+      "Targeted search is not proof of absence; empty reader lists mean no feature-specific reader was found in this audit.",
+      "The support matrix and historical corpus inventory describe earlier snapshots, not current feature acceptance.",
+      "Open PR content is unmerged research; compile and synthetic checks are not native creation or acceptance.",
+      "No vendor binaries, reserved cases or part files were inspected."
+    ]
+  },
+  "records": [
+    {
+      "item": "Legal combinations and domains for profiles, connectors, guide curves, centerline, continuity, start/end constraints and merge remain unproven for all six loft subfeatures.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:loft / option_domain_status",
+      "kind": "unproven option domains",
+      "blocking_subfeature_ids": [
+        "family:loft:boss-base-loft",
+        "family:loft:cut-loft",
+        "family:loft:surface-loft",
+        "family:loft:thin-loft",
+        "family:loft:centerline-loft",
+        "family:loft:loft-to-point"
+      ],
+      "stage": "decode",
+      "quote": "\"option_domain_status\": \"Unverified research axes; not legal value combinations\""
+    },
+    {
+      "item": "Revision-bound native application, driving-edit, rebuild and control evidence is still required for all six loft subfeatures.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:loft / acceptance",
+      "kind": "missing acceptance",
+      "blocking_subfeature_ids": [
+        "family:loft:boss-base-loft",
+        "family:loft:cut-loft",
+        "family:loft:surface-loft",
+        "family:loft:thin-loft",
+        "family:loft:centerline-loft",
+        "family:loft:loft-to-point"
+      ],
+      "stage": "verify",
+      "quote": "Target application checks with healthy controls, feature tree and geometry or domain semantics."
+    },
+    {
+      "item": "A complete dedicated typed loft definition and mapping of its profile relationships and parameters remain to be established.",
+      "file": "Documentation/Reference/Research/NeutralContractAudit.md",
+      "section": "Demonstrated gaps and owning steps, G05",
+      "kind": "missing typed semantics",
+      "blocking_subfeature_ids": [
+        "family:loft:boss-base-loft",
+        "family:loft:cut-loft",
+        "family:loft:surface-loft",
+        "family:loft:thin-loft",
+        "family:loft:centerline-loft",
+        "family:loft:loft-to-point"
+      ],
+      "stage": "decode",
+      "quote": "Labels exist for sweep, loft, draft, mirror, helix and offset without complete dedicated typed definitions in the inspected feature model"
+    },
+    {
+      "item": "The plain boss preparation path requires an actual create extrusion; loft construction cannot be inferred from that path.",
+      "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/RequireBossDef.py",
+      "section": "RequireBossDef",
+      "kind": "bounded writer refusal",
+      "blocking_subfeature_ids": [
+        "family:loft:boss-base-loft",
+        "family:loft:cut-loft",
+        "family:loft:surface-loft",
+        "family:loft:thin-loft",
+        "family:loft:centerline-loft",
+        "family:loft:loft-to-point"
+      ],
+      "stage": "write",
+      "quote": "raise ValueError(\"plain boss requires an actual create extrusion definition\")"
+    },
+    {
+      "item": "The snapshot buckets all six loft recipes as written recipes without a registered native builder; this is not a native run result.",
+      "file": "re/automation/Acceptance/CatalogueSemanticClusters/RecipePrerequisites.json",
+      "section": "family:loft",
+      "kind": "capture prerequisite",
+      "blocking_subfeature_ids": [
+        "family:loft:boss-base-loft",
+        "family:loft:cut-loft",
+        "family:loft:surface-loft",
+        "family:loft:thin-loft",
+        "family:loft:centerline-loft",
+        "family:loft:loft-to-point"
+      ],
+      "stage": "verify",
+      "quote": "\"bucket\": \"written_recipe_without_native_builder\",\n    \"family\": \"family:loft\""
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "_meta": {
+    "family": "family:chamfer",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline static search at the pinned revision for chamfer, moChamfer, Chamfer_c, native feature dispatch, recipe IDs, captures, records, writer studies, gotchas, support matrix and reader paths; reviewed offline open-PR metadata and the chamfer-specific proposals in PRs 240 and 121. No native execution or conversion.",
+    "limitations": [
+      "Recipe entries are proposals, not measurements; the selected one-edge research capture does not establish general mode coverage.",
+      "Historical field-program experiments are research records, not evidence that the pinned production writer emits their output.",
+      "Open upstream PRs are separate proposals; their code and reported results are not part of the inspected revision.",
+      "No reserved cases or native parts were opened; search results do not prove that unexamined evidence does not exist."
+    ]
+  },
+  "subfeatures": [
+    {
+      "id": "family:chamfer:angle-distance-chamfer",
+      "name": "Angle distance chamfer",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/Native.py",
+          "function/class": "DecodeFinish",
+          "verified_by_reading": true,
+          "scope": "Generic chamfer finish routing extracts a distance and selection data; only a first field equal to 1 is labeled equal_distance. The routine has no distinct branch for the listed non-equal modes.",
+          "quote": "mode=\"equal_distance\" if FeatureType == \"chamfer\" and Fields[0] == 1 else None,"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Native.py",
+          "function/class": "Semantic",
+          "verified_by_reading": true,
+          "scope": "For a feature whose kind is chamfer, maps D1 to distance and D2 to angle; this is not a mode-specific decode.",
+          "quote": "\"distance\" if Dimension.name.casefold() == \"d1\" else ( \"angle\" if Dimension.name.casefold() == \"d2\" else Dimension.kind"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The pinned matrix describes opaque native definitions outside portable semantics and a bounded blind-boss output; it makes no chamfer-specific output claim.",
+        "quote": "opaque native definitions remain outside portable semantics | Bounded Front-plane loop of 3–64 straight segments and one blind boss"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 121,
+          "title": "feat(solidworks): build generative archives and native construction research",
+          "url": "https://github.com/TryUniCAD/Kit/pull/121",
+          "claim": "Open research proposal describes measured single-edge angle-distance publication and cold readback; this is not part of the pinned revision."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildDetail",
+          "claim": "The neutral detail builder only constructs a chamfer when its operation has a length and equal_distance mode; nonmatching operation details are not projected by this branch.",
+          "quote": "Operation.kind == \"chamfer\" and Operation.length_mm is not None and Operation.mode == \"equal_distance\""
+        },
+        {
+          "file": "re/automation/Acceptance/CatalogueChamfer/NativeEvidence.md",
+          "section": "Source and unresolved outcomes",
+          "claim": "All four sampled angle-distance cases retain unresolved decode outcomes; this research batch does not establish portable completeness.",
+          "quote": "Canonical output reports four native-verified cases, all four decode_unresolved, portable_complete false and no supervisor failures."
+        }
+      ]
+    },
+    {
+      "id": "family:chamfer:distance-distance-chamfer",
+      "name": "Distance distance chamfer",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/Native.py",
+          "function/class": "DecodeFinish",
+          "verified_by_reading": true,
+          "scope": "Generic chamfer finish routing extracts a distance and selection data; only a first field equal to 1 is labeled equal_distance. The routine has no distinct branch for the listed non-equal modes.",
+          "quote": "mode=\"equal_distance\" if FeatureType == \"chamfer\" and Fields[0] == 1 else None,"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "function/class": "BuildDetail",
+          "verified_by_reading": true,
+          "scope": "Builds a neutral chamfer only when length is present and the operation mode is equal_distance; this concerns the equal-distance variation, not the unequal-distance recipe.",
+          "quote": "Operation.kind == \"chamfer\" and Operation.length_mm is not None and Operation.mode == \"equal_distance\""
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The pinned matrix describes opaque native definitions outside portable semantics and a bounded blind-boss output; it makes no chamfer-specific output claim.",
+        "quote": "opaque native definitions remain outside portable semantics | Bounded Front-plane loop of 3–64 straight segments and one blind boss"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 240,
+          "title": "Write and read measured SOLIDWORKS 2026 distance chamfers",
+          "url": "https://github.com/TryUniCAD/Kit/pull/240",
+          "claim": "Open proposal describes equal- and two-distance cold-edge output and strict readback for a rectangular boss; it is not part of the pinned revision."
+        },
+        {
+          "number": 121,
+          "title": "feat(solidworks): build generative archives and native construction research",
+          "url": "https://github.com/TryUniCAD/Kit/pull/121",
+          "claim": "Open research proposal describes distance chamfer construction and saved reading; this is not part of the pinned revision."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildDetail",
+          "claim": "The neutral detail builder only constructs a chamfer when its operation has a length and equal_distance mode; nonmatching operation details are not projected by this branch.",
+          "quote": "Operation.kind == \"chamfer\" and Operation.length_mm is not None and Operation.mode == \"equal_distance\""
+        }
+      ]
+    },
+    {
+      "id": "family:chamfer:vertex-chamfer",
+      "name": "Vertex chamfer",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The pinned matrix describes opaque native definitions outside portable semantics and a bounded blind-boss output; it makes no chamfer-specific output claim.",
+        "quote": "opaque native definitions remain outside portable semantics | Bounded Front-plane loop of 3–64 straight segments and one blind boss"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildDetail",
+          "claim": "The neutral detail builder only constructs a chamfer when its operation has a length and equal_distance mode; nonmatching operation details are not projected by this branch.",
+          "quote": "Operation.kind == \"chamfer\" and Operation.length_mm is not None and Operation.mode == \"equal_distance\""
+        }
+      ]
+    },
+    {
+      "id": "family:chamfer:offset-face-chamfer",
+      "name": "Offset face chamfer",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The pinned matrix describes opaque native definitions outside portable semantics and a bounded blind-boss output; it makes no chamfer-specific output claim.",
+        "quote": "opaque native definitions remain outside portable semantics | Bounded Front-plane loop of 3–64 straight segments and one blind boss"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildDetail",
+          "claim": "The neutral detail builder only constructs a chamfer when its operation has a length and equal_distance mode; nonmatching operation details are not projected by this branch.",
+          "quote": "Operation.kind == \"chamfer\" and Operation.length_mm is not None and Operation.mode == \"equal_distance\""
+        }
+      ]
+    },
+    {
+      "id": "family:chamfer:face-face-chamfer",
+      "name": "Face face chamfer",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The pinned matrix describes opaque native definitions outside portable semantics and a bounded blind-boss output; it makes no chamfer-specific output claim.",
+        "quote": "opaque native definitions remain outside portable semantics | Bounded Front-plane loop of 3–64 straight segments and one blind boss"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildDetail",
+          "claim": "The neutral detail builder only constructs a chamfer when its operation has a length and equal_distance mode; nonmatching operation details are not projected by this branch.",
+          "quote": "Operation.kind == \"chamfer\" and Operation.length_mm is not None and Operation.mode == \"equal_distance\""
+        }
+      ]
+    }
+  ]
+}

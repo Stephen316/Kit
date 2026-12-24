@@ -1,0 +1,132 @@
+{
+  "_meta": {
+    "family": "family:planes",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline static search of feature recipes, corpus coverage, records, writer research, archive, permitted measurement and capture records, gotchas, change entries, reference documentation, SOLIDWORKS source readers and open-PR metadata and file lists; read cited source and selected PR research. Excluded reserved paths and all part files. No runtime or network.",
+    "limitations": [
+      "Evidence is bounded by the inspected revision and searched documents; empty lists do not prove absence.",
+      "Recipes are proposals, not measurements; historical donor experiments are not production writing evidence.",
+      "Open PR research is separate from the pinned implementation. No conversion, native application or acceptance was run in this audit."
+    ]
+  },
+  "subfeatures": {
+    "family:planes:coincident-plane": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "build recipe for coincident-plane",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes this construction; it is not a capture.",
+        "quote": "Create a reference plane coincident with the top face (z = 10)."
+      },
+      {
+        "file": "re/solidworks/records/MetadataWriters.md",
+        "section": "3. Which reference planes persist a frame",
+        "kind": "measured capture",
+        "claim": "A historical authored coincident plane against Top Plane persisted a frame in the reported run; this donor-backed experiment is not production writing evidence.",
+        "quote": "| authored against | constraint | 121-byte frame present |\n| ---------------- | ---------- | ---------------------- |\n| `Top Plane`      | coincident | yes                    |"
+      }
+    ],
+    "family:planes:offset-plane": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "build recipe for offset-plane",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes this construction; it is not a capture.",
+        "quote": "Create a plane offset from XY by offset_mm = 15 in +Z."
+      },
+      {
+        "file": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksOffsetPlaneSourceGraph.md",
+        "section": "source graph and scope",
+        "kind": "change entry",
+        "claim": "The source graph retains a face-plane parent wrapper and offset-display pointer in the bounded source context.",
+        "quote": "It reads the actual `moFaceRefPlnData_c` parent wrapper and offset-display pointer through the existing configuration and resolved object map."
+      },
+      {
+        "file": "Documentation/Gotchas/Conversion/Solidworks/Geometry/OffsetPlaneInverseTransformUsesSourceMetres.md",
+        "section": "source frame and units",
+        "kind": "gotcha",
+        "claim": "The reported positive controls distinguish metre-scale source roots and negative inverse translations from positive millimetre world origins.",
+        "quote": "The saved inverse world-to-plane translation is negative. The neutral and independently measured world origins are +15, +18 and +15 millimetres."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Planes/ReadOffsetControl.py",
+        "section": "ReadOffsetParam",
+        "kind": "decoder field",
+        "claim": "The reader follows the dimension f28 field to a length parameter.",
+        "quote": "Parameter = RequireNative(Dimension.FieldsValue.get(\"f28\"), \"moLengthParameter_c\")"
+      },
+      {
+        "file": "Documentation/Gotchas/Conversion/Solidworks/Archive/NativeNodeTypeDoesNotEnforceClass.md",
+        "section": "Actual behavior",
+        "kind": "gotcha",
+        "claim": "The offset wrapper needs an explicit concrete-class check beyond a node type declaration.",
+        "quote": "The offset-plane parent wrapper needs its own test for `moCompRefPlane_c`."
+      }
+    ],
+    "family:planes:mid-plane": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "build recipe for mid-plane",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes this construction; it is not a capture.",
+        "quote": "Create a plane midway between the top face and the bottom face."
+      }
+    ],
+    "family:planes:angled-plane": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "build recipe for angled-plane",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes this construction; it is not a capture.",
+        "quote": "Create a plane through the top edge along X at y = 0, z = 10, at angle_deg = 30 to the top face, tilting towards -Y."
+      }
+    ],
+    "family:planes:parallel-plane": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "build recipe for parallel-plane",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes this construction; it is not a capture.",
+        "quote": "Create a plane parallel to XY through the vertex (40, 20, 10)."
+      }
+    ],
+    "family:planes:perpendicular-plane": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "build recipe for perpendicular-plane",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes this construction; it is not a capture.",
+        "quote": "Create a plane normal to the bottom edge along X at y = 0, z = 0, through its midpoint (20, 0, 0)."
+      }
+    ],
+    "family:planes:tangent-plane": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "build recipe for tangent-plane",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes this construction; it is not a capture.",
+        "quote": "Create a plane tangent to the cylinder side face and parallel to YZ, on the +X side."
+      }
+    ],
+    "family:planes:projected-plane": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "build recipe for projected-plane",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes this construction; it is not a capture.",
+        "quote": "Create a projected plane: project the point onto the cylinder side face and make the plane normal to the face there."
+      }
+    ],
+    "family:planes:view-parallel-plane": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "build recipe for view-parallel-plane",
+        "kind": "hypothesis",
+        "claim": "The recipe proposes this construction; it is not a capture.",
+        "quote": "Create a plane parallel to the screen through the vertex (40, 20, 10)."
+      }
+    ]
+  }
+}

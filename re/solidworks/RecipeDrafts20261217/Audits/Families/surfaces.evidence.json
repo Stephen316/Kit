@@ -1,0 +1,94 @@
+{
+  "_meta": {
+    "family": "family:surfaces",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline read of the pinned catalogue and feature recipes, support matrix, corpus, gotchas, feature-kind map, adapter feature construction and native class layouts; targeted searches for surface family names, recipe IDs and radiate native identifiers in records, writer research, archive, measurements, automation acceptance and paired captures, feature ladders, documentation and adapter source; offline open-PR titles, bodies and file lists and selected PR 754 documents. No CAD process or tests of conversion.",
+    "limitations": [
+      "Searches are targeted, not exhaustive; absence of a reader or measured capture here is not proof of absence.",
+      "Recipes are proposed cases, not recorded runs; native class-name recognition and feature-kind classification do not establish semantic reconstruction.",
+      "The support matrix states an earlier inspected revision; open PR material is not part of the pinned revision or current native acceptance.",
+      "Source inspection was restricted to non-reserved paths; no hidden or reserved cases or vendor software were opened."
+    ]
+  },
+  "subfeatures": {
+    "family:surfaces:planar-surface": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=surface-planar].build",
+        "kind": "hypothesis",
+        "claim": "Proposes a 40 by 20 XY rectangle for a planar sheet. This is a recipe, not a captured result.",
+        "quote": "On XY, draw a corner rectangle (0, 0)-(40, 20) with width_mm = 40 and make a planar surface."
+      },
+      {
+        "file": "Documentation/Gotchas/Research/Workers/SolidWorks/Reference/SurfacePlaneParameterOrder.md",
+        "section": "Actual contract",
+        "kind": "gotcha",
+        "claim": "The ISurface plane parameter array puts the normal before the root point; this API readback fact is not a native feature decoder.",
+        "quote": "`ISurface.PlaneParams` returns six values: the normal followed by the root point."
+      }
+    ],
+    "family:surfaces:offset-surface": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=surface-offset].build",
+        "kind": "hypothesis",
+        "claim": "Proposes offsetting a seed sheet 5 mm in +Z. This is a recipe, not a captured result.",
+        "quote": "Offset SeedSurface by distance_mm = 5 in +Z."
+      }
+    ],
+    "family:surfaces:radiate-surface": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=surface-radiate].build",
+        "kind": "hypothesis",
+        "claim": "Proposes a 5 mm outward radiated surface on the block bottom edge. This is a recipe, not a captured result.",
+        "quote": "Radiate the bottom edge along X at y = 0, z = 0 outward in -Y by 5, parallel to XY."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/SavedRefFields.py",
+        "section": "moEntityId_c expression class alternatives",
+        "kind": "hypothesis",
+        "claim": "The entity-identity class alternatives include a radiate-named surface identity; association with the recipe and feature fields remains unresolved.",
+        "quote": "(\"literal\", \"moRadiateSurfIdRep_c\")"
+      }
+    ],
+    "family:surfaces:ruled-surface": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=surface-ruled].build",
+        "kind": "hypothesis",
+        "claim": "Proposes a ruled surface along a block edge; the specified normal and direction are geometrically inconsistent. This is a recipe, not a captured result.",
+        "quote": "Create a ruled surface normal to the top face along the edge (0, 0, 10)-(40, 0, 10), distance 5, pointing -Y."
+      }
+    ],
+    "family:surfaces:filled-surface": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=surface-filled].build",
+        "kind": "hypothesis",
+        "claim": "Proposes filling a four-line boundary with a contact-condition surface. This is a recipe, not a captured result.",
+        "quote": "Fill the boundary with a contact-condition surface."
+      }
+    ],
+    "family:surfaces:mid-surface": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=surface-mid].build",
+        "kind": "hypothesis",
+        "claim": "Proposes a midsurface between the block top and bottom faces. This is a recipe, not a captured result.",
+        "quote": "Create a mid surface between the top and bottom faces."
+      }
+    ],
+    "family:surfaces:surface-from-mesh": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=surface-from-mesh].build",
+        "kind": "hypothesis",
+        "claim": "Proposes a planar surface from the mesh facets of the top face. This is a recipe, not a captured result.",
+        "quote": "Create a planar surface from the mesh facets of the top face (z = 10)."
+      }
+    ]
+  }
+}

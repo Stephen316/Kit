@@ -1,0 +1,231 @@
+{
+  "_meta": {
+    "family": "family:sketchrelations",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline, targeted searches for family IDs, relation synonyms, native constraint classes and reader paths in recipe specs, corpus coverage, records, writer research, archive, measurements, allowed captures, gotchas, changes, references and adapter source; read matching sources and relevant offline open-PR metadata, file lists and proposal content. No CAD or network.",
+    "limitations": [
+      "Targeted searches cannot prove absence; empty reader lists mean no feature-specific reader was found in this audit.",
+      "Recipe entries are proposed fixtures, not measured outcomes. P04 results apply only to the recorded captures and bounded paths.",
+      "The support matrix is a historical boundary, not independent acceptance for any listed relation. Open proposals are not pinned implementation.",
+      "Reserved paths and inputs were excluded; no native capture, conversion or target-application test was performed."
+    ]
+  },
+  "subfeatures": {
+    "family:sketchrelations:coincident-relation": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "rel-coincident / build",
+        "kind": "hypothesis",
+        "claim": "Proposed fixture: On XY, draw a line (0, 0)-(20, 0) and a point near (10, 1); add a coincident relation between the point and the line.",
+        "quote": "On XY, draw a line (0, 0)-(20, 0) and a point near (10, 1); add a coincident relation between the point and the line."
+      },
+      {
+        "file": "re/solidworks/records/P04SketchGeometry.md",
+        "section": "Two-point coincidence",
+        "kind": "measured capture",
+        "claim": "In eleven recorded parts the rectangle origin-proxy and first corner IDs matched the ordered native reopen observations.",
+        "quote": "Across the eleven parts the rectangle's ordered IDs are `[4, 5]` and `[0, 1]`, matching the external origin proxy and first rectangle corner in the native reopen."
+      },
+      {
+        "file": "re/solidworks/records/P04SketchGeometry.md",
+        "section": "Two-point coincidence",
+        "kind": "measured capture",
+        "claim": "Scratch variants were reopened with healthy controls; active and suppressed versions reported the same ordered operands.",
+        "quote": "Its native API reported the same two ordered operands in both active files and the suppressed file, with the expected suppression state, and no type-9 relation in the deleted file."
+      },
+      {
+        "file": "Documentation/Gotchas/Conversion/SolidWorksSketchRelationOperands.md",
+        "section": "SOLIDWORKS sketch relation operands",
+        "kind": "gotcha",
+        "claim": "Current and definition operands may use different sketch-local point IDs.",
+        "quote": "The current and definition operands of a sketch relation can have different point IDs."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Sketch/Relations.py",
+        "section": "ReadCoincidence",
+        "kind": "decoder field",
+        "claim": "The bounded coincidence reader requires type 9 and two operands.",
+        "quote": "(DimensionId, TypeValue, Operands, Reserved),\n        (-1, 9, 2, 0),\n        \"two-point coincidence\""
+      }
+    ],
+    "family:sketchrelations:horizontal-relation": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "rel-horizontal / build",
+        "kind": "hypothesis",
+        "claim": "Proposed fixture: On XY, draw a line from (0, 0) to about (20, 3) and add a horizontal relation.",
+        "quote": "On XY, draw a line from (0, 0) to about (20, 3) and add a horizontal relation."
+      },
+      {
+        "file": "re/solidworks/records/P04SketchGeometry.md",
+        "section": "Geometry and dimension fields",
+        "kind": "measured capture",
+        "claim": "Eleven recorded P04 captures resolved four one-member records in each sketch to perimeter member identities.",
+        "quote": "In all eleven captures the four `sgLogG1Dim` records in each sketch resolve through typed `sgLineHandle` references to the four perimeter member identities."
+      },
+      {
+        "file": "re/solidworks/records/P04SketchGeometry.md",
+        "section": "Geometry and dimension fields",
+        "kind": "measured capture",
+        "claim": "The reported comparison matched 88 axis bindings and 66 ordered distance operands.",
+        "quote": "All 88 axis relation bindings and all 66 ordered distance operands match."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Sketch/Geometry.py",
+        "section": "KAxisRelations / BindRelations",
+        "kind": "decoder field",
+        "claim": "The reader maps native type 4 to horizontal and 5 to vertical.",
+        "quote": "KAxisRelations = {4: \"horizontal\", 5: \"vertical\"}"
+      }
+    ],
+    "family:sketchrelations:vertical-relation": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "rel-vertical / build",
+        "kind": "hypothesis",
+        "claim": "Proposed fixture: On XY, draw a line from (0, 0) to about (3, 20) and add a vertical relation.",
+        "quote": "On XY, draw a line from (0, 0) to about (3, 20) and add a vertical relation."
+      },
+      {
+        "file": "re/solidworks/records/P04SketchGeometry.md",
+        "section": "Geometry and dimension fields",
+        "kind": "measured capture",
+        "claim": "Eleven recorded P04 captures resolved four one-member records in each sketch to perimeter member identities.",
+        "quote": "In all eleven captures the four `sgLogG1Dim` records in each sketch resolve through typed `sgLineHandle` references to the four perimeter member identities."
+      },
+      {
+        "file": "re/solidworks/records/P04SketchGeometry.md",
+        "section": "Geometry and dimension fields",
+        "kind": "measured capture",
+        "claim": "The reported comparison matched 88 axis bindings and 66 ordered distance operands.",
+        "quote": "All 88 axis relation bindings and all 66 ordered distance operands match."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Sketch/Geometry.py",
+        "section": "KAxisRelations / BindRelations",
+        "kind": "decoder field",
+        "claim": "The reader maps native type 4 to horizontal and 5 to vertical.",
+        "quote": "KAxisRelations = {4: \"horizontal\", 5: \"vertical\"}"
+      }
+    ],
+    "family:sketchrelations:parallel-relation": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "rel-parallel / build",
+        "kind": "hypothesis",
+        "claim": "Proposed fixture: On XY, draw a fixed line (0, 0)-(20, 10) and a line from (0, 10) to about (20, 18); add a parallel relation.",
+        "quote": "On XY, draw a fixed line (0, 0)-(20, 10) and a line from (0, 10) to about (20, 18); add a parallel relation."
+      }
+    ],
+    "family:sketchrelations:perpendicular-relation": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "rel-perpendicular / build",
+        "kind": "hypothesis",
+        "claim": "Proposed fixture: On XY, draw a fixed line (0, 0)-(20, 0) and a line from (10, 0) to about (12, 15); add a perpendicular relation.",
+        "quote": "On XY, draw a fixed line (0, 0)-(20, 0) and a line from (10, 0) to about (12, 15); add a perpendicular relation."
+      }
+    ],
+    "family:sketchrelations:tangent-relation": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "rel-tangent / build",
+        "kind": "hypothesis",
+        "claim": "Proposed fixture: On XY, draw a fixed circle of diameter 20 on the origin and a horizontal line near y = 12; add a tangent relation.",
+        "quote": "On XY, draw a fixed circle of diameter 20 on the origin and a horizontal line near y = 12; add a tangent relation."
+      }
+    ],
+    "family:sketchrelations:concentric-relation": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "rel-concentric / build",
+        "kind": "hypothesis",
+        "claim": "Proposed fixture: On XY, draw a fixed circle of diameter 20 on the origin and a circle of diameter 10 near (2, 1); add a concentric relation.",
+        "quote": "On XY, draw a fixed circle of diameter 20 on the origin and a circle of diameter 10 near (2, 1); add a concentric relation."
+      }
+    ],
+    "family:sketchrelations:equal-relation": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "rel-equal / build",
+        "kind": "hypothesis",
+        "claim": "Proposed fixture: On XY, draw a line of 20 with a length dimension and a second line of about 15; add an equal relation.",
+        "quote": "On XY, draw a line of 20 with a length dimension and a second line of about 15; add an equal relation."
+      }
+    ],
+    "family:sketchrelations:collinear-relation": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "rel-collinear / build",
+        "kind": "hypothesis",
+        "claim": "Proposed fixture: On XY, draw a fixed line (0, 0)-(10, 0) and a line (15, 2)-(25, 2); add a collinear relation.",
+        "quote": "On XY, draw a fixed line (0, 0)-(10, 0) and a line (15, 2)-(25, 2); add a collinear relation."
+      }
+    ],
+    "family:sketchrelations:midpoint-relation": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "rel-midpoint / build",
+        "kind": "hypothesis",
+        "claim": "Proposed fixture: On XY, draw a fixed line (0, 0)-(20, 0) and a point near (8, 1); add a midpoint relation.",
+        "quote": "On XY, draw a fixed line (0, 0)-(20, 0) and a point near (8, 1); add a midpoint relation."
+      }
+    ],
+    "family:sketchrelations:symmetric-relation": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "rel-symmetric / build",
+        "kind": "hypothesis",
+        "claim": "Proposed fixture: On XY, draw a vertical centerline on x = 0, a fixed point (5, 5) and a point near (-4, 6); add a symmetric relation.",
+        "quote": "On XY, draw a vertical centerline on x = 0, a fixed point (5, 5) and a point near (-4, 6); add a symmetric relation."
+      }
+    ],
+    "family:sketchrelations:fixed-relation": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "rel-fixed / build",
+        "kind": "hypothesis",
+        "claim": "Proposed fixture: On XY, draw a line (3, 4)-(13, 4) and add a fixed relation to it.",
+        "quote": "On XY, draw a line (3, 4)-(13, 4) and add a fixed relation to it."
+      }
+    ],
+    "family:sketchrelations:pierce-relation": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "rel-pierce / build",
+        "kind": "hypothesis",
+        "claim": "Proposed fixture: On XY, draw a point and add a pierce relation to the 3D line.",
+        "quote": "On XY, draw a point and add a pierce relation to the 3D line."
+      }
+    ],
+    "family:sketchrelations:normal-relation": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "rel-normal / build",
+        "kind": "hypothesis",
+        "claim": "Proposed fixture: In a 3D sketch, draw a line from (20, 10, 10) to about (22, 11, 20) and add a normal relation to the top face.",
+        "quote": "In a 3D sketch, draw a line from (20, 10, 10) to about (22, 11, 20) and add a normal relation to the top face."
+      }
+    ],
+    "family:sketchrelations:equal-curvature-relation": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "rel-equal-curvature / build",
+        "kind": "hypothesis",
+        "claim": "Proposed fixture: On XY, draw an arc of radius 10 from (0, 0) centred on (0, 10) and a spline starting at (0, 0); add an equal curvature relation.",
+        "quote": "On XY, draw an arc of radius 10 from (0, 0) centred on (0, 10) and a spline starting at (0, 0); add an equal curvature relation."
+      }
+    ],
+    "family:sketchrelations:along-axis-relation": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "rel-along-axis / build",
+        "kind": "hypothesis",
+        "claim": "Proposed fixture: In a 3D sketch, draw a line from (0, 0, 0) to about (1, 2, 20) and add an along-Z relation.",
+        "quote": "In a 3D sketch, draw a line from (0, 0, 0) to about (1, 2, 20) and add an along-Z relation."
+      }
+    ]
+  }
+}

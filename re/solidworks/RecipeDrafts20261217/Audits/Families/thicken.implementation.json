@@ -1,0 +1,138 @@
+{
+  "_meta": {
+    "family": "family:thicken",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted searches for thicken, thickened cut, cut with surface, surfcut, thickencut and moThick in the recipe specs, automation acceptance and paired captures, corpus coverage, SOLIDWORKS records, writer research, archive, measurements, 2026 research, gotchas, change entries, reference pages, and adapter Core and Archive. Read matching recipe, classifier, adapter fallback, matrix and corpus code and text. Searched open PR metadata and changed-file lists; inspected related thicken research at the PR heads.",
+    "limitations": [
+      "Keyword searches are not exhaustive; no direct feature-specific native record, field decoder or measured family capture was located in the permitted source snapshot.",
+      "Recipe values are proposals, not capture results. The corpus table is a historical census from 1619f00b and its read label includes broad kind classification.",
+      "Open PR research is not part of the inspected revision; its synthetic checks do not establish native creation, edit, reopening or output acceptance.",
+      "No CAD runtime, network access, conversion or native acceptance check was used."
+    ]
+  },
+  "subfeatures": [
+    {
+      "id": "family:thicken:thicken",
+      "name": "Thicken",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries, SOLIDWORKS row",
+        "claim": "The matrix describes retained native state but places opaque native definitions outside portable semantics; its bounded output profile concerns a blind boss, not this family.",
+        "quote": "opaque native definitions remain outside portable semantics | Bounded Front-plane loop of 3–64 straight segments and one blind boss"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "Open head contains the same thicken capture research: one-sided 2 mm seed and 3 mm edit, with offline compiler and synthetic checks; native creation, side, selection, editing and reopening remain unproven. This is not pinned implementation or a production writer."
+        },
+        {
+          "number": 752,
+          "title": "Check SolidWorks capture API usage before native capture",
+          "url": "https://github.com/TryUniCAD/Kit/pull/752",
+          "claim": "Open head contains the same thicken capture research: one-sided 2 mm seed and 3 mm edit, with offline compiler and synthetic checks; native creation, side, selection, editing and reopening remain unproven. This is not pinned implementation or a production writer."
+        },
+        {
+          "number": 754,
+          "title": "feat(capture): inventory solidworks features and configure shared inserts",
+          "url": "https://github.com/TryUniCAD/Kit/pull/754",
+          "claim": "Open head contains the same thicken capture research: one-sided 2 mm seed and 3 mm edit, with offline compiler and synthetic checks; native creation, side, selection, editing and reopening remain unproven. This is not pinned implementation or a production writer."
+        },
+        {
+          "number": 757,
+          "title": "feat(research): run the offline gap supervisor unattended on Windows",
+          "url": "https://github.com/TryUniCAD/Kit/pull/757",
+          "claim": "Open head contains the same thicken capture research: one-sided 2 mm seed and 3 mm edit, with offline compiler and synthetic checks; native creation, side, selection, editing and reopening remain unproven. This is not pinned implementation or a production writer."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "The classifier maps the token thicken to a broad SURFACE kind. The mapping alone does not decode this feature’s settings or references; its relationship to the catalogue name is a candidate association.",
+          "quote": "\"thicken\": FeatureKind.SURFACE,"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "The generic feature-construction path can fall back to native metadata, rather than itself providing a feature-specific surface-to-solid definition.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "re/automation/Acceptance/CatalogueSemanticClusters/RecipePrerequisites.json",
+          "section": "family:thicken prerequisite bucket",
+          "claim": "The pinned prerequisite inventory places this three-feature family in its written-recipe-without-native-builder bucket.",
+          "quote": "\"bucket\": \"written_recipe_without_native_builder\",\n    \"family\": \"family:thicken\""
+        }
+      ]
+    },
+    {
+      "id": "family:thicken:thickened-cut",
+      "name": "Thickened cut",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries, SOLIDWORKS row",
+        "claim": "The matrix describes retained native state but places opaque native definitions outside portable semantics; its bounded output profile concerns a blind boss, not this family.",
+        "quote": "opaque native definitions remain outside portable semantics | Bounded Front-plane loop of 3–64 straight segments and one blind boss"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "The classifier maps the token thickencut to a broad SURFACE kind. The mapping alone does not decode this feature’s settings or references; its relationship to the catalogue name is a candidate association.",
+          "quote": "\"thickencut\": FeatureKind.SURFACE,"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "The generic feature-construction path can fall back to native metadata, rather than itself providing a feature-specific surface-to-solid definition.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "re/automation/Acceptance/CatalogueSemanticClusters/RecipePrerequisites.json",
+          "section": "family:thicken prerequisite bucket",
+          "claim": "The pinned prerequisite inventory places this three-feature family in its written-recipe-without-native-builder bucket.",
+          "quote": "\"bucket\": \"written_recipe_without_native_builder\",\n    \"family\": \"family:thicken\""
+        }
+      ]
+    },
+    {
+      "id": "family:thicken:cut-with-surface",
+      "name": "Cut with surface",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries, SOLIDWORKS row",
+        "claim": "The matrix describes retained native state but places opaque native definitions outside portable semantics; its bounded output profile concerns a blind boss, not this family.",
+        "quote": "opaque native definitions remain outside portable semantics | Bounded Front-plane loop of 3–64 straight segments and one blind boss"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "The classifier maps the token surfcut to a broad SURFACE kind. The mapping alone does not decode this feature’s settings or references; its relationship to the catalogue name is a candidate association.",
+          "quote": "\"surfcut\": FeatureKind.SURFACE,"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "The generic feature-construction path can fall back to native metadata, rather than itself providing a feature-specific surface-to-solid definition.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "re/automation/Acceptance/CatalogueSemanticClusters/RecipePrerequisites.json",
+          "section": "family:thicken prerequisite bucket",
+          "claim": "The pinned prerequisite inventory places this three-feature family in its written-recipe-without-native-builder bucket.",
+          "quote": "\"bucket\": \"written_recipe_without_native_builder\",\n    \"family\": \"family:thicken\""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "_meta": {
+    "family": "family:sketchslots",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline read of the family catalogue, recipe specs, coverage, slot and sgSlot native-class searches across research, acceptance, documentation, and production source; read matching reader bodies, open PR metadata, changed-file lists and selected PR texts. No CAD, source samples, tests, or network.",
+    "limitations": [
+      "Searches were targeted and do not prove absence; no native slot measurements were inspected at the pinned revision.",
+      "The support matrix explicitly describes an earlier revision. A generic line or arc decoder is not a slot-entity decoder.",
+      "Open PR descriptions and proposed research are not part of the inspected revision and do not establish acceptance.",
+      "The coverage census does not separately tag sketch sub-families; zero slot samples in that table is not proof of zero slots in sketches."
+    ]
+  },
+  "records": [
+    {
+      "item": "Unproven option domains and native ownership for width, length, arc radius, construction center and orientation across all four slot types.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sketchslots / option_domain_status",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sketchslots:straight-slot",
+        "family:sketchslots:centerpoint-straight-slot",
+        "family:sketchslots:three-point-arc-slot",
+        "family:sketchslots:centerpoint-arc-slot"
+      ],
+      "stage": "decode",
+      "quote": "Unverified research axes; not legal value combinations"
+    },
+    {
+      "item": "Acceptance including target-application feature tree and semantics with healthy controls, and driving edit, recompute and restore, remains to be established for the four types.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sketchslots / acceptance and status",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sketchslots:straight-slot",
+        "family:sketchslots:centerpoint-straight-slot",
+        "family:sketchslots:three-point-arc-slot",
+        "family:sketchslots:centerpoint-arc-slot"
+      ],
+      "stage": "verify",
+      "quote": "Target application checks with healthy controls, feature tree and geometry or domain semantics."
+    },
+    {
+      "item": "Populated slot-manager member grammar and links remain unavailable in the pinned typed layout.",
+      "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+      "section": "KSketchFields / sgSlotManager",
+      "kind": "refused layout",
+      "blocking_subfeature_ids": [
+        "family:sketchslots:straight-slot",
+        "family:sketchslots:centerpoint-straight-slot",
+        "family:sketchslots:three-point-arc-slot",
+        "family:sketchslots:centerpoint-arc-slot"
+      ],
+      "stage": "decode",
+      "quote": "\"slots\", \"i32\", BodyValue=( NativeField( \"Fail\", \"alternate sk.sgSlotManager_c.FUN_4c59a5f0 slots\" ), ), CountValue=\"n\", ModeValue=\"Positive\""
+    },
+    {
+      "item": "Slot identity and member grouping cannot be inferred from a marker that the adapter skips when it has no endpoint indices.",
+      "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+      "section": "SketchMarkers",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sketchslots:straight-slot",
+        "family:sketchslots:centerpoint-straight-slot",
+        "family:sketchslots:three-point-arc-slot",
+        "family:sketchslots:centerpoint-arc-slot"
+      ],
+      "stage": "decode",
+      "quote": "if Marker.endpoint_indices is None and b\"sgSlot_c\" in Marker.data: continue"
+    },
+    {
+      "item": "Slot-specific generative output is not established; the documented writer scope is one different bounded family.",
+      "file": "re/solidworks/CorpusCoverage.md",
+      "section": "Feature family x SOLIDWORKS version coverage",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sketchslots:straight-slot",
+        "family:sketchslots:centerpoint-straight-slot",
+        "family:sketchslots:three-point-arc-slot",
+        "family:sketchslots:centerpoint-arc-slot"
+      ],
+      "stage": "write",
+      "quote": "Every other family is `no`, and the matched `extrude` output is a bounded subset, not the whole family."
+    }
+  ]
+}

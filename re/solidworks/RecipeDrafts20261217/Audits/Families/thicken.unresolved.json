@@ -1,0 +1,93 @@
+{
+  "_meta": {
+    "family": "family:thicken",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted searches for thicken, thickened cut, cut with surface, surfcut, thickencut and moThick in the recipe specs, automation acceptance and paired captures, corpus coverage, SOLIDWORKS records, writer research, archive, measurements, 2026 research, gotchas, change entries, reference pages, and adapter Core and Archive. Read matching recipe, classifier, adapter fallback, matrix and corpus code and text. Searched open PR metadata and changed-file lists; inspected related thicken research at the PR heads.",
+    "limitations": [
+      "Keyword searches are not exhaustive; no direct feature-specific native record, field decoder or measured family capture was located in the permitted source snapshot.",
+      "Recipe values are proposals, not capture results. The corpus table is a historical census from 1619f00b and its read label includes broad kind classification.",
+      "Open PR research is not part of the inspected revision; its synthetic checks do not establish native creation, edit, reopening or output acceptance.",
+      "No CAD runtime, network access, conversion or native acceptance check was used."
+    ]
+  },
+  "records": [
+    {
+      "item": "Option domains and applicability of thickness, side, merge, cut side and target bodies remain research axes for these operations; the catalogue does not establish legal combinations or field ownership.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:thicken subfeatures option_domain_status",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:thicken:thicken",
+        "family:thicken:thickened-cut",
+        "family:thicken:cut-with-surface"
+      ],
+      "stage": "decode",
+      "quote": "Unverified research axes; not legal value combinations"
+    },
+    {
+      "item": "Feature-specific native definitions, field ownership and source/target references were not located in the targeted snapshot searches. A generic native metadata fallback does not determine these semantics.",
+      "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+      "section": "NativeFallback object_data",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:thicken:thicken",
+        "family:thicken:thickened-cut",
+        "family:thicken:cut-with-surface"
+      ],
+      "stage": "decode",
+      "quote": "\"record_data\": Feature.data,"
+    },
+    {
+      "item": "The candidate surfcut token needs a source-backed mapping to the cut-with-surface catalogue operation; the classifier alone supplies only the broad kind.",
+      "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+      "section": "KFeatureKindByNative",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:thicken:cut-with-surface"
+      ],
+      "stage": "decode",
+      "quote": "\"surfcut\": FeatureKind.SURFACE,"
+    },
+    {
+      "item": "The pinned research prerequisite inventory lists the family as written recipes without a native builder, leaving native capture of their operations and settings unresolved at that snapshot.",
+      "file": "re/automation/Acceptance/CatalogueSemanticClusters/RecipePrerequisites.json",
+      "section": "family:thicken prerequisite bucket",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:thicken:thicken",
+        "family:thicken:thickened-cut",
+        "family:thicken:cut-with-surface"
+      ],
+      "stage": "verify",
+      "quote": "\"bucket\": \"written_recipe_without_native_builder\",\n    \"family\": \"family:thicken\""
+    },
+    {
+      "item": "Generative native output and independent family-specific writer evidence remain unresolved; the matrix describes a different bounded blind-boss output profile.",
+      "file": "Documentation/Reference/Operations/SupportMatrix.md",
+      "section": "File types, versions and feature boundaries, SOLIDWORKS write boundary",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:thicken:thicken",
+        "family:thicken:thickened-cut",
+        "family:thicken:cut-with-surface"
+      ],
+      "stage": "write",
+      "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+    },
+    {
+      "item": "Revision-bound target-application geometry, driving edit, recompute, restore and diagnostics evidence for each operation remains unresolved in the targeted sources.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:thicken acceptance",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:thicken:thicken",
+        "family:thicken:thickened-cut",
+        "family:thicken:cut-with-surface"
+      ],
+      "stage": "verify",
+      "quote": "Driving edit, recompute and restore, including suppression and diagnostics."
+    }
+  ]
+}

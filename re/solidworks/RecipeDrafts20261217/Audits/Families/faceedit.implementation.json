@@ -1,0 +1,317 @@
+{
+  "_meta": {
+    "family": "family:faceedit",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline search for family IDs, move/offset/rotate/delete/replace face, delete hole, heal edges, delface, replaceface and related native face classes in recipe specs, corpus coverage, records, writer research, archives, measurements, allowed acceptance/capture results, gotchas, changes, references and adapter sources; read matched source and selected upstream PR head documents. No network, CAD process, binary inspection, capture or output.",
+    "limitations": [
+      "Targeted searches do not establish absence; no reserved inputs were opened. Recipes are proposed cases, not observations.",
+      "The support matrix identifies an older source revision; its historical bounded boss statement is not face-edit acceptance.",
+      "Generic face-reference and plane-offset records concern support geometry, not direct face-edit operation ownership; they are not mapped to this family.",
+      "Upstream PR heads contain inherited proposals outside the inspected revision; offline synthetic checks do not establish native creation or reopening."
+    ]
+  },
+  "subfeatures": [
+    {
+      "id": "family:faceedit:move-face",
+      "name": "Move face",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The older matrix describes a bounded Front-plane straight-segment loop and blind boss; it makes no face-edit output claim.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "The open PR head contains an inherited move/offset capture proposal with synthetic receipt checks; native creation, editing and reopening remain unverified."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/RequirePlainDoc.py",
+          "section": "RequirePlainDoc",
+          "claim": "The plain-boss input guard rejects selection semantics; this guard does not provide face-edit output.",
+          "quote": "plain boss candidate does not admit extra mesh payload material or selection semantics"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "The generic build path falls back to a native definition; this is not a feature-specific direct-face reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        }
+      ]
+    },
+    {
+      "id": "family:faceedit:offset-face",
+      "name": "Offset face",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The older matrix describes a bounded Front-plane straight-segment loop and blind boss; it makes no face-edit output claim.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "The open PR head contains an inherited move/offset capture proposal with synthetic receipt checks; native creation, editing and reopening remain unverified."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/RequirePlainDoc.py",
+          "section": "RequirePlainDoc",
+          "claim": "The plain-boss input guard rejects selection semantics; this guard does not provide face-edit output.",
+          "quote": "plain boss candidate does not admit extra mesh payload material or selection semantics"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "The generic build path falls back to a native definition; this is not a feature-specific direct-face reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        }
+      ]
+    },
+    {
+      "id": "family:faceedit:rotate-face",
+      "name": "Rotate face",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The older matrix describes a bounded Front-plane straight-segment loop and blind boss; it makes no face-edit output claim.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "The open PR head contains an inherited rotate-face proposal with synthetic receipt checks; native selection, rotation and reopening remain unverified."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/RequirePlainDoc.py",
+          "section": "RequirePlainDoc",
+          "claim": "The plain-boss input guard rejects selection semantics; this guard does not provide face-edit output.",
+          "quote": "plain boss candidate does not admit extra mesh payload material or selection semantics"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "The generic build path falls back to a native definition; this is not a feature-specific direct-face reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        }
+      ]
+    },
+    {
+      "id": "family:faceedit:delete-face",
+      "name": "Delete face",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The older matrix describes a bounded Front-plane straight-segment loop and blind boss; it makes no face-edit output claim.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "The open PR head contains an inherited delete/fill proposal with synthetic receipt checks; native creation and reopening remain unverified."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/RequirePlainDoc.py",
+          "section": "RequirePlainDoc",
+          "claim": "The plain-boss input guard rejects selection semantics; this guard does not provide face-edit output.",
+          "quote": "plain boss candidate does not admit extra mesh payload material or selection semantics"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "The generic build path falls back to a native definition; this is not a feature-specific direct-face reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "The classifier maps the token delface to SURFACE, without decoding delete mode or selected-face ownership.",
+          "quote": "\"delface\": FeatureKind.SURFACE,"
+        }
+      ]
+    },
+    {
+      "id": "family:faceedit:delete-and-patch-face",
+      "name": "Delete and patch face",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The older matrix describes a bounded Front-plane straight-segment loop and blind boss; it makes no face-edit output claim.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "The open PR head contains an inherited delete/patch proposal with synthetic receipt checks; native creation and reopening remain unverified."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/RequirePlainDoc.py",
+          "section": "RequirePlainDoc",
+          "claim": "The plain-boss input guard rejects selection semantics; this guard does not provide face-edit output.",
+          "quote": "plain boss candidate does not admit extra mesh payload material or selection semantics"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "The generic build path falls back to a native definition; this is not a feature-specific direct-face reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "The classifier maps the token delface to SURFACE, without decoding delete/patch mode or selected-face ownership.",
+          "quote": "\"delface\": FeatureKind.SURFACE,"
+        }
+      ]
+    },
+    {
+      "id": "family:faceedit:delete-and-fill-face",
+      "name": "Delete and fill face",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The older matrix describes a bounded Front-plane straight-segment loop and blind boss; it makes no face-edit output claim.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 749,
+          "title": "Discover independent SOLIDWORKS radius evidence from capture claims",
+          "url": "https://github.com/TryUniCAD/Kit/pull/749",
+          "claim": "The open PR head contains an inherited delete/fill proposal with synthetic receipt checks; native creation and reopening remain unverified."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/RequirePlainDoc.py",
+          "section": "RequirePlainDoc",
+          "claim": "The plain-boss input guard rejects selection semantics; this guard does not provide face-edit output.",
+          "quote": "plain boss candidate does not admit extra mesh payload material or selection semantics"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "The generic build path falls back to a native definition; this is not a feature-specific direct-face reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "The classifier maps the token delface to SURFACE, without decoding delete/fill mode or selected-face ownership.",
+          "quote": "\"delface\": FeatureKind.SURFACE,"
+        }
+      ]
+    },
+    {
+      "id": "family:faceedit:replace-face",
+      "name": "Replace face",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The older matrix describes a bounded Front-plane straight-segment loop and blind boss; it makes no face-edit output claim.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/RequirePlainDoc.py",
+          "section": "RequirePlainDoc",
+          "claim": "The plain-boss input guard rejects selection semantics; this guard does not provide face-edit output.",
+          "quote": "plain boss candidate does not admit extra mesh payload material or selection semantics"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "The generic build path falls back to a native definition; this is not a feature-specific direct-face reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "The classifier maps the token replaceface to SURFACE, without decoding its replacement support or face ownership.",
+          "quote": "\"replaceface\": FeatureKind.SURFACE,"
+        }
+      ]
+    },
+    {
+      "id": "family:faceedit:heal-edges",
+      "name": "Heal edges",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The older matrix describes a bounded Front-plane straight-segment loop and blind boss; it makes no face-edit output claim.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/RequirePlainDoc.py",
+          "section": "RequirePlainDoc",
+          "claim": "The plain-boss input guard rejects selection semantics; this guard does not provide face-edit output.",
+          "quote": "plain boss candidate does not admit extra mesh payload material or selection semantics"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "The generic build path falls back to a native definition; this is not a feature-specific direct-face reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        }
+      ]
+    },
+    {
+      "id": "family:faceedit:delete-hole",
+      "name": "Delete hole",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The older matrix describes a bounded Front-plane straight-segment loop and blind boss; it makes no face-edit output claim.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/RequirePlainDoc.py",
+          "section": "RequirePlainDoc",
+          "claim": "The plain-boss input guard rejects selection semantics; this guard does not provide face-edit output.",
+          "quote": "plain boss candidate does not admit extra mesh payload material or selection semantics"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "The generic build path falls back to a native definition; this is not a feature-specific direct-face reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        }
+      ]
+    }
+  ]
+}

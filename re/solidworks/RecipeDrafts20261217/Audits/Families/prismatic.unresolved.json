@@ -1,0 +1,153 @@
+{
+  "_meta": {
+    "family": "family:prismatic",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted searches for rib, shell, draft and native mo* classes across recipe specs, records, writer research, archive, measurements, permitted captures, feature ladders, gotchas, changes, references and production adapter; read reader call paths and offline open PR metadata and selected PR 255 code. No network, CAD, reserved cases, or source file modification.",
+    "limitations": [
+      "Search results are not proof of absence; recipe proposals are hypotheses.",
+      "The SupportMatrix describes an older revision; its generic boundary is not feature-specific acceptance.",
+      "Open PRs and historical observations are separate from pinned source; no new native verification was performed.",
+      "Generic feature kind classification is not a feature-specific reader."
+    ]
+  },
+  "records": [
+    {
+      "item": "Unproven option domains: thickness, side, removed faces, multiple thickness, neutral plane, pull direction and angle; not established legal combinations.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:prismatic option_domain_status",
+      "kind": "unknown option domains",
+      "blocking_subfeature_ids": [
+        "family:prismatic:rib",
+        "family:prismatic:shell",
+        "family:prismatic:neutral-plane-draft",
+        "family:prismatic:parting-line-draft",
+        "family:prismatic:step-draft",
+        "family:prismatic:draftxpert"
+      ],
+      "stage": "decode",
+      "quote": "Unverified research axes; not legal value combinations"
+    },
+    {
+      "item": "Target-application healthy-control checks, feature-tree and geometry or domain semantics remain an acceptance requirement, not established by this offline audit.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:prismatic acceptance",
+      "kind": "acceptance requirement",
+      "blocking_subfeature_ids": [
+        "family:prismatic:rib",
+        "family:prismatic:shell",
+        "family:prismatic:neutral-plane-draft",
+        "family:prismatic:parting-line-draft",
+        "family:prismatic:step-draft",
+        "family:prismatic:draftxpert"
+      ],
+      "stage": "verify",
+      "quote": "Target application checks with healthy controls, feature tree and geometry or domain semantics."
+    },
+    {
+      "item": "Rib thickness, side and profile/owner binding require field evidence beyond the rib name mapping.",
+      "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+      "section": "KFeatureKindByNative",
+      "kind": "unresolved fields",
+      "blocking_subfeature_ids": [
+        "family:prismatic:rib"
+      ],
+      "stage": "decode",
+      "quote": "\"rib\": FeatureKind.EXTRUSION"
+    },
+    {
+      "item": "Shell direction requires a direct binding beyond the generic shell operation, where direction is left unset.",
+      "file": "src/convert/adapters/solidworks/Core/Native.py",
+      "section": "DecodeFinish",
+      "kind": "unresolved fields",
+      "blocking_subfeature_ids": [
+        "family:prismatic:shell"
+      ],
+      "stage": "decode",
+      "quote": "direction_code=None,"
+    },
+    {
+      "item": "The recorded neutral-plane draft author/reopen campaign does not establish SDK decoding.",
+      "file": "re/automation/Acceptance/CatalogueNeutralDraft/NativeEvidence.md",
+      "section": "Neutral draft source-bound qualification evidence",
+      "kind": "unresolved fields",
+      "blocking_subfeature_ids": [
+        "family:prismatic:neutral-plane-draft"
+      ],
+      "stage": "decode",
+      "quote": "SDK decoding, discovery, holdouts, portable conversion and merge-group acceptance remain unfinished."
+    },
+    {
+      "item": "Parting-line draft split-line and pull-direction bindings require native field evidence; the recipe describes a proposed operation only.",
+      "file": "re/automation/FeatureRecipeSpecs.json",
+      "section": "draft-parting build",
+      "kind": "unresolved fields",
+      "blocking_subfeature_ids": [
+        "family:prismatic:parting-line-draft"
+      ],
+      "stage": "decode",
+      "quote": "Add a parting-line draft of 3 degrees on that line, pull direction +Z."
+    },
+    {
+      "item": "Step-draft tapered-step mode and reference bindings require native field evidence; the recipe describes a proposed operation only.",
+      "file": "re/automation/FeatureRecipeSpecs.json",
+      "section": "draft-step build",
+      "kind": "unresolved fields",
+      "blocking_subfeature_ids": [
+        "family:prismatic:step-draft"
+      ],
+      "stage": "decode",
+      "quote": "Add a step draft of 3 degrees, tapered steps."
+    },
+    {
+      "item": "DraftXpert identity, generated feature relations and options require native field evidence; the recipe describes a proposed workflow only.",
+      "file": "re/automation/FeatureRecipeSpecs.json",
+      "section": "draft-xpert build",
+      "kind": "unresolved fields",
+      "blocking_subfeature_ids": [
+        "family:prismatic:draftxpert"
+      ],
+      "stage": "decode",
+      "quote": "Use DraftXpert to draft the four side faces 2 degrees inward, neutral plane the bottom face."
+    },
+    {
+      "item": "Feature-family generative native emission remains unresolved outside the historically bounded blind-boss writer.",
+      "file": "Documentation/Reference/Operations/SupportMatrix.md",
+      "section": "File types, versions and feature boundaries",
+      "kind": "unresolved writer",
+      "blocking_subfeature_ids": [
+        "family:prismatic:rib",
+        "family:prismatic:shell",
+        "family:prismatic:neutral-plane-draft",
+        "family:prismatic:parting-line-draft",
+        "family:prismatic:step-draft",
+        "family:prismatic:draftxpert"
+      ],
+      "stage": "write",
+      "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+    },
+    {
+      "item": "The proposed shell qualification pipeline has not measured native creation, selected-face ownership, typed edits or fresh readback.",
+      "file": "re/automation/Acceptance/CatalogueInwardShell/README.md",
+      "section": "Actual process evidence",
+      "kind": "unmeasured authoring",
+      "blocking_subfeature_ids": [
+        "family:prismatic:shell"
+      ],
+      "stage": "verify",
+      "quote": "actual native creation, tree delta, removed-face/body identity, typed edits and fresh readback remain unmeasured."
+    },
+    {
+      "item": "Neutral-draft portable conversion and merge-group acceptance remain unfinished.",
+      "file": "re/automation/Acceptance/CatalogueNeutralDraft/NativeEvidence.md",
+      "section": "Neutral draft source-bound qualification evidence",
+      "kind": "unresolved verification",
+      "blocking_subfeature_ids": [
+        "family:prismatic:neutral-plane-draft"
+      ],
+      "stage": "verify",
+      "quote": "portable conversion and merge-group acceptance remain unfinished."
+    }
+  ]
+}

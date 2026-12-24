@@ -60,7 +60,7 @@ def Inventory():
         {k for k, f in scopes.items() if f.removeprefix("family:") in first})
     unassigned = pinned(Root / "unresolved-fields.json")["records"]
     directory = Root / "Families"
-    names = ("sheetbase", "sheetcorner", "sheetflange", "sheetflatten", "sketchedit", "sketchpattern")
+    names = {path.name.split(".")[0] for path in directory.glob("*.json")}
     for slug in sorted(names):
         family = "family:" + slug
         expected = set(families[family])

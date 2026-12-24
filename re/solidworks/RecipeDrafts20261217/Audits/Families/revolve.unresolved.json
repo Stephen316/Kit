@@ -1,0 +1,154 @@
+{
+  "_meta": {
+    "family": "family:revolve",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline jq catalogue selection; targeted searches for revolution, revolve, cut, thin, end specification and moRevolution_c/moRevCut_c/moRevEndSpec_c in recipes, coverage, records, writer research, archives, gotchas, changes, references and SOLIDWORKS adapter source. Read matching documents and decoder paths, and upstream PR metadata, file lists and selected change documents. No network, native run, or part inspection.",
+    "limitations": [
+      "No revolve parts or revolve measurement files were opened; source reports are secondary historical observations, not independently checked measurements.",
+      "Reserved and hidden paths were excluded; targeted searches cannot prove a field or implementation absent.",
+      "The support matrix describes a bounded blind-boss output, not revolution; the older payload-removal entry is historical and must not be taken as a complete current adapter description.",
+      "Open PRs are proposals at their own heads, not implementation at the inspected revision or evidence of family-wide acceptance.",
+      "Recipes are proposals. Classifier tokens and a partial reader do not establish complete feature semantics or native acceptance."
+    ]
+  },
+  "records": [
+    {
+      "item": "Option domains remain unproven: axis, angle, both directions, merge, contours, thin thickness and body scope; the listed axes are not established legal combinations.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:revolve option_domain_status",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:revolve:boss-base-revolve",
+        "family:revolve:cut-revolve",
+        "family:revolve:thin-revolve",
+        "family:revolve:surface-revolve",
+        "family:revolve:two-direction-revolve",
+        "family:revolve:midplane-revolve"
+      ],
+      "stage": "decode",
+      "quote": "Unverified research axes; not legal value combinations"
+    },
+    {
+      "item": "Family-wide native acceptance still needs distinctive and independent cases, invalid cases, healthy controls, driving edits and restore; historical studies and open proposals do not establish the complete family.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:revolve acceptance",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:revolve:boss-base-revolve",
+        "family:revolve:cut-revolve",
+        "family:revolve:thin-revolve",
+        "family:revolve:surface-revolve",
+        "family:revolve:two-direction-revolve",
+        "family:revolve:midplane-revolve"
+      ],
+      "stage": "verify",
+      "quote": "Three distinctive cases plus held-out and invalid cases where meaningful."
+    },
+    {
+      "item": "The relationship of axis selection, feature identity and family-dependent token-relative locations is not established across all revolve variants.",
+      "file": "Documentation/Reference/Adapters/SolidworksFeatures.md",
+      "section": "Revolution observations",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:revolve:boss-base-revolve",
+        "family:revolve:cut-revolve",
+        "family:revolve:thin-revolve",
+        "family:revolve:surface-revolve",
+        "family:revolve:two-direction-revolve",
+        "family:revolve:midplane-revolve"
+      ],
+      "stage": "decode",
+      "quote": "The study recorded axis references at `token - 145` and `token - 131` for different axis kinds.\nThose locations depend on the documented family and token boundary."
+    },
+    {
+      "item": "The neutral revolution projection has no second angular driver or mode field in the returned object; matching midplane and two-direction semantics need more than the single angle projection.",
+      "file": "src/convert/adapters/solidworks/Core/BuildRevolve.py",
+      "section": "BuildRevolve",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:revolve:two-direction-revolve",
+        "family:revolve:midplane-revolve"
+      ],
+      "stage": "decode",
+      "quote": "angle=ParamValue(Operation.angle_degrees, ValueKind.ANGLE, \"deg\"),\n        axis_entity_id=Reference,\n        reversed=Operation.kind == \"revolve_cut\",\n    )"
+    },
+    {
+      "item": "The resolved revolution layout leaves direction and end condition unset, so a complete end-mode mapping remains open.",
+      "file": "src/convert/adapters/solidworks/Resolved/Core.py",
+      "section": "Revolution",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:revolve:boss-base-revolve",
+        "family:revolve:cut-revolve",
+        "family:revolve:two-direction-revolve",
+        "family:revolve:midplane-revolve"
+      ],
+      "stage": "decode",
+      "quote": "reverse_offset=None,\n        end_condition_offset=None,\n        reversed=None,\n        end_condition_code=None,"
+    },
+    {
+      "item": "Thin revolve thickness owner and encoding remain unresolved in the historical study; further contrasts are needed before generalizing the finding.",
+      "file": "re/solidworks/records/Answers.md",
+      "section": "Q3 thin-feature thickness",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:revolve:thin-revolve"
+      ],
+      "stage": "decode",
+      "quote": "**Thin thickness: not found.**"
+    },
+    {
+      "item": "The surface token classification alone does not resolve profile, axis, sheet ownership and surface parameters.",
+      "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+      "section": "KFeatureKindByNative",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:revolve:surface-revolve"
+      ],
+      "stage": "decode",
+      "quote": "\"revolvrefsurf\": FeatureKind.SURFACE,"
+    },
+    {
+      "item": "Independent body ownership and multi-body generation need a derived graph rather than concatenated historical programs.",
+      "file": "re/solidworks/records/BossDisjointRevolve.md",
+      "section": "Why existing typed programs cannot be combined",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:revolve:boss-base-revolve",
+        "family:revolve:cut-revolve"
+      ],
+      "stage": "write",
+      "quote": "These are record-graph differences. They cannot be repaired by changing coordinates, feature\nnames, or operation flags in an existing stream program."
+    },
+    {
+      "item": "A generative output path for the listed revolution variants remains outside the corpus coverage document’s stated bounded writer scope.",
+      "file": "re/solidworks/CorpusCoverage.md",
+      "section": "Feature family x SOLIDWORKS version coverage",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:revolve:boss-base-revolve",
+        "family:revolve:cut-revolve",
+        "family:revolve:thin-revolve",
+        "family:revolve:surface-revolve",
+        "family:revolve:two-direction-revolve",
+        "family:revolve:midplane-revolve"
+      ],
+      "stage": "write",
+      "quote": "Every other family is `no`, and the matched `extrude` output is a bounded subset, not\nthe whole family."
+    },
+    {
+      "item": "The neutral builder cannot construct an operation when the angle is unavailable.",
+      "file": "src/convert/adapters/solidworks/Core/BuildRevolve.py",
+      "section": "BuildRevolve",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:revolve:boss-base-revolve",
+        "family:revolve:cut-revolve"
+      ],
+      "stage": "decode",
+      "quote": "or Operation.angle_degrees is None\n    ):\n        return None"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "_meta": {
+    "family": "family:fillet",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted searches for fillet, edge blend, API names and native fillet classes in the catalogue, recipe specs, corpus, records, archive, research, measurements, acceptance, paired captures, gotchas, changes, references and source reader; read relevant source and offline upstream PR metadata and patches. No CAD or network.",
+    "limitations": [
+      "Searches are targeted, not proof of absence. Recipe entries are proposals, not measurements.",
+      "Historical research runs and upstream PR descriptions are not current conversion acceptance.",
+      "The support matrix predates the inspected revision. The native fillet desktop protocol used forced stops and its decoder outcomes remained unresolved.",
+      "Excludes reserved cases and revolve parts as instructed; no vendor binaries or captured bytes were examined."
+    ]
+  },
+  "records": [
+    {
+      "item": "Unproven option domains and combinations: radius profile, selection, tangent propagation, overflow, corner treatment, continuity and trim.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:fillet / option_domain_status",
+      "kind": "unproven domain",
+      "blocking_subfeature_ids": [
+        "family:fillet:constant-radius-fillet",
+        "family:fillet:variable-radius-fillet",
+        "family:fillet:face-fillet",
+        "family:fillet:full-round-fillet",
+        "family:fillet:asymmetric-fillet",
+        "family:fillet:partial-edge-fillet",
+        "family:fillet:setback-corner",
+        "family:fillet:filletxpert"
+      ],
+      "stage": "decode",
+      "quote": "Unverified research axes; not legal value combinations"
+    },
+    {
+      "item": "Family-wide revision-bound source/output hashes and scoped acceptance evidence remain required.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:fillet / acceptance",
+      "kind": "missing acceptance",
+      "blocking_subfeature_ids": [
+        "family:fillet:constant-radius-fillet",
+        "family:fillet:variable-radius-fillet",
+        "family:fillet:face-fillet",
+        "family:fillet:full-round-fillet",
+        "family:fillet:asymmetric-fillet",
+        "family:fillet:partial-edge-fillet",
+        "family:fillet:setback-corner",
+        "family:fillet:filletxpert"
+      ],
+      "stage": "verify",
+      "quote": "Revision-bound source and output hashes and explicit scope."
+    },
+    {
+      "item": "Constant-radius captured cases retain unresolved decoder outcomes and incomplete portable semantics.",
+      "file": "re/automation/Acceptance/CatalogueFillet/NativeEvidence.md",
+      "section": "Source scope and unresolved evidence",
+      "kind": "unresolved decoder",
+      "blocking_subfeature_ids": [
+        "family:fillet:constant-radius-fillet"
+      ],
+      "stage": "decode",
+      "quote": "All four decoder outcomes remain `decode_unresolved`, with 20 deterministic archive reads and `portable_complete: false`."
+    },
+    {
+      "item": "Constant-radius curvature-continuous profile is refused in the bounded authoring research.",
+      "file": "re/automation/Acceptance/CatalogueFillet/README.md",
+      "section": "Bounded constant-radius fillet authoring",
+      "kind": "refused profile",
+      "blocking_subfeature_ids": [
+        "family:fillet:constant-radius-fillet"
+      ],
+      "stage": "write",
+      "quote": "Curvature-continuous profile is refused."
+    },
+    {
+      "item": "The research desktop lifecycle used forced stops, not graceful exits; it does not establish product conversion acceptance.",
+      "file": "re/automation/Acceptance/CatalogueFillet/NativeEvidence.md",
+      "section": "Exact exit attestation",
+      "kind": "protocol limitation",
+      "blocking_subfeature_ids": [
+        "family:fillet:constant-radius-fillet"
+      ],
+      "stage": "verify",
+      "quote": "Eight were planned owned force stops and zero were graceful exits."
+    },
+    {
+      "item": "The varfillet classification does not itself route the name through the finish decoder.",
+      "file": "src/convert/adapters/solidworks/Core/Native.py",
+      "section": "DecodeOperation",
+      "kind": "unrouted native name",
+      "blocking_subfeature_ids": [
+        "family:fillet:variable-radius-fillet"
+      ],
+      "stage": "decode",
+      "quote": "if FeatureType in {\"fillet\", \"chamfer\", \"shell\"}: return DecodeFinish(StateData, Feature)"
+    },
+    {
+      "item": "The historical family inventory reports no fillet writer; it does not separate fillet modes.",
+      "file": "re/solidworks/CorpusCoverage.md",
+      "section": "Feature family x SOLIDWORKS version coverage / fillet family",
+      "kind": "writer gap",
+      "blocking_subfeature_ids": [
+        "family:fillet:constant-radius-fillet",
+        "family:fillet:variable-radius-fillet",
+        "family:fillet:face-fillet",
+        "family:fillet:full-round-fillet",
+        "family:fillet:asymmetric-fillet",
+        "family:fillet:partial-edge-fillet",
+        "family:fillet:setback-corner",
+        "family:fillet:filletxpert"
+      ],
+      "stage": "write",
+      "quote": "| fillet family                   | alpha         | yes       | no           |      33 | 14000 x32, 18000 x1"
+    }
+  ]
+}

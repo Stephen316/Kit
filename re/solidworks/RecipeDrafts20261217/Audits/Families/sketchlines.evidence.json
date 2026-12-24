@@ -1,0 +1,163 @@
+{
+  "_meta": {
+    "family": "family:sketchlines",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline, read-only inspection of the family catalogue, recipe specifications, P01/P04 paired measurements and recorded sketch research, coverage, changes and gotchas, plus targeted native-class, API and synonym searches across research, measurements, documentation and SOLIDWORKS Core/Archive/Sketch source. Read relevant open PR descriptions and selected proposal files; no network or CAD run.",
+    "limitations": [
+      "Targeted searches cannot establish absence, and empty arrays mean no direct reader or evidence found.",
+      "Recipe specifications describe proposed authoring cases, not measurements. Captures and historical research apply only to their stated cases and revisions.",
+      "Open PRs are proposals, not implementation at the inspected revision; a completed typed walk is not native acceptance.",
+      "No reserved cases, prohibited paths, vendor runtime, or native output were inspected or exercised."
+    ]
+  },
+  "subfeatures": {
+    "family:sketchlines:line": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=line]",
+        "kind": "hypothesis",
+        "claim": "Proposed recipe: On XY, draw a line from (0, 0) at an angle of atan(4/3) with length_mm = 50, ending at (30, 40).",
+        "quote": "On XY, draw a line from (0, 0) at an angle of atan(4/3) with length_mm = 50, ending at (30, 40)."
+      },
+      {
+        "file": "re/solidworks/records/P04SketchGeometry.md",
+        "section": "Geometry and dimension fields",
+        "kind": "measured capture",
+        "claim": "Eleven P04 captures contain line member relations bound via line handles to perimeter member identities.",
+        "quote": "In all eleven captures the four `sgLogG1Dim` records in each sketch resolve through typed `sgLineHandle` references to the four perimeter member identities."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Sketch/Members.py",
+        "section": "ReadLineItem",
+        "kind": "decoder field",
+        "claim": "The inline line reader obtains two point slots after reading the member.",
+        "quote": "FirstPoint = ReadPointSlot(Cursor)\n    SecondPoint = ReadPointSlot(Cursor)"
+      },
+      {
+        "file": "Documentation/Changes/Solidworks/SketchStreamInventory.md",
+        "section": "Findings",
+        "kind": "change entry",
+        "claim": "A historical sketch inventory describes Config-0 as carrying the resolving object map.",
+        "quote": "`Contents/Config-0` carries the resolving object map"
+      },
+      {
+        "file": "Documentation/Gotchas/Conversion/Solidworks/Readers/ThinLineRelationHandleDiffersFromNativeId.md",
+        "section": "Actual behavior",
+        "kind": "gotcha",
+        "claim": "The historical thin-line study observed a relation handle whose first field differed from its line native ID.",
+        "quote": "Its horizontal relation names a handle with fields `(0, -1, 0)`."
+      }
+    ],
+    "family:sketchlines:centerline": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=centerline]",
+        "kind": "hypothesis",
+        "claim": "Proposed recipe: On XY, draw a centerline from (0, -10) to (0, 10).",
+        "quote": "On XY, draw a centerline from (0, -10) to (0, 10)."
+      }
+    ],
+    "family:sketchlines:midpoint-line": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=midpoint-line]",
+        "kind": "hypothesis",
+        "claim": "Proposed recipe: On XY, draw a midpoint line centred on the origin along X with length_mm = 30.",
+        "quote": "On XY, draw a midpoint line centred on the origin along X with length_mm = 30."
+      }
+    ],
+    "family:sketchlines:point": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=sketch-point]",
+        "kind": "hypothesis",
+        "claim": "Proposed recipe: On XY, place a point at (12, 7) with dimensions x_mm = 12 and y_mm = 7 from the origin.",
+        "quote": "On XY, place a point at (12, 7) with dimensions x_mm = 12 and y_mm = 7 from the origin."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Sketch/Members.py",
+        "section": "ReadPointMut",
+        "kind": "decoder field",
+        "claim": "The inline point reader requires a 2D point flag and reads two coordinates.",
+        "quote": "RequireArch(bool(Flags & 0x10), True, \"2D sketch point\")\n    Coords = Cursor.ReadPoint(2)"
+      }
+    ],
+    "family:sketchlines:corner-rectangle": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=pair-corner-rectangle]",
+        "kind": "hypothesis",
+        "claim": "Proposed recipe: Dimensioned corner rectangle (P01)",
+        "quote": "Dimensioned corner rectangle (P01)"
+      },
+      {
+        "file": "re/automation/PairedCaptures/P01/solidworks-75b9308cf13e/measurements.json",
+        "section": "constraint_note",
+        "kind": "measured capture",
+        "claim": "The P01 corner rectangle records shared native corner point IDs rather than four extra relation records.",
+        "quote": "SOLIDWORKS Corner Rectangle creates shared corner points. Coincident endpoints at those corners share native sketch point IDs rather than four additional relation records."
+      },
+      {
+        "file": "re/solidworks/records/P04SketchGap.md",
+        "section": "Derive the interval offline",
+        "kind": "measured capture",
+        "claim": "A P04 baseline report records five points and five lines in a 40 by 20 mm rectangular sketch.",
+        "quote": "Starting at the measured second entry, the same guarded offline geometry parser reads five points, five lines, two length dimensions, and four logical member relations."
+      },
+      {
+        "file": "Documentation/Gotchas/Conversion/Solidworks/Readers/StandaloneSketchBodyRosterIsNotPartitionFingerprint.md",
+        "section": "Actual behavior",
+        "kind": "gotcha",
+        "claim": "The documented P01 campaign warns that a changed retained delta does not by itself imply a body.",
+        "quote": "Eight of the twelve admitted campaign P01 archives have a different retained delta byte after saving or editing."
+      }
+    ],
+    "family:sketchlines:center-rectangle": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=center-rectangle]",
+        "kind": "hypothesis",
+        "claim": "Proposed recipe: On XY, draw a centre rectangle on the origin with width_mm = 30 and height_mm = 20.",
+        "quote": "On XY, draw a centre rectangle on the origin with width_mm = 30 and height_mm = 20."
+      }
+    ],
+    "family:sketchlines:three-point-corner-rectangle": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=three-point-corner-rectangle]",
+        "kind": "hypothesis",
+        "claim": "Proposed recipe: On XY, draw a 3-point corner rectangle with first edge (0, 0)-(24, 18) and width 10 to its left.",
+        "quote": "On XY, draw a 3-point corner rectangle with first edge (0, 0)-(24, 18) and width 10 to its left."
+      }
+    ],
+    "family:sketchlines:three-point-center-rectangle": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=three-point-center-rectangle]",
+        "kind": "hypothesis",
+        "claim": "Proposed recipe: On XY, draw a 3-point centre rectangle centred on the origin, half-length 15 along 30 degrees, half-width 5.",
+        "quote": "On XY, draw a 3-point centre rectangle centred on the origin, half-length 15 along 30 degrees, half-width 5."
+      }
+    ],
+    "family:sketchlines:parallelogram": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=parallelogram]",
+        "kind": "hypothesis",
+        "claim": "Proposed recipe: On XY, draw a parallelogram through (0, 0), (30, 0), (40, 20) and (10, 20).",
+        "quote": "On XY, draw a parallelogram through (0, 0), (30, 0), (40, 20) and (10, 20)."
+      }
+    ],
+    "family:sketchlines:polygon": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=polygon]",
+        "kind": "hypothesis",
+        "claim": "Proposed recipe: On XY, draw a 6-sided polygon centred on the origin, inscribed in a construction circle of diameter_mm = 20, with one vertex on +X.",
+        "quote": "On XY, draw a 6-sided polygon centred on the origin, inscribed in a construction circle of diameter_mm = 20, with one vertex on +X."
+      }
+    ]
+  }
+}

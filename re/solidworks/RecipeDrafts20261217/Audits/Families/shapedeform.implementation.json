@@ -1,0 +1,265 @@
+{
+  "_meta": {
+    "family": "family:shapedeform",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted searches for dome, freeform, deform, indent, flex, wrap, emboss, their native class and API synonyms and the six recipe IDs across the recipe specs, corpus coverage, records, writer research, archive, measurements, 2026 research, acceptance and paired captures, gotchas, changes, reference documents, Core and Archive source, and supplied open PR titles, bodies and changed paths. Read the dome dispatch, dimension labelling, face-selection guard, neutral projection and fallback; inspected PR 754 documentation. No native execution.",
+    "limitations": [
+      "Searches are targeted, not proof of absence; excluded reserved paths and all part files as required.",
+      "The coverage census counts committed family keyword footprints, not individual feature qualification; its read label is based on type classification.",
+      "The support matrix describes an older revision and its bounded part profile is not evidence of shape deformation publication.",
+      "PR 754 is an open proposal outside the inspected revision, and its new cases still need native capture, rebuild and reopen evidence.",
+      "Recipe entries describe proposals, not measured captures; all inference and missing information remain open."
+    ]
+  },
+  "subfeatures": [
+    {
+      "id": "family:shapedeform:dome",
+      "name": "Dome",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/Native.py",
+          "function/class": "Semantic",
+          "verified_by_reading": true,
+          "scope": "Assigns the selected primary dome dimension the semantic label height; no proof this heuristic identifies every case.",
+          "quote": "\"dome\": \"height\",\n        \"plane\": \"offset\",\n    }.get(FeatureType)"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Native.py",
+          "function/class": "DecodeDome",
+          "verified_by_reading": true,
+          "scope": "Looks for face selections and a height; returns no operation if either is absent, otherwise stores the height and selection references.",
+          "quote": "Height = DimensionValue(Feature.dimensions, \"height\")\n    if Height is None or not Selections:\n        return None"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Native.py",
+          "function/class": "OperationAfter",
+          "verified_by_reading": true,
+          "scope": "The dome face-selection helper returns no selections unless exactly one matching class declaration is found in the feature interval.",
+          "quote": "if len(Declarations) != 1:\n        return ()"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "function/class": "BuildFeature",
+          "verified_by_reading": true,
+          "scope": "Projects an available dome operation length as neutral height in millimetres; otherwise later paths include native fallback.",
+          "quote": "return DomeFeature(\n            height=ParamValue(Operation.length_mm, ValueKind.LENGTH, \"mm\")\n        )"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The older matrix describes retained native state and says opaque native definitions remain outside portable semantics; this is not subfeature qualification.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 754,
+          "title": "feat(capture): inventory solidworks features and configure shared inserts",
+          "url": "https://github.com/TryUniCAD/Kit/pull/754",
+          "claim": "Open proposal adds configured insert, definition-edit and readback routing for dome and wrap emboss; native capture, rebuild and reopen remain pending."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage / shape deformation",
+          "claim": "The family census row reports zero matched samples and no writing; its read label uses the documented type-classification definition, not native acceptance.",
+          "quote": "| shape deformation               | surface       | yes       | no           |       0 |"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/RequireBossDef.py",
+          "section": "RequireBossDef / plain boss",
+          "claim": "The bounded plain-boss constructor requires a create extrusion and refuses a different definition; it is not a shape-deformation writer.",
+          "quote": "raise ValueError(\"plain boss requires an actual create extrusion definition\")"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature / NativeFallback",
+          "claim": "If the earlier typed cases do not match, BuildFeature uses a generic native fallback rather than a feature-specific projection.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Native.py",
+          "section": "DecodeDome / required input",
+          "claim": "The dome decoder returns no operation when its height or face selections are absent.",
+          "quote": "if Height is None or not Selections:\n        return None"
+        }
+      ]
+    },
+    {
+      "id": "family:shapedeform:freeform",
+      "name": "Freeform",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The older matrix describes retained native state and says opaque native definitions remain outside portable semantics; this is not subfeature qualification.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage / shape deformation",
+          "claim": "The family census row reports zero matched samples and no writing; its read label uses the documented type-classification definition, not native acceptance.",
+          "quote": "| shape deformation               | surface       | yes       | no           |       0 |"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/RequireBossDef.py",
+          "section": "RequireBossDef / plain boss",
+          "claim": "The bounded plain-boss constructor requires a create extrusion and refuses a different definition; it is not a shape-deformation writer.",
+          "quote": "raise ValueError(\"plain boss requires an actual create extrusion definition\")"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature / NativeFallback",
+          "claim": "If the earlier typed cases do not match, BuildFeature uses a generic native fallback rather than a feature-specific projection.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        }
+      ]
+    },
+    {
+      "id": "family:shapedeform:deform",
+      "name": "Deform",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The older matrix describes retained native state and says opaque native definitions remain outside portable semantics; this is not subfeature qualification.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage / shape deformation",
+          "claim": "The family census row reports zero matched samples and no writing; its read label uses the documented type-classification definition, not native acceptance.",
+          "quote": "| shape deformation               | surface       | yes       | no           |       0 |"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/RequireBossDef.py",
+          "section": "RequireBossDef / plain boss",
+          "claim": "The bounded plain-boss constructor requires a create extrusion and refuses a different definition; it is not a shape-deformation writer.",
+          "quote": "raise ValueError(\"plain boss requires an actual create extrusion definition\")"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature / NativeFallback",
+          "claim": "If the earlier typed cases do not match, BuildFeature uses a generic native fallback rather than a feature-specific projection.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "Deform receives a generic refine classification; this label alone does not read its point, radius or other definition.",
+          "quote": "\"deform\": FeatureKind.REFINE,"
+        }
+      ]
+    },
+    {
+      "id": "family:shapedeform:indent",
+      "name": "Indent",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The older matrix describes retained native state and says opaque native definitions remain outside portable semantics; this is not subfeature qualification.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage / shape deformation",
+          "claim": "The family census row reports zero matched samples and no writing; its read label uses the documented type-classification definition, not native acceptance.",
+          "quote": "| shape deformation               | surface       | yes       | no           |       0 |"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/RequireBossDef.py",
+          "section": "RequireBossDef / plain boss",
+          "claim": "The bounded plain-boss constructor requires a create extrusion and refuses a different definition; it is not a shape-deformation writer.",
+          "quote": "raise ValueError(\"plain boss requires an actual create extrusion definition\")"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature / NativeFallback",
+          "claim": "If the earlier typed cases do not match, BuildFeature uses a generic native fallback rather than a feature-specific projection.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        }
+      ]
+    },
+    {
+      "id": "family:shapedeform:flex",
+      "name": "Flex",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The older matrix describes retained native state and says opaque native definitions remain outside portable semantics; this is not subfeature qualification.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage / shape deformation",
+          "claim": "The family census row reports zero matched samples and no writing; its read label uses the documented type-classification definition, not native acceptance.",
+          "quote": "| shape deformation               | surface       | yes       | no           |       0 |"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/RequireBossDef.py",
+          "section": "RequireBossDef / plain boss",
+          "claim": "The bounded plain-boss constructor requires a create extrusion and refuses a different definition; it is not a shape-deformation writer.",
+          "quote": "raise ValueError(\"plain boss requires an actual create extrusion definition\")"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature / NativeFallback",
+          "claim": "If the earlier typed cases do not match, BuildFeature uses a generic native fallback rather than a feature-specific projection.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        }
+      ]
+    },
+    {
+      "id": "family:shapedeform:wrap",
+      "name": "Wrap",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries / SOLIDWORKS",
+        "claim": "The older matrix describes retained native state and says opaque native definitions remain outside portable semantics; this is not subfeature qualification.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 754,
+          "title": "feat(capture): inventory solidworks features and configure shared inserts",
+          "url": "https://github.com/TryUniCAD/Kit/pull/754",
+          "claim": "Open proposal adds configured insert, definition-edit and readback routing for dome and wrap emboss; native capture, rebuild and reopen remain pending."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage / shape deformation",
+          "claim": "The family census row reports zero matched samples and no writing; its read label uses the documented type-classification definition, not native acceptance.",
+          "quote": "| shape deformation               | surface       | yes       | no           |       0 |"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/RequireBossDef.py",
+          "section": "RequireBossDef / plain boss",
+          "claim": "The bounded plain-boss constructor requires a create extrusion and refuses a different definition; it is not a shape-deformation writer.",
+          "quote": "raise ValueError(\"plain boss requires an actual create extrusion definition\")"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature / NativeFallback",
+          "claim": "If the earlier typed cases do not match, BuildFeature uses a generic native fallback rather than a feature-specific projection.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        }
+      ]
+    }
+  ]
+}

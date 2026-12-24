@@ -1,0 +1,233 @@
+{
+  "_meta": {
+    "family": "family:pattern",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline static search at the pinned revision for the eight recipe IDs, linear/circular/curve/sketch/table/fill/variable pattern and mirror terms, native pattern classes, feature-kind dispatch, dimension binding, archive records, corpus, gotchas, changes, reference documents, acceptance and capture inventories; inspected open PR metadata and relevant PR head record separately.",
+    "limitations": [
+      "Restricted paths and revolve parts were not opened; only permitted sources were searched.",
+      "Recipe specifications are hypotheses, not observations.",
+      "Historical generated-writer observations describe a removed recorded-program path, not the pinned production writer.",
+      "Open pull requests are separate proposals and are not evidence of implementation at the inspected revision.",
+      "No native application, new capture, conversion or independent acceptance was run."
+    ]
+  },
+  "subfeatures": [
+    {
+      "id": "family:pattern:linear-pattern",
+      "name": "Linear pattern",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/Native.py",
+          "function/class": "DecodeLinear",
+          "verified_by_reading": true,
+          "scope": "Reads count and spacing from already bound dimensions and constructs a native operation only when its guard passes; this is not a complete feature grammar.",
+          "quote": "CountValue = DimensionValue(Feature.dimensions, \"instance_count\")\n    SpacingValue = DimensionValue(Feature.dimensions, \"spacing\")"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Dimensions/FeatureCounts.py",
+          "function/class": "FeatureCounts",
+          "verified_by_reading": true,
+          "scope": "Returns no bound counts when given no learned copy offsets; the pinned caller supplies an empty tuple.",
+          "quote": "if not Copies:\n        return Counts"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries: SOLIDWORKS",
+        "claim": "The documented part-output boundary describes a bounded straight-segment Front-plane loop and one blind boss, not pattern output.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 243,
+          "title": "Write editable SOLIDWORKS 2026 local linear patterns",
+          "url": "https://github.com/TryUniCAD/Kit/pull/243",
+          "claim": "Open proposal describes a bounded single-direction local linear-pattern writer and readback, not part of the pinned revision."
+        },
+        {
+          "number": 121,
+          "title": "feat(solidworks): build generative archives and native construction research",
+          "url": "https://github.com/TryUniCAD/Kit/pull/121",
+          "claim": "Open aggregate proposal describes linear-pattern research and reader work, not part of the pinned revision."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Native.py",
+          "section": "KFeatureCountCopies",
+          "claim": "The feature-count-copy offsets passed into feature count binding are empty at this revision.",
+          "quote": "KFeatureCountCopies: tuple[int, ...] = ()"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Native.py",
+          "section": "DecodeLinear and DecodeCircular",
+          "claim": "The focused operation readers return no operation when the preceding operation or count is absent, or the count is non-integral.",
+          "quote": "or StateData.LatestOperation is None\n        or CountValue is None\n        or (CountValue != int(CountValue))"
+        }
+      ]
+    },
+    {
+      "id": "family:pattern:circular-pattern",
+      "name": "Circular pattern",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/Native.py",
+          "function/class": "DecodeCircular",
+          "verified_by_reading": true,
+          "scope": "Reads count and angle from already bound dimensions and constructs a native operation only when its guard passes; this is not a complete feature grammar.",
+          "quote": "CountValue = DimensionValue(Feature.dimensions, \"instance_count\")\n    AngleValue = DimensionValue(Feature.dimensions, \"angle\")"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Dimensions/FeatureCounts.py",
+          "function/class": "FeatureCounts",
+          "verified_by_reading": true,
+          "scope": "Returns no bound counts when given no learned copy offsets; the pinned caller supplies an empty tuple.",
+          "quote": "if not Copies:\n        return Counts"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries: SOLIDWORKS",
+        "claim": "The documented part-output boundary describes a bounded straight-segment Front-plane loop and one blind boss, not pattern output.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Native.py",
+          "section": "KFeatureCountCopies",
+          "claim": "The feature-count-copy offsets passed into feature count binding are empty at this revision.",
+          "quote": "KFeatureCountCopies: tuple[int, ...] = ()"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Native.py",
+          "section": "DecodeLinear and DecodeCircular",
+          "claim": "The focused operation readers return no operation when the preceding operation or count is absent, or the count is non-integral.",
+          "quote": "or StateData.LatestOperation is None\n        or CountValue is None\n        or (CountValue != int(CountValue))"
+        }
+      ]
+    },
+    {
+      "id": "family:pattern:curve-driven-pattern",
+      "name": "Curve driven pattern",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries: SOLIDWORKS",
+        "claim": "The documented part-output boundary describes a bounded straight-segment Front-plane loop and one blind boss, not pattern output.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "FeatureKindA",
+          "claim": "The generic feature-type classifier falls back to NATIVE; classification is not a feature-specific parameter reader.",
+          "quote": "return KFeatureKindByNative.get(Feature.kind.casefold().strip(), FeatureKind.NATIVE)"
+        }
+      ]
+    },
+    {
+      "id": "family:pattern:sketch-driven-pattern",
+      "name": "Sketch driven pattern",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries: SOLIDWORKS",
+        "claim": "The documented part-output boundary describes a bounded straight-segment Front-plane loop and one blind boss, not pattern output.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "FeatureKindA",
+          "claim": "The generic feature-type classifier falls back to NATIVE; classification is not a feature-specific parameter reader.",
+          "quote": "return KFeatureKindByNative.get(Feature.kind.casefold().strip(), FeatureKind.NATIVE)"
+        }
+      ]
+    },
+    {
+      "id": "family:pattern:table-driven-pattern",
+      "name": "Table driven pattern",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries: SOLIDWORKS",
+        "claim": "The documented part-output boundary describes a bounded straight-segment Front-plane loop and one blind boss, not pattern output.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "FeatureKindA",
+          "claim": "The generic feature-type classifier falls back to NATIVE; classification is not a feature-specific parameter reader.",
+          "quote": "return KFeatureKindByNative.get(Feature.kind.casefold().strip(), FeatureKind.NATIVE)"
+        }
+      ]
+    },
+    {
+      "id": "family:pattern:fill-pattern",
+      "name": "Fill pattern",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries: SOLIDWORKS",
+        "claim": "The documented part-output boundary describes a bounded straight-segment Front-plane loop and one blind boss, not pattern output.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "FeatureKindA",
+          "claim": "The generic feature-type classifier falls back to NATIVE; classification is not a feature-specific parameter reader.",
+          "quote": "return KFeatureKindByNative.get(Feature.kind.casefold().strip(), FeatureKind.NATIVE)"
+        }
+      ]
+    },
+    {
+      "id": "family:pattern:variable-pattern",
+      "name": "Variable pattern",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries: SOLIDWORKS",
+        "claim": "The documented part-output boundary describes a bounded straight-segment Front-plane loop and one blind boss, not pattern output.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "FeatureKindA",
+          "claim": "The generic feature-type classifier falls back to NATIVE; classification is not a feature-specific parameter reader.",
+          "quote": "return KFeatureKindByNative.get(Feature.kind.casefold().strip(), FeatureKind.NATIVE)"
+        }
+      ]
+    },
+    {
+      "id": "family:pattern:mirror-feature",
+      "name": "Mirror feature",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries: SOLIDWORKS",
+        "claim": "The documented part-output boundary describes a bounded straight-segment Front-plane loop and one blind boss, not pattern output.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "FeatureKindA",
+          "claim": "The generic feature-type classifier falls back to NATIVE; classification is not a feature-specific parameter reader.",
+          "quote": "return KFeatureKindByNative.get(Feature.kind.casefold().strip(), FeatureKind.NATIVE)"
+        }
+      ]
+    }
+  ]
+}

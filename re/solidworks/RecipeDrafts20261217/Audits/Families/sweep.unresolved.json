@@ -1,0 +1,98 @@
+{
+  "_meta": {
+    "family": "family:sweep",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted searches for moSweep_c, sweep, swept, native feature names and all six recipe IDs in automation acceptance and paired captures, records, writer research, archive, measurements, 2026 corpus, feature ladders, gotchas, changes, references and production readers; read matched source, historical grammar, recipe specs, and offline PR metadata and selected PR documents; no CAD or network.",
+    "limitations": [
+      "Searches do not prove absence; forbidden and reserved case paths and all revolve parts were excluded.",
+      "Recipe specifications describe proposed cases, not recorded results.",
+      "The support matrix is an older snapshot; historical grammar and corpus inventories are not current native acceptance.",
+      "Open PR descriptions and documents describe proposals outside the pinned revision and are not evidence of merged implementation.",
+      "No sweep-specific semantic reader was identified in the targeted pinned source search; generic feature-tree classification is listed only as a gap."
+    ]
+  },
+  "records": [
+    {
+      "item": "Unproven option domains and owner/encoding mapping for profile, path, guide curves, twist, orientation, start end tangency, alignment and merge; the listed research axes are not a legal domain.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sweep subfeature option_domain_status",
+      "kind": "unproven option domains",
+      "blocking_subfeature_ids": [
+        "family:sweep:boss-base-sweep",
+        "family:sweep:cut-sweep",
+        "family:sweep:surface-sweep",
+        "family:sweep:solid-profile-sweep",
+        "family:sweep:circular-profile-sweep",
+        "family:sweep:thin-sweep"
+      ],
+      "stage": "decode",
+      "quote": "\"option_domain_status\": \"Unverified research axes; not legal value combinations\""
+    },
+    {
+      "item": "Historical archive grammar reports no derived moSweep_c field layout in that investigation; class-specific decoding remains an open research question.",
+      "file": "re/solidworks/archive/Grammar.md",
+      "section": "8. What remains unknown / non-extrude operations",
+      "kind": "unknown field layout",
+      "blocking_subfeature_ids": [
+        "family:sweep:boss-base-sweep",
+        "family:sweep:cut-sweep",
+        "family:sweep:surface-sweep",
+        "family:sweep:solid-profile-sweep",
+        "family:sweep:circular-profile-sweep",
+        "family:sweep:thin-sweep"
+      ],
+      "stage": "decode",
+      "quote": "are present in the V8 corpus and have known tree flag words, but no field layout was derived for any of them here."
+    },
+    {
+      "item": "A tree-kind mapping alone does not establish section and path ownership or their settings; a fallback retains a native definition instead of constructing a sweep definition.",
+      "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+      "section": "BuildFeature / fallback",
+      "kind": "unresolved semantic ownership",
+      "blocking_subfeature_ids": [
+        "family:sweep:boss-base-sweep",
+        "family:sweep:cut-sweep",
+        "family:sweep:surface-sweep",
+        "family:sweep:solid-profile-sweep",
+        "family:sweep:circular-profile-sweep",
+        "family:sweep:thin-sweep"
+      ],
+      "stage": "decode",
+      "quote": "return NativeFallback(Feature, Operation)"
+    },
+    {
+      "item": "Sweep definitions require an independent generative output route: the inspected plain-part guard admits a create extrusion definition rather than arbitrary features.",
+      "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/RequireBossDef.py",
+      "section": "RequireBossDef",
+      "kind": "writer boundary",
+      "blocking_subfeature_ids": [
+        "family:sweep:boss-base-sweep",
+        "family:sweep:cut-sweep",
+        "family:sweep:surface-sweep",
+        "family:sweep:solid-profile-sweep",
+        "family:sweep:circular-profile-sweep",
+        "family:sweep:thin-sweep"
+      ],
+      "stage": "write",
+      "quote": "raise ValueError(\"plain boss requires an actual create extrusion definition\")"
+    },
+    {
+      "item": "Revision-bound native edit, recompute, reopen and output evidence for each sweep variant remains unestablished by this audit; the catalogue marks verification unverified.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sweep subfeature status",
+      "kind": "missing acceptance",
+      "blocking_subfeature_ids": [
+        "family:sweep:boss-base-sweep",
+        "family:sweep:cut-sweep",
+        "family:sweep:surface-sweep",
+        "family:sweep:solid-profile-sweep",
+        "family:sweep:circular-profile-sweep",
+        "family:sweep:thin-sweep"
+      ],
+      "stage": "verify",
+      "quote": "\"verification\": \"unverified\""
+    }
+  ]
+}

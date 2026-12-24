@@ -1,0 +1,124 @@
+{
+  "_meta": {
+    "family": "family:holes",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted searches for hole, hole wizard, advanced hole, hole series, simple hole, cosmetic thread, stud wizard, thread, and native hole classes in the pinned recipe specs, corpus, records, writer research, archive, measurements, acceptance runs, paired captures, feature ladders, gotchas, change entries, references and adapter source; read matching code and open PR metadata and selected upstream changes. No network or CAD run.",
+    "limitations": [
+      "Targeted searches are not exhaustive; missing matches do not prove absence. Recipe steps are proposed controls, not measurements.",
+      "Historical native authoring results are not portable decoding or conversion acceptance. Support matrix is a historical statement, not evidence of current family-wide operation.",
+      "Open PR descriptions and patches are proposals outside the inspected revision; no new runtime, capture, or target-application check was performed.",
+      "The configuration thread-reference manager has not been tied to a particular thread subfeature by this audit."
+    ]
+  },
+  "records": [
+    {
+      "item": "Legal domains and combinations remain unknown for the common research axes standard, type, size, fit, depth, end condition, near far side, counterbore, countersink, pitch and handedness.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:holes subfeature options",
+      "kind": "unproven option domains",
+      "blocking_subfeature_ids": [
+        "family:holes:simple-hole",
+        "family:holes:hole-wizard",
+        "family:holes:advanced-hole",
+        "family:holes:hole-series",
+        "family:holes:thread",
+        "family:holes:cosmetic-thread",
+        "family:holes:stud-wizard"
+      ],
+      "stage": "decode",
+      "quote": "\"option_domain_status\": \"Unverified research axes; not legal value combinations\""
+    },
+    {
+      "item": "Family-wide source-to-output acceptance, healthy-control geometry/tree checks and driving edits remain unestablished.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:holes acceptance",
+      "kind": "missing acceptance",
+      "blocking_subfeature_ids": [
+        "family:holes:simple-hole",
+        "family:holes:hole-wizard",
+        "family:holes:advanced-hole",
+        "family:holes:hole-series",
+        "family:holes:thread",
+        "family:holes:cosmetic-thread",
+        "family:holes:stud-wizard"
+      ],
+      "stage": "verify",
+      "quote": "Target application checks with healthy controls, feature tree and geometry or domain semantics."
+    },
+    {
+      "item": "For simple holes, source termination is not recovered by the inspected operation decoder, which assigns a literal termination code.",
+      "file": "src/convert/adapters/solidworks/Core/Native.py",
+      "section": "DecodeHole",
+      "kind": "unresolved field",
+      "blocking_subfeature_ids": [
+        "family:holes:simple-hole"
+      ],
+      "stage": "decode",
+      "quote": "termination_code=0,"
+    },
+    {
+      "item": "Simple-hole profile and other native-only definition data remain unresolved in the recorded retest.",
+      "file": "re/automation/Acceptance/CatalogueSimpleHole/NativeEvidence.md",
+      "section": "Unresolved decoder evidence",
+      "kind": "unresolved field",
+      "blocking_subfeature_ids": [
+        "family:holes:simple-hole"
+      ],
+      "stage": "decode",
+      "quote": "`RecipeProfile` at index 27 retains native-only definition data."
+    },
+    {
+      "item": "The historical study did not derive a native field layout for moHoleWzd_c; counterbore and other wizard semantics need separate evidence.",
+      "file": "re/solidworks/archive/Grammar.md",
+      "section": "Open problems, item 7",
+      "kind": "unknown field",
+      "blocking_subfeature_ids": [
+        "family:holes:hole-wizard"
+      ],
+      "stage": "decode",
+      "quote": "`moHoleWzd_c`,\n   `moLPattern_c`, `moCirPattern_c`, `moMirrorPattern_c`, `moShell_c`, `moChamfer`, `moHelix_c`\n   are present in the V8 corpus and have known tree flag words, but no field layout"
+    },
+    {
+      "item": "A populated thread-reference map is refused; the relation of this manager to individual thread feature kinds remains unestablished.",
+      "file": "src/convert/adapters/solidworks/Archive/Config/Members/CheckThreadMap.py",
+      "section": "CheckThreadMap",
+      "kind": "reader refusal",
+      "blocking_subfeature_ids": [
+        "family:holes:thread",
+        "family:holes:cosmetic-thread"
+      ],
+      "stage": "decode",
+      "quote": "\"populated SOLIDWORKS thread reference maps are unqualified\""
+    },
+    {
+      "item": "Blind-depth, position and drill-point coverage beyond the disclosed simple-hole retest remains open.",
+      "file": "re/automation/Acceptance/CatalogueSimpleHole/NativeEvidence.md",
+      "section": "Unresolved decoder evidence",
+      "kind": "missing measurement",
+      "blocking_subfeature_ids": [
+        "family:holes:simple-hole"
+      ],
+      "stage": "verify",
+      "quote": "The 118-degree drill point, other hole positions/depths/orientations, discovery admission"
+    },
+    {
+      "item": "Independent output construction for hole features is outside the historical matrix named one-boss profile.",
+      "file": "Documentation/Reference/Operations/SupportMatrix.md",
+      "section": "File types, versions and feature boundaries",
+      "kind": "missing writer evidence",
+      "blocking_subfeature_ids": [
+        "family:holes:simple-hole",
+        "family:holes:hole-wizard",
+        "family:holes:advanced-hole",
+        "family:holes:hole-series",
+        "family:holes:thread",
+        "family:holes:cosmetic-thread",
+        "family:holes:stud-wizard"
+      ],
+      "stage": "write",
+      "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+    }
+  ]
+}

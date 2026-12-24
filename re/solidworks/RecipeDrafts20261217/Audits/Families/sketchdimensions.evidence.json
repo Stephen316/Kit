@@ -1,0 +1,226 @@
+{
+  "_meta": {
+    "family": "family:sketchdimensions",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted searches for sketch dimensions, driving, driven, tolerance, linked, angular, radial, ordinate, arc length, sgCircleDim and sgPntPntDist across catalogue, recipe specs, records, writer research, archive, coverage, measurements, gotchas, change entries, references and adapter sources. Read selected code and offline PR metadata and patches; no CAD, conversion, network or new captures.",
+    "limitations": [
+      "Targeted searches cannot establish absence; empty arrays mean no feature-specific reader was located in the inspected subset.",
+      "Historical captures and open PR proposals do not establish acceptance at this revision.",
+      "Styles are document-level settings, not proof that individual sketch dimension instances are decoded.",
+      "The support matrix is a separate historical publication boundary, not evidence of complete dimensional semantics."
+    ]
+  },
+  "subfeatures": {
+    "family:sketchdimensions:linear-dimension": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=pair-corner-rectangle].build/name",
+        "kind": "hypothesis",
+        "claim": "Proposes a paired dimensioned corner rectangle.",
+        "quote": "\"name\": \"Dimensioned corner rectangle (P01)\""
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Config/Part/AnnotDimRules.py",
+        "section": "KAnnotDimRules / moDimDefs_c",
+        "kind": "decoder field",
+        "claim": "The document dimension style list embeds moLinearDimDef_c; this is not an individual sketch dimension instance.",
+        "quote": "NativeField(\"Embed\", \"fe0\", \"moLinearDimDef_c\")"
+      },
+      {
+        "file": "re/solidworks/SketchDimensionByteMap.md",
+        "section": "P04: RectangleSketch, Contents/Config-0",
+        "kind": "decoder field",
+        "claim": "The documented P04 record binds width and height to ordered endpoints of their saved perimeter edges.",
+        "quote": "two ordered endpoints of its saved perimeter edge."
+      },
+      {
+        "file": "Documentation/Gotchas/Research/Readers/SolidWorksDimensionStreamSelection.md",
+        "section": "P04 cut-height edit",
+        "kind": "gotcha",
+        "claim": "P04 sketch dimension scalars are in Config-0 rather than the resolved-feature stream.",
+        "quote": "Six sketch dimensions, including the equation-driven offsets, have their scalar records in Contents/Config-0."
+      },
+      {
+        "file": "re/automation/PairedCaptures/P01/solidworks-75b9308cf13e/measurements.json",
+        "section": "observations / baseline RectangleSketch",
+        "kind": "measured capture",
+        "claim": "The recorded P01 baseline reports width_mm with system value 0.04.",
+        "quote": "\"name\": \"width_mm\",\n              \"system_value\": 0.04"
+      }
+    ],
+    "family:sketchdimensions:angular-dimension": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=dim-angular].build/name",
+        "kind": "hypothesis",
+        "claim": "Proposes two lines with an angular parameter of 35 degrees.",
+        "quote": "On XY, draw two lines from the origin: one along +X and one at angle_deg = 35, each 20 long."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Config/Part/AnnotDimRules.py",
+        "section": "KAnnotDimRules / moDimDefs_c",
+        "kind": "decoder field",
+        "claim": "The document dimension style list embeds moAngleDimDef_c; this is not an individual sketch dimension instance.",
+        "quote": "NativeField(\"Embed\", \"f1f0\", \"moAngleDimDef_c\")"
+      }
+    ],
+    "family:sketchdimensions:diameter-dimension": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=pair-circle].build/name",
+        "kind": "hypothesis",
+        "claim": "Proposes a paired dimensioned circle.",
+        "quote": "\"name\": \"Dimensioned circle (P02)\""
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Config/Part/AnnotDimRules.py",
+        "section": "KAnnotDimRules / moDimDefs_c",
+        "kind": "decoder field",
+        "claim": "The document dimension style list embeds moDiameterDimDef_c; this is not an individual sketch dimension instance.",
+        "quote": "NativeField(\"Embed\", \"f960\", \"moDiameterDimDef_c\")"
+      },
+      {
+        "file": "re/solidworks/SketchDimensionByteMap.md",
+        "section": "P02: CircleSketch, Contents/Config-0-ResolvedFeatures",
+        "kind": "decoder field",
+        "claim": "The P02 dimension is documented as type 15 with one circle operand.",
+        "quote": "measurements identify type 15 and a single circle operand."
+      },
+      {
+        "file": "re/automation/PairedCaptures/P02/solidworks-4a9e35f34a39/measurements.json",
+        "section": "observations / baseline CircleSketch",
+        "kind": "measured capture",
+        "claim": "The recorded P02 baseline reports diameter_mm with system value 0.01.",
+        "quote": "\"name\": \"diameter_mm\",\n              \"system_value\": 0.01"
+      }
+    ],
+    "family:sketchdimensions:radius-dimension": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=dim-radius].build/name",
+        "kind": "hypothesis",
+        "claim": "Proposes an arc with a 12 mm radius.",
+        "quote": "On XY, draw an arc centred on the origin from 0 to 120 degrees with radius_mm = 12."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Config/Part/AnnotDimRules.py",
+        "section": "KAnnotDimRules / moDimDefs_c",
+        "kind": "decoder field",
+        "claim": "The document dimension style list embeds moRadialDimDef_c; this is not an individual sketch dimension instance.",
+        "quote": "NativeField(\"Embed\", \"f3f8\", \"moRadialDimDef_c\")"
+      },
+      {
+        "file": "re/solidworks/WriterResearch/AnnularBoss/RadialValues.md",
+        "section": "Ordinary annular Boss radius values",
+        "kind": "hypothesis",
+        "claim": "The annular research describes radius kind 3 for its bounded ordinary radius branch.",
+        "quote": "Radius kind 3, ordinary active value flags, no override or alternate name"
+      }
+    ],
+    "family:sketchdimensions:arc-length-dimension": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=dim-arc-length].build/name",
+        "kind": "hypothesis",
+        "claim": "Proposes a radius-10 arc with a 15 mm arc-length parameter.",
+        "quote": "On XY, draw an arc of radius 10 centred on the origin starting on +X, with arc_length_mm = 15."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Config/Part/AnnotDimRules.py",
+        "section": "KAnnotDimRules / moDimDefs_c",
+        "kind": "decoder field",
+        "claim": "The document dimension style list embeds moArcLengthDimDef_c; this is not an individual sketch dimension instance.",
+        "quote": "NativeField(\"Embed\", \"f2f8\", \"moArcLengthDimDef_c\")"
+      }
+    ],
+    "family:sketchdimensions:ordinate-dimension": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=dim-ordinate].build/name",
+        "kind": "hypothesis",
+        "claim": "Proposes horizontal ordinate dimensions for three points.",
+        "quote": "On XY, place points at x = 0, 10 and 25 on y = 0 and add horizontal ordinate dimensions from the first."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Config/Part/AnnotDimRules.py",
+        "section": "KAnnotDimRules / moDimDefs_c",
+        "kind": "decoder field",
+        "claim": "The document dimension style list embeds moOrdinateDimDef_c; this is not an individual sketch dimension instance.",
+        "quote": "NativeField(\"Embed\", \"f608\", \"moOrdinateDimDef_c\")"
+      }
+    ],
+    "family:sketchdimensions:driving-dimension": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=pair-corner-rectangle].build/name",
+        "kind": "hypothesis",
+        "claim": "Proposes a paired dimensioned corner rectangle.",
+        "quote": "\"name\": \"Dimensioned corner rectangle (P01)\""
+      },
+      {
+        "file": "re/solidworks/SketchDimensionByteMap.md",
+        "section": "P04: RectangleSketch, Contents/Config-0",
+        "kind": "decoder field",
+        "claim": "The documented P04 record binds width and height to ordered endpoints of their saved perimeter edges.",
+        "quote": "two ordered endpoints of its saved perimeter edge."
+      },
+      {
+        "file": "Documentation/Gotchas/Research/Readers/SolidWorksDimensionStreamSelection.md",
+        "section": "P04 cut-height edit",
+        "kind": "gotcha",
+        "claim": "P04 sketch dimension scalars are in Config-0 rather than the resolved-feature stream.",
+        "quote": "Six sketch dimensions, including the equation-driven offsets, have their scalar records in Contents/Config-0."
+      },
+      {
+        "file": "re/automation/PairedCaptures/P01/solidworks-75b9308cf13e/measurements.json",
+        "section": "observations / baseline RectangleSketch",
+        "kind": "measured capture",
+        "claim": "The recorded P01 baseline reports width_mm with system value 0.04.",
+        "quote": "\"name\": \"width_mm\",\n              \"system_value\": 0.04"
+      }
+    ],
+    "family:sketchdimensions:driven-reference-dimension": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=dim-driven].build/name",
+        "kind": "hypothesis",
+        "claim": "Proposes a driven diagonal on a dimensioned rectangle.",
+        "quote": "On XY, draw a corner rectangle (0, 0)-(30, 20) with width_mm = 30 and height_mm = 20, then add a driven diagonal dimension."
+      }
+    ],
+    "family:sketchdimensions:dimension-tolerance": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=dim-tolerance].build/name",
+        "kind": "hypothesis",
+        "claim": "Proposes a symmetric tolerance on a line dimension.",
+        "quote": "On XY, draw a line of length 30 and give its dimension a symmetric tolerance of ±0.1."
+      },
+      {
+        "file": "re/solidworks/WriterResearch/ConfigDimensionStyles.md",
+        "section": "Config-0 saved dimension styles",
+        "kind": "hypothesis",
+        "claim": "Research describes tolerances within a common document style base; this is not an individual dimension tolerance decoder.",
+        "quote": "Their common base contains alignment, tolerances, text, length and angle formatters, and leader and extension appearance."
+      }
+    ],
+    "family:sketchdimensions:linked-dimension": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=dim-linked].build/name",
+        "kind": "hypothesis",
+        "claim": "Proposes two line dimensions linked to one value.",
+        "quote": "On XY, draw two separate lines and link their length dimensions to one value len_mm = 25."
+      },
+      {
+        "file": "re/solidworks/records/Equations.md",
+        "section": "Where the list lives",
+        "kind": "decoder field",
+        "claim": "The research record places equation manager objects in Config-0; it does not equate every linked dimension to an equation.",
+        "quote": "Equations live in `Contents/Config-0`, not in `Contents/Config-0-ResolvedFeatures`."
+      }
+    ]
+  }
+}

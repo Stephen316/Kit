@@ -1,0 +1,107 @@
+{
+  "_meta": {
+    "family": "family:shapedeform",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted searches for dome, freeform, deform, indent, flex, wrap, emboss, their native class and API synonyms and the six recipe IDs across the recipe specs, corpus coverage, records, writer research, archive, measurements, 2026 research, acceptance and paired captures, gotchas, changes, reference documents, Core and Archive source, and supplied open PR titles, bodies and changed paths. Read the dome dispatch, dimension labelling, face-selection guard, neutral projection and fallback; inspected PR 754 documentation. No native execution.",
+    "limitations": [
+      "Searches are targeted, not proof of absence; excluded reserved paths and all part files as required.",
+      "The coverage census counts committed family keyword footprints, not individual feature qualification; its read label is based on type classification.",
+      "The support matrix describes an older revision and its bounded part profile is not evidence of shape deformation publication.",
+      "PR 754 is an open proposal outside the inspected revision, and its new cases still need native capture, rebuild and reopen evidence.",
+      "Recipe entries describe proposals, not measured captures; all inference and missing information remain open."
+    ]
+  },
+  "subfeatures": {
+    "family:shapedeform:dome": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / dome / build",
+        "kind": "hypothesis",
+        "claim": "Proposes a height-5 dome on the block top face.",
+        "quote": "Add a dome of height 5 to the top face."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Native.py",
+        "section": "Semantic / dome",
+        "kind": "decoder field",
+        "claim": "The dimension-labelling code maps dome to height, then labels the selected primary dimension.",
+        "quote": "\"dome\": \"height\",\n        \"plane\": \"offset\",\n    }.get(FeatureType)"
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Native.py",
+        "section": "DecodeDome / face selection",
+        "kind": "decoder field",
+        "claim": "The dome decoder looks for face selections, requires a height and returns no operation if either is missing.",
+        "quote": "\"moCompFace_c\",\n    )\n    Height = DimensionValue(Feature.dimensions, \"height\")\n    if Height is None or not Selections:\n        return None"
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Native.py",
+        "section": "DecodeDome / operation",
+        "kind": "decoder field",
+        "claim": "The dome operation stores the height in length_mm; family, operation, schema, direction and termination codes are left unset.",
+        "quote": "length_mm=Height,\n        radius_mm=None,\n        family_code=None,\n        operation_code=None,\n        schema_code=None,\n        direction_code=None,\n        termination_code=None,"
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+        "section": "BuildFeature / dome",
+        "kind": "decoder field",
+        "claim": "A dome operation with a length becomes a neutral dome height in millimetres.",
+        "quote": "return DomeFeature(\n            height=ParamValue(Operation.length_mm, ValueKind.LENGTH, \"mm\")\n        )"
+      }
+    ],
+    "family:shapedeform:freeform": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / freeform / build",
+        "kind": "hypothesis",
+        "claim": "Proposes raising the top-face centre control point by 3 mm.",
+        "quote": "Freeform the top face: raise the centre control point by 3 mm (in Fusion, a T-spline box form edited the same way)."
+      }
+    ],
+    "family:shapedeform:deform": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / deform / build",
+        "kind": "hypothesis",
+        "claim": "Proposes a point deformation of the top face by 3 mm in +Z, radius 10.",
+        "quote": "Point-deform the top face at (20, 10, 10) by 3 mm in +Z with radius 10."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+        "section": "KFeatureKindByNative",
+        "kind": "decoder field",
+        "claim": "The native type label deform maps to the generic refine kind; this is classification only.",
+        "quote": "\"deform\": FeatureKind.REFINE,"
+      }
+    ],
+    "family:shapedeform:indent": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / indent / build",
+        "kind": "hypothesis",
+        "claim": "Proposes using BodyB as the tool on BodyA with thickness 1 and clearance 0.",
+        "quote": "Indent BodyA with BodyB as tool, thickness 1, clearance 0."
+      }
+    ],
+    "family:shapedeform:flex": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / flex / build",
+        "kind": "hypothesis",
+        "claim": "Proposes a 90-degree bend between two trim planes.",
+        "quote": "Flex SeedBody with a bend of 90 degrees between trim planes x = 10 and x = 30."
+      }
+    ],
+    "family:shapedeform:wrap": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / wrap / build",
+        "kind": "hypothesis",
+        "claim": "Proposes embossing the preceding text sketch on a cylinder with depth 1.",
+        "quote": "Wrap-emboss it onto the cylinder side face with depth 1."
+      }
+    ]
+  }
+}

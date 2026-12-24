@@ -1,0 +1,251 @@
+{
+  "_meta": {
+    "family": "family:bodytransform",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline inspection of the pinned catalogue family, recipe specs, native classes and reader dispatch; targeted searches for move/copy, scale, mirror, inserted and derived part synonyms across records, writer research, archive, measurements, capture/acceptance material, gotchas, changes and reference docs; inspected offline open-PR metadata, path inventories and the related research change entry.",
+    "limitations": [
+      "Recipe specifications are proposals, not measurements; no CAD process or conversion was run for this audit.",
+      "Source searches exclude reserved cases and part files; absence of a finding is not proof of absence.",
+      "Open PR metadata and research changes are separate from the pinned source and do not establish product behavior."
+    ]
+  },
+  "subfeatures": [
+    {
+      "id": "family:bodytransform:move-bodies",
+      "name": "Move bodies",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/Native.py",
+          "function/class": "DecodeMoveBody",
+          "verified_by_reading": true,
+          "scope": "Reads component-body references plus a three-component translation; returns no operation without either.",
+          "quote": "if Translation is None or not Selections:"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Native.py",
+          "function/class": "Native",
+          "verified_by_reading": true,
+          "scope": "Extracts d1, d2, d3 values only when all have native offsets.",
+          "quote": "if set(ByName) != {\"d1\", \"d2\", \"d3\"} or any("
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "function/class": "BuildFeature",
+          "verified_by_reading": true,
+          "scope": "Projects a decoded move operation with a translation to a MoveBodyFeature.",
+          "quote": "return MoveBodyFeature(translation=VectorThree(*Translation))"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries — SOLIDWORKS",
+        "claim": "The published write boundary describes a bounded straight-segment front-plane loop and blind boss, not a body-transform output contract.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Native.py",
+          "section": "DecodeMoveBody",
+          "claim": "The decoder refuses when translation or component-body selection is missing.",
+          "quote": "if Translation is None or not Selections:"
+        },
+        {
+          "file": "Documentation/Gotchas/Research/Workers/SolidWorks/Transforms/MoveSelectionDocumentClass.md",
+          "section": "Move-body selection access requires the document coclass",
+          "claim": "The selection-access signature has a specific coclass argument requirement.",
+          "quote": "The installed `IMoveCopyBodyFeatureData.AccessSelections` signature instead takes `ModelDoc2` and `Component2`."
+        }
+      ]
+    },
+    {
+      "id": "family:bodytransform:copy-bodies",
+      "name": "Copy bodies",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries — SOLIDWORKS",
+        "claim": "The published write boundary describes a bounded straight-segment front-plane loop and blind boss, not a body-transform output contract.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Native.py",
+          "section": "KMoveBodyFeatureTypes / DecodeMoveBody",
+          "claim": "Both move/copy aliases enter the same translation decoder, which has no separate copy-count branch in this function.",
+          "quote": "KMoveBodyFeatureTypes = frozenset({\"body-move/copy\", \"movecopybody\"})"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "When no typed branch applies, the adapter falls back to a native definition rather than supplying feature-specific semantics.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        }
+      ]
+    },
+    {
+      "id": "family:bodytransform:scale",
+      "name": "Scale",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/Native.py",
+          "function/class": "DecodeScale",
+          "verified_by_reading": true,
+          "scope": "Reads factor tuple when a prior operation exists; stores no selected body IDs in this operation.",
+          "quote": "if Factors is None or StateData.LatestOperation is None:"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Native.py",
+          "function/class": "NativeScale",
+          "verified_by_reading": true,
+          "scope": "Reads three finite positive factors from a bounded block; returns none for invalid factors.",
+          "quote": "if not all((MathValue.isfinite(Value) and Value > 0.0 for Value in Factors)):"
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "function/class": "BuildFeature",
+          "verified_by_reading": true,
+          "scope": "Projects decoded scale factors to ScaleFeature.",
+          "quote": "return ScaleFeature(VectorThree(*Factors))"
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries — SOLIDWORKS",
+        "claim": "The published write boundary describes a bounded straight-segment front-plane loop and blind boss, not a body-transform output contract.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Native.py",
+          "section": "DecodeScale",
+          "claim": "Scale decoding returns no operation when factors or a prior operation are missing; it does not recover body selection in this operation.",
+          "quote": "if Factors is None or StateData.LatestOperation is None:"
+        },
+        {
+          "file": "re/automation/Acceptance/CatalogueScaleBody/NativeEvidence.md",
+          "section": "Remaining reader findings",
+          "claim": "The scale report explicitly leaves SDK decodes unresolved.",
+          "quote": "All four SDK decodes remain unresolved and portable completion is false."
+        }
+      ]
+    },
+    {
+      "id": "family:bodytransform:mirror-body",
+      "name": "Mirror body",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries — SOLIDWORKS",
+        "claim": "The published write boundary describes a bounded straight-segment front-plane loop and blind boss, not a body-transform output contract.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 600,
+          "title": "consolidate research automation and evidence deliveries",
+          "url": "https://github.com/TryUniCAD/Kit/pull/600",
+          "claim": "Its included research change describes a bounded retained unmerged body-mirror reader separate from production registries; it does not write CAD output."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "When no typed branch applies, the adapter falls back to a native definition rather than supplying feature-specific semantics.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "The mirrorsolid token is classified as mirror, which is not by itself a feature-definition decoder.",
+          "quote": "\"mirrorsolid\": FeatureKind.MIRROR,"
+        }
+      ]
+    },
+    {
+      "id": "family:bodytransform:mirror-part",
+      "name": "Mirror part",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries — SOLIDWORKS",
+        "claim": "The published write boundary describes a bounded straight-segment front-plane loop and blind boss, not a body-transform output contract.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "When no typed branch applies, the adapter falls back to a native definition rather than supplying feature-specific semantics.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        }
+      ]
+    },
+    {
+      "id": "family:bodytransform:insert-part",
+      "name": "Insert part",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries — SOLIDWORKS",
+        "claim": "The published write boundary describes a bounded straight-segment front-plane loop and blind boss, not a body-transform output contract.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "When no typed branch applies, the adapter falls back to a native definition rather than supplying feature-specific semantics.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        }
+      ]
+    },
+    {
+      "id": "family:bodytransform:derived-part",
+      "name": "Derived part",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries — SOLIDWORKS",
+        "claim": "The published write boundary describes a bounded straight-segment front-plane loop and blind boss, not a body-transform output contract.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "When no typed branch applies, the adapter falls back to a native definition rather than supplying feature-specific semantics.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        }
+      ]
+    },
+    {
+      "id": "family:bodytransform:create-derived-parts",
+      "name": "Create derived parts",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries — SOLIDWORKS",
+        "claim": "The published write boundary describes a bounded straight-segment front-plane loop and blind boss, not a body-transform output contract.",
+        "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "When no typed branch applies, the adapter falls back to a native definition rather than supplying feature-specific semantics.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        }
+      ]
+    }
+  ]
+}

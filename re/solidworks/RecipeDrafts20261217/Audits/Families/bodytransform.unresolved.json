@@ -1,0 +1,129 @@
+{
+  "_meta": {
+    "family": "family:bodytransform",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline inspection of the pinned catalogue family, recipe specs, native classes and reader dispatch; targeted searches for move/copy, scale, mirror, inserted and derived part synonyms across records, writer research, archive, measurements, capture/acceptance material, gotchas, changes and reference docs; inspected offline open-PR metadata, path inventories and the related research change entry.",
+    "limitations": [
+      "Recipe specifications are proposals, not measurements; no CAD process or conversion was run for this audit.",
+      "Source searches exclude reserved cases and part files; absence of a finding is not proof of absence.",
+      "Open PR metadata and research changes are separate from the pinned source and do not establish product behavior."
+    ]
+  },
+  "records": [
+    {
+      "item": "Domains and feature applicability of transform, copy count, scale center, factor, handedness, source configuration and link state remain research axes.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:bodytransform option_domain_status",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:bodytransform:move-bodies",
+        "family:bodytransform:copy-bodies",
+        "family:bodytransform:scale",
+        "family:bodytransform:mirror-body",
+        "family:bodytransform:mirror-part",
+        "family:bodytransform:insert-part",
+        "family:bodytransform:derived-part",
+        "family:bodytransform:create-derived-parts"
+      ],
+      "stage": "decode",
+      "quote": "Unverified research axes; not legal value combinations"
+    },
+    {
+      "item": "Move/copy translations need all three named dimensions with native offsets; rotation and copy semantics remain to be mapped.",
+      "file": "src/convert/adapters/solidworks/Core/Native.py",
+      "section": "Native",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:bodytransform:move-bodies",
+        "family:bodytransform:copy-bodies"
+      ],
+      "stage": "decode",
+      "quote": "if set(ByName) != {\"d1\", \"d2\", \"d3\"} or any("
+    },
+    {
+      "item": "The shared move/copy dispatch does not by itself distinguish copy count or copy mode.",
+      "file": "src/convert/adapters/solidworks/Core/Native.py",
+      "section": "KMoveBodyFeatureTypes",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:bodytransform:copy-bodies"
+      ],
+      "stage": "decode",
+      "quote": "KMoveBodyFeatureTypes = frozenset({\"body-move/copy\", \"movecopybody\"})"
+    },
+    {
+      "item": "Scale body identity cannot be inferred universally from an empty API selection roster; the original observations lacked an independent identity witness.",
+      "file": "Documentation/Gotchas/Research/Workers/SolidWorks/Transforms/ScaleSelectionRoster.md",
+      "section": "A single-body scale can return an empty selection roster",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:bodytransform:scale"
+      ],
+      "stage": "decode",
+      "quote": "This observation does not establish that zero universally means all bodies."
+    },
+    {
+      "item": "Mirror body needs its actual selected solid, reference plane and options decoded rather than only a generic mirror classification.",
+      "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+      "section": "KFeatureKindByNative",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:bodytransform:mirror-body"
+      ],
+      "stage": "decode",
+      "quote": "\"mirrorsolid\": FeatureKind.MIRROR,"
+    },
+    {
+      "item": "Mirror-part, inserted-part and derived-part reference, source configuration and link-state semantics require feature-specific evidence; generic fallback retains native metadata.",
+      "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+      "section": "BuildFeature",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:bodytransform:mirror-part",
+        "family:bodytransform:insert-part",
+        "family:bodytransform:derived-part",
+        "family:bodytransform:create-derived-parts"
+      ],
+      "stage": "decode",
+      "quote": "return NativeFallback(Feature, Operation)"
+    },
+    {
+      "item": "No transform-family output contract is established by the published blind-boss boundary.",
+      "file": "Documentation/Reference/Operations/SupportMatrix.md",
+      "section": "File types, versions and feature boundaries — SOLIDWORKS",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:bodytransform:move-bodies",
+        "family:bodytransform:copy-bodies",
+        "family:bodytransform:scale",
+        "family:bodytransform:mirror-body",
+        "family:bodytransform:mirror-part",
+        "family:bodytransform:insert-part",
+        "family:bodytransform:derived-part",
+        "family:bodytransform:create-derived-parts"
+      ],
+      "stage": "write",
+      "quote": "Bounded Front-plane loop of 3–64 straight segments and one blind boss, with exact offline receipt"
+    },
+    {
+      "item": "Revision-bound target-application checks, healthy controls, live driving edits and rebuild evidence across the catalogue family remain to be established.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:bodytransform acceptance",
+      "kind": "independent evidence unavailable",
+      "blocking_subfeature_ids": [
+        "family:bodytransform:move-bodies",
+        "family:bodytransform:copy-bodies",
+        "family:bodytransform:scale",
+        "family:bodytransform:mirror-body",
+        "family:bodytransform:mirror-part",
+        "family:bodytransform:insert-part",
+        "family:bodytransform:derived-part",
+        "family:bodytransform:create-derived-parts"
+      ],
+      "stage": "verify",
+      "quote": "Target application checks with healthy controls, feature tree and geometry or domain semantics."
+    }
+  ]
+}

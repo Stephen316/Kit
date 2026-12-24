@@ -1,0 +1,240 @@
+{
+  "_meta": {
+    "family": "family:prismatic",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline targeted searches for rib, shell, draft and native mo* classes across recipe specs, records, writer research, archive, measurements, permitted captures, feature ladders, gotchas, changes, references and production adapter; read reader call paths and offline open PR metadata and selected PR 255 code. No network, CAD, reserved cases, or source file modification.",
+    "limitations": [
+      "Search results are not proof of absence; recipe proposals are hypotheses.",
+      "The SupportMatrix describes an older revision; its generic boundary is not feature-specific acceptance.",
+      "Open PRs and historical observations are separate from pinned source; no new native verification was performed.",
+      "Generic feature kind classification is not a feature-specific reader."
+    ]
+  },
+  "subfeatures": [
+    {
+      "id": "family:prismatic:rib",
+      "name": "Rib",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The historical matrix describes retained native state and leaves opaque native definitions outside portable semantics; it does not establish this feature’s semantics.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 121,
+          "title": "feat(solidworks): build generative archives and native construction research",
+          "url": "https://github.com/TryUniCAD/Kit/pull/121",
+          "claim": "Reports metadata-only checks for source candidate packets including rib and draft; native edit and reopen still required a healthy control."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "When no typed construction is selected, the feature falls back to native metadata rather than a feature-specific semantic reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "This is only a generic type mapping, not a mode-specific reader or reference grammar.",
+          "quote": "\"rib\": FeatureKind.EXTRUSION"
+        }
+      ]
+    },
+    {
+      "id": "family:prismatic:shell",
+      "name": "Shell",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/Native.py",
+          "function/class": "Semantic",
+          "verified_by_reading": true,
+          "scope": "Maps shell to the thickness dimension label; it is not proof of every shell parameter.",
+          "quote": "\"shell\": \"thickness\""
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Native.py",
+          "function/class": "DecodeFinish",
+          "verified_by_reading": true,
+          "scope": "Labels shell operation selection candidates as faces.",
+          "quote": "selection_kind=\"face\" if FeatureType == \"shell\" else \"edge\""
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "function/class": "BuildDetail",
+          "verified_by_reading": true,
+          "scope": "Constructs a ShellFeature from the operation length only when the length is present.",
+          "quote": "if Operation.kind == \"shell\" and Operation.length_mm is not None:\n        return ShellFeature("
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The historical matrix describes retained native state and leaves opaque native definitions outside portable semantics; it does not establish this feature’s semantics.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 255,
+          "title": "Read saved SOLIDWORKS 2026 inward open shells through the strict adapter",
+          "url": "https://github.com/TryUniCAD/Kit/pull/255",
+          "claim": "Proposes a bounded saved inward open-shell reader for two disclosed saves; the selected rollback delta and shell writing are separate. It is not the pinned reader."
+        },
+        {
+          "number": 252,
+          "title": "Construct SOLIDWORKS open-shell candidates from neutral models",
+          "url": "https://github.com/TryUniCAD/Kit/pull/252",
+          "claim": "Proposes model-only open-shell construction; native acceptance was pending and no public shell writer route was registered."
+        },
+        {
+          "number": 257,
+          "title": "Prove exact retained rollback for saved SOLIDWORKS open shells",
+          "url": "https://github.com/TryUniCAD/Kit/pull/257",
+          "claim": "Reports retained rollback reconstruction for two disclosed source histories, while fresh rollback generation and saved display cache fields remain open."
+        },
+        {
+          "number": 250,
+          "title": "Measure and seal native SOLIDWORKS open-shell sources",
+          "url": "https://github.com/TryUniCAD/Kit/pull/250",
+          "claim": "Reports source authoring and thickness-edit observations; like-for-like generated output and writer evaluation remained pending."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "When no typed construction is selected, the feature falls back to native metadata rather than a feature-specific semantic reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "This is only a generic type mapping, not a mode-specific reader or reference grammar.",
+          "quote": "\"shell\": FeatureKind.SHELL"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Native.py",
+          "section": "DecodeFinish",
+          "claim": "The shell operation does not populate a direction code in this shared decoder.",
+          "quote": "direction_code=None,"
+        }
+      ]
+    },
+    {
+      "id": "family:prismatic:neutral-plane-draft",
+      "name": "Neutral plane draft",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The historical matrix describes retained native state and leaves opaque native definitions outside portable semantics; it does not establish this feature’s semantics.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [
+        {
+          "number": 121,
+          "title": "feat(solidworks): build generative archives and native construction research",
+          "url": "https://github.com/TryUniCAD/Kit/pull/121",
+          "claim": "Reports metadata-only checks for source candidate packets including draft; native edit and reopen still required a healthy control."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "When no typed construction is selected, the feature falls back to native metadata rather than a feature-specific semantic reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "This is only a generic type mapping, not a mode-specific reader or reference grammar.",
+          "quote": "\"draft\": FeatureKind.DRAFT"
+        }
+      ]
+    },
+    {
+      "id": "family:prismatic:parting-line-draft",
+      "name": "Parting line draft",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The historical matrix describes retained native state and leaves opaque native definitions outside portable semantics; it does not establish this feature’s semantics.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "When no typed construction is selected, the feature falls back to native metadata rather than a feature-specific semantic reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "This is only a generic type mapping, not a mode-specific reader or reference grammar.",
+          "quote": "\"draft\": FeatureKind.DRAFT"
+        }
+      ]
+    },
+    {
+      "id": "family:prismatic:step-draft",
+      "name": "Step draft",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The historical matrix describes retained native state and leaves opaque native definitions outside portable semantics; it does not establish this feature’s semantics.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "When no typed construction is selected, the feature falls back to native metadata rather than a feature-specific semantic reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "This is only a generic type mapping, not a mode-specific reader or reference grammar.",
+          "quote": "\"draft\": FeatureKind.DRAFT"
+        }
+      ]
+    },
+    {
+      "id": "family:prismatic:draftxpert",
+      "name": "DraftXpert",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The historical matrix describes retained native state and leaves opaque native definitions outside portable semantics; it does not establish this feature’s semantics.",
+        "quote": "Part/assembly interpretation with retained native state; opaque native definitions remain outside portable semantics"
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "BuildFeature",
+          "claim": "When no typed construction is selected, the feature falls back to native metadata rather than a feature-specific semantic reader.",
+          "quote": "return NativeFallback(Feature, Operation)"
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+          "section": "KFeatureKindByNative",
+          "claim": "This is only a generic type mapping, not a mode-specific reader or reference grammar.",
+          "quote": "\"draft\": FeatureKind.DRAFT"
+        }
+      ]
+    }
+  ]
+}

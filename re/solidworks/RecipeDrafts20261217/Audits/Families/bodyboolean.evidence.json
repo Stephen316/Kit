@@ -1,0 +1,154 @@
+{
+  "_meta": {
+    "family": "family:bodyboolean",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline jq family extraction and targeted searches for combine, subtract, common, intersect, split, delete/keep, save bodies, join, API names, recipe IDs and mo* classes in recipe specs, corpus coverage, records, WriterResearch, archive, measurements, permitted automation captures, documentation and SOLIDWORKS Core/Archive source. Read matching source and selected open PR 749 and 753 patch files; no native application, network, reserved cases were consulted.",
+    "limitations": [
+      "Searches are targeted, not proof of absence; source quotations describe code at the inspected revision only.",
+      "The support matrix refers to an older revision; its bounded part profile is not a claim for these operations.",
+      "Recipe proposals and offline synthetic checks are not native measurements; open PRs are not incorporated in the inspected revision.",
+      "The combine reader labels any matching case that reaches construction as join without decoding an operation-mode discriminator."
+    ]
+  },
+  "subfeatures": {
+    "family:bodyboolean:combine-add": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "combine-add",
+        "kind": "hypothesis",
+        "claim": "The proposed recipe combines BodyA and BodyB with Add.",
+        "quote": "Combine BodyA and BodyB with Add (join)."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Native.py",
+        "section": "DecodeCombine",
+        "kind": "decoder field",
+        "claim": "For a matching combine feature, the reader asks for body selections after a moSolidRef_w declaration.",
+        "quote": "StateData.NativeFeatures,\n        \"moSolidRef_w\","
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Native.py",
+        "section": "DecodeCombine",
+        "kind": "decoder field",
+        "claim": "The reader constructs this operation with the fixed combine_join kind. It does not establish the native operation mode.",
+        "quote": "kind=\"combine_join\","
+      }
+    ],
+    "family:bodyboolean:combine-subtract": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "combine-subtract",
+        "kind": "hypothesis",
+        "claim": "The proposed recipe subtracts BodyB from BodyA.",
+        "quote": "Combine: subtract BodyB from BodyA."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Native.py",
+        "section": "DecodeCombine",
+        "kind": "decoder field",
+        "claim": "For a matching combine feature, the reader asks for body selections after a moSolidRef_w declaration.",
+        "quote": "StateData.NativeFeatures,\n        \"moSolidRef_w\","
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Native.py",
+        "section": "DecodeCombine",
+        "kind": "decoder field",
+        "claim": "The reader constructs this operation with the fixed combine_join kind. It does not establish the native operation mode.",
+        "quote": "kind=\"combine_join\","
+      }
+    ],
+    "family:bodyboolean:combine-common": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "combine-common",
+        "kind": "hypothesis",
+        "claim": "The proposed recipe combines BodyA and BodyB using Common.",
+        "quote": "Combine BodyA and BodyB with Common (intersect)."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Native.py",
+        "section": "DecodeCombine",
+        "kind": "decoder field",
+        "claim": "For a matching combine feature, the reader asks for body selections after a moSolidRef_w declaration.",
+        "quote": "StateData.NativeFeatures,\n        \"moSolidRef_w\","
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/Native.py",
+        "section": "DecodeCombine",
+        "kind": "decoder field",
+        "claim": "The reader constructs this operation with the fixed combine_join kind. It does not establish the native operation mode.",
+        "quote": "kind=\"combine_join\","
+      }
+    ],
+    "family:bodyboolean:intersect": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "intersect",
+        "kind": "hypothesis",
+        "claim": "The proposed recipe uses a surface and retains both resulting regions.",
+        "quote": "Use Intersect with SeedBody and the surface, keeping both regions."
+      }
+    ],
+    "family:bodyboolean:split": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "split-body",
+        "kind": "hypothesis",
+        "claim": "The proposed recipe splits the seed with a plane and retains both bodies.",
+        "quote": "Split SeedBody with a plane at split_x_mm = 20, keeping both bodies."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+        "section": "native feature kinds",
+        "kind": "decoder field",
+        "claim": "The native split and splitbody type names are classified as Boolean; classification does not reconstruct the operation.",
+        "quote": "\"split\": FeatureKind.BOOLEAN,\n    \"splitbody\": FeatureKind.BOOLEAN,"
+      }
+    ],
+    "family:bodyboolean:delete-body": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "delete-body",
+        "kind": "hypothesis",
+        "claim": "The proposed recipe deletes BodyB.",
+        "quote": "Delete BodyB with a delete/remove body feature."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/FeatureKindByNative.py",
+        "section": "native feature kinds",
+        "kind": "decoder field",
+        "claim": "The deletebody type name is classified as Boolean; classification does not reconstruct the operation.",
+        "quote": "\"deletebody\": FeatureKind.BOOLEAN,"
+      }
+    ],
+    "family:bodyboolean:keep-body": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "keep-body",
+        "kind": "hypothesis",
+        "claim": "The proposed recipe retains the negative-X body through a dialog selection.",
+        "quote": "In the bodies-to-keep dialog keep only the body on the -X side."
+      }
+    ],
+    "family:bodyboolean:save-bodies": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "save-bodies",
+        "kind": "hypothesis",
+        "claim": "The proposed recipe saves two bodies as separate parts.",
+        "quote": "Save BodyA and BodyB as two new part files."
+      }
+    ],
+    "family:bodyboolean:join": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "join-parts",
+        "kind": "hypothesis",
+        "claim": "The proposed recipe creates a joined part from two components.",
+        "quote": "Create a joined part from both components."
+      }
+    ]
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "_meta": {
+    "family": "family:sketchlines",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline, read-only inspection of the family catalogue, recipe specifications, P01/P04 paired measurements and recorded sketch research, coverage, changes and gotchas, plus targeted native-class, API and synonym searches across research, measurements, documentation and SOLIDWORKS Core/Archive/Sketch source. Read relevant open PR descriptions and selected proposal files; no network or CAD run.",
+    "limitations": [
+      "Targeted searches cannot establish absence, and empty arrays mean no direct reader or evidence found.",
+      "Recipe specifications describe proposed authoring cases, not measurements. Captures and historical research apply only to their stated cases and revisions.",
+      "Open PRs are proposals, not implementation at the inspected revision; a completed typed walk is not native acceptance.",
+      "No reserved cases, prohibited paths, vendor runtime, or native output were inspected or exercised."
+    ]
+  },
+  "records": [
+    {
+      "item": "The catalogue axes endpoints, direction, construction flag, sides, center and orientation are unverified research domains; their legal values and applicable combinations remain open.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sketchlines / option_domain_status",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:sketchlines:line",
+        "family:sketchlines:centerline",
+        "family:sketchlines:midpoint-line",
+        "family:sketchlines:point",
+        "family:sketchlines:corner-rectangle",
+        "family:sketchlines:center-rectangle",
+        "family:sketchlines:three-point-corner-rectangle",
+        "family:sketchlines:three-point-center-rectangle",
+        "family:sketchlines:parallelogram",
+        "family:sketchlines:polygon"
+      ],
+      "stage": "decode",
+      "quote": "Unverified research axes; not legal value combinations"
+    },
+    {
+      "item": "Family-wide source/output, controls, live edit/recompute and broader acceptance evidence remain to be established separately from this offline audit.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sketchlines / acceptance",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sketchlines:line",
+        "family:sketchlines:centerline",
+        "family:sketchlines:midpoint-line",
+        "family:sketchlines:point",
+        "family:sketchlines:corner-rectangle",
+        "family:sketchlines:center-rectangle",
+        "family:sketchlines:three-point-corner-rectangle",
+        "family:sketchlines:three-point-center-rectangle",
+        "family:sketchlines:parallelogram",
+        "family:sketchlines:polygon"
+      ],
+      "stage": "verify",
+      "quote": "Driving edit, recompute and restore, including suppression and diagnostics."
+    },
+    {
+      "item": "Inline line representations outside mode zero or with an external proxy need separate treatment.",
+      "file": "src/convert/adapters/solidworks/Sketch/Members.py",
+      "section": "ReadLineItem",
+      "kind": "reader restriction",
+      "blocking_subfeature_ids": [
+        "family:sketchlines:line",
+        "family:sketchlines:centerline",
+        "family:sketchlines:midpoint-line"
+      ],
+      "stage": "decode",
+      "quote": "RequireArch(External, 0, \"absent inline line proxy\")"
+    },
+    {
+      "item": "Standalone point semantics and non-2D point encodings remain outside the guarded inline point reader.",
+      "file": "src/convert/adapters/solidworks/Sketch/Members.py",
+      "section": "ReadPointMut",
+      "kind": "reader restriction",
+      "blocking_subfeature_ids": [
+        "family:sketchlines:point"
+      ],
+      "stage": "decode",
+      "quote": "RequireArch(bool(Flags & 0x10), True, \"2D sketch point\")"
+    },
+    {
+      "item": "Construction-line, direction and external ownership outside the admitted typed ring remain unresolved; a plain geometry projection is not an authoring-mode decoder.",
+      "file": "src/convert/adapters/solidworks/Core/TypedResolved/Lines/CheckLineEntity.py",
+      "section": "CheckLineEntity",
+      "kind": "reader restriction",
+      "blocking_subfeature_ids": [
+        "family:sketchlines:line",
+        "family:sketchlines:centerline",
+        "family:sketchlines:midpoint-line"
+      ],
+      "stage": "decode",
+      "quote": "raise ValueError(\"typed line ring has unqualified entity ownership or geometry\")"
+    },
+    {
+      "item": "The inline geometry reader requires other geometry groups empty; compound sketch variants need their own decoding.",
+      "file": "src/convert/adapters/solidworks/Sketch/Relations.py",
+      "section": "ReadDims",
+      "kind": "reader restriction",
+      "blocking_subfeature_ids": [
+        "family:sketchlines:centerline",
+        "family:sketchlines:midpoint-line",
+        "family:sketchlines:point",
+        "family:sketchlines:center-rectangle",
+        "family:sketchlines:three-point-corner-rectangle",
+        "family:sketchlines:three-point-center-rectangle",
+        "family:sketchlines:parallelogram",
+        "family:sketchlines:polygon"
+      ],
+      "stage": "decode",
+      "quote": "Cursor.ReadInts(\"<11i\"), (0,) * 11, \"empty remaining inline geometry groups\""
+    },
+    {
+      "item": "Four-edge region matching alone does not determine how a rectangle was authored; distinguish center and three-point operations and parallelogram relations.",
+      "file": "src/convert/adapters/solidworks/Sketch/Regions.py",
+      "section": "ReadRegion",
+      "kind": "reader restriction",
+      "blocking_subfeature_ids": [
+        "family:sketchlines:corner-rectangle",
+        "family:sketchlines:center-rectangle",
+        "family:sketchlines:three-point-corner-rectangle",
+        "family:sketchlines:three-point-center-rectangle",
+        "family:sketchlines:parallelogram"
+      ],
+      "stage": "decode",
+      "quote": "(Count, len(Edges)), (4, 4), \"one handle for each rectangular region edge\""
+    },
+    {
+      "item": "The pinned circular-pattern item layout refuses alternate bodies. The open PR proposes polygon association, but is not part of the inspected revision.",
+      "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+      "section": "KSketchFields / circular_patterns",
+      "kind": "reader restriction",
+      "blocking_subfeature_ids": [
+        "family:sketchlines:polygon"
+      ],
+      "stage": "decode",
+      "quote": "\"Fail\", \"alternate sk.sgSketch.FUN_4c5a0f00 circular_patterns\""
+    },
+    {
+      "item": "The plain-boss path refuses constraints and parameter IDs, so preserving live sketch authoring relationships requires separate writing work.",
+      "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/ReadLineLoop.py",
+      "section": "ReadLineLoop",
+      "kind": "writer restriction",
+      "blocking_subfeature_ids": [
+        "family:sketchlines:line",
+        "family:sketchlines:centerline",
+        "family:sketchlines:midpoint-line",
+        "family:sketchlines:point",
+        "family:sketchlines:corner-rectangle",
+        "family:sketchlines:center-rectangle",
+        "family:sketchlines:three-point-corner-rectangle",
+        "family:sketchlines:three-point-center-rectangle",
+        "family:sketchlines:parallelogram",
+        "family:sketchlines:polygon"
+      ],
+      "stage": "write",
+      "quote": "\"plain boss requires an unconstrained unextended active sketch\""
+    },
+    {
+      "item": "The plain-boss path refuses construction or fixed lines, so centerline and construction geometry need a separate path.",
+      "file": "src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/ReadLineLoop.py",
+      "section": "ReadLineLoop",
+      "kind": "writer restriction",
+      "blocking_subfeature_ids": [
+        "family:sketchlines:centerline",
+        "family:sketchlines:midpoint-line",
+        "family:sketchlines:polygon"
+      ],
+      "stage": "write",
+      "quote": "\"plain boss requires ordinary nonconstruction nonfixed lines\""
+    }
+  ]
+}

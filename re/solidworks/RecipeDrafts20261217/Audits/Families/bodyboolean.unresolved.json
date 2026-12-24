@@ -1,0 +1,129 @@
+{
+  "_meta": {
+    "family": "family:bodyboolean",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "quotes_inline": true,
+    "method": "Offline jq family extraction and targeted searches for combine, subtract, common, intersect, split, delete/keep, save bodies, join, API names, recipe IDs and mo* classes in recipe specs, corpus coverage, records, WriterResearch, archive, measurements, permitted automation captures, documentation and SOLIDWORKS Core/Archive source. Read matching source and selected open PR 749 and 753 patch files; no native application, network, reserved cases were consulted.",
+    "limitations": [
+      "Searches are targeted, not proof of absence; source quotations describe code at the inspected revision only.",
+      "The support matrix refers to an older revision; its bounded part profile is not a claim for these operations.",
+      "Recipe proposals and offline synthetic checks are not native measurements; open PRs are not incorporated in the inspected revision.",
+      "The combine reader labels any matching case that reaches construction as join without decoding an operation-mode discriminator."
+    ]
+  },
+  "records": [
+    {
+      "item": "Combine selection requires at least two candidate references",
+      "file": "src/convert/adapters/solidworks/Core/Native.py",
+      "section": "DecodeCombine",
+      "kind": "reader refusal",
+      "blocking_subfeature_ids": [
+        "family:bodyboolean:combine-add",
+        "family:bodyboolean:combine-subtract",
+        "family:bodyboolean:combine-common"
+      ],
+      "stage": "decode",
+      "quote": "if len(Selections) < 2:\n        return None"
+    },
+    {
+      "item": "Combine declaration cardinality other than one returns no selections",
+      "file": "src/convert/adapters/solidworks/Core/Native.py",
+      "section": "OperationAfter",
+      "kind": "reader refusal",
+      "blocking_subfeature_ids": [
+        "family:bodyboolean:combine-add",
+        "family:bodyboolean:combine-subtract",
+        "family:bodyboolean:combine-common"
+      ],
+      "stage": "decode",
+      "quote": "if len(Declarations) != 1:\n        return ()"
+    },
+    {
+      "item": "Combine add, subtract and common discriminator and target/tool semantics remain unresolved in this path",
+      "file": "src/convert/adapters/solidworks/Core/Native.py",
+      "section": "DecodeCombine",
+      "kind": "undistinguished mode",
+      "blocking_subfeature_ids": [
+        "family:bodyboolean:combine-add",
+        "family:bodyboolean:combine-subtract",
+        "family:bodyboolean:combine-common"
+      ],
+      "stage": "decode",
+      "quote": "mode=\"join\","
+    },
+    {
+      "item": "Feature-specific typed interpretation beyond the native fallback remains unresolved where no typed operation matches",
+      "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+      "section": "BuildFeature",
+      "kind": "generic fallback",
+      "blocking_subfeature_ids": [
+        "family:bodyboolean:intersect",
+        "family:bodyboolean:split",
+        "family:bodyboolean:delete-body",
+        "family:bodyboolean:keep-body",
+        "family:bodyboolean:save-bodies",
+        "family:bodyboolean:join"
+      ],
+      "stage": "decode",
+      "quote": "return NativeFallback(Feature, Operation)"
+    },
+    {
+      "item": "Native capture builder availability for the nine written recipes at this revision",
+      "file": "re/automation/Acceptance/CatalogueSemanticClusters/RecipePrerequisites.json",
+      "section": "family:bodyboolean",
+      "kind": "missing builder",
+      "blocking_subfeature_ids": [
+        "family:bodyboolean:combine-add",
+        "family:bodyboolean:combine-subtract",
+        "family:bodyboolean:combine-common",
+        "family:bodyboolean:intersect",
+        "family:bodyboolean:split",
+        "family:bodyboolean:delete-body",
+        "family:bodyboolean:keep-body",
+        "family:bodyboolean:save-bodies",
+        "family:bodyboolean:join"
+      ],
+      "stage": "verify",
+      "quote": "\"bucket\": \"written_recipe_without_native_builder\",\n    \"family\": \"family:bodyboolean\""
+    },
+    {
+      "item": "Option domains remain unproven: tool target bodies, regions, consume tools, body identity, cut references, external links",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:bodyboolean / option_domain_status",
+      "kind": "unproven option domains",
+      "blocking_subfeature_ids": [
+        "family:bodyboolean:combine-add",
+        "family:bodyboolean:combine-subtract",
+        "family:bodyboolean:combine-common",
+        "family:bodyboolean:intersect",
+        "family:bodyboolean:split",
+        "family:bodyboolean:delete-body",
+        "family:bodyboolean:keep-body",
+        "family:bodyboolean:save-bodies",
+        "family:bodyboolean:join"
+      ],
+      "stage": "decode",
+      "quote": "Unverified research axes; not legal value combinations"
+    },
+    {
+      "item": "Revision-bound target application checks, live edits and independent acceptance remain unresolved for the family",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:bodyboolean / acceptance",
+      "kind": "acceptance missing",
+      "blocking_subfeature_ids": [
+        "family:bodyboolean:combine-add",
+        "family:bodyboolean:combine-subtract",
+        "family:bodyboolean:combine-common",
+        "family:bodyboolean:intersect",
+        "family:bodyboolean:split",
+        "family:bodyboolean:delete-body",
+        "family:bodyboolean:keep-body",
+        "family:bodyboolean:save-bodies",
+        "family:bodyboolean:join"
+      ],
+      "stage": "verify",
+      "quote": "Target application checks with healthy controls, feature tree and geometry or domain semantics."
+    }
+  ]
+}
