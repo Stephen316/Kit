@@ -337,6 +337,11 @@ def main(home, pinned):
         run(link_argv(settings, repo, config, bad, 'export'), phrase)
         return config, bad
 
+    for name, checkout in (('moved', '/another/checkout/'), ('drive', 'D:\\another\\')):
+        moved, moved_job = progress(home / name, revision, pin, checkout + source.relative_to(repo).as_posix())
+        run(link_argv(settings, repo, moved, moved_job, 'export'))
+    refused('foreign', 'redirected or not tracked', part='/another/checkout/missing.SLDPRT')
+    refused('climbing', 'redirected or not tracked', part='/another/../' + source.relative_to(repo).as_posix())
     refused('split', 'reserved source', split='holdout')
     refused('named', 'reserved source', part=repo / 'canary.SLDPRT')
     refused('untracked', 'not tracked', part=repo / 'untracked.SLDPRT')
@@ -359,7 +364,7 @@ def main(home, pinned):
             'finished investigation did not export its reader cause')
     require(git(pinned, 'rev-parse', 'HEAD') == revision and not git(pinned, 'status', '--porcelain'),
             'original pin was modified')
-    print('passed: reserved, untracked, held, every copied archive pin, and finished reader investigation; original pin unchanged')
+    print('passed: source recorded in another checkout, reserved, untracked, held, every copied archive pin, and finished reader investigation; original pin unchanged')
 
 
 if __name__ == '__main__':

@@ -37,6 +37,16 @@ def safe(source, pin, reserved):
             and not excluded(source, reserved), 'reserved source')
 
 
+def checkout_copy(repo, raw):
+    """Map a path recorded in any checkout to this one; the caller still checks tracking and hash."""
+    recorded = repo / raw
+    if recorded.is_relative_to(repo) and recorded.exists():
+        return recorded
+    parts = [part for part in raw.split('/') if part]
+    require('..' not in parts, 'source is redirected or not tracked in the source checkout')
+    return next((path for path in (repo.joinpath(*parts[i:]) for i in range(1, len(parts))) if path.is_file()), recorded)
+
+
 def originals(repo, ranking, item, reserved):
     hashes = item['identity']['sources']
     require(hashes, 'gap has no recorded sources')
@@ -49,8 +59,7 @@ def originals(repo, ranking, item, reserved):
         for name in paths:
             raw = str(name).replace('\\', '/')
             safe(raw, pin, reserved)
-            prefix = '/tmp/hoplite/workspace/'
-            local = repo / raw.removeprefix(prefix) if raw.startswith(prefix) else repo / raw
+            local = checkout_copy(repo, raw)
             path = local.resolve(strict=True) if local.exists() else local.resolve()
             safe(path, pin, reserved)
             require(path == local and path.is_relative_to(repo) and path.suffix.lower() == '.sldprt',
